@@ -386,6 +386,24 @@ describe("TaskView ?view= override", () => {
     expect(useStore.getState().viewMode).toBe("board");
   });
 
+  it("?view=board starts the board chunk before the store rehydrates, over a saved list", async () => {
+    search = "view=board";
+    const importBoard = vi.fn(() =>
+      import("@/components/tasks/task-board").then((m) => m.TaskBoard),
+    );
+    setBoardImportForTesting(importBoard);
+    useStore.setState({ hydrated: false, viewMode: "list" });
+    renderInbox();
+    expect(importBoard).toHaveBeenCalledTimes(1);
+
+    serverReady = true;
+    act(() => useStore.setState({ hydrated: true, tasks: [cachedTask] }));
+    expect(await screen.findByRole("region", { name: "Inbox column" })).toHaveTextContent(
+      "Cached task",
+    );
+    expect(useStore.getState().viewMode).toBe("list");
+  });
+
   it("ignores values it does not know", () => {
     search = "view=grid";
     useStore.setState({ viewMode: "board" });
