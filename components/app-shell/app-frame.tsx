@@ -150,16 +150,16 @@ function AppFrameInner({
  */
 function SyncNotice({ error, rejected }: { error: string | null; rejected: number }) {
   const message = error
-    ? "Can't reach Sifty — changes are saved locally and will sync."
+    ? "Can't reach Sifty. Changes are saved on this device."
     : rejected > 0
-      ? `${rejected === 1 ? "One change" : `${rejected} changes`} couldn't sync to your account — kept on this device.`
+      ? `${rejected === 1 ? "One change" : `${rejected} changes`} couldn't sync. Kept on this device.`
       : null;
   if (!message) return null;
   return (
     <div
       role="status"
       data-testid="sync-notice"
-      className="fixed bottom-[92px] md:bottom-4 left-1/2 -translate-x-1/2 z-40 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur px-3.5 py-1.5 text-[12px] text-[var(--fg-muted)] shadow-sm"
+      className="fixed bottom-[92px] md:bottom-4 left-1/2 -translate-x-1/2 z-40 w-max max-w-[calc(100vw-2rem)] rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur px-3.5 py-1.5 text-[12px] text-[var(--fg-muted)] shadow-sm"
     >
       {message}
     </div>

@@ -1,4 +1,11 @@
-import { formatRelativeDay, formatTimeAgo, isOverdue, isToday, parseDay } from "@/lib/utils/dates";
+import {
+  formatRelativeDay,
+  formatTimeAgo,
+  getTimeGreeting,
+  isOverdue,
+  isToday,
+  parseDay,
+} from "@/lib/utils/dates";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 /**
@@ -69,5 +76,24 @@ describe("formatTimeAgo", () => {
 
   it("is empty for an unparsable timestamp", () => {
     expect(formatTimeAgo("not a date", now)).toBe("");
+  });
+});
+
+describe("getTimeGreeting", () => {
+  const at = (hour: number, minute = 0) => getTimeGreeting(new Date(2026, 9, 12, hour, minute));
+
+  it("greets by local hour, with evening running until midnight", () => {
+    expect(at(5)).toBe("Good morning");
+    expect(at(11, 59)).toBe("Good morning");
+    expect(at(12)).toBe("Good afternoon");
+    expect(at(17)).toBe("Good evening");
+    expect(at(22, 30)).toBe("Good evening");
+    expect(at(23, 59)).toBe("Good evening");
+  });
+
+  it("asks 'Still up?' after midnight until five", () => {
+    expect(at(0)).toBe("Still up?");
+    expect(at(1, 30)).toBe("Still up?");
+    expect(at(4, 59)).toBe("Still up?");
   });
 });
