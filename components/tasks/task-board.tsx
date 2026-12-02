@@ -259,16 +259,18 @@ export function TaskBoard({
       window.clearTimeout(timer);
       timer = window.setTimeout(save, SAVE_SCROLL_MS);
     };
-    // A click that leaves the page must not drop a save still in its debounce.
+    // A press or keyboard activation that leaves the page must not drop a save still in its debounce.
     const flush = () => {
       if (timer) save();
     };
     scroller.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("pointerdown", flush, true);
+    document.addEventListener("click", flush, true);
     return () => {
       window.clearTimeout(timer);
       scroller.removeEventListener("scroll", onScroll);
       document.removeEventListener("pointerdown", flush, true);
+      document.removeEventListener("click", flush, true);
     };
   }, [scroller]);
 
