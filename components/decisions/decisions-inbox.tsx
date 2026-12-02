@@ -123,8 +123,8 @@ export function DecisionsInbox({
   return (
     <div
       ref={listRef}
-      role="listbox"
-      tabIndex={0}
+      role="list"
+      tabIndex={-1}
       aria-label="Decisions"
       onKeyDown={onKeyDown}
       onPointerDown={(e) => {
@@ -175,6 +175,7 @@ const DecisionCard = React.forwardRef<
   const inputRef = React.useRef<HTMLInputElement>(null);
   const [text, setText] = React.useState("");
   const [busy, setBusy] = React.useState<"answer" | "dismiss" | null>(null);
+  const labelId = `decision-${decision.id}-label`;
 
   const payload = decision.payload;
   const question = payload.kind === "clarifying_question" ? payload.question : null;
@@ -244,8 +245,9 @@ const DecisionCard = React.forwardRef<
   return (
     <div
       ref={cardRef}
-      role="option"
-      aria-selected={active}
+      role="listitem"
+      aria-current={active ? "true" : undefined}
+      aria-labelledby={labelId}
       tabIndex={active ? 0 : -1}
       data-testid="decision-card"
       data-decision-id={decision.id}
@@ -288,6 +290,7 @@ const DecisionCard = React.forwardRef<
             <div className="min-w-0">
               <p className="text-eyebrow !text-[var(--ai)]">Remember this?</p>
               <p
+                id={labelId}
                 className="mt-1 text-[15px] leading-[1.45] text-[var(--fg)] tracking-[-0.005em]"
                 data-testid="memory-proposal-text"
               >
@@ -333,25 +336,28 @@ const DecisionCard = React.forwardRef<
       {!proposal ? (
         <div className="mt-2 flex items-start gap-2">
           <Sparkles size={14} className="mt-[3px] shrink-0 text-[var(--accent)]" />
-          <p className="text-[15px] leading-[1.45] text-[var(--fg)] tracking-[-0.005em]">
+          <p
+            id={labelId}
+            className="text-[15px] leading-[1.45] text-[var(--fg)] tracking-[-0.005em]"
+          >
             {question ?? "Sifty needs your input."}
           </p>
         </div>
       ) : null}
 
       {!proposal && options.length > 0 ? (
-        <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Suggested answers">
+        <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Suggested answers">
           {options.map((option, i) => (
             <button
               key={option}
               type="button"
-              tabIndex={-1}
               onClick={() => void submit({ option })}
               className={cn(
                 "inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-strong)]",
                 "bg-[var(--surface)] px-3 text-[13px] text-[var(--fg)]",
                 "hover:bg-[var(--surface-hover)] hover:border-[var(--border-focus)]",
                 "active:translate-y-[0.5px] transition-colors",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)]",
               )}
             >
               {option}
