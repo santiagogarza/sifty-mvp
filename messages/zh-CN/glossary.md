@@ -45,7 +45,8 @@ Add rows for any other term you find yourself translating twice. See
 | billing | 账单 | Billing portal = 账单门户. |
 | subscription | 订阅 | |
 | command palette | 命令面板 | |
-| label | 标签 | |
+| label | 标签 | Starter labels: Example 示例 · Personal 个人 · Work 工作 · Writing 写作 · Admin 事务 · Errand 跑腿. |
+| click (shortcut key cap) | 点击 | e.g. Shift + 点击. |
 | rationale | 理由 | "AI rationale" = AI 判断理由. |
 | confidence | 置信度 | |
 | agent / AI agent | 智能体 / AI 智能体 | Agent brief = 智能体交接说明. |

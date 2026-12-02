@@ -32,7 +32,7 @@
   },
   "language": {
     "title": "语言",
-    "description": "Sifty 在此浏览器上使用的语言。"
+    "description": "Sifty 在你的所有设备和邮件中使用的语言。"
   },
   "appearance": {
     "title": "外观",
@@ -44,6 +44,7 @@
   "model": {
     "title": "AI 模型",
     "description": "在速度和深度之间做取舍。每个选项都会设置一个主模型，以及一个来自其他服务商的备用模型，这样任何一家出故障都不会卡住你的列表。你手动修改过的内容不会被覆盖。",
+    "provider": "{provider, select, anthropic {Anthropic} openai {OpenAI} other {{provider}}}",
     "routes": "梳理：{fast} · 规划：{deep}",
     "options": {
       "recommended": {

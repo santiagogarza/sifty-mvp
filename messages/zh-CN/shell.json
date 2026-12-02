@@ -44,6 +44,9 @@
     "description": "不碰鼠标也能处理整个列表。",
     "then": "然后",
     "or": "或",
+    "keys": {
+      "click": "点击"
+    },
     "groups": {
       "capture": "记录",
       "navigate": "导航",
