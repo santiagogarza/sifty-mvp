@@ -6,8 +6,9 @@ import * as React from "react";
 
 /**
  * Shown in place of a list's empty state when its first load failed, so a
- * failure never reads as "you have nothing here". Calm on purpose: a
- * dropped connection is not urgent.
+ * failure never reads as "you have nothing here". Styled like the warn
+ * `Notice` in Settings (thin `--warn` border, plain surface), never ember:
+ * a dropped connection is not urgent.
  */
 export function LoadError({
   title,
@@ -34,7 +35,7 @@ export function LoadError({
     <div
       role="alert"
       data-testid={testId}
-      className="rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--surface-muted)]/40 px-6 py-8 text-center"
+      className="rounded-[var(--radius-md)] border border-[var(--warn)]/40 bg-[var(--surface)] px-6 py-8 text-center"
     >
       <p className="text-[15px] text-[var(--fg)] tracking-[-0.01em]">{title}</p>
       {detail ? (
