@@ -109,7 +109,7 @@ export default function TermsPage() {
       </Section>
 
       <Section id="law" title="Governing law">
-        {/* Review note: confirm governing law matches Waimaka, Inc's state of incorporation. */}
+        {/* Review note: confirm governing law matches LEGAL_ENTITY's state of incorporation. */}
         <p>
           These terms are governed by the laws of the State of Delaware, United States, and disputes
           will be resolved in its courts, unless the law where you live gives you other rights.
