@@ -101,6 +101,8 @@
   --accent: var(--color-ember-600);
   --accent-fg: white;
   --accent-soft: var(--color-ember-100);
+  /* Ember text on --accent-soft; --accent alone is under 4.5:1 there. */
+  --accent-text: var(--color-ember-700);
 
   --ai: var(--color-mist-600);
   --ai-soft: var(--color-mist-100);
@@ -135,6 +137,7 @@
   --accent: var(--color-ember-500);
   --accent-fg: var(--color-paper-1000);
   --accent-soft: oklch(28% 0.06 40);
+  --accent-text: var(--color-ember-400);
 
   --ai: var(--color-mist-400);
   --ai-soft: oklch(22% 0.025 215);
@@ -168,6 +171,7 @@
     --accent: var(--color-ember-500);
     --accent-fg: var(--color-paper-1000);
     --accent-soft: oklch(28% 0.06 40);
+    --accent-text: var(--color-ember-400);
 
     --ai: var(--color-mist-400);
     --ai-soft: oklch(22% 0.025 215);
@@ -193,6 +197,7 @@
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
   --color-ai: var(--ai);
   --color-ai-soft: var(--ai-soft);
   --color-done: var(--done);
