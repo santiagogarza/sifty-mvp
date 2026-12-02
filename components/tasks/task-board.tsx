@@ -3,16 +3,25 @@
 import { Badge } from "@/components/ui/badge";
 import { statusLabel } from "@/lib/domain/status";
 import type { Label, Task } from "@/lib/domain/types";
-import { type BoardColumn, type BoardLifecycle, selectBoardColumns } from "@/lib/store/selectors";
+import {
+  BOARD_LIFECYCLES,
+  type BoardColumn,
+  type BoardLifecycle,
+  selectBoardColumns,
+} from "@/lib/store/selectors";
 import { useStore } from "@/lib/store/store";
 import { cn } from "@/lib/utils/cn";
 import { formatRelativeDay, isOverdue, isToday } from "@/lib/utils/dates";
 import {
+  type Announcements,
   type CollisionDetection,
   DndContext,
   type DragEndEvent,
   DragOverlay,
   type DragStartEvent,
+  KeyboardCode,
+  type KeyboardCoordinateGetter,
+  KeyboardSensor,
   MouseSensor,
   TouchSensor,
   pointerWithin,
@@ -40,6 +49,8 @@ import { RepeatGlyph } from "./repeat-glyph";
  *    board can scroll horizontally without picking cards up.
  *  - The floating card is a DragOverlay clone; the source card dims in
  *    place, which keeps columns from reflowing mid-drag.
+ *  - Keyboard: Space picks a card up, Left/Right jump it a whole column,
+ *    Space drops, Escape cancels. Enter always opens the detail sheet.
  */
 
 const COLUMN_DOTS: Record<BoardLifecycle, string> = {
@@ -69,6 +80,55 @@ const collisionDetection: CollisionDetection = (args) => {
   return within.length > 0 ? within : rectIntersection(args);
 };
 
+/** The column one step left or right of `from`, or null at either end. */
+export function adjacentBoardColumn(
+  from: BoardLifecycle,
+  direction: "left" | "right",
+): BoardLifecycle | null {
+  const index = BOARD_LIFECYCLES.indexOf(from) + (direction === "right" ? 1 : -1);
+  return BOARD_LIFECYCLES[index] ?? null;
+}
+
+const CARD_INSET = 6;
+/** Column header height: the overlay sits below it so the name stays readable. */
+const COLUMN_HEADER = 40;
+
+// Left/Right place the card just inside the neighbouring column, below its
+// header, so the rect-intersection fallback lands on it; Up/Down do nothing
+// because in-column order is derived, not manual.
+const columnCoordinates: KeyboardCoordinateGetter = (event, { context }) => {
+  const direction =
+    event.code === KeyboardCode.Right ? "right" : event.code === KeyboardCode.Left ? "left" : null;
+  if (!direction) return undefined;
+  event.preventDefault();
+  const from = (context.over?.id ?? context.active?.data.current?.lifecycle) as
+    | BoardLifecycle
+    | undefined;
+  if (!from) return undefined;
+  const to = adjacentBoardColumn(from, direction);
+  const rect = to ? context.droppableRects.get(to) : undefined;
+  if (!rect) return undefined;
+  return { x: rect.left + CARD_INSET, y: rect.top + COLUMN_HEADER };
+};
+
+export const BOARD_KEYBOARD_INSTRUCTIONS =
+  "Press Enter to open this task. To move it to another column, press Space, use the left and right arrow keys, then press Space again to drop it. Press Escape to cancel.";
+
+/**
+ * dnd-kit has no public cancel; its KeyboardSensor cancels on a window
+ * `visibilitychange`, which nothing else listens for on window (the real
+ * event fires on document).
+ */
+function cancelKeyboardDrag() {
+  window.dispatchEvent(new Event("visibilitychange"));
+}
+
+function columnName(id: unknown): string {
+  return BOARD_LIFECYCLES.includes(id as BoardLifecycle)
+    ? statusLabel(id as BoardLifecycle)
+    : "no column";
+}
+
 export function TaskBoard({
   onOpen,
   emptyState,
@@ -89,11 +149,73 @@ export function TaskBoard({
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
     useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 8 } }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: columnCoordinates,
+      keyboardCodes: {
+        start: [KeyboardCode.Space],
+        cancel: [KeyboardCode.Esc],
+        end: [KeyboardCode.Space, KeyboardCode.Enter],
+      },
+    }),
   );
 
-  const onDragStart = (e: DragStartEvent) => setActiveId(String(e.active.id));
+  // The first "over" fires right after pick-up for the card's own column;
+  // skipping repeats keeps it from replacing the pick-up instructions.
+  const lastOver = React.useRef<unknown>(null);
+  const titleOf = (id: unknown) => tasks.find((t) => t.id === id)?.title ?? "Task";
+  const announcements: Announcements = {
+    onDragStart: ({ active }) => {
+      lastOver.current = active.data.current?.lifecycle;
+      return `Picked up ${titleOf(active.id)} in ${columnName(active.data.current?.lifecycle)}. Use the left and right arrow keys to change columns, Space to drop, Escape to cancel.`;
+    },
+    onDragOver: ({ active, over }) => {
+      if (!over || over.id === lastOver.current) return undefined;
+      lastOver.current = over.id;
+      return `${titleOf(active.id)} is over ${columnName(over.id)}.`;
+    },
+    onDragEnd: ({ active, over }) => {
+      const from = active.data.current?.lifecycle;
+      if (!over || over.id === from) {
+        return `${titleOf(active.id)} stays in ${columnName(from)}.`;
+      }
+      return `${titleOf(active.id)} moved to ${columnName(over.id)}.`;
+    },
+    onDragCancel: ({ active }) =>
+      `Move cancelled. ${titleOf(active.id)} stays in ${columnName(active.data.current?.lifecycle)}.`,
+  };
+
+  // A keyboard drag must not outlive the card's focus: the sensor reads keys
+  // from the whole document, so a dialog opened by a click would otherwise
+  // drive the hidden drag with its typing.
+  const keyboardDrag = React.useRef<string | null>(null);
+  React.useEffect(() => {
+    if (!activeId || keyboardDrag.current !== activeId) return;
+    const card = document.querySelector<HTMLElement>(`[data-board-card="${CSS.escape(activeId)}"]`);
+    if (!card) return;
+    const leave = (target: EventTarget | null) => {
+      if (keyboardDrag.current && !(target instanceof Node && card.contains(target))) {
+        keyboardDrag.current = null;
+        cancelKeyboardDrag();
+      }
+    };
+    const onFocusOut = (e: FocusEvent) => leave(e.relatedTarget);
+    const onPointerDown = (e: PointerEvent) => leave(e.target);
+    card.addEventListener("focusout", onFocusOut);
+    document.addEventListener("pointerdown", onPointerDown, true);
+    return () => {
+      card.removeEventListener("focusout", onFocusOut);
+      document.removeEventListener("pointerdown", onPointerDown, true);
+    };
+  }, [activeId]);
+
+  const onDragStart = (e: DragStartEvent) => {
+    const id = String(e.active.id);
+    keyboardDrag.current = e.activatorEvent instanceof KeyboardEvent ? id : null;
+    setActiveId(id);
+  };
 
   const onDragEnd = (e: DragEndEvent) => {
+    keyboardDrag.current = null;
     setActiveId(null);
     const target = e.over?.id as BoardLifecycle | undefined;
     if (!target) return;
@@ -110,9 +232,16 @@ export function TaskBoard({
     <DndContext
       sensors={sensors}
       collisionDetection={collisionDetection}
+      accessibility={{
+        announcements,
+        screenReaderInstructions: { draggable: BOARD_KEYBOARD_INSTRUCTIONS },
+      }}
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
-      onDragCancel={() => setActiveId(null)}
+      onDragCancel={() => {
+        keyboardDrag.current = null;
+        setActiveId(null);
+      }}
     >
       {/* select-none: a drag that starts a few px off a card must not start
           highlighting text; card text is readable in the detail sheet. */}
@@ -217,7 +346,10 @@ function BoardCard({
   labelMap: Map<string, Label>;
   onOpen: (id: string) => void;
 }) {
-  const { setNodeRef, listeners, attributes, isDragging } = useDraggable({ id: task.id });
+  const { setNodeRef, listeners, attributes, isDragging } = useDraggable({
+    id: task.id,
+    data: { lifecycle: task.lifecycle },
+  });
 
   return (
     <div
@@ -226,12 +358,19 @@ function BoardCard({
       {...attributes}
       onClick={() => onOpen(task.id)}
       onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
+        // Mid-drag keys belong to the keyboard sensor (Enter drops there);
+        // keys on focusable pills inside the card stay with the pill.
+        if (isDragging || e.target !== e.currentTarget) return;
+        if (e.key === "Enter") {
           e.preventDefault();
           onOpen(task.id);
+          return;
         }
+        listeners?.onKeyDown?.(e);
       }}
-      className={cn("animate-fade-in [touch-action:manipulation]", isDragging && "opacity-35")}
+      data-board-card={task.id}
+      // Important: the fade-in animation's fill mode otherwise pins opacity at 1.
+      className={cn("animate-fade-in [touch-action:manipulation]", isDragging && "opacity-35!")}
     >
       <BoardCardContent task={task} labelMap={labelMap} />
     </div>
@@ -312,7 +451,7 @@ function BoardCardContent({
             <span className="text-[11px] text-[var(--fg-subtle)]">+{taskLabels.length - 2}</span>
           ) : null}
           <AiStatusInline status={task.aiStatus} stage={task.siftStage} />
-          <ConfidencePill task={task} compact />
+          <ConfidencePill task={task} compact interactive={false} />
         </div>
       ) : null}
     </div>

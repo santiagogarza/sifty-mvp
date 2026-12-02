@@ -42,11 +42,18 @@ export function confidencePercent(confidence: number): number {
 export function ConfidencePill({
   task,
   compact = false,
+  interactive = true,
   className,
   tabIndex,
 }: {
   task: Pick<Task, "aiStatus" | "confidence" | "rationale">;
   compact?: boolean;
+  /**
+   * False inside a control that is itself a button (board cards): the pill
+   * becomes plain text with a hover tooltip, since a focusable button there
+   * is a nested interactive control. The card's sheet shows the same detail.
+   */
+  interactive?: boolean;
   className?: string;
   /** -1 inside list rows, so a list stays one Tab stop. */
   tabIndex?: number;
@@ -58,13 +65,14 @@ export function ConfidencePill({
   const pct = confidencePercent(task.confidence);
   const low = band === "low";
   const label = compact ? "Unsure" : `Sifted · ${pct}%`;
+  const Trigger = interactive ? "button" : "span";
 
   return (
     <TooltipProvider delayDuration={250}>
       <TooltipRoot>
         <TooltipTrigger asChild>
-          <button
-            type="button"
+          <Trigger
+            type={interactive ? "button" : undefined}
             tabIndex={tabIndex}
             data-testid="confidence-pill"
             data-band={band}
@@ -91,7 +99,7 @@ export function ConfidencePill({
               <Sparkles size={10} className="text-[var(--ai)]" />
             )}
             <span className="text-num">{label}</span>
-          </button>
+          </Trigger>
         </TooltipTrigger>
         <TooltipContent side="bottom" align="start" className="max-w-[48ch] px-2.5 py-2">
           <div className="flex items-center gap-1.5 font-medium">

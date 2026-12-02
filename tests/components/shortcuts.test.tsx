@@ -40,6 +40,18 @@ function key(
 }
 
 describe("globalShortcutFor", () => {
+  it("stays out of a keyboard drag, which reads keys from the whole document", () => {
+    const card = document.createElement("div");
+    card.setAttribute("aria-roledescription", "draggable");
+    card.setAttribute("aria-pressed", "true");
+    expect(globalShortcutFor(key("c", card))).toBeNull();
+    expect(globalShortcutFor(key("?", card))).toBeNull();
+    expect(globalShortcutFor(key("k", card, { metaKey: true }))).toBeNull();
+    expect(globalShortcutFor(key("k", card, { ctrlKey: true }))).toBeNull();
+    card.setAttribute("aria-pressed", "false");
+    expect(globalShortcutFor(key("c", card))).toBe("capture");
+  });
+
   it("maps ? to the shortcuts sheet outside fields", () => {
     expect(globalShortcutFor(key("?"))).toBe("shortcuts");
     expect(globalShortcutFor(key("c"))).toBe("capture");
