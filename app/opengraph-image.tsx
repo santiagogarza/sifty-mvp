@@ -1,5 +1,5 @@
 import { DEFAULT_LOCALE } from "@/lib/i18n/config";
-import { translatorFor } from "@/lib/i18n/server";
+import { translatorFor } from "@/lib/i18n/translate";
 import { ImageResponse } from "next/og";
 
 // One static share image for every language: crawlers fetch it without a

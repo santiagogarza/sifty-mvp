@@ -1,8 +1,9 @@
 import { isoDaysFromNow } from "@/lib/demo/demo-data";
 import type { Subtask, Task } from "@/lib/domain/types";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
-import { translatorFor } from "@/lib/i18n/server";
+import { translatorFor } from "@/lib/i18n/translate";
 import { id } from "@/lib/utils/ids";
+import { EXAMPLE_LABEL_NAME } from "./example-label";
 
 /**
  * First-run examples for a brand-new account (no demo flag involved).
@@ -16,7 +17,7 @@ import { id } from "@/lib/utils/ids";
  * because the welcome card finds the examples by that label's name.
  */
 
-export const EXAMPLE_LABEL_NAME = "Example";
+export { EXAMPLE_LABEL_NAME };
 
 export interface StarterTask {
   sourceText: string;

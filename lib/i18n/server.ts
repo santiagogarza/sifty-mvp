@@ -1,27 +1,10 @@
 import type { UserProfile } from "@/lib/domain/types";
-import { createFormatter, createTranslator } from "next-intl";
 import { NextResponse } from "next/server";
 import { LOCALE_COOKIE, type Locale, isLocale, localeDirection } from "./config";
-import { type Messages, getMessages } from "./messages";
 import { localeOrDefault, resolveLocale } from "./resolve";
+import { formatterFor, translatorFor } from "./translate";
 
-/**
- * Translation outside React: route handlers, emails, push payloads, cron
- * jobs. Pure (no request scope needed), so it works in tests and in
- * background work where `getTranslations` cannot.
- */
-
-type Namespace = keyof Messages;
-
-export function translatorFor<N extends Namespace>(locale: Locale, namespace: N) {
-  return createTranslator({ locale, messages: getMessages(locale), namespace });
-}
-
-export function formatterFor(locale: Locale, timeZone = "UTC") {
-  return createFormatter({ locale, timeZone });
-}
-
-export { localeDirection, localeOrDefault };
+export { formatterFor, localeDirection, localeOrDefault, translatorFor };
 
 function readCookie(header: string | null, name: string): string | null {
   if (!header) return null;

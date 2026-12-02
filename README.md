@@ -579,11 +579,15 @@ pnpm test:e2e
 
 ## Translations
 
-English and Spanish, picked per browser under Settings → Language (stored
-in the `NEXT_LOCALE` cookie; URLs don't change). Catalogs live in
-`messages/<locale>/<namespace>.json`, one namespace per screen group. See
-[`messages/README.md`](./messages/README.md) for adding keys, testing in
-Spanish, and which namespace each screen uses.
+Sifty ships in English (source), Spanish, Simplified Chinese, Hindi,
+French, Arabic, Bengali, Brazilian Portuguese, Russian, Urdu, and
+Indonesian. The language follows `?lang=`, the language switcher (cookie
+plus the account setting), then the browser; URLs don't change, and Arabic
+and Urdu render right-to-left. Catalogs live in
+`messages/<locale>/<namespace>.json`. The translator guide,
+[`messages/README.md`](./messages/README.md), covers ICU syntax, the
+per-locale check (`pnpm i18n:check --locale ru`), glossaries, and the
+routes to screenshot.
 
 ## Keyboard
 

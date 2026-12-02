@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
 import type { Label, Task } from "@/lib/domain/types";
 import { FREE_SIFTS_PER_DAY, TRIAL_DAYS } from "@/lib/entitlements/entitlements";
-import { EXAMPLE_LABEL_NAME } from "@/lib/onboarding/starter-tasks";
+import { EXAMPLE_LABEL_NAME } from "@/lib/onboarding/example-label";
 import { useStore } from "@/lib/store/store";
 import { Sparkles, X } from "lucide-react";
 import { useTranslations } from "next-intl";
