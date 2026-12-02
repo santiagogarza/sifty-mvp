@@ -87,7 +87,7 @@
     "eyebrow": "Plan del día",
     "running": "Sifty está planeando tu día…",
     "stale": "El último plan no terminó. Vuelve a planear para intentarlo de nuevo.",
-    "failed": "No se pudo planear — intenta de nuevo.",
+    "failed": "No se pudo planear — inténtalo de nuevo.",
     "idle": "Sifty puede reordenar Hoy según todo lo que hay en tu lista.",
     "replan": "Volver a planear hoy",
     "planning": "Planeando…",
@@ -101,8 +101,8 @@
     "planned": "Planeado el {time} · {moves, plural, =0 {sin cambios} one {# movimiento} other {# movimientos}} · {considered, plural, one {# tarea abierta considerada} other {# tareas abiertas consideradas}}",
     "attempted": "Intentado el {time}",
     "errors": {
-      "couldNotStart": "No se pudo empezar a planear — intenta de nuevo.",
-      "offline": "No se puede conectar con Sifty — intenta de nuevo en un momento.",
+      "couldNotStart": "No se pudo empezar a planear — inténtalo de nuevo.",
+      "offline": "No se puede conectar con Sifty — inténtalo de nuevo en un momento.",
       "proFeature": "El plan del día es parte de Sifty Pro. Pásate a Pro para que Sifty planee tu día.",
       "fairUseCap": "Llegaste al límite de uso razonable de clasificaciones de hoy. Se reinicia mañana."
     }

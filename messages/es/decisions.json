@@ -57,7 +57,7 @@
   },
   "linkPage": {
     "title": "{label} — Sifty",
-    "answerLabel": "Responder «{option}»",
+    "answerLabel": "Responder “{option}”",
     "dismissLabel": "Que Sifty decida",
     "answerQuestion": "¿Enviar esta respuesta a Sifty?",
     "dismissQuestion": "¿Omitir esta pregunta y quedarte con la interpretación de Sifty?",

@@ -70,7 +70,7 @@ export function BottomNav({ onCapture }: { onCapture: () => void }) {
               <Link
                 href={item.href}
                 className={cn(
-                  "flex max-w-full flex-col items-center gap-1 px-1.5 py-1.5 rounded-[var(--radius-sm)]",
+                  "flex max-w-full flex-col items-center gap-1 px-0.5 py-1.5 rounded-[var(--radius-sm)]",
                   "text-[10.5px]",
                   active ? "text-[var(--fg)]" : "text-[var(--fg-subtle)]",
                 )}
@@ -83,9 +83,8 @@ export function BottomNav({ onCapture }: { onCapture: () => void }) {
                     </span>
                   ) : null}
                 </span>
-                <span className="max-w-full text-center leading-tight [overflow-wrap:anywhere]">
-                  {item.label}
-                </span>
+                {/* Wrap between words only: a long single word ("Configuración") must not split mid-word. */}
+                <span className="text-center leading-tight break-normal">{item.label}</span>
               </Link>
             </li>
           );

@@ -57,7 +57,7 @@
       },
       "fast": {
         "label": "Más rápido",
-        "description": "Claude Haiku para todo, incluida la planeación. Ideal para días de mucha captura."
+        "description": "Claude Haiku para todo, incluido el plan del día. Ideal para días de mucha captura."
       },
       "openai": {
         "label": "Preferir OpenAI",

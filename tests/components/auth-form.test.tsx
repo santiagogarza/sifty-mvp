@@ -74,10 +74,10 @@ describe("AuthForm", () => {
     const submit = screen.getByRole("button", { name: "Iniciar sesión" });
     await user.click(submit);
     expect(await screen.findByTestId("auth-error")).toHaveTextContent(
-      "Demasiados intentos. Intenta de nuevo en un minuto.",
+      "Demasiados intentos. Inténtalo de nuevo en un minuto.",
     );
     await user.click(submit);
-    expect(await screen.findByText("Algo salió mal. Intenta de nuevo.")).toBeInTheDocument();
+    expect(await screen.findByText("Algo salió mal. Inténtalo de nuevo.")).toBeInTheDocument();
   });
 
   it("shows the magic-link confirmation with the address in Spanish", async () => {

@@ -46,7 +46,7 @@
     "dropped": {
       "label": "Descartado",
       "short": "Descartado",
-      "description": "Soltada — se guarda como referencia"
+      "description": "Descartada — se conserva como referencia"
     }
   },
   "tiers": {

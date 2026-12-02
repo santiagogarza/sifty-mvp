@@ -58,7 +58,7 @@
       },
       "next": {
         "reminders": "Recordatorios por notificación push y correo",
-        "execution": "Ejecución autónoma: borradores, investigación y reservaciones hechos por ti, esperando tu aprobación",
+        "execution": "Ejecución autónoma: borradores, investigación y reservaciones que Sifty hace por ti, a la espera de tu aprobación",
         "connectors": "Conectores con tu correo, calendario y herramientas"
       },
       "planNote": "El plan Gratis incluye {count, plural, one {# clasificación} other {# clasificaciones}} al día para siempre. Pro quita el límite y, a medida que llegue la ejecución autónoma, incluye un presupuesto mensual para ella."
