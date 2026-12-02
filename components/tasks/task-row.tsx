@@ -20,7 +20,7 @@ import { RepeatGlyph } from "./repeat-glyph";
  *
  * Hierarchy choices:
  *  - The title is the loudest element. Everything else is meta.
- *  - Priority sits on the left as a "spine" (a labeled pill, dot-only on
+ *  - Priority sits on the left as a "spine" (a labeled pill, one word on
  *    phones) so scanning a list feels like reading column-aligned text;
  *    the due date and repeat mark sit on the right.
  *  - Labels collapse to a single line and truncate gracefully.
@@ -166,8 +166,10 @@ export const TaskRow = React.forwardRef<
         </span>
       ) : null}
 
-      {/* An unranked task renders no pill; the empty cell keeps the title column aligned. */}
-      <span className="flex min-w-[6px] items-center">
+      {/* An unranked task renders no pill; the empty cell keeps the title column aligned.
+          On phones the cell fits the widest one-word label ("Important"), so
+          every title starts at the same x whatever the word. */}
+      <span data-testid="priority-cell" className="flex min-w-18 items-center sm:min-w-[6px]">
         <PriorityPill
           bucket={task.priorityBucket}
           urgency={task.urgency}
