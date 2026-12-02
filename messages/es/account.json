@@ -12,7 +12,7 @@
     },
     "channels": {
       "title": "Canales",
-      "description": "Adónde llegan los resúmenes. Desactiva ambos para pausar todo.",
+      "description": "Dónde recibes los resúmenes. Desactiva ambos para pausar todo.",
       "email": "Correo",
       "emailSwitch": "Resúmenes por correo",
       "push": "Notificaciones en este dispositivo",
@@ -120,7 +120,7 @@
       "alreadySubscribed": "Ya tienes una suscripción activa. Adminístrala desde el portal de facturación.",
       "portalFailed": "No se pudo abrir el portal de facturación.",
       "noCustomer": "Esta cuenta no tiene cliente en Stripe. Primero inicia un pago.",
-      "rateLimited": "Demasiados intentos. Intenta de nuevo en un minuto."
+      "rateLimited": "Demasiados intentos. Inténtalo de nuevo en un minuto."
     }
   },
   "paymentBanner": {
@@ -146,15 +146,15 @@
       "malformed": "Eso no parece un código de invitación de Sifty. Los códigos empiezan con sifty- y tienen 20 caracteres.",
       "unknown": "No reconocemos ese código de invitación. Revisa que esté bien escrito.",
       "revoked": "Ese código de invitación fue revocado.",
-      "expired": "Ese código de invitación ya venció.",
+      "expired": "Ese código de invitación expiró.",
       "exhausted": "Ese código de invitación ya se usó el máximo de veces.",
       "already_redeemed": "Ya canjeaste este código.",
-      "rate_limited": "Demasiados intentos. Intenta de nuevo en un minuto.",
+      "rate_limited": "Demasiados intentos. Inténtalo de nuevo en un minuto.",
       "bot_detected": "Aquí no se permiten solicitudes automatizadas.",
       "notSignedIn": "Tu sesión terminó. Inicia sesión de nuevo para canjear.",
       "unavailable": "Los códigos de invitación no están disponibles en este momento.",
       "generic": "No se pudo canjear ese código.",
-      "network": "No se pudo conectar con Sifty. Revisa tu conexión e intenta de nuevo."
+      "network": "No se pudo conectar con Sifty. Revisa tu conexión e inténtalo de nuevo."
     }
   },
   "admin": {

@@ -23,7 +23,7 @@ describe("RedeemInviteForm", () => {
     renderWithIntl(<RedeemInviteForm initialCode="sifty-abc" />, { locale: "es" });
     fireEvent.click(screen.getByRole("button", { name: "Canjear" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Ese código de invitación ya venció.",
+      "Ese código de invitación expiró.",
     );
   });
 

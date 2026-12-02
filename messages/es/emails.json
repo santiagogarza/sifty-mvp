@@ -24,7 +24,7 @@
     "reason": "Recibiste este correo porque se pidió restablecer la contraseña de tu cuenta de Sifty. Si no lo pediste, puedes ignorarlo; tu contraseña no cambia.",
     "heading": "Restablece tu contraseña",
     "greeting": "Hola, {name}:",
-    "body": "Elige una contraseña nueva con el enlace de abajo. Caduca en una hora y solo funciona una vez.",
+    "body": "Elige una contraseña nueva con el enlace de abajo. Expira en una hora y solo funciona una vez.",
     "action": "Elegir una contraseña nueva"
   },
   "magicLink": {
@@ -32,7 +32,7 @@
     "preview": "Toca para iniciar sesión. Sin contraseña.",
     "reason": "Recibiste este correo porque alguien pidió un enlace de inicio de sesión de Sifty con esta dirección. Si no fuiste tú, ignóralo; nadie puede entrar sin él.",
     "heading": "Inicia sesión en Sifty",
-    "body": "Este es tu enlace de un solo uso para iniciar sesión. Caduca en {minutes, plural, one {# minuto} other {# minutos}} y funciona una vez.",
+    "body": "Este es tu enlace de un solo uso para iniciar sesión. Expira en {minutes, plural, one {# minuto} other {# minutos}} y funciona una vez.",
     "action": "Iniciar sesión"
   },
   "welcome": {
@@ -41,7 +41,7 @@
     "reason": "Recibiste este correo porque acabas de crear una cuenta de Sifty.",
     "heading": "Te damos la bienvenida, {name}",
     "intro": "Sifty es el lugar para soltar lo que tengas en mente. Escribe una tarea como la dirías, y Sifty completa los detalles, decide qué tan urgente es y la divide en pasos.",
-    "tips": "Tres cosas que vale la pena probar hoy: pulsa <b>C</b> en cualquier lugar para capturar, abre <b>Hoy</b> cada mañana y cuéntale a Sifty una preferencia en <b>Memoria</b> para que organice como tú trabajas.",
+    "tips": "Tres cosas que vale la pena probar hoy: presiona <b>C</b> en cualquier lugar para capturar, abre <b>Hoy</b> cada mañana y cuéntale a Sifty una preferencia en <b>Memoria</b> para que organice como tú trabajas.",
     "action": "Abrir Sifty"
   },
   "inviteRedeemed": {
@@ -66,7 +66,7 @@
     "deadline": "Actualiza tu método de pago antes del {date} para mantener las funciones de Pro.",
     "noDeadline": "Actualiza tu método de pago para mantener las funciones de Pro.",
     "headingPaused": "Sifty Pro está en pausa",
-    "bodyPaused": "Volvimos a intentar cobrar {amount} por Sifty Pro y tu tarjeta fue rechazada. Pro queda en pausa por ahora: tus tareas y tu configuración están a salvo, y el procesamiento usa el límite diario del plan gratuito hasta que se complete un pago.",
+    "bodyPaused": "Volvimos a intentar cobrar {amount} por Sifty Pro y tu tarjeta fue rechazada. Pro queda en pausa por ahora: tus tareas y tu configuración están a salvo, y la clasificación usa el límite diario del plan Gratis hasta que se complete un pago.",
     "resumePaused": "Actualiza tu método de pago y Pro se reactivará en cuanto el cobro funcione. Mientras tanto, seguimos reintentando automáticamente.",
     "action": "Actualizar método de pago"
   },

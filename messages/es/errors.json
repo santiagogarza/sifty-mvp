@@ -4,11 +4,11 @@
   "invalidInput": "Datos no válidos",
   "invalidBody": "Cuerpo de la solicitud no válido",
   "taskIdTaken": "El id de la tarea no está disponible",
-  "memoryIdTaken": "El id del recuerdo no está disponible",
+  "memoryIdTaken": "El id de la memoria no está disponible",
   "taskNotSynced": "La tarea todavía no está en el servidor. Inténtalo de nuevo en un momento.",
   "aiNotConfigured": "La IA no está configurada en este servidor. Revisa la configuración de AI_TRANSPORT.",
   "briefFailed": "No se pudo generar el resumen; inténtalo de nuevo.",
-  "siftCouldNotStart": "No se pudo empezar a procesar; inténtalo de nuevo.",
+  "siftCouldNotStart": "No se pudo empezar a clasificar; inténtalo de nuevo.",
   "rateLimited": {
     "attempts": "Demasiados intentos. Inténtalo de nuevo en un minuto.",
     "checkout": "Demasiadas solicitudes de pago. Inténtalo de nuevo en un momento.",
@@ -19,20 +19,20 @@
   "invite": {
     "required": "Escribe un código de invitación.",
     "failed": "No se pudo canjear el código en este momento.",
-    "malformed": "Eso no parece un código de invitación de Sifty. Los códigos empiezan por sifty- y tienen 20 caracteres.",
+    "malformed": "Eso no parece un código de invitación de Sifty. Los códigos empiezan con sifty- y tienen 20 caracteres.",
     "unknown": "No reconocemos ese código de invitación. Revisa que esté bien escrito.",
     "revoked": "Ese código de invitación fue revocado.",
-    "expired": "Ese código de invitación caducó.",
-    "exhausted": "Ese código de invitación ya se usó el número máximo de veces.",
+    "expired": "Ese código de invitación expiró.",
+    "exhausted": "Ese código de invitación ya se usó el máximo de veces.",
     "already_redeemed": "Ya canjeaste este código."
   },
   "decision": {
     "alreadyResolved": "Ya está resuelta",
     "answerEmpty": "La respuesta está vacía",
-    "memoryProposal": "Una propuesta de recuerdo se confirma con Recordar o se descarta.",
+    "memoryProposal": "Una propuesta de memoria se confirma con Recordar o se descarta.",
     "otherAccount": "Este enlace pertenece a otra cuenta"
   },
-  "invalidLink": "Enlace no válido o caducado",
+  "invalidLink": "Enlace no válido o expirado",
   "push": {
     "notConfigured": "Las notificaciones push no están configuradas en este servidor.",
     "invalidSubscription": "Suscripción no válida",
@@ -51,12 +51,12 @@
     "billingCancelFailed": "No se pudo cancelar la facturación de esta cuenta. No se eliminó nada; inténtalo de nuevo."
   },
   "plan": {
-    "proOnly": "La planificación diaria es parte de Sifty Pro. Mejora tu plan para que Sifty organice tu día.",
+    "proOnly": "El plan del día es parte de Sifty Pro. Pásate a Pro para que Sifty planee tu día.",
     "running": "Ya hay un plan en curso.",
-    "alreadyToday": "Ya se planificó hoy.",
-    "couldNotStart": "No se pudo empezar a planificar; inténtalo de nuevo."
+    "alreadyToday": "Ya se planeó hoy.",
+    "couldNotStart": "No se pudo empezar a planear; inténtalo de nuevo."
   },
-  "workflowStartFailed": "No se pudo iniciar el flujo de trabajo en este despliegue.",
+  "workflowStartFailed": "No se pudo iniciar el workflow en este despliegue.",
   "botDetected": "Aquí no se permiten solicitudes automatizadas.",
   "preferences": {
     "unknownTimeZone": "Zona horaria desconocida",
