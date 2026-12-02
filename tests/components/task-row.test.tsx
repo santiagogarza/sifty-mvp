@@ -220,6 +220,7 @@ describe("TaskRow screen reader labels", () => {
       lifecycle: "waiting",
       title: "Legal review",
       priorityBucket: "schedule",
+      nextAction: "Check in with counsel.",
       confidence: 0.38,
       delegationCandidate: "person",
       assigneeName: "Counsel",
@@ -232,7 +233,7 @@ describe("TaskRow screen reader labels", () => {
     ];
     render(<TaskRow task={task} onOpen={vi.fn()} labels={labels} />);
     expect(screen.getByRole("option", { name: "Legal review" })).toHaveAccessibleDescription(
-      /^Important\. Unsure, Sifty confidence 38%\. Labels: Work, Admin\. Waiting on Counsel\. Repeats weekly/,
+      /^Important\. Check in with counsel\. Unsure, Sifty confidence 38%\. Labels: Work, Admin\. Waiting on Counsel\. Repeats weekly/,
     );
   });
 

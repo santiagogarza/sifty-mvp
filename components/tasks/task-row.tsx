@@ -103,8 +103,8 @@ export const TaskRow = React.forwardRef<
     assignee ? `Waiting on ${assignee}` : null,
     task.recurrence ? recurrenceTitle(task.recurrence) : null,
   ]
-    .filter(Boolean)
-    .join(". ");
+    .filter((part): part is string => Boolean(part))
+    .reduce((out, part) => (out ? `${out}${/[.!?]$/.test(out) ? "" : "."} ${part}` : part), "");
 
   return (
     <div

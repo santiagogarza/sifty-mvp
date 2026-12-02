@@ -226,6 +226,10 @@ describe("ShortcutsSheet", () => {
     expect(down).not.toHaveTextContent("then");
     const snooze = screen.getByText("Snooze until tomorrow").closest("li")!;
     expect(snooze).toHaveTextContent(/s\s*then\s*t/);
+    // `also` lists alternatives, so several of them are each joined by "or".
+    const pick = screen.getByText("Pick a suggested answer").closest("li")!;
+    expect(pick).toHaveTextContent(/1\s*or\s*2\s*or\s*3\s*or\s*4/);
+    expect(pick).not.toHaveTextContent("then");
   });
 
   it("lists Shift+click and Shift+↑/↓ as separate single chords", () => {
