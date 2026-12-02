@@ -1,6 +1,8 @@
 import type { StripeInvoiceLike } from "@/lib/billing/events";
 import type { UserProfile } from "@/lib/domain/types";
 import { appUrl, sendTemplate } from "@/lib/email/templates";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { localeOrDefault } from "@/lib/i18n/resolve";
 import { reportError } from "@/lib/observability/report-error";
 
 /**
@@ -15,7 +17,7 @@ import { reportError } from "@/lib/observability/report-error";
  * event for three days against a mail outage we already know about.
  */
 export async function sendPaymentFailedEmail(args: {
-  user: Pick<UserProfile, "email" | "displayName">;
+  user: Pick<UserProfile, "email" | "displayName" | "locale">;
   invoice: StripeInvoiceLike;
   /** Open grace deadline, or null when no window is open. */
   graceEndsAt: string | null;
@@ -24,15 +26,17 @@ export async function sendPaymentFailedEmail(args: {
   eventId: string;
 }): Promise<boolean> {
   try {
+    const locale = localeOrDefault(args.user.locale);
     await sendTemplate("payment-failed", {
       to: args.user.email,
       idempotencyKey: `payment-failed:${args.eventId}`,
       props: {
         name: args.user.displayName,
-        amount: formatMoney(args.invoice.amount_due, args.invoice.currency),
+        amount: formatMoney(args.invoice.amount_due, args.invoice.currency, locale),
         retryUntil: args.graceEndsAt,
         accessPaused: args.accessPaused,
         billingUrl: `${appUrl()}/settings/billing`,
+        locale,
       },
     });
     return true;
@@ -42,13 +46,15 @@ export async function sendPaymentFailedEmail(args: {
   }
 }
 
-export function formatMoney(amountCents: number | undefined, currency: string | undefined): string {
+export function formatMoney(
+  amountCents: number | undefined,
+  currency: string | undefined,
+  locale: Locale = DEFAULT_LOCALE,
+): string {
   const code = (currency ?? "usd").toUpperCase();
   const cents = amountCents ?? 0;
   try {
-    return new Intl.NumberFormat("en-US", { style: "currency", currency: code }).format(
-      cents / 100,
-    );
+    return new Intl.NumberFormat(locale, { style: "currency", currency: code }).format(cents / 100);
   } catch {
     return `${(cents / 100).toFixed(2)} ${code}`;
   }

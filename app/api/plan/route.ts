@@ -2,6 +2,7 @@ import { publicPlan } from "@/lib/ai/plan/public";
 import { getSession } from "@/lib/auth/session";
 import { getRepos } from "@/lib/db/repos";
 import { deriveEntitlement } from "@/lib/entitlements/entitlements";
+import { errorText } from "@/lib/i18n/server";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -15,7 +16,7 @@ export const dynamic = "force-dynamic";
  */
 export async function GET(req: Request) {
   const session = await getSession(req);
-  if (!session) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  if (!session) return NextResponse.json({ error: errorText(req, "notSignedIn") }, { status: 401 });
   const repos = getRepos();
   const [plan, running] = await Promise.all([
     repos.dailyPlans.latest(session.user.id),

@@ -5,6 +5,7 @@ import { getRepos } from "@/lib/db/repos";
 import { expireOpenDecisionsForTask } from "@/lib/decisions/service";
 import { TaskPatchSchema } from "@/lib/domain/task-patch-schema";
 import type { Task } from "@/lib/domain/types";
+import { errorText } from "@/lib/i18n/server";
 import { completeRecurring } from "@/lib/recurrence/complete";
 import { NextResponse } from "next/server";
 
@@ -22,10 +23,10 @@ interface RouteContext {
 export async function GET(req: Request, ctx: RouteContext) {
   const { id } = await ctx.params;
   const session = await getSession(req);
-  if (!session) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  if (!session) return NextResponse.json({ error: errorText(req, "notSignedIn") }, { status: 401 });
   const repos = getRepos();
   const task = await repos.tasks.get(session.user.id, id);
-  if (!task) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  if (!task) return NextResponse.json({ error: errorText(req, "notFound") }, { status: 404 });
   const labels = await repos.labels.listByIds(session.user.id, task.labelIds);
   return NextResponse.json({ task, labels });
 }
@@ -39,12 +40,12 @@ export async function GET(req: Request, ctx: RouteContext) {
 export async function PATCH(req: Request, ctx: RouteContext) {
   const { id } = await ctx.params;
   const session = await getSession(req);
-  if (!session) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  if (!session) return NextResponse.json({ error: errorText(req, "notSignedIn") }, { status: 401 });
 
   const json = await req.json().catch(() => null);
   const parsed = TaskPatchSchema.safeParse(json);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Invalid input" }, { status: 400 });
+    return NextResponse.json({ error: errorText(req, "invalidInput") }, { status: 400 });
   }
   const { editedFields, completedOn, timeZone, completedFrom, ...patch } = parsed.data;
   const repos = getRepos();
@@ -56,7 +57,7 @@ export async function PATCH(req: Request, ctx: RouteContext) {
   const before =
     completing || editTouchesSignalField(editedFields) ? await repos.tasks.get(userId, id) : null;
   let task = await repos.tasks.update(userId, id, patch, { editedFields });
-  if (!task) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  if (!task) return NextResponse.json({ error: errorText(req, "notFound") }, { status: 404 });
   if (before && editTouchesSignalField(editedFields)) {
     await maybeExtractFromEdit(repos, {
       req,
@@ -96,13 +97,13 @@ export async function PATCH(req: Request, ctx: RouteContext) {
 export async function DELETE(req: Request, ctx: RouteContext) {
   const { id } = await ctx.params;
   const session = await getSession(req);
-  if (!session) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  if (!session) return NextResponse.json({ error: errorText(req, "notSignedIn") }, { status: 401 });
 
   const repos = getRepos();
   // A sift suspended on a question about this task must be released
   // before the cascade removes the decision it is waiting on.
   await expireOpenDecisionsForTask(repos, session.user.id, id);
   const ok = await repos.tasks.delete(session.user.id, id);
-  if (!ok) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  if (!ok) return NextResponse.json({ error: errorText(req, "notFound") }, { status: 404 });
   return NextResponse.json({ ok: true });
 }

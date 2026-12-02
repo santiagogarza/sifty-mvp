@@ -1,5 +1,7 @@
 import { getRepos } from "@/lib/db/repos";
 import { appUrl } from "@/lib/email/templates";
+import { type Locale, localeDirection } from "@/lib/i18n/config";
+import { errorText, requestLocale, translatorFor } from "@/lib/i18n/server";
 import { resolvePreferences } from "@/lib/notifications/preferences";
 import { verifyUnsubscribeToken } from "@/lib/notifications/unsubscribe";
 import { NextResponse } from "next/server";
@@ -28,7 +30,8 @@ export async function GET(req: Request) {
     return NextResponse.redirect(`${base}/settings/notifications?unsubscribed=invalid`, 303);
   }
   const action = `${base}/api/notifications/unsubscribe?token=${encodeURIComponent(token ?? "")}`;
-  return new NextResponse(confirmationPage(action, `${base}/settings/notifications`), {
+  const locale = requestLocale(req, await getRepos().users.getById(userId));
+  return new NextResponse(confirmationPage(action, `${base}/settings/notifications`, locale), {
     status: 200,
     headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
   });
@@ -45,7 +48,7 @@ export async function POST(req: Request) {
     return NextResponse.redirect(`${base}/settings/notifications?unsubscribed=${flag}`, 303);
   }
   if (outcome === "invalid") {
-    return NextResponse.json({ error: "Invalid or expired link" }, { status: 400 });
+    return NextResponse.json({ error: errorText(req, "invalidLink") }, { status: 400 });
   }
   return NextResponse.json({ ok: true, unsubscribed: outcome === "updated" });
 }
@@ -76,10 +79,14 @@ async function applyUnsubscribe(token: string | null): Promise<"updated" | "alre
 }
 
 /** Minimal, self-contained page: no app chrome, works signed out, one action. */
-function confirmationPage(action: string, settingsUrl: string): string {
+function confirmationPage(action: string, settingsUrl: string, locale: Locale): string {
+  const t = translatorFor(locale, "emails");
+  const settingsLink = t.markup("unsubscribePage.body", {
+    settings: (chunks) => `<a href="${settingsUrl}">${chunks}</a>`,
+  });
   return `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>Unsubscribe from Sifty digests</title>
+<html lang="${locale}" dir="${localeDirection(locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>${t("unsubscribePage.title")}</title>
 <style>
 body{margin:0;padding:48px 16px;background:#f7f6f3;color:#1c1b18;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 main{max-width:460px;margin:0 auto;background:#fff;border:1px solid #e6e3dd;border-radius:12px;padding:32px 36px}
@@ -89,8 +96,8 @@ a{color:#c2410c}
 </style></head>
 <body><main>
 <strong>Sifty</strong>
-<h1>Stop digest emails?</h1>
-<p>You will no longer get the morning plan, due reminders, or the weekly review by email. Account and security emails still arrive. You can turn this back on any time in <a href="${settingsUrl}">Settings → Notifications</a>.</p>
-<form method="post" action="${action}"><input type="hidden" name="confirm" value="1"><button type="submit">Unsubscribe</button></form>
+<h1>${t("unsubscribePage.heading")}</h1>
+<p>${settingsLink}</p>
+<form method="post" action="${action}"><input type="hidden" name="confirm" value="1"><button type="submit">${t("unsubscribePage.confirm")}</button></form>
 </main></body></html>`;
 }

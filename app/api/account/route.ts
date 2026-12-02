@@ -2,6 +2,7 @@ import { AccountDeletionError, CreatorAccountError, deleteAccount } from "@/lib/
 import { sessionCookieNames } from "@/lib/auth/auth";
 import { getSession } from "@/lib/auth/session";
 import { getRepos } from "@/lib/db/repos";
+import { errorText } from "@/lib/i18n/server";
 import { reportError } from "@/lib/observability/report-error";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -21,22 +22,17 @@ const Body = z.object({
  */
 export async function DELETE(req: Request) {
   const session = await getSession(req);
-  if (!session) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  if (!session) return NextResponse.json({ error: errorText(req, "notSignedIn") }, { status: 401 });
   if (session.sessionId === null) {
-    return NextResponse.json(
-      { error: "Account deletion is not available with SIFTY_DISABLE_AUTH." },
-      { status: 400 },
-    );
+    return NextResponse.json({ error: errorText(req, "account.deleteBypass") }, { status: 400 });
   }
 
   const json = await req.json().catch(() => null);
   const parsed = Body.safeParse(json);
-  if (!parsed.success) return NextResponse.json({ error: "Invalid input" }, { status: 400 });
+  if (!parsed.success)
+    return NextResponse.json({ error: errorText(req, "invalidInput") }, { status: 400 });
   if (parsed.data.confirmEmail.trim().toLowerCase() !== session.user.email.toLowerCase()) {
-    return NextResponse.json(
-      { error: "The email you typed does not match this account." },
-      { status: 400 },
-    );
+    return NextResponse.json({ error: errorText(req, "account.emailMismatch") }, { status: 400 });
   }
 
   let result: Awaited<ReturnType<typeof deleteAccount>>;
@@ -54,7 +50,7 @@ export async function DELETE(req: Request) {
     });
     if (failure?.stage === "billing") {
       return NextResponse.json(
-        { error: "Couldn't cancel billing for this account. Nothing was deleted; try again." },
+        { error: errorText(req, "account.billingCancelFailed") },
         { status: 502 },
       );
     }
@@ -65,7 +61,7 @@ export async function DELETE(req: Request) {
         : "Couldn't delete the account. Nothing was changed; try again.";
     return NextResponse.json({ error }, { status: 500 });
   }
-  if (!result) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  if (!result) return NextResponse.json({ error: errorText(req, "notFound") }, { status: 404 });
 
   const res = NextResponse.json({ ok: true, stripeCustomer: result.stripeCustomer });
   // The sessions are gone server-side; expire the browser's copies too.

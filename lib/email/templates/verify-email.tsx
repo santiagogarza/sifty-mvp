@@ -1,27 +1,27 @@
 import { Heading, Text } from "react-email";
-import { ActionButton, EmailLayout, styles } from "./layout";
+import { ActionButton, EmailLayout, type Localized, emailCopy, styles } from "./layout";
 
-export interface VerifyEmailProps {
+export interface VerifyEmailProps extends Localized {
   name: string;
   verifyUrl: string;
 }
 
-export const verifyEmailSubject = () => "Confirm your email for Sifty";
+export const verifyEmailSubject = ({ locale }: Localized = {}) =>
+  emailCopy(locale)("verifyEmail.subject");
 
-export function VerifyEmail({ name, verifyUrl }: VerifyEmailProps) {
+export function VerifyEmail({ name, verifyUrl, locale }: VerifyEmailProps) {
+  const t = emailCopy(locale);
   return (
     <EmailLayout
-      preview="One click and your Sifty account is ready."
+      preview={t("verifyEmail.preview")}
       category="transactional"
-      reason="You received this because someone signed up for Sifty with this address. If it wasn't you, ignore this email and no account will be activated."
+      reason={t("verifyEmail.reason")}
+      locale={locale}
     >
-      <Heading style={styles.heading}>Confirm your email</Heading>
-      <Text style={styles.text}>Hi {name},</Text>
-      <Text style={styles.text}>
-        Confirm this address to finish setting up your Sifty account. The link is valid for one
-        hour.
-      </Text>
-      <ActionButton href={verifyUrl} label="Confirm email" />
+      <Heading style={styles.heading}>{t("verifyEmail.heading")}</Heading>
+      <Text style={styles.text}>{t("verifyEmail.greeting", { name })}</Text>
+      <Text style={styles.text}>{t("verifyEmail.body")}</Text>
+      <ActionButton href={verifyUrl} label={t("verifyEmail.action")} locale={locale} />
     </EmailLayout>
   );
 }

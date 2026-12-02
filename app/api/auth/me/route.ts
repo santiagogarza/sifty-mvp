@@ -1,4 +1,5 @@
 import { getSession } from "@/lib/auth/session";
+import { errorText } from "@/lib/i18n/server";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -10,7 +11,7 @@ export const runtime = "nodejs";
  */
 export async function GET(req: Request) {
   const session = await getSession(req);
-  if (!session) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  if (!session) return NextResponse.json({ error: errorText(req, "notSignedIn") }, { status: 401 });
   return NextResponse.json({
     user: session.user,
     authBypass: session.sessionId === null,

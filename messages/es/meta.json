@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "identical": [
+    "account.notifications.recent.channel.push",
+    "auth.form.displayNamePlaceholder",
+    "onboarding.labels.personal",
+    "taskDetail.effort.hint.quick",
+    "taskDetail.effort.hint.small"
+  ]
+}

@@ -3,6 +3,7 @@
 import { cn } from "@/lib/utils/cn";
 import { id as makeId } from "@/lib/utils/ids";
 import { X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import * as React from "react";
 import { create } from "zustand";
 
@@ -68,6 +69,7 @@ export function dismissToast(id: string): void {
 
 export function Toaster() {
   const toasts = useToastStore((s) => s.toasts);
+  const tCommon = useTranslations("common");
   if (toasts.length === 0) return null;
   return (
     <div
@@ -77,7 +79,7 @@ export function Toaster() {
         // Clear of the bottom nav and of the sync notice's slot (it sits
         // 92px up and may wrap to two lines), so Undo is never painted over.
         "bottom-[172px] left-1/2 -translate-x-1/2",
-        "md:bottom-4 md:left-auto md:right-4 md:translate-x-0 md:items-end",
+        "md:bottom-4 md:start-auto md:end-4 md:translate-x-0 md:items-end",
       )}
     >
       {toasts.map((t) => (
@@ -87,7 +89,7 @@ export function Toaster() {
           data-testid="toast"
           className={cn(
             "pointer-events-auto flex items-center gap-3 rounded-full border border-[var(--border)]",
-            "bg-[var(--bg-elevated)]/95 backdrop-blur pl-4 pr-1.5 py-1.5 shadow-sm",
+            "bg-[var(--bg-elevated)]/95 backdrop-blur ps-4 pe-1.5 py-1.5 shadow-sm",
             "text-[12.5px] text-[var(--fg)] animate-fade-in",
           )}
         >
@@ -107,7 +109,7 @@ export function Toaster() {
           <button
             type="button"
             onClick={() => dismissToast(t.id)}
-            aria-label="Dismiss"
+            aria-label={tCommon("actions.dismiss")}
             className="rounded-full p-1 text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"
           >
             <X size={12} />

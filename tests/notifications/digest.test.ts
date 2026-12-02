@@ -172,7 +172,7 @@ describe("composeWeeklyReview", () => {
     ];
     const review = composeWeeklyReview({ ...base, tasks });
     expect(review!.weekKey).toBe("2026-W42");
-    expect(review!.rangeLabel).toBe("Oct 5 – Oct 11");
+    expect(review!.rangeLabel).toBe("Oct 5\u2009–\u200911");
     expect(review!.completed.map((t) => t.id)).toEqual(["done-recent", "done-edge"]);
     expect(review!.completedCount).toBe(2);
     expect(review!.overdue.map((t) => t.id)).toEqual(["slipped"]);

@@ -122,6 +122,20 @@ export function describeRepoContract(getRepos: () => Repos): void {
       await repos.users.setCreator("user_nobody", true);
     });
 
+    it("users: locale and whether it was picked or inferred", async () => {
+      const repos = getRepos();
+      const u = await createUser(repos, "locale@example.com");
+      expect(u).toMatchObject({ locale: null, localePicked: false });
+      await repos.users.setLocale(u.id, "es", false);
+      expect(await repos.users.getById(u.id)).toMatchObject({ locale: "es", localePicked: false });
+      await repos.users.setLocale(u.id, "ar", true);
+      expect(await repos.users.getById(u.id)).toMatchObject({ localePicked: true });
+      expect(await repos.users.getByEmail("locale@example.com")).toMatchObject({
+        locale: "ar",
+        localePicked: true,
+      });
+    });
+
     it("entitlements: trial starts once, upsert is idempotent", async () => {
       const repos = getRepos();
       const u = await createUser(repos, "ent@example.com");

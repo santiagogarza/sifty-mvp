@@ -1,10 +1,12 @@
 "use client";
 
 import { useOpenDecisionCount } from "@/components/decisions/decisions-sync";
+import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
 import { cn } from "@/lib/utils/cn";
 import { MessageCircleQuestion, Plus, Search } from "lucide-react";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import * as React from "react";
 import { DecisionCount } from "./sidebar";
@@ -26,6 +28,7 @@ export function TopBar({
   subtitle?: string;
   rightSlot?: React.ReactNode;
 }) {
+  const t = useTranslations("shell.topBar");
   return (
     <header
       className={cn(
@@ -49,6 +52,7 @@ export function TopBar({
 
       <div className="flex items-center gap-2">
         {rightSlot}
+        <LanguageSwitcher showLabel={false} />
         {/* Phones have no sidebar and the bottom nav is full, so the one
             thing that must stay reachable — what is waiting on you — rides
             in the top bar. */}
@@ -59,10 +63,10 @@ export function TopBar({
           type="button"
           onClick={onCommand}
           className="flex h-9 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-[13px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] transition-colors"
-          aria-label="Open command palette"
+          aria-label={t("openCommandPalette")}
         >
           <Search size={13} />
-          <span className="hidden md:inline">Search & jump</span>
+          <span className="hidden md:inline">{t("searchAndJump")}</span>
           <span className="hidden md:inline-flex items-center gap-1">
             <Kbd>/</Kbd>
           </span>
@@ -72,11 +76,11 @@ export function TopBar({
           variant="primary"
           onClick={onCapture}
           className="hidden md:inline-flex"
-          aria-label="Capture task"
+          aria-label={t("captureTask")}
         >
           <Plus size={14} strokeWidth={2.4} />
-          Capture
-          <Kbd className="!h-4 ml-1 bg-[oklch(0%_0_0/0.18)] text-[var(--accent-fg)] border-[oklch(100%_0_0/0.15)]">
+          {t("capture")}
+          <Kbd className="!h-4 ms-1 bg-[oklch(0%_0_0/0.18)] text-[var(--accent-fg)] border-[oklch(100%_0_0/0.15)]">
             C
           </Kbd>
         </Button>
@@ -87,14 +91,15 @@ export function TopBar({
 
 function MobileDecisionsLink() {
   const count = useOpenDecisionCount();
+  const t = useTranslations("shell.topBar");
   return (
     <Link
       href="/decisions"
-      aria-label={count > 0 ? `Decisions, ${count} waiting` : "Decisions"}
+      aria-label={t("decisionsWaiting", { count })}
       className="md:hidden relative flex h-9 w-9 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] transition-colors"
     >
       <MessageCircleQuestion size={15} />
-      <DecisionCount value={count} className="absolute -top-1.5 -right-1.5" />
+      <DecisionCount value={count} className="absolute -top-1.5 -end-1.5" />
     </Link>
   );
 }

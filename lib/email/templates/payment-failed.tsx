@@ -1,7 +1,14 @@
 import { Heading, Text } from "react-email";
-import { ActionButton, EmailLayout, formatEmailDate, styles } from "./layout";
+import {
+  ActionButton,
+  EmailLayout,
+  type Localized,
+  emailCopy,
+  formatEmailDate,
+  styles,
+} from "./layout";
 
-export interface PaymentFailedProps {
+export interface PaymentFailedProps extends Localized {
   name: string;
   /** Formatted amount, e.g. "$10.00". */
   amount: string;
@@ -17,10 +24,8 @@ export interface PaymentFailedProps {
   billingUrl: string;
 }
 
-export const paymentFailedSubject = ({ accessPaused }: PaymentFailedProps) =>
-  accessPaused
-    ? "Sifty Pro is paused — payment still failing"
-    : "Your Sifty payment didn't go through";
+export const paymentFailedSubject = ({ accessPaused, locale }: PaymentFailedProps) =>
+  emailCopy(locale)(accessPaused ? "paymentFailed.subjectPaused" : "paymentFailed.subject");
 
 export function PaymentFailed({
   name,
@@ -28,50 +33,42 @@ export function PaymentFailed({
   retryUntil,
   accessPaused = false,
   billingUrl,
+  locale,
 }: PaymentFailedProps) {
+  const t = emailCopy(locale);
   const deadline = retryUntil
-    ? formatEmailDate(retryUntil, { month: "long", day: "numeric" })
+    ? formatEmailDate(retryUntil, { month: "long", day: "numeric" }, locale)
     : null;
   if (accessPaused) {
     return (
       <EmailLayout
-        preview={`We still couldn't charge ${amount} for Sifty Pro, so Pro is paused.`}
+        preview={t("paymentFailed.previewPaused", { amount })}
         category="transactional"
-        reason="You received this because you have a paid Sifty subscription and a payment attempt failed."
+        reason={t("paymentFailed.reason")}
+        locale={locale}
       >
-        <Heading style={styles.heading}>Sifty Pro is paused</Heading>
-        <Text style={styles.text}>Hi {name},</Text>
-        <Text style={styles.text}>
-          We tried again to charge {amount} for Sifty Pro and your card was declined. Pro is paused
-          for now: your tasks and settings are safe, and sifting runs on the free plan's daily
-          allowance until a payment goes through.
-        </Text>
-        <Text style={styles.text}>
-          Update your payment method and Pro turns back on as soon as the charge succeeds. We keep
-          retrying automatically in the meantime.
-        </Text>
-        <ActionButton href={billingUrl} label="Update payment method" />
+        <Heading style={styles.heading}>{t("paymentFailed.headingPaused")}</Heading>
+        <Text style={styles.text}>{t("paymentFailed.greeting", { name })}</Text>
+        <Text style={styles.text}>{t("paymentFailed.bodyPaused", { amount })}</Text>
+        <Text style={styles.text}>{t("paymentFailed.resumePaused")}</Text>
+        <ActionButton href={billingUrl} label={t("paymentFailed.action")} locale={locale} />
       </EmailLayout>
     );
   }
   return (
     <EmailLayout
-      preview={`We couldn't charge ${amount} for Sifty Pro.`}
+      preview={t("paymentFailed.preview", { amount })}
       category="transactional"
-      reason="You received this because you have a paid Sifty subscription and a payment attempt failed."
+      reason={t("paymentFailed.reason")}
+      locale={locale}
     >
-      <Heading style={styles.heading}>Payment didn't go through</Heading>
-      <Text style={styles.text}>Hi {name},</Text>
+      <Heading style={styles.heading}>{t("paymentFailed.heading")}</Heading>
+      <Text style={styles.text}>{t("paymentFailed.greeting", { name })}</Text>
+      <Text style={styles.text}>{t("paymentFailed.body", { amount })}</Text>
       <Text style={styles.text}>
-        We tried to charge {amount} for Sifty Pro and your card was declined. Nothing changes yet:
-        your tasks and settings are untouched, and we will retry automatically.
+        {deadline ? t("paymentFailed.deadline", { date: deadline }) : t("paymentFailed.noDeadline")}
       </Text>
-      <Text style={styles.text}>
-        {deadline
-          ? `Update your payment method before ${deadline} to keep Pro features on.`
-          : "Update your payment method to keep Pro features on."}
-      </Text>
-      <ActionButton href={billingUrl} label="Update payment method" />
+      <ActionButton href={billingUrl} label={t("paymentFailed.action")} locale={locale} />
     </EmailLayout>
   );
 }

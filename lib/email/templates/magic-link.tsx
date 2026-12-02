@@ -1,24 +1,27 @@
 import { Heading, Text } from "react-email";
-import { ActionButton, EmailLayout, styles } from "./layout";
+import { ActionButton, EmailLayout, type Localized, emailCopy, styles } from "./layout";
 
-export interface MagicLinkProps {
+export interface MagicLinkProps extends Localized {
   magicLinkUrl: string;
 }
 
-export const magicLinkSubject = () => "Your sign-in link for Sifty";
+const EXPIRES_IN_MINUTES = 5;
 
-export function MagicLink({ magicLinkUrl }: MagicLinkProps) {
+export const magicLinkSubject = ({ locale }: Localized = {}) =>
+  emailCopy(locale)("magicLink.subject");
+
+export function MagicLink({ magicLinkUrl, locale }: MagicLinkProps) {
+  const t = emailCopy(locale);
   return (
     <EmailLayout
-      preview="Tap to sign in. No password needed."
+      preview={t("magicLink.preview")}
       category="transactional"
-      reason="You received this because someone requested a sign-in link for Sifty with this address. If it wasn't you, ignore this email; nobody can sign in without it."
+      reason={t("magicLink.reason")}
+      locale={locale}
     >
-      <Heading style={styles.heading}>Sign in to Sifty</Heading>
-      <Text style={styles.text}>
-        Here is your one-time sign-in link. It expires in 5 minutes and works once.
-      </Text>
-      <ActionButton href={magicLinkUrl} label="Sign in" />
+      <Heading style={styles.heading}>{t("magicLink.heading")}</Heading>
+      <Text style={styles.text}>{t("magicLink.body", { minutes: EXPIRES_IN_MINUTES })}</Text>
+      <ActionButton href={magicLinkUrl} label={t("magicLink.action")} locale={locale} />
     </EmailLayout>
   );
 }

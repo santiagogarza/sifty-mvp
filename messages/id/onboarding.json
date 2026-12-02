@@ -1,0 +1,37 @@
+{
+  "starterTasks": {
+    "venue": {
+      "sourceText": "reply to dana about the venue deposit before friday, she needs a yes/no",
+      "title": "Reply to Dana about the venue deposit",
+      "description": "She needs a yes/no before Friday.",
+      "nextAction": "Check the budget line, then send Dana a one-line answer.",
+      "rationale": "Explicit deadline (Friday) and someone is blocked on the answer, so it is urgent and important. Quick: one decision and one short reply."
+    },
+    "reading": {
+      "sourceText": "plan the q4 reading list — three books, one per month, mix fiction and work",
+      "title": "Plan the Q4 reading list",
+      "description": "Three books, one per month; mix fiction and work.",
+      "nextAction": "Write down six candidates, then pick three.",
+      "rationale": "Important to you but not time-bound — a schedule-it task, not a today task. Broken into the three steps the capture already implies.",
+      "subtasks": {
+        "list": "List six candidates",
+        "pick": "Pick one per month",
+        "order": "Order or reserve the first one"
+      }
+    },
+    "dentist": {
+      "sourceText": "dentist",
+      "title": "Dentist",
+      "clarifyingQuestion": "Book an appointment, or prepare for one that's already booked?",
+      "rationale": "One word, no verb. Rather than guess, Sifty asks one question — answer it and the task gets sifted again."
+    }
+  },
+  "labels": {
+    "example": "Contoh",
+    "personal": "Pribadi",
+    "work": "Kerja",
+    "writing": "Menulis",
+    "admin": "Administrasi",
+    "errand": "Urusan"
+  }
+}

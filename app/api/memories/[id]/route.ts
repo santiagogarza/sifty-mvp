@@ -1,6 +1,7 @@
 import { getSession } from "@/lib/auth/session";
 import { getRepos } from "@/lib/db/repos";
 import { MEMORY_LIMITS } from "@/lib/domain/limits";
+import { errorText } from "@/lib/i18n/server";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -21,20 +22,21 @@ interface RouteContext {
 export async function PATCH(req: Request, ctx: RouteContext) {
   const { id } = await ctx.params;
   const session = await getSession(req);
-  if (!session) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  if (!session) return NextResponse.json({ error: errorText(req, "notSignedIn") }, { status: 401 });
   const json = await req.json().catch(() => null);
   const parsed = PatchBody.safeParse(json);
-  if (!parsed.success) return NextResponse.json({ error: "Invalid input" }, { status: 400 });
+  if (!parsed.success)
+    return NextResponse.json({ error: errorText(req, "invalidInput") }, { status: 400 });
   const memory = await getRepos().memories.update(session.user.id, id, parsed.data);
-  if (!memory) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  if (!memory) return NextResponse.json({ error: errorText(req, "notFound") }, { status: 404 });
   return NextResponse.json({ memory });
 }
 
 export async function DELETE(req: Request, ctx: RouteContext) {
   const { id } = await ctx.params;
   const session = await getSession(req);
-  if (!session) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  if (!session) return NextResponse.json({ error: errorText(req, "notSignedIn") }, { status: 401 });
   const ok = await getRepos().memories.delete(session.user.id, id);
-  if (!ok) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  if (!ok) return NextResponse.json({ error: errorText(req, "notFound") }, { status: 404 });
   return NextResponse.json({ ok: true });
 }

@@ -1,5 +1,6 @@
 import { getSession } from "@/lib/auth/session";
 import { getRepos } from "@/lib/db/repos";
+import { errorText } from "@/lib/i18n/server";
 import { PreferencesSchema, resolvePreferences } from "@/lib/notifications/preferences";
 import { isPushConfigured } from "@/lib/notifications/push";
 import { NextResponse } from "next/server";
@@ -18,7 +19,7 @@ export const dynamic = "force-dynamic";
  */
 export async function GET(req: Request) {
   const session = await getSession(req);
-  if (!session) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  if (!session) return NextResponse.json({ error: errorText(req, "notSignedIn") }, { status: 401 });
   const repos = getRepos();
   const [row, subscriptions, recent] = await Promise.all([
     repos.notificationPreferences.get(session.user.id),
@@ -45,15 +46,28 @@ export async function GET(req: Request) {
   });
 }
 
+type PreferenceErrorKey =
+  | "preferences.unknownTimeZone"
+  | "preferences.quietHoursIncomplete"
+  | "preferences.quietHoursSame";
+
+/** The schema's refinement messages, by the catalog key the client sees. */
+const PREFERENCE_ERRORS: Record<string, PreferenceErrorKey> = {
+  "Unknown time zone": "preferences.unknownTimeZone",
+  "Quiet hours need both a start and an end": "preferences.quietHoursIncomplete",
+  "Quiet hours cannot start and end at the same hour": "preferences.quietHoursSame",
+};
+
 export async function PUT(req: Request) {
   const session = await getSession(req);
-  if (!session) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  if (!session) return NextResponse.json({ error: errorText(req, "notSignedIn") }, { status: 401 });
   const json = await req.json().catch(() => null);
   const parsed = PreferencesSchema.safeParse(json);
   if (!parsed.success) {
     const issue = parsed.error.issues[0];
+    const key = issue ? PREFERENCE_ERRORS[issue.message] : undefined;
     return NextResponse.json(
-      { error: issue ? `${issue.path.join(".") || "input"}: ${issue.message}` : "Invalid input" },
+      { error: errorText(req, key ?? "invalidInput"), field: issue?.path.join(".") || null },
       { status: 400 },
     );
   }

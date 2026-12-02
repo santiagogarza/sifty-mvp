@@ -1,6 +1,7 @@
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import type { DigestTask } from "@/lib/notifications/digest";
 import { Link, Section, Text } from "react-email";
-import { palette, styles } from "./layout";
+import { emailCopy, palette, styles } from "./layout";
 
 /**
  * Task lists for digest emails. Each row links into the app; long lists
@@ -27,38 +28,55 @@ export const digestStyles = {
   stat: { fontSize: 14, lineHeight: 1.6, color: palette.fgMuted, margin: "0 0 4px" },
 } as const;
 
+/** Tracking and capitals only suit Latin and Cyrillic; they break Arabic joining. */
+const PLAIN_EYEBROW = new Set<Locale>(["ar", "ur", "hi", "bn", "zh-CN"]);
+
+export function eyebrowStyle(locale: Locale = DEFAULT_LOCALE) {
+  return PLAIN_EYEBROW.has(locale)
+    ? { ...digestStyles.eyebrow, letterSpacing: "normal", textTransform: "none" as const }
+    : digestStyles.eyebrow;
+}
+
 export function TaskRows({
   title,
   tasks,
   showDue = true,
+  locale,
 }: {
   title: string;
   tasks: DigestTask[];
   showDue?: boolean;
+  locale?: Locale;
 }) {
   if (tasks.length === 0) return null;
+  const copy = emailCopy(locale);
   const visible = tasks.slice(0, MAX_ROWS);
   const hidden = tasks.length - visible.length;
   return (
     <Section style={digestStyles.section}>
-      <Text style={digestStyles.eyebrow}>
-        {title} · {tasks.length}
+      <Text style={eyebrowStyle(locale)}>
+        {copy("digest.sectionCount", { title, count: tasks.length })}
       </Text>
-      {visible.map((t) => (
-        <Text key={t.id} style={digestStyles.row}>
-          <Link href={t.url} style={digestStyles.rowLink}>
-            {t.title}
+      {visible.map((task) => (
+        <Text key={task.id} style={digestStyles.row}>
+          <Link href={task.url} style={digestStyles.rowLink}>
+            {task.title}
           </Link>
-          {showDue && t.dueState === "overdue" && t.due ? (
-            <span style={digestStyles.warn}> · overdue since {shortDate(t.due)}</span>
+          {showDue && task.dueState === "overdue" && task.due ? (
+            <span style={digestStyles.warn}>
+              {" · "}
+              {copy("digest.overdueSince", { date: shortDate(task.due, locale) })}
+            </span>
           ) : null}
-          {showDue && t.dueState === "upcoming" && t.due ? (
-            <span style={digestStyles.meta}> · {shortDate(t.due)}</span>
+          {showDue && task.dueState === "upcoming" && task.due ? (
+            <span style={digestStyles.meta}> · {shortDate(task.due, locale)}</span>
           ) : null}
-          {t.nextAction ? <span style={digestStyles.meta}> — {t.nextAction}</span> : null}
+          {task.nextAction ? <span style={digestStyles.meta}> — {task.nextAction}</span> : null}
         </Text>
       ))}
-      {hidden > 0 ? <Text style={digestStyles.more}>and {hidden} more in Sifty</Text> : null}
+      {hidden > 0 ? (
+        <Text style={digestStyles.more}>{copy("digest.more", { count: hidden })}</Text>
+      ) : null}
     </Section>
   );
 }
@@ -74,9 +92,9 @@ export function OpenAppButton({ href, label }: { href: string; label: string }) 
 }
 
 /** "Oct 9" from a `YYYY-MM-DD` key, no zone conversion. */
-export function shortDate(dateKey: string): string {
+export function shortDate(dateKey: string, locale: Locale = DEFAULT_LOCALE): string {
   const [y, m, d] = dateKey.split("-").map(Number) as [number, number, number];
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", {
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(locale, {
     month: "short",
     day: "numeric",
     timeZone: "UTC",

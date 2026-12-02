@@ -1,4 +1,12 @@
 import { demoFlagEnabled } from "@/lib/env/production-guards";
+import {
+  LOCALE_COOKIE,
+  LOCALE_COOKIE_MAX_AGE,
+  LOCALE_HEADER,
+  LOCALE_QUERY_PARAM,
+  type Locale,
+  matchLocale,
+} from "@/lib/i18n/config";
 import { enforceRateLimit } from "@/lib/ratelimit/guard";
 import { AUTH_IP_POLICY } from "@/lib/ratelimit/policies";
 import { getSessionCookie } from "better-auth/cookies";
@@ -16,6 +24,9 @@ import { type NextRequest, NextResponse } from "next/server";
  *    BotID check live in Better Auth hooks (`lib/auth/auth.ts`).
  * 2. Gate the signed-in app routes (`/today`, `/focus`, ...) — redirect
  *    visitors without a session cookie to `/sign-in?next=<original>`.
+ *
+ * 3. `?lang=xx` on any page: remember that language (cookie) and render this
+ *    request in it. hreflang alternates on public pages link here.
  *
  * The gate is the optimistic check Better Auth recommends for middleware:
  * it only looks for the cookie, it does not validate it (that needs the
@@ -66,23 +77,38 @@ export async function middleware(req: NextRequest): Promise<NextResponse> {
     return limit.ok ? NextResponse.next() : limit.response;
   }
 
+  const locale = matchLocale(req.nextUrl.searchParams.get(LOCALE_QUERY_PARAM));
+  const headers = new Headers(req.headers);
+  if (locale) headers.set(LOCALE_HEADER, locale);
+
   if (demoFlagEnabled("SIFTY_DISABLE_AUTH")) {
-    return NextResponse.next();
+    return withLocale(NextResponse.next({ request: { headers } }), locale);
   }
 
   const isProtected = PROTECTED_PREFIXES.some(
     (p) => pathname === p || pathname.startsWith(`${p}/`),
   );
-  if (!isProtected) return NextResponse.next();
+  if (!isProtected) return withLocale(NextResponse.next({ request: { headers } }), locale);
 
   const cookie = getSessionCookie(req, { cookiePrefix: COOKIE_PREFIX });
-  if (!cookie) return redirectToSignIn(req);
+  if (!cookie) return withLocale(redirectToSignIn(req), locale);
 
   // The `(app)` layout can't see the URL; it needs the path to build `next`
   // when the cookie turns out to be stale.
-  const headers = new Headers(req.headers);
   headers.set("x-sifty-path", `${pathname}${req.nextUrl.search}`);
-  return NextResponse.next({ request: { headers } });
+  return withLocale(NextResponse.next({ request: { headers } }), locale);
+}
+
+function withLocale(res: NextResponse, locale: Locale | null): NextResponse {
+  if (locale) {
+    res.cookies.set(LOCALE_COOKIE, locale, {
+      path: "/",
+      maxAge: LOCALE_COOKIE_MAX_AGE,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+    });
+  }
+  return res;
 }
 
 function redirectToSignIn(req: NextRequest): NextResponse {

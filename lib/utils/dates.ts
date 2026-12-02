@@ -35,31 +35,6 @@ export function dayDelta(a: Date, b: Date): number {
   return Math.round((startOfDay(a).getTime() - startOfDay(b).getTime()) / dayMs);
 }
 
-export function formatRelativeDay(
-  value: string | Date | null | undefined,
-  now = new Date(),
-): string | null {
-  if (!value) return null;
-  const date = parseDay(value);
-  if (Number.isNaN(date.getTime())) return null;
-  const delta = dayDelta(date, now);
-  if (delta === 0) return "Today";
-  if (delta === 1) return "Tomorrow";
-  if (delta === -1) return "Yesterday";
-  if (delta > 1 && delta <= 6) {
-    return date.toLocaleDateString(undefined, { weekday: "long" });
-  }
-  if (delta < -1 && delta >= -6) {
-    return `${-delta} days ago`;
-  }
-  const sameYear = date.getFullYear() === now.getFullYear();
-  return date.toLocaleDateString(undefined, {
-    month: "short",
-    day: "numeric",
-    year: sameYear ? undefined : "numeric",
-  });
-}
-
 export function isOverdue(due: string | Date | null | undefined, now = new Date()): boolean {
   if (!due) return false;
   const date = parseDay(due);
@@ -131,28 +106,4 @@ export function dayKeyDelta(toKey: string, fromKey: string): number {
   const [ty, tm, td] = toKey.split("-").map(Number) as [number, number, number];
   const [fy, fm, fd] = fromKey.split("-").map(Number) as [number, number, number];
   return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(fy, fm - 1, fd)) / dayMs);
-}
-
-/** "just now", "12m ago", "3h ago", then day granularity via `formatRelativeDay`. */
-export function formatTimeAgo(value: string | Date, now = new Date()): string {
-  const date = typeof value === "string" ? new Date(value) : value;
-  if (Number.isNaN(date.getTime())) return "";
-  const seconds = Math.max(0, Math.round((now.getTime() - date.getTime()) / 1000));
-  if (seconds < 60) return "just now";
-  const minutes = Math.round(seconds / 60);
-  if (minutes < 60) return `${minutes}m ago`;
-  const hours = Math.round(minutes / 60);
-  if (hours < 24 && dayDelta(date, now) === 0) return `${hours}h ago`;
-  return formatRelativeDay(date, now) ?? "";
-}
-
-export function formatExactTime(value: string | Date): string {
-  const date = typeof value === "string" ? new Date(value) : value;
-  return date.toLocaleString(undefined, {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  });
 }

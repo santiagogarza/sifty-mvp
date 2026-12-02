@@ -1,0 +1,37 @@
+{
+  "starterTasks": {
+    "venue": {
+      "sourceText": "responderle a dana sobre el depósito del salón antes del viernes, necesita un sí o un no",
+      "title": "Responder a Dana sobre el depósito del salón",
+      "description": "Necesita un sí o un no antes del viernes.",
+      "nextAction": "Revisa la partida del presupuesto y envíale a Dana una respuesta de una línea.",
+      "rationale": "Hay una fecha límite explícita (viernes) y alguien espera la respuesta, así que es urgente e importante. Rápida: una decisión y una respuesta corta."
+    },
+    "reading": {
+      "sourceText": "planear la lista de lectura del 4.º trimestre — tres libros, uno por mes, mezclar ficción y trabajo",
+      "title": "Planear la lista de lectura del 4.º trimestre",
+      "description": "Tres libros, uno por mes; mezcla ficción y trabajo.",
+      "nextAction": "Anota seis candidatos y luego elige tres.",
+      "rationale": "Es importante para ti pero no tiene fecha: una tarea para agendar, no para hoy. Dividida en los tres pasos que la captura ya sugiere.",
+      "subtasks": {
+        "list": "Hacer una lista de seis candidatos",
+        "pick": "Elegir uno por mes",
+        "order": "Pedir o reservar el primero"
+      }
+    },
+    "dentist": {
+      "sourceText": "dentista",
+      "title": "Dentista",
+      "clarifyingQuestion": "¿Pedir una cita o prepararte para una que ya tienes?",
+      "rationale": "Una palabra, sin verbo. En lugar de adivinar, Sifty hace una pregunta: respóndela y la tarea se vuelve a clasificar."
+    }
+  },
+  "labels": {
+    "example": "Ejemplo",
+    "personal": "Personal",
+    "work": "Trabajo",
+    "writing": "Escritura",
+    "admin": "Trámites",
+    "errand": "Recados"
+  }
+}

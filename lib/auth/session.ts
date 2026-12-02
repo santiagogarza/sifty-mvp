@@ -103,9 +103,9 @@ async function resolveHeaders(req?: Request): Promise<Headers | null> {
 /**
  * One bootstrap per repos instance: the bypass user is created (or found by
  * email), entitled, and seeded exactly once per process. Keyed by the repos
- * object so `setReposForTesting()` gets a fresh bootstrap. Only the user is
- * memoized; the entitlement is re-read per request so a checkout or invite
- * redemption shows up without a restart.
+ * object so `setReposForTesting()` gets a fresh bootstrap. Only the user's
+ * id is memoized; the profile and entitlement are re-read per request so a
+ * language pick, checkout or invite redemption shows up without a restart.
  */
 const bypassBootstraps = new WeakMap<Repos, Promise<UserProfile>>();
 
@@ -119,7 +119,9 @@ async function getBypassSession(): Promise<Session> {
     // poison every bypass request this instance serves.
     bootstrap.catch(() => bypassBootstraps.delete(repos));
   }
-  const user = await bootstrap;
+  const bootstrapped = await bootstrap;
+  // Re-read so later writes (language, creator flag) show up like a real session.
+  const user = (await repos.users.getById(bootstrapped.id)) ?? bootstrapped;
   const entitlement = await repos.entitlements.get(user.id);
   return { user, entitlement, sessionId: null };
 }

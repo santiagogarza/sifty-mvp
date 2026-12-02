@@ -1,3 +1,4 @@
+import { errorText } from "@/lib/i18n/server";
 import { reportError } from "@/lib/observability/report-error";
 import { checkBotId } from "botid/server";
 import { NextResponse } from "next/server";
@@ -67,9 +68,9 @@ export async function verifyNotBot(area: string): Promise<BotVerdict> {
   }
 }
 
-export function botDeniedResponse(): NextResponse {
+export function botDeniedResponse(req?: Request): NextResponse {
   return NextResponse.json(
-    { error: "Automated requests are not allowed here.", code: "bot_detected" },
+    { error: errorText(req, "botDetected"), code: "bot_detected" },
     { status: 403 },
   );
 }

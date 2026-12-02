@@ -1,10 +1,10 @@
 "use client";
 
 import { STATUS_ICONS } from "@/components/tasks/status-icon";
-import { STATUS_META } from "@/lib/domain/status";
 import { useTaskCounts } from "@/lib/store/selectors";
 import { cn } from "@/lib/utils/cn";
 import { Plus, Settings, Sun } from "lucide-react";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as React from "react";
@@ -18,23 +18,25 @@ import * as React from "react";
 export function BottomNav({ onCapture }: { onCapture: () => void }) {
   const pathname = usePathname();
   const counts = useTaskCounts();
+  const t = useTranslations("shell");
+  const tStatus = useTranslations("common.status");
 
   const items = [
-    { href: "/today", label: "Today", icon: Sun, count: counts.today },
+    { href: "/today", label: t("nav.today"), icon: Sun, count: counts.today },
     {
       href: "/focus",
-      label: STATUS_META.active.label,
+      label: tStatus("active.short"),
       icon: STATUS_ICONS.active,
       count: counts.focus,
     },
     null,
     {
       href: "/inbox",
-      label: STATUS_META.inbox.label,
+      label: tStatus("inbox.short"),
       icon: STATUS_ICONS.inbox,
       count: counts.inbox,
     },
-    { href: "/settings", label: "Settings", icon: Settings, count: 0 },
+    { href: "/settings", label: t("nav.settings"), icon: Settings, count: 0 },
   ] as const;
 
   return (
@@ -50,7 +52,7 @@ export function BottomNav({ onCapture }: { onCapture: () => void }) {
               <li key="capture" className="flex justify-center -mt-6">
                 <button
                   type="button"
-                  aria-label="Capture task"
+                  aria-label={t("topBar.captureTask")}
                   onClick={onCapture}
                   className="size-12 rounded-full bg-[var(--accent)] text-[var(--accent-fg)]
                   flex items-center justify-center shadow-[0_8px_24px_-6px_oklch(0%_0_0/0.5)]
@@ -64,11 +66,11 @@ export function BottomNav({ onCapture }: { onCapture: () => void }) {
           const Icon = item.icon;
           const active = pathname?.startsWith(item.href);
           return (
-            <li key={item.href} className="flex justify-center">
+            <li key={item.href} className="flex min-w-0 justify-center">
               <Link
                 href={item.href}
                 className={cn(
-                  "flex flex-col items-center gap-1 px-3 py-1.5 rounded-[var(--radius-sm)]",
+                  "flex max-w-full flex-col items-center gap-1 px-1.5 py-1.5 rounded-[var(--radius-sm)]",
                   "text-[10.5px]",
                   active ? "text-[var(--fg)]" : "text-[var(--fg-subtle)]",
                 )}
@@ -76,12 +78,14 @@ export function BottomNav({ onCapture }: { onCapture: () => void }) {
                 <span className="relative inline-flex">
                   <Icon size={18} />
                   {item.count > 0 ? (
-                    <span className="absolute -top-1 -right-2 min-w-[14px] h-[14px] rounded-full bg-[var(--accent)] text-[var(--accent-fg)] text-[9px] font-medium px-1 inline-flex items-center justify-center text-num">
+                    <span className="absolute -top-1 -end-2 min-w-[14px] h-[14px] rounded-full bg-[var(--accent)] text-[var(--accent-fg)] text-[9px] font-medium px-1 inline-flex items-center justify-center text-num">
                       {item.count > 99 ? "99+" : item.count}
                     </span>
                   ) : null}
                 </span>
-                <span className="leading-none">{item.label}</span>
+                <span className="max-w-full text-center leading-tight [overflow-wrap:anywhere]">
+                  {item.label}
+                </span>
               </Link>
             </li>
           );

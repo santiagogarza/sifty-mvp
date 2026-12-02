@@ -577,6 +577,18 @@ pnpm build
 pnpm test:e2e
 ```
 
+## Translations
+
+Sifty ships in English (source), Spanish, Simplified Chinese, Hindi,
+French, Arabic, Bengali, Brazilian Portuguese, Russian, Urdu, and
+Indonesian. The language follows `?lang=`, the language switcher (cookie
+plus the account setting), then the browser; URLs don't change, and Arabic
+and Urdu render right-to-left. Catalogs live in
+`messages/<locale>/<namespace>.json`. The translator guide,
+[`messages/README.md`](./messages/README.md), covers ICU syntax, the
+per-locale check (`pnpm i18n:check --locale ru`), glossaries, and the
+routes to screenshot.
+
 ## Keyboard
 
 Press `?` in the app for the same list.

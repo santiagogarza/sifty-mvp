@@ -1,3 +1,5 @@
+import { DEFAULT_LOCALE, type Locale, localeDirection } from "@/lib/i18n/config";
+import { translatorFor } from "@/lib/i18n/server";
 import type * as React from "react";
 import { Body, Container, Head, Hr, Html, Link, Preview, Section, Text } from "react-email";
 import type { EmailCategory } from "../types";
@@ -77,7 +79,17 @@ export interface EmailLayoutProps {
   reason: string;
   /** Required for `notification` mail; ignored for transactional mail. */
   unsubscribeUrl?: string;
+  locale?: Locale;
   children: React.ReactNode;
+}
+
+/** Every template's props carry the recipient's language; English when unknown. */
+export interface Localized {
+  locale?: Locale;
+}
+
+export function emailCopy(locale: Locale | undefined) {
+  return translatorFor(locale ?? DEFAULT_LOCALE, "emails");
 }
 
 export function EmailLayout({
@@ -85,10 +97,11 @@ export function EmailLayout({
   category,
   reason,
   unsubscribeUrl,
+  locale = DEFAULT_LOCALE,
   children,
 }: EmailLayoutProps) {
   return (
-    <Html lang="en">
+    <Html lang={locale} dir={localeDirection(locale)}>
       <Head />
       <Preview>{preview}</Preview>
       <Body style={styles.body}>
@@ -99,7 +112,7 @@ export function EmailLayout({
           <Section>
             <Text style={styles.footer}>{reason}</Text>
             {category === "notification" ? (
-              <UnsubscribeFooter unsubscribeUrl={unsubscribeUrl} />
+              <UnsubscribeFooter unsubscribeUrl={unsubscribeUrl} locale={locale} />
             ) : null}
           </Section>
         </Container>
@@ -112,17 +125,23 @@ export function EmailLayout({
  * Footer for non-transactional mail. Rendered only for `notification`
  * messages; transactional mail must never offer an opt-out.
  */
-export function UnsubscribeFooter({ unsubscribeUrl }: { unsubscribeUrl?: string }) {
+export function UnsubscribeFooter({
+  unsubscribeUrl,
+  locale,
+}: { unsubscribeUrl?: string; locale?: Locale }) {
   if (!unsubscribeUrl) {
     throw new Error("notification emails must include an unsubscribeUrl");
   }
+  const t = emailCopy(locale);
   return (
     <Text style={styles.footer} data-testid="unsubscribe-footer">
-      You can{" "}
-      <Link href={unsubscribeUrl} style={styles.link}>
-        unsubscribe
-      </Link>{" "}
-      from emails like this at any time. Account and security emails are still sent.
+      {t.rich("layout.unsubscribe", {
+        link: (chunks) => (
+          <Link href={unsubscribeUrl} style={styles.link}>
+            {chunks}
+          </Link>
+        ),
+      })}
     </Text>
   );
 }
@@ -132,20 +151,28 @@ export function UnsubscribeFooter({ unsubscribeUrl }: { unsubscribeUrl?: string 
  * the deploy region, and a midnight-UTC timestamp must not print as the
  * previous day. Throws on unparseable input rather than printing "Invalid Date".
  */
-export function formatEmailDate(iso: string, opts: Intl.DateTimeFormatOptions): string {
+export function formatEmailDate(
+  iso: string,
+  opts: Intl.DateTimeFormatOptions,
+  locale: Locale = DEFAULT_LOCALE,
+): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) throw new Error(`invalid date in email: ${iso}`);
-  return d.toLocaleDateString("en-US", { ...opts, timeZone: "UTC" });
+  return d.toLocaleDateString(locale, { ...opts, timeZone: "UTC" });
 }
 
 /** Button plus a plain URL fallback for clients that strip links. */
-export function ActionButton({ href, label }: { href: string; label: string }) {
+export function ActionButton({
+  href,
+  label,
+  locale,
+}: { href: string; label: string; locale?: Locale }) {
   return (
     <Section style={{ margin: "20px 0 8px" }}>
       <Link href={href} style={styles.button}>
         {label}
       </Link>
-      <Text style={styles.muted}>Or paste this link into your browser:</Text>
+      <Text style={styles.muted}>{emailCopy(locale)("layout.pasteLink")}</Text>
       <Text style={styles.code}>{href}</Text>
     </Section>
   );

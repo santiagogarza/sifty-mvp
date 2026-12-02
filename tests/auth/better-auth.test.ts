@@ -183,6 +183,15 @@ describe("getSession()", () => {
     expect(session?.user.isCreator).toBe(true);
   });
 
+  it("the bypass session reflects profile writes without a restart", async () => {
+    vi.stubEnv("SIFTY_DISABLE_AUTH", "1");
+    const first = await getSession(new Request("http://localhost/api/tasks"));
+    expect(first?.user.localePicked ?? false).toBe(false);
+    await getTestRepos().users.setLocale(first!.user.id, "es", true);
+    const next = await getSession(new Request("http://localhost/api/tasks"));
+    expect(next?.user).toMatchObject({ id: first!.user.id, locale: "es", localePicked: true });
+  });
+
   it("the keyless bypass setup works without BETTER_AUTH_SECRET", async () => {
     vi.stubEnv("SIFTY_DISABLE_AUTH", "1");
     vi.stubEnv("BETTER_AUTH_SECRET", "");

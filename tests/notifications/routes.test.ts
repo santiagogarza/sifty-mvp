@@ -95,7 +95,7 @@ describe("/api/notifications/preferences", () => {
       }).then((r) => r.req),
     );
     expect(bad.status).toBe(400);
-    expect((await bad.json()).error).toMatch(/timezone/);
+    expect(await bad.json()).toMatchObject({ error: "Unknown time zone", field: "timezone" });
 
     const good = await PUT(
       await signedInRequest("http://localhost/api/notifications/preferences", {

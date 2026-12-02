@@ -5,6 +5,7 @@ import type {
   Repos,
 } from "@/lib/db/repos/types";
 import { appUrl as emailAppUrl, sendTemplate } from "@/lib/email/templates";
+import { localeOrDefault } from "@/lib/i18n/resolve";
 import { reportError } from "@/lib/observability/report-error";
 import {
   type Digest,
@@ -159,8 +160,9 @@ async function deliverForUser(
         tasks,
         now: ctx.now,
         timeZone: prefs.timezone,
-        name: user.displayName || user.email.split("@")[0] || "there",
+        name: user.displayName || user.email.split("@")[0] || user.email,
         appUrl: ctx.appUrl,
+        locale: localeOrDefault(user.locale),
       },
     };
     return loaded;

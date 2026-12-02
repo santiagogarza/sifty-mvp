@@ -1,0 +1,141 @@
+{
+  "unsubscribePage": {
+    "title": "Darse de baja de los resúmenes de Sifty",
+    "heading": "¿Dejar de recibir resúmenes por correo?",
+    "body": "Ya no recibirás por correo el plan matutino, los avisos de vencimiento ni la revisión semanal. Los correos de cuenta y seguridad siguen llegando. Puedes volver a activarlos cuando quieras en <settings>Configuración → Notificaciones</settings>.",
+    "confirm": "Darme de baja"
+  },
+  "layout": {
+    "unsubscribe": "Puedes <link>darte de baja</link> de correos como este cuando quieras. Los correos de cuenta y seguridad se siguen enviando.",
+    "pasteLink": "O pega este enlace en tu navegador:"
+  },
+  "verifyEmail": {
+    "subject": "Confirma tu correo para Sifty",
+    "preview": "Un clic y tu cuenta de Sifty estará lista.",
+    "reason": "Recibiste este correo porque alguien se registró en Sifty con esta dirección. Si no fuiste tú, ignóralo y no se activará ninguna cuenta.",
+    "heading": "Confirma tu correo",
+    "greeting": "Hola, {name}:",
+    "body": "Confirma esta dirección para terminar de configurar tu cuenta de Sifty. El enlace es válido durante una hora.",
+    "action": "Confirmar correo"
+  },
+  "passwordReset": {
+    "subject": "Restablece tu contraseña de Sifty",
+    "preview": "Usa este enlace para elegir una contraseña nueva.",
+    "reason": "Recibiste este correo porque se pidió restablecer la contraseña de tu cuenta de Sifty. Si no lo pediste, puedes ignorarlo; tu contraseña no cambia.",
+    "heading": "Restablece tu contraseña",
+    "greeting": "Hola, {name}:",
+    "body": "Elige una contraseña nueva con el enlace de abajo. Caduca en una hora y solo funciona una vez.",
+    "action": "Elegir una contraseña nueva"
+  },
+  "magicLink": {
+    "subject": "Tu enlace para iniciar sesión en Sifty",
+    "preview": "Toca para iniciar sesión. Sin contraseña.",
+    "reason": "Recibiste este correo porque alguien pidió un enlace de inicio de sesión de Sifty con esta dirección. Si no fuiste tú, ignóralo; nadie puede entrar sin él.",
+    "heading": "Inicia sesión en Sifty",
+    "body": "Este es tu enlace de un solo uso para iniciar sesión. Caduca en {minutes, plural, one {# minuto} other {# minutos}} y funciona una vez.",
+    "action": "Iniciar sesión"
+  },
+  "welcome": {
+    "subject": "Te damos la bienvenida a Sifty",
+    "preview": "Anota lo que sea. Sifty se encarga del resto.",
+    "reason": "Recibiste este correo porque acabas de crear una cuenta de Sifty.",
+    "heading": "Te damos la bienvenida, {name}",
+    "intro": "Sifty es el lugar para soltar lo que tengas en mente. Escribe una tarea como la dirías, y Sifty completa los detalles, decide qué tan urgente es y la divide en pasos.",
+    "tips": "Tres cosas que vale la pena probar hoy: pulsa <b>C</b> en cualquier lugar para capturar, abre <b>Hoy</b> cada mañana y cuéntale a Sifty una preferencia en <b>Memoria</b> para que organice como tú trabajas.",
+    "action": "Abrir Sifty"
+  },
+  "inviteRedeemed": {
+    "subject": "Tu código de invitación activó {grant}",
+    "preview": "{grant} está activo en tu cuenta.",
+    "reason": "Recibiste este correo porque se canjeó un código de invitación en tu cuenta de Sifty.",
+    "heading": "{grant} está activo",
+    "greeting": "Hola, {name}:",
+    "bodyUntil": "Aceptamos tu código de invitación. {grant} está activo en tu cuenta hasta el {date}, sin necesidad de tarjeta. Puedes ver lo que incluye cuando quieras en Configuración → Facturación.",
+    "bodyForever": "Aceptamos tu código de invitación. {grant} está activo en tu cuenta sin fecha de fin, sin necesidad de tarjeta. Puedes ver lo que incluye cuando quieras en Configuración → Facturación.",
+    "action": "Ver tu plan"
+  },
+  "paymentFailed": {
+    "subject": "Tu pago de Sifty no se completó",
+    "subjectPaused": "Sifty Pro está en pausa: el pago sigue fallando",
+    "preview": "No pudimos cobrar {amount} por Sifty Pro.",
+    "previewPaused": "Seguimos sin poder cobrar {amount} por Sifty Pro, así que Pro está en pausa.",
+    "reason": "Recibiste este correo porque tienes una suscripción de pago a Sifty y un intento de cobro falló.",
+    "greeting": "Hola, {name}:",
+    "heading": "El pago no se completó",
+    "body": "Intentamos cobrar {amount} por Sifty Pro y tu tarjeta fue rechazada. Todavía no cambia nada: tus tareas y tu configuración siguen intactas, y lo volveremos a intentar automáticamente.",
+    "deadline": "Actualiza tu método de pago antes del {date} para mantener las funciones de Pro.",
+    "noDeadline": "Actualiza tu método de pago para mantener las funciones de Pro.",
+    "headingPaused": "Sifty Pro está en pausa",
+    "bodyPaused": "Volvimos a intentar cobrar {amount} por Sifty Pro y tu tarjeta fue rechazada. Pro queda en pausa por ahora: tus tareas y tu configuración están a salvo, y el procesamiento usa el límite diario del plan gratuito hasta que se complete un pago.",
+    "resumePaused": "Actualiza tu método de pago y Pro se reactivará en cuanto el cobro funcione. Mientras tanto, seguimos reintentando automáticamente.",
+    "action": "Actualizar método de pago"
+  },
+  "digest": {
+    "sectionCount": "{title} · {count, number}",
+    "overdueSince": "vencida desde el {date}",
+    "more": "y {count, plural, one {# más} other {# más}} en Sifty",
+    "openToday": "Abrir Hoy",
+    "sections": {
+      "overdue": "Vencidas",
+      "dueToday": "Vencen hoy",
+      "today": "Hoy",
+      "focus": "Enfoque",
+      "awayDone": "Hecho mientras no estabas",
+      "awayDrafted": "Borradores para que revises",
+      "awayWaiting": "Esperando tu decisión",
+      "finished": "Terminadas",
+      "slipped": "Atrasadas",
+      "upcoming": "Próximas esta semana"
+    }
+  },
+  "morningPlan": {
+    "subject": "Tu plan para el {date}",
+    "subjectOverdue": "Tu plan para el {date}: {count, plural, one {# vencida} other {# vencidas}}",
+    "subjectDue": "Tu plan para el {date}: {count, plural, one {# vence hoy} other {# vencen hoy}}",
+    "reason": "Recibes un plan matutino porque está activado en tu configuración de notificaciones de Sifty ({url}).",
+    "heading": "Buenos días, {name}",
+    "summary": "{count, plural, =0 {Nada} one {Una cosa} other {# cosas}} en tu lista para el {date}.",
+    "inbox": "{count, plural, one {# captura espera} other {# capturas esperan}} en la Bandeja de entrada.",
+    "previewOverdue": "{count, plural, one {# vencida} other {# vencidas}}",
+    "previewDue": "{count, plural, one {# vence hoy} other {# vencen hoy}}",
+    "previewToday": "{count, plural, one {# en Hoy} other {# en Hoy}}",
+    "previewFocus": "{count, plural, one {# en Enfoque} other {# en Enfoque}}",
+    "previewEmpty": "Tu plan para hoy"
+  },
+  "dueReminder": {
+    "subjectBoth": "{today, plural, one {# todavía vence hoy} other {# todavía vencen hoy}}, {overdue, plural, one {# vencida} other {# vencidas}}",
+    "subjectToday": "{count, plural, one {# tarea todavía vence hoy} other {# tareas todavía vencen hoy}}",
+    "subjectOverdue": "{count, plural, one {# tarea está vencida} other {# tareas están vencidas}}",
+    "reason": "Recibes avisos de vencimiento porque están activados en tu configuración de notificaciones de Sifty ({url}).",
+    "heading": "Un recordatorio, {name}",
+    "body": "Estas siguen abiertas. Termínalas, cambia la fecha o pásalas a Algún día: cualquier cosa es mejor que dejarlas pasar."
+  },
+  "weeklyReview": {
+    "subject": "Tu semana en resumen: {done, number} hechas, {upcoming, number} por venir",
+    "preview": "{range}: {done, number} hechas, {overdue, number} vencidas, {upcoming, number} vencen esta semana.",
+    "reason": "Recibes una revisión semanal porque está activada en tu configuración de notificaciones de Sifty ({url}).",
+    "heading": "Tu semana, {name}",
+    "summary": "{range}. {done, plural, =0 {Nada terminado} one {# tarea terminada} other {# tareas terminadas}}.",
+    "summarySlipped": "{range}. {done, plural, =0 {Nada terminado} one {# tarea terminada} other {# tareas terminadas}}, {slipped, number} atrasadas.",
+    "standing": "Cómo van las cosas",
+    "counts": "Bandeja {inbox, number} · Enfoque {focus, number} · En espera {waiting, number}",
+    "tip": "Basta con una revisión de diez minutos: vacía la Bandeja, cambia la fecha de lo atrasado y elige tres para Enfoque.",
+    "action": "Revisar en Sifty"
+  },
+  "push": {
+    "morningTitle": "Tu plan para hoy",
+    "overdue": "{count, plural, one {# vencida} other {# vencidas}}",
+    "dueToday": "{count, plural, one {# vence hoy} other {# vencen hoy}}",
+    "stillDueToday": "{count, plural, one {# todavía vence hoy} other {# todavía vencen hoy}}",
+    "onYourPlate": "{count, plural, one {# tarea en tu lista} other {# tareas en tu lista}}",
+    "firstUp": "{summary}. Primero: {task}",
+    "lead": "{summary}. {task}",
+    "dueTitle": "Todavía vencen hoy",
+    "overdueTitle": "Vencidas",
+    "weeklyTitle": "Tu semana en resumen",
+    "weeklyDone": "{count, plural, one {# tarea hecha} other {# tareas hechas}}",
+    "dueThisWeek": "{count, plural, one {# vence esta semana} other {# vencen esta semana}}",
+    "testTitle": "Las notificaciones de Sifty están activadas",
+    "testBody": "Así se ve un recordatorio. Toca para abrir Hoy."
+  }
+}

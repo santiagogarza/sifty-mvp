@@ -3,6 +3,7 @@ import { getSession } from "@/lib/auth/session";
 import { answerDecision } from "@/lib/decisions/actions";
 import { normalizeAnswer } from "@/lib/decisions/service";
 import { DECISION_LIMITS } from "@/lib/domain/limits";
+import { errorText } from "@/lib/i18n/server";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -32,13 +33,15 @@ export async function POST(req: Request, ctx: RouteContext) {
 
   const { id } = await ctx.params;
   const session = await getSession(req);
-  if (!session) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  if (!session) return NextResponse.json({ error: errorText(req, "notSignedIn") }, { status: 401 });
 
   const json = await req.json().catch(() => null);
   const parsed = Body.safeParse(json ?? {});
-  if (!parsed.success) return NextResponse.json({ error: "Invalid input" }, { status: 400 });
+  if (!parsed.success)
+    return NextResponse.json({ error: errorText(req, "invalidInput") }, { status: 400 });
   const answer = normalizeAnswer({ ...parsed.data, via: "app" });
-  if (!answer) return NextResponse.json({ error: "Answer is empty" }, { status: 400 });
+  if (!answer)
+    return NextResponse.json({ error: errorText(req, "decision.answerEmpty") }, { status: 400 });
 
   const result = await answerDecision({
     req,
@@ -50,16 +53,16 @@ export async function POST(req: Request, ctx: RouteContext) {
   });
   if (!result.ok) {
     if (result.reason === "not_found") {
-      return NextResponse.json({ error: "Not found" }, { status: 404 });
+      return NextResponse.json({ error: errorText(req, "notFound") }, { status: 404 });
     }
     if (result.reason === "invalid_answer") {
       return NextResponse.json(
-        { error: "A memory proposal is confirmed with Remember or dismissed." },
+        { error: errorText(req, "decision.memoryProposal") },
         { status: 400 },
       );
     }
     return NextResponse.json(
-      { error: "Already resolved", decision: result.decision },
+      { error: errorText(req, "decision.alreadyResolved"), decision: result.decision },
       { status: 409 },
     );
   }

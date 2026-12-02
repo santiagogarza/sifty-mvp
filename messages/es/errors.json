@@ -1,0 +1,66 @@
+{
+  "notSignedIn": "No has iniciado sesión",
+  "notFound": "No encontrado",
+  "invalidInput": "Datos no válidos",
+  "invalidBody": "Cuerpo de la solicitud no válido",
+  "taskIdTaken": "El id de la tarea no está disponible",
+  "memoryIdTaken": "El id del recuerdo no está disponible",
+  "taskNotSynced": "La tarea todavía no está en el servidor. Inténtalo de nuevo en un momento.",
+  "aiNotConfigured": "La IA no está configurada en este servidor. Revisa la configuración de AI_TRANSPORT.",
+  "briefFailed": "No se pudo generar el resumen; inténtalo de nuevo.",
+  "siftCouldNotStart": "No se pudo empezar a procesar; inténtalo de nuevo.",
+  "rateLimited": {
+    "attempts": "Demasiados intentos. Inténtalo de nuevo en un minuto.",
+    "checkout": "Demasiadas solicitudes de pago. Inténtalo de nuevo en un momento.",
+    "portal": "Demasiadas solicitudes al portal. Inténtalo de nuevo en un momento.",
+    "export": "Demasiadas solicitudes de exportación. Inténtalo de nuevo en un minuto.",
+    "ai": "Demasiadas solicitudes de IA. Ve un poco más despacio."
+  },
+  "invite": {
+    "required": "Escribe un código de invitación.",
+    "failed": "No se pudo canjear el código en este momento.",
+    "malformed": "Eso no parece un código de invitación de Sifty. Los códigos empiezan por sifty- y tienen 20 caracteres.",
+    "unknown": "No reconocemos ese código de invitación. Revisa que esté bien escrito.",
+    "revoked": "Ese código de invitación fue revocado.",
+    "expired": "Ese código de invitación caducó.",
+    "exhausted": "Ese código de invitación ya se usó el número máximo de veces.",
+    "already_redeemed": "Ya canjeaste este código."
+  },
+  "decision": {
+    "alreadyResolved": "Ya está resuelta",
+    "answerEmpty": "La respuesta está vacía",
+    "memoryProposal": "Una propuesta de recuerdo se confirma con Recordar o se descarta.",
+    "otherAccount": "Este enlace pertenece a otra cuenta"
+  },
+  "invalidLink": "Enlace no válido o caducado",
+  "push": {
+    "notConfigured": "Las notificaciones push no están configuradas en este servidor.",
+    "invalidSubscription": "Suscripción no válida",
+    "httpsOnly": "Los endpoints de push deben usar https",
+    "tooManyDevices": "Demasiados dispositivos. Desactiva las notificaciones en uno que ya no uses.",
+    "noSubscriptions": "Esta cuenta no tiene suscripciones push.",
+    "unavailable": "Push no está configurado."
+  },
+  "billing": {
+    "alreadySubscribed": "Ya tienes una suscripción activa. Adminístrala desde el portal de facturación.",
+    "noCustomer": "Esta cuenta no tiene cliente de Stripe. Inicia primero un pago."
+  },
+  "account": {
+    "deleteBypass": "Eliminar la cuenta no está disponible con SIFTY_DISABLE_AUTH.",
+    "emailMismatch": "El correo que escribiste no coincide con esta cuenta.",
+    "billingCancelFailed": "No se pudo cancelar la facturación de esta cuenta. No se eliminó nada; inténtalo de nuevo."
+  },
+  "plan": {
+    "proOnly": "La planificación diaria es parte de Sifty Pro. Mejora tu plan para que Sifty organice tu día.",
+    "running": "Ya hay un plan en curso.",
+    "alreadyToday": "Ya se planificó hoy.",
+    "couldNotStart": "No se pudo empezar a planificar; inténtalo de nuevo."
+  },
+  "workflowStartFailed": "No se pudo iniciar el flujo de trabajo en este despliegue.",
+  "botDetected": "Aquí no se permiten solicitudes automatizadas.",
+  "preferences": {
+    "unknownTimeZone": "Zona horaria desconocida",
+    "quietHoursIncomplete": "Las horas de silencio necesitan un inicio y un fin",
+    "quietHoursSame": "Las horas de silencio no pueden empezar y terminar a la misma hora"
+  }
+}

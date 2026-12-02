@@ -8,11 +8,6 @@
 export const SNOOZE_PRESETS = ["tomorrow", "next_week"] as const;
 export type SnoozePreset = (typeof SNOOZE_PRESETS)[number];
 
-export const SNOOZE_LABELS: Record<SnoozePreset, string> = {
-  tomorrow: "Tomorrow",
-  next_week: "Next week",
-};
-
 /** Keyboard letter for each preset, used after the `s` prefix in lists. */
 export const SNOOZE_KEYS: Record<SnoozePreset, string> = {
   tomorrow: "t",
@@ -42,16 +37,6 @@ export function resolveSnooze(preset: SnoozePreset, now = new Date()): string {
     d.setDate(d.getDate() + daysToMonday);
   }
   return toLocalIsoDate(d);
-}
-
-/** Short human form of the resolved day, e.g. "Tue, Oct 13". */
-export function describeSnooze(preset: SnoozePreset, now = new Date()): string {
-  const [y, m, day] = resolveSnooze(preset, now).split("-").map(Number);
-  return new Date(y!, m! - 1, day!).toLocaleDateString(undefined, {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-  });
 }
 
 export function toLocalIsoDate(d: Date): string {

@@ -1,3 +1,4 @@
+import { errorText } from "@/lib/i18n/server";
 import { NextResponse } from "next/server";
 import { type Session, getSession } from "./session";
 
@@ -14,11 +15,14 @@ export async function requireCreator(req?: Request): Promise<CreatorGate> {
   if (!session) {
     return {
       ok: false,
-      response: NextResponse.json({ error: "Not signed in" }, { status: 401 }),
+      response: NextResponse.json({ error: errorText(req, "notSignedIn") }, { status: 401 }),
     };
   }
   if (!session.user.isCreator) {
-    return { ok: false, response: NextResponse.json({ error: "Not found" }, { status: 404 }) };
+    return {
+      ok: false,
+      response: NextResponse.json({ error: errorText(req, "notFound") }, { status: 404 }),
+    };
   }
   return { ok: true, session };
 }
