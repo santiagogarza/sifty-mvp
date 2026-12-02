@@ -78,12 +78,23 @@ describe("DecisionsInbox", () => {
     expect(cards[1]).toHaveAttribute("tabindex", "-1");
   });
 
+  it("keys act on the card that holds focus, even from a chip or button inside it", async () => {
+    renderInbox();
+    const cards = screen.getAllByTestId("decision-card");
+    const letSiftyDecide = screen.getAllByRole("button", { name: "Let Sifty decide" });
+    letSiftyDecide[1]!.focus();
+    await waitFor(() => expect(cards[1]).toHaveAttribute("aria-current", "true"));
+    expect(letSiftyDecide[1]).toHaveFocus();
+    fireEvent.keyDown(letSiftyDecide[1]!, { key: "d" });
+    await waitFor(() => expect(dismiss).toHaveBeenCalledWith("dec_old"));
+  });
+
   it("is a plain list whose cards are named by their question and whose options are tab stops", async () => {
     renderInbox();
     expect(screen.queryByRole("listbox")).toBeNull();
     expect(screen.queryByRole("option")).toBeNull();
     const items = screen.getAllByRole("listitem");
-    expect(items[0]).toHaveAccessibleName("Which year?");
+    expect(items[0]).toHaveAccessibleName("Taxes Which year?");
 
     items[0]!.focus();
     await userEvent.tab(); // task title link

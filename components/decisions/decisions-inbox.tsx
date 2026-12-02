@@ -109,6 +109,8 @@ export function DecisionsInbox({
       return;
     }
     if (current instanceof HTMLElement && current.tagName === "INPUT") return;
+    // Focus already inside the active card (a chip, a button) stays put.
+    if (current?.closest("[data-decision-id]")?.getAttribute("data-decision-id") === id) return;
     cardRefs.current.get(id)?.focusCard();
   }, [activeIndex, decisions]);
 
@@ -176,6 +178,7 @@ const DecisionCard = React.forwardRef<
   const [text, setText] = React.useState("");
   const [busy, setBusy] = React.useState<"answer" | "dismiss" | null>(null);
   const labelId = `decision-${decision.id}-label`;
+  const titleId = `decision-${decision.id}-title`;
 
   const payload = decision.payload;
   const question = payload.kind === "clarifying_question" ? payload.question : null;
@@ -247,13 +250,13 @@ const DecisionCard = React.forwardRef<
       ref={cardRef}
       role="listitem"
       aria-current={active ? "true" : undefined}
-      aria-labelledby={labelId}
+      aria-labelledby={`${titleId} ${labelId}`}
       tabIndex={active ? 0 : -1}
       data-testid="decision-card"
       data-decision-id={decision.id}
-      onFocus={(e) => {
-        if (e.target === e.currentTarget) onActivate();
-      }}
+      // Any focus inside the card makes it the active one, so `d` and `1`–`4`
+      // act on the card the user is in.
+      onFocus={onActivate}
       onPointerDown={onActivate}
       className={cn(
         "group rounded-[var(--radius-lg)] border bg-[var(--surface)] px-4 py-3.5 sm:px-5 sm:py-4",
@@ -272,7 +275,9 @@ const DecisionCard = React.forwardRef<
           disabled={!decision.taskId}
           className="group/title min-w-0 text-left text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)] inline-flex items-center gap-1 disabled:hover:text-[var(--fg-muted)]"
         >
-          <span className="truncate">{title}</span>
+          <span id={titleId} className="truncate">
+            {title}
+          </span>
           <ArrowUpRight
             size={12}
             className="shrink-0 opacity-0 group-hover/title:opacity-100 transition-opacity"
