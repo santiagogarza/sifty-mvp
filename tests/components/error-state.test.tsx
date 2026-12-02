@@ -6,6 +6,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const refresh = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
+// The back link must stay a plain <a>: Next only resets an error boundary on a
+// pathname change, so a client-side <Link> to the failing page does nothing.
+vi.mock("next/link", () => ({
+  default: () => {
+    throw new Error("ErrorState must not use next/link");
+  },
+}));
 
 describe("ErrorState", () => {
   beforeEach(() => {
