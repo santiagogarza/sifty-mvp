@@ -1,8 +1,11 @@
 import { renderEmail } from "@/lib/email/templates";
+import { LOCALES, type Locale } from "@/lib/i18n/config";
 import { formatterFor, translatorFor } from "@/lib/i18n/server";
 import { type DigestTask, formatDateKeyRange, pushPayloadFor } from "@/lib/notifications/digest";
+import { CATALOGS } from "@/messages";
 import { createTranslator } from "next-intl";
 import { describe, expect, it } from "vitest";
+import { missingPluralCategories } from "../../scripts/i18n/catalogs";
 
 /** Collapses ICU's narrow and thin spaces so assertions read naturally. */
 const plain = (s: string) => s.replace(/[\u202f\u2009\u00a0]/g, " ");
@@ -46,14 +49,49 @@ describe("plurals", () => {
     expect(ar("tasks", { count })).toBe(text);
   });
 
-  it("English catalog plurals still render under ru/ar rules until translated", () => {
-    for (const locale of ["ru", "ar"] as const) {
-      const t = translatorFor(locale, "emails");
-      if (!/task/.test(t("push.onYourPlate", { count: 1 }))) continue;
-      for (const count of [0, 1, 2, 5, 11, 101]) {
-        expect(t("push.onYourPlate", { count })).toMatch(/task/);
-      }
+  // The catalog checks below hold whether a locale is still English or
+  // already translated, so locale PRs never need to edit this file.
+  const COUNTS = [0, 1, 2, 3, 5, 11, 21, 100, 101];
+  const isEnglish = (locale: Locale) =>
+    (CATALOGS[locale] as typeof CATALOGS.en).emails.push.onYourPlate ===
+    CATALOGS.en.emails.push.onYourPlate;
+  /** The words around the number, so "3 مهام" and "4 مهام" count as one form. */
+  const form = (text: string) => text.replace(/[\d\u0660-\u0669\u09e6-\u09ef.,\s]+/g, " ").trim();
+
+  it.each(LOCALES)("%s: catalog plurals render at every count", (locale) => {
+    const t = translatorFor(locale, "emails");
+    for (const count of COUNTS) {
+      const text = t("push.onYourPlate", { count });
+      expect(text).not.toMatch(/[{}]/);
+      if (isEnglish(locale)) expect(text).toMatch(/task/);
     }
+  });
+
+  it.skipIf(isEnglish("ar"))("Arabic catalog uses all six plural categories", () => {
+    const message = (CATALOGS.ar as typeof CATALOGS.en).emails.push.onYourPlate;
+    expect(missingPluralCategories(message, "ar")).toEqual([]);
+    const t = translatorFor("ar", "emails");
+    // zero, one, two, few (3–10), many (11–99) read differently; `other`
+    // (100) may legitimately share the `many` wording.
+    const forms = [0, 1, 2, 3, 11].map((count) => form(t("push.onYourPlate", { count })));
+    expect(new Set(forms).size).toBe(5);
+    expect(form(t("push.onYourPlate", { count: 3 }))).toBe(
+      form(t("push.onYourPlate", { count: 10 })),
+    );
+    expect(form(t("push.onYourPlate", { count: 11 }))).toBe(
+      form(t("push.onYourPlate", { count: 99 })),
+    );
+  });
+
+  it.skipIf(isEnglish("ru"))("Russian catalog uses one, few, and many", () => {
+    const message = (CATALOGS.ru as typeof CATALOGS.en).emails.push.onYourPlate;
+    expect(missingPluralCategories(message, "ru")).toEqual([]);
+    const t = translatorFor("ru", "emails");
+    const forms = [1, 3, 5].map((count) => form(t("push.onYourPlate", { count })));
+    expect(new Set(forms).size).toBe(3);
+    expect(form(t("push.onYourPlate", { count: 21 }))).toBe(forms[0]);
+    expect(form(t("push.onYourPlate", { count: 22 }))).toBe(forms[1]);
+    expect(form(t("push.onYourPlate", { count: 11 }))).toBe(forms[2]);
   });
 });
 
@@ -91,6 +129,18 @@ describe("Intl formatting", () => {
     expect(formatterFor("en").number(10, usd)).toBe("$10.00");
     expect(plain(formatterFor("pt-BR").number(10, usd))).toBe("US$ 10,00");
     expect(plain(formatterFor("es").number(10, usd))).toBe("10,00 US$");
+  });
+
+  it("units and brand badges come from Intl and the catalog, not code", () => {
+    const ms = { style: "unit", unit: "millisecond", unitDisplay: "short" } as const;
+    expect(formatterFor("en").number(450, ms)).toBe("450 ms");
+    expect(formatterFor("ur").number(450, ms)).toBe("450 ملی سیکنڈ");
+    expect(formatterFor("zh-CN").number(450, ms)).toBe("450毫秒");
+    for (const locale of LOCALES) {
+      const t = translatorFor(locale, "settings");
+      expect(t("model.provider", { provider: "anthropic" })).toBe("Anthropic");
+      expect(t("model.provider", { provider: "openai" })).toBe("OpenAI");
+    }
   });
 
   it("lists use the locale's conjunctions instead of string joins", () => {

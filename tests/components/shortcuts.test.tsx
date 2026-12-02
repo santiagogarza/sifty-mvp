@@ -3,6 +3,7 @@ import { AppFrame } from "@/components/app-shell/app-frame";
 import { GlobalKeyboard, globalShortcutFor } from "@/components/app-shell/keyboard";
 import { SHORTCUT_GROUPS } from "@/components/app-shell/shortcuts";
 import { ShortcutsSheet } from "@/components/app-shell/shortcuts-sheet";
+import { getMessages } from "@/lib/i18n/messages";
 import { CATALOGS } from "@/messages";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -177,7 +178,7 @@ describe("ShortcutsSheet", () => {
 
   it("names the mouse click from the catalog", () => {
     renderWithIntl(<ShortcutsSheet open onOpenChange={vi.fn()} />, { locale: "es" });
-    const es = CATALOGS.es.shell.shortcuts;
+    const es = getMessages("es").shell.shortcuts;
     const range = screen.getByText(es.items.selectRange).closest("li")!;
     expect(range).toHaveTextContent(new RegExp(`Shift\\s*${es.keys.click}`));
     expect(range).not.toHaveTextContent("CLICK");

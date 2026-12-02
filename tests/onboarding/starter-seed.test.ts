@@ -1,9 +1,9 @@
+import { getMessages } from "@/lib/i18n/messages";
 import { EXAMPLE_LABEL_ID_PREFIX, isExampleLabel } from "@/lib/onboarding/example-label";
 import { seedStarterWorkspaceIfEmpty } from "@/lib/onboarding/seed";
 import { EXAMPLE_LABEL_KEY, starterTasks } from "@/lib/onboarding/starter-tasks";
 import { isTodayTask } from "@/lib/store/selectors";
 import { isOverdue, isToday } from "@/lib/utils/dates";
-import { CATALOGS } from "@/messages";
 import { describe, expect, it } from "vitest";
 import { getTestRepos } from "../setup";
 
@@ -87,7 +87,7 @@ describe("seedStarterWorkspaceIfEmpty", () => {
       repos.tasks.list(userId),
       repos.labels.list(userId),
     ]);
-    const ru = CATALOGS.ru.onboarding.labels;
+    const ru = getMessages("ru").onboarding.labels;
     const names = labels.map((l) => l.name);
     expect(names).toEqual(expect.arrayContaining([ru.example, ru.personal, ru.admin, "Cursor"]));
 
