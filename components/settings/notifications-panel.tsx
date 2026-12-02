@@ -251,7 +251,7 @@ export function NotificationsPanel({
         <Notice tone="info">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span id={STAGED_HINT_ID}>
-              Nothing is scheduled yet. Pick your times, then turn on reminders.
+              Nothing is scheduled yet. Check your times and time zone, then turn on reminders.
             </span>
             <Button
               variant="primary"
@@ -613,7 +613,7 @@ function Switch({
         className={cn(
           "inline-flex h-4 w-4 items-center justify-center rounded-full transition-transform",
           checked ? "translate-x-[18px]" : "translate-x-[2px]",
-          checked && staged ? "bg-[var(--fg-subtle)]" : "bg-white shadow",
+          staged ? "bg-[var(--fg-subtle)]" : "bg-white shadow",
         )}
       >
         {live ? <Check size={10} className="text-[var(--accent)]" /> : null}
