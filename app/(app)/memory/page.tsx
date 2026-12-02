@@ -1,10 +1,13 @@
 "use client";
 
+import { useFrame } from "@/components/app-shell/app-frame";
 import { PageHeader } from "@/components/app-shell/page-header";
 import { PageShell } from "@/components/app-shell/page-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AutoGrowTextarea, Textarea } from "@/components/ui/input";
+import { LoadError } from "@/components/ui/load-error";
+import { Skeleton } from "@/components/ui/skeleton";
 import { MEMORY_LIMITS } from "@/lib/domain/limits";
 import type { Memory } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
@@ -22,6 +25,11 @@ import * as React from "react";
 export default function MemoryPage() {
   const memories = useStore((s) => s.memories);
   const hydrated = useStore((s) => s.hydrated);
+  const { serverReady, syncError, retrySync } = useFrame();
+  // Cached memories render at once; an empty cache only means "none" once
+  // the server has answered, and a failed answer is not "none" at all.
+  const loading = !hydrated || (memories.length === 0 && !serverReady);
+  const loadFailed = !loading && memories.length === 0 && syncError !== null;
 
   return (
     <PageShell title="Memory">
@@ -30,8 +38,35 @@ export default function MemoryPage() {
         title="What Sifty assumes"
         description="Pinned notes are included in AI context when triaging. Anything here is editable. Sifty never saves a memory on its own — you write it, or confirm what it noticed in Decisions."
       />
-      {hydrated ? <MemoryList memories={memories} /> : null}
+      {loading ? (
+        <MemoryListSkeleton />
+      ) : loadFailed ? (
+        <LoadError
+          testId="memory-load-error"
+          title="Couldn't load your memories."
+          detail="Nothing was deleted. Check your connection, then try again."
+          onRetry={retrySync}
+        />
+      ) : (
+        <MemoryList memories={memories} />
+      )}
     </PageShell>
+  );
+}
+
+function MemoryListSkeleton() {
+  return (
+    <div className="flex flex-col gap-2" data-testid="memory-loading" aria-hidden>
+      {["w-[70%]", "w-[50%]"].map((width) => (
+        <div
+          key={width}
+          className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-3.5 py-3.5 flex items-center gap-3"
+        >
+          <Skeleton className="size-3.5 rounded-full" />
+          <Skeleton className={`h-3.5 ${width}`} />
+        </div>
+      ))}
+    </div>
   );
 }
 

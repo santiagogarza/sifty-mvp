@@ -2,13 +2,13 @@
 
 import { useFrame } from "@/components/app-shell/app-frame";
 import { PageHeader } from "@/components/app-shell/page-header";
+import { LoadError } from "@/components/ui/load-error";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Lifecycle, Task } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
 import { cn } from "@/lib/utils/cn";
 import * as React from "react";
 import { TaskEmptyState } from "./empty-state";
-import { TaskLoadErrorState } from "./load-error-state";
 import { BOARD_BREAKOUT_CLASS, BOARD_GUTTER_CLASS, TaskBoard } from "./task-board";
 import { TaskList } from "./task-list";
 import { ViewModeToggle } from "./view-mode-toggle";
@@ -92,7 +92,12 @@ export function TaskView({
       {!ready ? (
         <TaskListSkeleton />
       ) : loadFailed ? (
-        <TaskLoadErrorState onRetry={retrySync} />
+        <LoadError
+          testId="task-load-error"
+          title="Couldn't load your tasks."
+          detail="Check your connection, then try again."
+          onRetry={retrySync}
+        />
       ) : board ? (
         <TaskBoard
           onOpen={openDetail}
