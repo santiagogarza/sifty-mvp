@@ -166,7 +166,7 @@ function statusLine(ent: Entitlement): string {
 function upgradeCopy(ent: Entitlement): string {
   switch (ent.tier) {
     case "pro":
-      return "Unlimited sifting, autonomous execution budget, and connectors. Pause or cancel anytime from the portal.";
+      return "Unlimited sifting, plus autonomous execution and connectors as they ship. Pause or cancel anytime from the portal.";
     case "comped":
       return ent.compedUntil
         ? "Your invite covers Pro for now. Add a subscription to keep Pro after it ends, or wait until then."
@@ -174,6 +174,6 @@ function upgradeCopy(ent: Entitlement): string {
     case "trialing":
       return "You're on the Pro trial: unlimited sifting. Subscribe to keep it after the trial, or drop to Free and keep capturing with a few sifts a day. Promo codes work at checkout.";
     default:
-      return `Free includes capture, organize, sync, reminders, and ${FREE_SIFTS_PER_DAY} sifts a day. Pro removes the sifting cap and adds autonomous execution and connectors. Promo codes work at checkout.`;
+      return `Free includes capture, organize, sync, reminders, and ${FREE_SIFTS_PER_DAY} sifts a day. Pro removes the sifting cap and adds autonomous execution and connectors as they ship. Promo codes work at checkout.`;
   }
 }
