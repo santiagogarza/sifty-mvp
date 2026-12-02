@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
-import { LoadError } from "@/components/ui/load-error";
+import { LoadError, loadErrorKind } from "@/components/ui/load-error";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import * as React from "react";
 import { afterEach, describe, expect, it } from "vitest";
 
 afterEach(cleanup);
@@ -20,10 +21,18 @@ describe("LoadError", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Couldn't load your decisions.");
     await userEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(calls).toHaveLength(1);
-    expect(screen.getByRole("button", { name: "Trying again…" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Trying again…" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
 
     finish();
-    await waitFor(() => expect(screen.getByRole("button", { name: "Try again" })).toBeEnabled());
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "Try again" })).toHaveAttribute(
+        "aria-disabled",
+        "false",
+      ),
+    );
   });
 });
 
@@ -63,5 +72,45 @@ describe("LoadError wording", () => {
     await waitFor(() =>
       expect(screen.getByRole("alert")).toHaveTextContent("Still couldn't connect."),
     );
+  });
+});
+
+describe("LoadError under Strict Mode and keyboard", () => {
+  it("keeps focus on the button through a failed retry, so Enter retries again", async () => {
+    const user = userEvent.setup();
+    const calls: number[] = [];
+    render(
+      <React.StrictMode>
+        <LoadError
+          title="Couldn't load."
+          error="decisions 500"
+          onRetry={async () => calls.push(1)}
+        />
+      </React.StrictMode>,
+    );
+    screen.getByRole("button", { name: "Try again" }).focus();
+    await user.keyboard("{Enter}");
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Still not working"));
+    expect(screen.getByRole("button", { name: "Try again" })).toHaveFocus();
+    await user.keyboard("{Enter}");
+    await waitFor(() => expect(calls).toHaveLength(2));
+  });
+});
+
+describe("loadErrorKind", () => {
+  it("classifies real browser and app failure strings", () => {
+    for (const s of [
+      "Failed to fetch",
+      "Load failed",
+      "NetworkError when attempting to fetch resource.",
+      "The operation was aborted.",
+      "signal timed out",
+      "Network error",
+    ]) {
+      expect(loadErrorKind(s)).toBe("network");
+    }
+    for (const s of ["decisions 500", "Failed to load workspace", "Failed to load session", null]) {
+      expect(loadErrorKind(s)).toBe("server");
+    }
   });
 });

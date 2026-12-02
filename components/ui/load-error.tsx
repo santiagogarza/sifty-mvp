@@ -88,7 +88,9 @@ export function LoadError({
         {detail}
       </p>
       <div className="mt-4">
-        <Button variant="secondary" size="sm" onClick={retry} disabled={retrying}>
+        {/* aria-disabled, not disabled: a disabled button drops keyboard focus to
+            <body>, so a second Enter after a failed retry would do nothing. */}
+        <Button variant="secondary" size="sm" onClick={retry} aria-disabled={retrying}>
           {retrying ? "Trying again…" : "Try again"}
         </Button>
       </div>
