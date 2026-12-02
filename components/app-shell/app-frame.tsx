@@ -156,7 +156,11 @@ function AppFrameInner({
       />
       <Toaster />
       <DecisionsSync />
-      <SyncNotice error={sync.hydrated ? sync.error : null} rejected={sync.rejected} />
+      <SyncNotice
+        error={sync.hydrated ? sync.error : null}
+        rejected={sync.rejected}
+        onRetry={sync.retry}
+      />
     </FrameContext.Provider>
   );
 }
@@ -197,7 +201,25 @@ function SkipLink({ pathname }: { pathname: string | null }) {
  * unreachable (transient, everything replays) or it refused a change
  * (terminal, kept on this device, retried on the next edit).
  */
-export function SyncNotice({ error, rejected }: { error: string | null; rejected: number }) {
+export function SyncNotice({
+  error,
+  rejected,
+  onRetry,
+}: {
+  error: string | null;
+  rejected: number;
+  onRetry?: () => Promise<void>;
+}) {
+  const [retrying, setRetrying] = React.useState(false);
+  const retry = async () => {
+    if (retrying || !onRetry) return;
+    setRetrying(true);
+    try {
+      await onRetry();
+    } finally {
+      setRetrying(false);
+    }
+  };
   const message = error
     ? "Can't reach Sifty. Saved on this device."
     : rejected > 0
@@ -211,6 +233,16 @@ export function SyncNotice({ error, rejected }: { error: string | null; rejected
       className="fixed bottom-[92px] md:bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40 w-max max-w-[calc(100vw-2rem)] rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur px-3.5 py-1.5 text-[12px] text-[var(--fg-muted)] shadow-sm"
     >
       {message}
+      {error && onRetry ? (
+        <button
+          type="button"
+          onClick={retry}
+          aria-disabled={retrying}
+          className="ml-2 font-medium text-[var(--fg)] underline underline-offset-2 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] rounded-sm"
+        >
+          {retrying ? "Retrying…" : "Retry"}
+        </button>
+      ) : null}
     </div>
   );
 }

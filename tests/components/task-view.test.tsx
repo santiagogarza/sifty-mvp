@@ -89,6 +89,9 @@ describe("TaskView first load", () => {
   it("shows the skeleton, not the empty state, until the first pull settles", () => {
     const view = renderInbox();
     expect(screen.queryByText("Inbox zero.")).toBeNull();
+    const loading = screen.getByRole("status");
+    expect(loading).toHaveAttribute("aria-busy", "true");
+    expect(loading).toHaveTextContent("Loading tasks…");
 
     serverReady = true;
     view.rerender(<TaskView title="Inbox" selector={(tasks) => tasks} emptyTitle="Inbox zero." />);

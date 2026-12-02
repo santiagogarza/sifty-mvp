@@ -97,7 +97,16 @@ export async function bootClient(previous?: Pick<ClientHandle, "repos">): Promis
       headers: init?.headers,
       body: bodyText,
     });
-    const res = await dispatch(method, url, req);
+    const signal = init?.signal;
+    const res = signal
+      ? await Promise.race([
+          dispatch(method, url, req),
+          new Promise<never>((_, reject) => {
+            if (signal.aborted) reject(signal.reason);
+            signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+          }),
+        ])
+      : await dispatch(method, url, req);
     calls.push({
       method,
       path: url.pathname,

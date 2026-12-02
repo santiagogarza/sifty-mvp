@@ -127,9 +127,10 @@ export function TaskView({
 
 function TaskListSkeleton() {
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col" role="status" aria-busy="true">
+      <span className="sr-only">Loading tasks…</span>
       {[0, 1, 2, 3].map((i) => (
-        <div key={i} className="flex items-center gap-3 px-2.5 py-2.5">
+        <div key={i} aria-hidden className="flex items-center gap-3 px-2.5 py-2.5">
           <Skeleton className="size-5 rounded-full" />
           <Skeleton className="size-3.5 rounded" />
           <div className="flex-1">
