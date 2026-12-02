@@ -99,6 +99,8 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
       const { error } = await authClient.signIn.magicLink({ email, callbackURL });
       if (error) return setError(authErrorMessage(error), errorFieldFor(error));
       setSent({ kind: "magic", email });
+    } catch {
+      setError(NETWORK_ERROR);
     } finally {
       setPending(null);
     }
@@ -208,7 +210,8 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
             data-testid="auth-error"
             ref={errorRef}
             tabIndex={-1}
-            className="text-[13px] text-[var(--warn)] mt-1"
+            // Focused only so screen readers land on it; it isn't a control, so no focus ring.
+            className="text-[13px] text-[var(--warn)] mt-1 outline-none!"
           >
             {error}
           </div>

@@ -118,4 +118,30 @@ describe("server errors in the auth form", () => {
     expect(alert.textContent).toBe("Couldn't reach Sifty. Check your connection and try again.");
     expect(document.activeElement).toBe(alert);
   });
+
+  it("shows plain copy and focuses the alert when the magic-link request fails outright", async () => {
+    magicLink.mockRejectedValue(new TypeError("Failed to fetch"));
+    const user = userEvent.setup();
+    render(<AuthForm mode="sign-in" googleEnabled={false} />);
+    await user.type(screen.getByLabelText("Email"), "maya@example.com");
+    await user.click(screen.getByRole("button", { name: /sign-in link/i }));
+
+    const alert = await screen.findByTestId("auth-error");
+    expect(alert.textContent).toBe("Couldn't reach Sifty. Check your connection and try again.");
+    expect(document.activeElement).toBe(alert);
+  });
+
+  it("marks only the email when the magic-link server rejects the address", async () => {
+    magicLink.mockResolvedValue({
+      error: { code: "VALIDATION_ERROR", message: "[body.email] Invalid email address" },
+    });
+    const user = userEvent.setup();
+    render(<AuthForm mode="sign-in" googleEnabled={false} />);
+    await user.type(screen.getByLabelText("Email"), "maya@example.com");
+    await user.click(screen.getByRole("button", { name: /sign-in link/i }));
+
+    await screen.findByTestId("auth-error");
+    expect(screen.getByLabelText("Email").getAttribute("aria-invalid")).toBe("true");
+    expect(screen.getByLabelText("Password").hasAttribute("aria-invalid")).toBe(false);
+  });
 });
