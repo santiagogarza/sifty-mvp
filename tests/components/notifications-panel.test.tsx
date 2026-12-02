@@ -3,6 +3,7 @@ import { NotificationsPanel } from "@/components/settings/notifications-panel";
 import { DEFAULT_PREFERENCES } from "@/lib/notifications/preferences";
 import type { PreferencesView } from "@/lib/notifications/preferences-view";
 import { cleanup, render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /** Settings → Notifications renders from server-read data, fetching only as a fallback. */
@@ -24,6 +25,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 describe("NotificationsPanel", () => {
@@ -50,5 +52,35 @@ describe("NotificationsPanel", () => {
     expect(screen.queryByTestId("notifications-panel")).toBeNull();
     expect(screen.getByText("Loading notification settings…")).toHaveClass("sr-only");
     expect(fetchMock).toHaveBeenCalledWith("/api/notifications/preferences", expect.anything());
+  });
+
+  it("never-saved account: no placeholder zone before mount, the browser's zone after", () => {
+    const resolved = Intl.DateTimeFormat().resolvedOptions();
+    vi.spyOn(Intl.DateTimeFormat.prototype, "resolvedOptions").mockReturnValue({
+      ...resolved,
+      timeZone: "America/Chicago",
+    });
+    const unsaved: PreferencesView = {
+      ...view,
+      preferences: { ...view.preferences, timezone: "UTC", saved: false },
+    };
+    const panel = (
+      <NotificationsPanel
+        email="u@example.com"
+        vapidPublicKey={null}
+        unsubscribed={null}
+        initialData={unsaved}
+      />
+    );
+
+    const serverHtml = renderToString(panel);
+    expect(serverHtml).toContain("Reminders are off until you confirm your time zone.");
+    expect(serverHtml).not.toContain("UTC");
+
+    render(panel);
+    expect(screen.getByRole("combobox", { name: "Time zone" })).toHaveValue("America/Chicago");
+    expect(screen.getByRole("combobox", { name: "Time zone" })).toBeEnabled();
+    expect(screen.getByText(/confirm your time zone \(America\/Chicago\)/)).toBeInTheDocument();
+    expect(screen.getByTestId("turn-on-reminders")).toBeEnabled();
   });
 });

@@ -81,6 +81,9 @@ export function NotificationsPanel({
     [detectedZone, currentZone],
   );
   const support = React.useMemo(() => (mounted ? pushSupport() : null), [mounted]);
+  // A never-saved account holds the server's placeholder zone until mount
+  // swaps in the browser's; showing it first would flash "UTC".
+  const zonePending = !saved && !mounted;
 
   const load = React.useCallback(async () => {
     const res = await fetch("/api/notifications/preferences", { credentials: "include" });
@@ -292,14 +295,16 @@ export function NotificationsPanel({
         <Notice tone="info">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span>
-              Reminders are off until you confirm your time zone ({prefs.timezone}). Check the
-              settings below, then turn them on.
+              {zonePending
+                ? "Reminders are off until you confirm your time zone."
+                : `Reminders are off until you confirm your time zone (${prefs.timezone}).`}{" "}
+              Check the settings below, then turn them on.
             </span>
             <Button
               variant="primary"
               size="sm"
               onClick={() => void save(prefs)}
-              disabled={saveState === "saving"}
+              disabled={zonePending || saveState === "saving"}
               data-testid="turn-on-reminders"
             >
               <Bell size={13} />
@@ -388,15 +393,20 @@ export function NotificationsPanel({
             <div className="flex items-center gap-2">
               <select
                 aria-label="Time zone"
-                value={prefs.timezone}
+                value={zonePending ? "" : prefs.timezone}
                 onChange={(e) => update({ timezone: e.target.value })}
+                disabled={zonePending}
                 className={selectClass}
               >
-                {zones.map((z) => (
-                  <option key={z} value={z}>
-                    {z.replace(/_/g, " ")}
-                  </option>
-                ))}
+                {zonePending ? (
+                  <option value="">Detecting…</option>
+                ) : (
+                  zones.map((z) => (
+                    <option key={z} value={z}>
+                      {z.replace(/_/g, " ")}
+                    </option>
+                  ))
+                )}
               </select>
               {detectedZone && prefs.timezone !== detectedZone ? (
                 <Button variant="link" size="sm" onClick={() => update({ timezone: detectedZone })}>
