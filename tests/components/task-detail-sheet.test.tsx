@@ -220,4 +220,23 @@ describe("TaskDetailSheet repeat", () => {
     expect(current.recurrence).toEqual({ freq: "monthly", mode: "fixed", dayOfMonth: 28 });
     expect(screen.getByTestId("recurrence-row")).toHaveTextContent("Monthly on the 28th");
   });
+
+  it("renders the sheet and the repeat editor in Spanish", async () => {
+    const user = userEvent.setup();
+    renderWithIntl(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />, { locale: "es" });
+    expect(screen.getByTestId("priority-pill")).toHaveTextContent("Urgente + importante");
+    expect(screen.getByText("Siguiente paso")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("Título de la tarea")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Duplicar tarea" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Eliminar tarea" })).toBeInTheDocument();
+
+    const row = screen.getByTestId("recurrence-row");
+    expect(row).toHaveTextContent("No se repite");
+    await user.click(row);
+    await user.click(screen.getByRole("menuitemradio", { name: "Semanal" }));
+    expect(row).toHaveTextContent("Semanal: vie");
+    expect(screen.getByRole("button", { name: "lunes" })).toBeInTheDocument();
+    await user.click(screen.getByRole("radio", { name: "Solo esta" }));
+    expect(row).toHaveTextContent("Editando solo esta repetición");
+  });
 });

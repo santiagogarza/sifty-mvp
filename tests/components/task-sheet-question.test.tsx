@@ -215,4 +215,16 @@ describe("TaskDetailSheet clarifying question", () => {
     await userEvent.click(screen.getByRole("button", { name: "Re-sift" }));
     expect(resiftTask).toHaveBeenCalledWith(task.id);
   });
+
+  it("asks and notes assumptions in Spanish", async () => {
+    useStore.setState({
+      tasks: [{ ...task, clarifyingQuestion: null, siftedWithAssumptions: true }],
+    });
+    renderWithIntl(<TaskDetailSheet taskId={task.id} onClose={vi.fn()} />, { locale: "es" });
+    expect(screen.getByTestId("sifted-with-assumptions")).toHaveTextContent(
+      "Sifty la clasificó con sus propias suposiciones",
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Vuelve a clasificarla" }));
+    expect(resiftTask).toHaveBeenCalledWith(task.id);
+  });
 });
