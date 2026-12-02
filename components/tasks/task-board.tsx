@@ -403,7 +403,7 @@ function BoardCardContent({
             <span className="text-[11px] text-[var(--fg-subtle)]">+{taskLabels.length - 2}</span>
           ) : null}
           <AiStatusInline status={task.aiStatus} stage={task.siftStage} />
-          <ConfidencePill task={task} compact />
+          <ConfidencePill task={task} compact interactive={false} />
         </div>
       ) : null}
     </div>

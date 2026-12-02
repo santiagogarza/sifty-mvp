@@ -65,6 +65,14 @@ describe("TaskBoard confidence", () => {
     const pills = screen.getAllByTestId("confidence-pill");
     expect(pills).toHaveLength(1);
     expect(pills[0]!.closest("[class*='surface-card']")).toHaveTextContent("Card low");
+    // The card is the button; a focusable pill inside it would be a nested control.
+    expect(pills[0]!.tagName).toBe("SPAN");
+    expect(pills[0]).not.toHaveAttribute("tabindex");
+    expect(
+      pills[0]!
+        .closest("[aria-roledescription]")!
+        .querySelector("button, [tabindex]:not([aria-roledescription])"),
+    ).toBeNull();
   });
 });
 
