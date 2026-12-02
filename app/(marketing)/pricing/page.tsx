@@ -34,7 +34,7 @@ export default function PricingPage() {
     <div className="mx-auto w-full max-w-5xl px-5 py-10 sm:px-6 sm:py-16">
       <div className="max-w-2xl">
         <div className="text-eyebrow mb-4">Pricing</div>
-        <h1 className="text-display text-[36px] sm:text-[48px] text-[var(--fg)] text-balance">
+        <h1 className="text-display text-[clamp(26px,7.8vw,36px)] sm:text-[48px] text-[var(--fg)] text-balance">
           Free to capture. <span className="inline-block">Pro for unlimited sifting.</span>
         </h1>
         <p className="mt-4 text-[16px] sm:text-[17px] leading-[1.5] text-[var(--fg-muted)]">
