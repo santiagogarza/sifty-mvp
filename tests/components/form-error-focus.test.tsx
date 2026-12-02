@@ -59,7 +59,15 @@ describe("AuthForm errors", () => {
     const password = screen.getByLabelText("Password");
     expect(email.hasAttribute("aria-invalid")).toBe(false);
     expect(password.getAttribute("aria-invalid")).toBe("true");
+    expect(password.getAttribute("aria-describedby")).toBe("auth-error");
     expect(document.activeElement).toBe(password);
+  });
+
+  it("describes the sign-up password with its hint until there is an error", () => {
+    render(<AuthForm mode="sign-up" googleEnabled={false} />);
+    expect(screen.getByLabelText("Password").getAttribute("aria-describedby")).toBe(
+      "auth-password-hint",
+    );
   });
 });
 

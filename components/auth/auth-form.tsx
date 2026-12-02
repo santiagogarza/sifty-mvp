@@ -184,7 +184,10 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
             required
             aria-invalid={passwordInvalid || undefined}
             aria-describedby={
-              [passwordInvalid && "auth-error", mode === "sign-up" && "auth-password-hint"]
+              [
+                passwordInvalid && "auth-error",
+                mode === "sign-up" && !passwordInvalid && "auth-password-hint",
+              ]
                 .filter(Boolean)
                 .join(" ") || undefined
             }

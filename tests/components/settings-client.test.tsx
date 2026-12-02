@@ -24,14 +24,14 @@ function ent(tier: Entitlement["tier"]): Entitlement {
   return { tier, trialEndsAt: null, compedUntil: null, siftsToday: 0, caps: capsForTier(tier) };
 }
 
-function renderSettings(tier: Entitlement["tier"]) {
+function renderSettings(tier: Entitlement["tier"], authBypass = true) {
   return render(
     <SettingsClient
       account={{
         email: "u@example.com",
         displayName: "U",
         entitlement: ent(tier),
-        authBypass: true,
+        authBypass,
       }}
     />,
   );
@@ -66,5 +66,42 @@ describe("SettingsClient", () => {
     view.unmount();
     renderSettings("creator");
     expect(screen.getByText("AI behavior")).toBeInTheDocument();
+  });
+
+  it("Reset and reload clears both local caches and reloads", async () => {
+    const user = userEvent.setup();
+    const reload = vi.fn();
+    const realLocation = window.location;
+    Object.defineProperty(window, "location", {
+      configurable: true,
+      value: { ...realLocation, reload },
+    });
+    window.localStorage.setItem("sifty-store-v1", "{}");
+    window.localStorage.setItem("sifty-sync-ledger-v1", "{}");
+    window.localStorage.setItem("sifty.theme", "dark");
+    try {
+      renderSettings("trialing");
+      await user.click(screen.getByRole("button", { name: "Reset local cache" }));
+      await user.click(screen.getByRole("button", { name: "Reset and reload" }));
+      expect(window.localStorage.getItem("sifty-store-v1")).toBeNull();
+      expect(window.localStorage.getItem("sifty-sync-ledger-v1")).toBeNull();
+      expect(window.localStorage.getItem("sifty.theme")).toBe("dark");
+      expect(reload).toHaveBeenCalledOnce();
+    } finally {
+      Object.defineProperty(window, "location", { configurable: true, value: realLocation });
+      window.localStorage.clear();
+    }
+  });
+
+  it("explains how to enable delete, linked to the email field", async () => {
+    const user = userEvent.setup();
+    renderSettings("trialing", false);
+    await user.click(screen.getByRole("button", { name: "Delete account…" }));
+    const input = await screen.findByPlaceholderText("u@example.com");
+    const hintId = input.getAttribute("aria-describedby");
+    expect(hintId).toBeTruthy();
+    expect(document.getElementById(hintId ?? "")).toHaveTextContent(
+      "Type your email exactly to enable delete.",
+    );
   });
 });

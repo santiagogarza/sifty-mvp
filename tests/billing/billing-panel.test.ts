@@ -46,10 +46,14 @@ describe("BillingPanel", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Compare plans" })).toHaveAttribute("href", "/pricing");
     expect(screen.queryByRole("button", { name: /Manage subscription/ })).toBeNull();
+    expect(
+      screen.getByText(/autonomous execution and connectors as they ship/),
+    ).toBeInTheDocument();
   });
 
   it("pro: no upgrade buttons, portal available", () => {
     renderPanel({ entitlement: ent("pro"), hasSubscription: true, subscriptionActive: true });
+    expect(screen.getByText(/execution and connectors as they ship/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Upgrade/ })).toBeNull();
     expect(screen.queryByRole("link", { name: "Compare plans" })).toBeNull();
     expect(screen.getByRole("button", { name: /Manage subscription/ })).toBeInTheDocument();
