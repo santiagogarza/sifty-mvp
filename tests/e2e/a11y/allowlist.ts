@@ -117,14 +117,6 @@ export const ALLOWLIST: AllowEntry[] = [
   },
   {
     rule: "target-size",
-    task: "SP-35",
-    reason: "Decisions answer field collapses on phones",
-    match: /aria-label="Your answer"/,
-    targets: ["decisions"],
-    viewports: ["mobile"],
-  },
-  {
-    rule: "target-size",
     task: "SP-46",
     reason: "Decisions card task-title button under 24px tall",
     match: /class="group\/title/,
