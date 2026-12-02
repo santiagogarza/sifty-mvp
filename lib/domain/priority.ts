@@ -56,6 +56,26 @@ export function priorityPillLabel(bucket: PriorityBucket): string {
   }
 }
 
+/**
+ * One word for the compact pill on phones, where the full label would eat
+ * the title's width. Distinct per bucket, so "Urgent" alone keeps meaning
+ * urgent-but-not-important; both axes together read as "Top".
+ */
+export function priorityShortLabel(bucket: PriorityBucket): string {
+  switch (bucket) {
+    case "do_now":
+      return "Top";
+    case "schedule":
+      return "Important";
+    case "delegate":
+      return "Urgent";
+    case "drop":
+      return "Low";
+    case "unset":
+      return "Unranked";
+  }
+}
+
 /** One line for the pill's tooltip: what the two axes say about this task. */
 export function priorityPillHint(bucket: PriorityBucket): string {
   switch (bucket) {
