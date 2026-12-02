@@ -370,7 +370,7 @@ export function TaskBoard({
             />
           ))}
         </div>
-        {/* As wide as the gutter, so it never washes over a column that is fully in view. */}
+        {/* Gutter-wide: hints at more columns while covering less of the one in view than a wider fade would. */}
         <div
           aria-hidden
           data-testid="board-fade"
