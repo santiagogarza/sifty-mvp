@@ -1,97 +1,97 @@
 {
-  "title": "Settings",
-  "description": "A small set of controls. The rest of Sifty stays out of your way.",
+  "title": "الإعدادات",
+  "description": "مجموعة صغيرة من الخيارات. وبقية Sifty لا تعترض طريقك.",
   "account": {
-    "title": "Account",
-    "descriptionBypass": "Running with SIFTY_DISABLE_AUTH=1 — sign-in is bypassed for local development.",
-    "description": "Capture, organize, and sync are free for everyone. Sifting with AI is where plans differ.",
-    "siftsUnlimited": "{count, plural, one {# sift} other {# sifts}} today — unlimited",
-    "siftsFree": "{used} of {cap} free sifts used today",
-    "siftsFairUse": "{count, plural, one {# sift} other {# sifts}} today — unlimited, fair-use cap {cap}/day",
-    "billing": "Billing",
-    "notifications": "Notifications",
-    "aiCosts": "AI costs",
-    "signOut": "Sign out",
-    "signingOut": "Signing out…"
+    "title": "الحساب",
+    "descriptionBypass": "يعمل التطبيق مع SIFTY_DISABLE_AUTH=1 — تسجيل الدخول متجاوَز للتطوير المحلي.",
+    "description": "التدوين والتنظيم والمزامنة مجانية للجميع. أما الفرز بالذكاء الاصطناعي فهو ما تختلف فيه الخطط.",
+    "siftsUnlimited": "{count, plural, zero {لا عمليات فرز} one {عملية فرز واحدة} two {عمليتا فرز} few {# عمليات فرز} many {# عملية فرز} other {# عملية فرز}} اليوم — بلا حدود",
+    "siftsFree": "استُخدم اليوم {used} من أصل {cap} من عمليات الفرز المجانية",
+    "siftsFairUse": "{count, plural, zero {لا عمليات فرز} one {عملية فرز واحدة} two {عمليتا فرز} few {# عمليات فرز} many {# عملية فرز} other {# عملية فرز}} اليوم — بلا حدود، بحد استخدام عادل {cap} يوميًا",
+    "billing": "الفوترة",
+    "notifications": "الإشعارات",
+    "aiCosts": "تكاليف الذكاء الاصطناعي",
+    "signOut": "تسجيل الخروج",
+    "signingOut": "جارٍ تسجيل الخروج…"
   },
   "sessions": {
-    "title": "Sessions",
-    "description": "Every device signed in to this account. Signing out elsewhere takes effect immediately.",
-    "loading": "Loading sessions…",
-    "thisDevice": "This device",
-    "lastActive": "Last active {when}",
-    "signOut": "Sign out",
-    "signingOut": "Signing out…",
-    "signOutOthers": "{count, plural, one {Sign out # other device} other {Sign out # other devices}}",
-    "unknownDevice": "Unknown device",
-    "browser": "Browser",
-    "browserOnOs": "{browser} on {os}",
-    "justNow": "just now",
-    "minutesAgo": "{count} min ago",
-    "hoursAgo": "{count} h ago"
+    "title": "الجلسات",
+    "description": "كل الأجهزة المسجّل دخولها إلى هذا الحساب. يسري تسجيل الخروج من الأجهزة الأخرى فورًا.",
+    "loading": "جارٍ تحميل الجلسات…",
+    "thisDevice": "هذا الجهاز",
+    "lastActive": "آخر نشاط {when}",
+    "signOut": "تسجيل الخروج",
+    "signingOut": "جارٍ تسجيل الخروج…",
+    "signOutOthers": "{count, plural, zero {لا أجهزة أخرى} one {تسجيل الخروج من جهاز آخر} two {تسجيل الخروج من جهازين آخرين} few {تسجيل الخروج من # أجهزة أخرى} many {تسجيل الخروج من # جهازًا آخر} other {تسجيل الخروج من # جهاز آخر}}",
+    "unknownDevice": "جهاز غير معروف",
+    "browser": "متصفح",
+    "browserOnOs": "{browser} على {os}",
+    "justNow": "الآن",
+    "minutesAgo": "منذ {count} دقيقة",
+    "hoursAgo": "منذ {count} ساعة"
   },
   "language": {
-    "title": "Language",
-    "description": "The language Sifty uses on this browser."
+    "title": "اللغة",
+    "description": "اللغة التي يستخدمها Sifty على أجهزتك وفي رسائل البريد الإلكتروني."
   },
   "appearance": {
-    "title": "Appearance",
-    "description": "Sifty looks best in the dark, but it's your call.",
-    "system": "System",
-    "light": "Light",
-    "dark": "Dark"
+    "title": "المظهر",
+    "description": "يبدو Sifty في أجمل حالاته بالوضع الداكن، لكن القرار لك.",
+    "system": "النظام",
+    "light": "فاتح",
+    "dark": "داكن"
   },
   "model": {
-    "title": "AI model",
-    "description": "Pick the trade-off between speed and depth. Each choice sets a primary model and a fallback from another provider, so an outage never stalls your list. Edits you make are protected from being overwritten.",
+    "title": "نموذج الذكاء الاصطناعي",
+    "description": "اختر التوازن بين السرعة والعمق. يحدد كل خيار نموذجًا أساسيًا ونموذجًا احتياطيًا من مزوّد آخر، فلا يتوقف عمل قائمتك بسبب أي انقطاع. والتعديلات التي تجريها محمية من الاستبدال.",
     "provider": "{provider, select, anthropic {Anthropic} openai {OpenAI} other {{provider}}}",
-    "routes": "Sift: {fast} · Plan: {deep}",
+    "routes": "الفرز: {fast} · التخطيط: {deep}",
     "options": {
       "recommended": {
-        "label": "Recommended",
-        "description": "Claude Haiku for everyday sifting, Claude Sonnet when a task needs a plan."
+        "label": "مُوصى به",
+        "description": "Claude Haiku للفرز اليومي، وClaude Sonnet حين تحتاج مهمة إلى خطة."
       },
       "quality": {
-        "label": "Best quality",
-        "description": "Claude Sonnet for everything. Slower and pricier; worth it for high-stakes lists."
+        "label": "أفضل جودة",
+        "description": "Claude Sonnet لكل شيء. أبطأ وأعلى تكلفة، لكنه يستحق ذلك للقوائم عالية الأهمية."
       },
       "fast": {
-        "label": "Fastest",
-        "description": "Claude Haiku for everything, including planning. Best for capture-heavy days."
+        "label": "الأسرع",
+        "description": "Claude Haiku لكل شيء، بما في ذلك التخطيط. الأنسب للأيام المزدحمة بالتدوين."
       },
       "openai": {
-        "label": "Prefer OpenAI",
-        "description": "GPT-5 mini and GPT-5 first, with Claude as the fallback."
+        "label": "تفضيل OpenAI",
+        "description": "GPT-5 mini وGPT-5 أولًا، مع Claude كنموذج احتياطي."
       }
     }
   },
   "behavior": {
-    "title": "AI behavior",
-    "description": "Provider keys and the transport (AI Gateway or direct) are set in the server environment. Sifty never asks for a key in the browser.",
-    "promptVersion": "Prompt version",
-    "triageModel": "Triage model",
-    "minDelay": "Min visible delay",
-    "editedProtected": "Edited fields protected",
-    "yes": "Yes"
+    "title": "سلوك الذكاء الاصطناعي",
+    "description": "مفاتيح المزوّدين وطريقة الاتصال (AI Gateway أو مباشر) تُضبط في بيئة الخادم. لا يطلب Sifty أي مفتاح في المتصفح أبدًا.",
+    "promptVersion": "إصدار التعليمات",
+    "triageModel": "نموذج الفرز",
+    "minDelay": "أدنى تأخير ظاهر",
+    "editedProtected": "حماية الحقول المعدّلة",
+    "yes": "نعم"
   },
   "data": {
-    "title": "Data",
-    "description": "Tasks, labels, and memories sync to your account. This browser also keeps a local cache for instant loads — resetting it does not delete synced data.",
-    "export": "Export your data",
-    "resetCache": "Reset local cache",
-    "resetConfirm": "Reset this browser's local Sifty cache? Synced data is unaffected.",
-    "exportNote": "The export is a JSON file with your tasks, labels, memories, and AI runs."
+    "title": "البيانات",
+    "description": "تُزامَن المهام والتصنيفات وعناصر الذاكرة مع حسابك. ويحتفظ هذا المتصفح أيضًا بنسخة محلية مؤقتة للتحميل الفوري — وإعادة ضبطها لا تحذف البيانات المُزامَنة.",
+    "export": "تصدير بياناتك",
+    "resetCache": "إعادة ضبط النسخة المحلية",
+    "resetConfirm": "هل تريد إعادة ضبط نسخة Sifty المحلية في هذا المتصفح؟ لن تتأثر البيانات المُزامَنة.",
+    "exportNote": "ملف التصدير بصيغة JSON ويضم مهامك وتصنيفاتك وعناصر ذاكرتك وعمليات الذكاء الاصطناعي."
   },
   "deleteAccount": {
-    "title": "Delete account",
-    "description": "Permanently deletes your account, every task, label, memory, and AI run, and cancels any subscription. There is no undo — export first if you want a copy.",
-    "open": "Delete account…",
-    "dialogTitle": "Delete your account?",
-    "dialogBody": "This removes everything in Sifty for <hl>{email}</hl> and cancels any subscription. It cannot be undone.",
-    "confirmLabel": "Type your email to confirm",
-    "keep": "Keep account",
-    "deleting": "Deleting…",
-    "confirm": "Delete everything",
-    "error": "Couldn't delete the account."
+    "title": "حذف الحساب",
+    "description": "يحذف حسابك نهائيًا مع كل مهمة وتصنيف وعنصر في الذاكرة وعملية ذكاء اصطناعي، ويلغي أي اشتراك. لا يمكن التراجع عن ذلك — صدّر بياناتك أولًا إن أردت الاحتفاظ بنسخة.",
+    "open": "حذف الحساب…",
+    "dialogTitle": "هل تريد حذف حسابك؟",
+    "dialogBody": "سيؤدي هذا إلى إزالة كل شيء في Sifty للحساب <hl>{email}</hl> وإلغاء أي اشتراك. لا يمكن التراجع عن ذلك.",
+    "confirmLabel": "اكتب بريدك الإلكتروني للتأكيد",
+    "keep": "الإبقاء على الحساب",
+    "deleting": "جارٍ الحذف…",
+    "confirm": "حذف كل شيء",
+    "error": "تعذّر حذف الحساب."
   }
 }

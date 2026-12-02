@@ -1,279 +1,279 @@
 {
   "site": {
-    "title": "Sifty — write it down, Sifty does the rest",
-    "description": "Capture a task in a second. Sifty fills in the details, prioritizes it, breaks it down, and gets most of it done before you come back."
+    "title": "Sifty — دوِّنها، وSifty يتولى الباقي",
+    "description": "دوِّن مهمة في ثانية. يملأ Sifty التفاصيل، ويحدد أولويتها، ويقسّمها إلى خطوات، وينجز معظمها قبل أن تعود."
   },
-  "rollingOut": "rolling out",
+  "rollingOut": "قيد الإطلاق",
   "header": {
-    "skipToContent": "Skip to content",
-    "navLabel": "Site",
-    "pricing": "Pricing",
-    "signIn": "Sign in",
-    "startFree": "Start free"
+    "skipToContent": "الانتقال إلى المحتوى",
+    "navLabel": "الموقع",
+    "pricing": "الأسعار",
+    "signIn": "تسجيل الدخول",
+    "startFree": "ابدأ مجانًا"
   },
   "footer": {
-    "navLabel": "Footer",
-    "pricing": "Pricing",
-    "privacy": "Privacy",
-    "terms": "Terms",
-    "signIn": "Sign in",
-    "support": "Support",
-    "copyright": "© {year} {entity}. Sifty is in early access.",
-    "contact": "Questions or a problem? Email <email>{address}</email>. A person reads every message."
+    "navLabel": "تذييل الصفحة",
+    "pricing": "الأسعار",
+    "privacy": "الخصوصية",
+    "terms": "الشروط",
+    "signIn": "تسجيل الدخول",
+    "support": "الدعم",
+    "copyright": "© {year} {entity}. لا يزال Sifty في مرحلة الوصول المبكر.",
+    "contact": "لديك سؤال أو مشكلة؟ راسلنا على <email>{address}</email>. يقرأ شخص حقيقي كل رسالة."
   },
   "landing": {
-    "eyebrow": "Early access",
-    "headline": "Write it down.<br></br>Sifty does the rest.",
-    "lede": "Capture a task in a second. Sifty fills in the details, decides what matters, breaks the work down, and gets most of it done or drafted before you come back. Nothing forgotten, and less of it left for you to do.",
-    "startFree": "Start free",
-    "seePricing": "See pricing",
-    "trialNote": "{days}-day Pro trial, no card. The free plan stays free.",
+    "eyebrow": "وصول مبكر",
+    "headline": "دوِّنها.<br></br>وSifty يتولى الباقي.",
+    "lede": "دوِّن مهمة في ثانية. يملأ Sifty التفاصيل، ويقرر ما يهم، ويقسّم العمل إلى خطوات، وينجز معظمه أو يجهّز مسودته قبل أن تعود. لا شيء يُنسى، ويبقى لك القليل لتفعله.",
+    "startFree": "ابدأ مجانًا",
+    "seePricing": "عرض الأسعار",
+    "trialNote": "تجربة Pro لمدة {days} يومًا، دون بطاقة. والخطة المجانية تبقى مجانية.",
     "how": {
-      "heading": "Three steps, two of them not yours.",
+      "heading": "ثلاث خطوات، اثنتان منها ليستا عليك.",
       "capture": {
-        "title": "Capture",
-        "body": "One keystroke, type the thought, move on. No fields, no folders, no decisions at capture time."
+        "title": "دوِّن",
+        "body": "ضغطة زر واحدة، اكتب الفكرة، وامضِ. لا حقول، ولا مجلدات، ولا قرارات وقت التدوين."
       },
       "sift": {
-        "title": "Sift",
-        "body": "Sifty fills in the details, sets a priority, picks labels and a due date, and breaks the work into steps. Every field is editable, and it explains its reasoning."
+        "title": "افرز",
+        "body": "يملأ Sifty التفاصيل، ويحدد الأولوية، ويختار التصنيفات وتاريخ الاستحقاق، ويقسّم العمل إلى خطوات. كل حقل قابل للتعديل، ويشرح Sifty منطقه."
       },
       "do": {
-        "title": "Do",
-        "body": "Next: Sifty does the work it can — research, drafts, bookings — and leaves you a decision instead of a chore. Nothing is sent without your approval."
+        "title": "أنجِز",
+        "body": "قريبًا: ينجز Sifty ما يستطيع من العمل — بحث، ومسودات، وحجوزات — ويترك لك قرارًا بدلًا من عبء. لا يُرسل شيء دون موافقتك."
       }
     },
     "honest": {
-      "heading": "Where Sifty is today",
-      "body": "Sifty is new and built by a tiny team. Here is exactly what works now and what is being built next, so you can decide with your eyes open.",
-      "worksToday": "Works today",
-      "comingNext": "Coming next",
+      "heading": "أين وصل Sifty اليوم",
+      "body": "Sifty جديد ويبنيه فريق صغير جدًا. إليك بالضبط ما يعمل الآن وما يجري بناؤه تاليًا، لتقرر وأنت على بيّنة.",
+      "worksToday": "يعمل اليوم",
+      "comingNext": "قادم قريبًا",
       "today": {
-        "capture": "Capture from anywhere with a keystroke, on phone or laptop",
-        "sifting": "AI sifting: details, priority, labels, due dates, subtasks, and the reasoning behind them",
-        "views": "Today, Inbox, Focus, Waiting on, Someday, and Done views",
-        "memory": "A memory of your preferences that sifting learns from",
-        "sync": "Sync across devices; edits made offline replay when you are back",
-        "brief": "A ready-to-paste brief when you want to hand a task to an AI agent"
+        "capture": "التدوين من أي مكان بضغطة زر، على الهاتف أو الحاسوب",
+        "sifting": "الفرز بالذكاء الاصطناعي: التفاصيل، والأولوية، والتصنيفات، وتواريخ الاستحقاق، والمهام الفرعية، والمنطق وراءها",
+        "views": "قوائم اليوم، والوارد، والتركيز، وقيد الانتظار، ويومًا ما، والمُنجَزة",
+        "memory": "ذاكرة لتفضيلاتك يتعلم منها الفرز",
+        "sync": "مزامنة بين الأجهزة، والتعديلات التي تجريها دون اتصال تُطبَّق حين تعود",
+        "brief": "موجز جاهز للصق حين تريد تسليم مهمة إلى وكيل ذكاء اصطناعي"
       },
       "next": {
-        "reminders": "Reminders by push and email",
-        "execution": "Autonomous execution: drafts, research, and bookings done for you, waiting for approval",
-        "connectors": "Connectors to your email, calendar, and tools"
+        "reminders": "تذكيرات عبر الإشعارات الفورية والبريد الإلكتروني",
+        "execution": "التنفيذ الذاتي: مسودات وأبحاث وحجوزات تُنجز نيابةً عنك، بانتظار موافقتك",
+        "connectors": "موصِّلات ببريدك الإلكتروني وتقويمك وأدواتك"
       },
-      "planNote": "Free includes {count, plural, one {# sift} other {# sifts}} a day forever. Pro removes the cap and, as autonomous execution rolls out, includes a monthly budget for it."
+      "planNote": "تشمل الخطة المجانية {count, plural, zero {بلا عمليات فرز} one {عملية فرز واحدة} two {عمليتي فرز} few {# عمليات فرز} many {# عملية فرز} other {# عملية فرز}} يوميًا إلى الأبد. ويرفع Pro هذا الحد، ومع إطلاق التنفيذ الذاتي سيتضمن ميزانية شهرية له."
     },
     "cta": {
-      "heading": "Try it on your real list.",
-      "body": "Paste in the five things rattling around your head. See what Sifty makes of them before you decide anything."
+      "heading": "جرّبه على قائمتك الحقيقية.",
+      "body": "الصق الأمور الخمسة التي تدور في رأسك. وانظر ماذا يصنع بها Sifty قبل أن تقرر أي شيء."
     }
   },
   "illustration": {
-    "label": "Example: a rough note on the left becomes a prioritized, broken-down task on the right",
-    "youType": "You type",
-    "toCapture": "<key>c</key> to capture",
-    "moveOn": "and move on",
-    "rawNote": "landlord about the kitchen leak before friday, he never answers email",
-    "siftyFillsIn": "Sifty fills in",
-    "sifted": "sifted",
-    "title": "Call the landlord about the kitchen leak",
-    "urgent": "Urgent",
-    "home": "Home",
-    "due": "Due Fri",
-    "step1": "Find the landlord's phone number in last lease email",
-    "step2": "Draft what to say: leak since Tue, photos attached",
-    "step3": "Call Thu 9am, before he leaves for the day",
-    "why": "Why urgent: active water damage and a hard deadline. Phone over email because you said he never answers."
+    "label": "مثال: ملاحظة سريعة على اليمين تصبح مهمة مرتبة الأولوية ومقسّمة إلى خطوات على اليسار",
+    "youType": "أنت تكتب",
+    "toCapture": "<key>c</key> للتدوين",
+    "moveOn": "وتمضي",
+    "rawNote": "المالك بخصوص تسريب المطبخ قبل الجمعة، لا يرد على البريد أبدًا",
+    "siftyFillsIn": "Sifty يملأ",
+    "sifted": "مفروزة",
+    "title": "الاتصال بالمالك بخصوص تسريب المطبخ",
+    "urgent": "عاجلة",
+    "home": "المنزل",
+    "due": "تستحق الجمعة",
+    "step1": "العثور على رقم هاتف المالك في آخر رسالة عن عقد الإيجار",
+    "step2": "تحضير ما ستقوله: تسريب منذ الثلاثاء، الصور مرفقة",
+    "step3": "الاتصال الخميس 9 صباحًا، قبل أن يغادر",
+    "why": "سبب الإلحاح: ضرر مائي مستمر وموعد نهائي محدد. الهاتف بدلًا من البريد لأنك قلت إنه لا يرد أبدًا."
   },
   "pricing": {
-    "metaTitle": "Pricing",
-    "metaDescription": "Sifty is free to capture, organize, and sync, with {count, plural, one {# AI sift} other {# AI sifts}} a day. Pro removes the cap and adds autonomous execution.",
-    "eyebrow": "Pricing",
-    "headline": "Free to capture. Pay when Sifty does the work.",
-    "lede": "Every new account starts with {days} days of Pro, no card. Prices are in USD and may change before launch; your current plan is always shown in Settings.",
-    "invite": "Have an invite code? <link>Redeem it here</link>.",
-    "faqHeading": "Questions",
+    "metaTitle": "الأسعار",
+    "metaDescription": "Sifty مجاني للتدوين والتنظيم والمزامنة، مع {count, plural, zero {بلا عمليات فرز} one {عملية فرز واحدة بالذكاء الاصطناعي} two {عمليتي فرز بالذكاء الاصطناعي} few {# عمليات فرز بالذكاء الاصطناعي} many {# عملية فرز بالذكاء الاصطناعي} other {# عملية فرز بالذكاء الاصطناعي}} يوميًا. ويرفع Pro هذا الحد ويضيف التنفيذ الذاتي.",
+    "eyebrow": "الأسعار",
+    "headline": "التدوين مجاني. وتدفع حين يؤدي Sifty العمل.",
+    "lede": "يبدأ كل حساب جديد بـ{days} يومًا من Pro، دون بطاقة. الأسعار بالدولار الأمريكي وقد تتغير قبل الإطلاق، وتظهر خطتك الحالية دائمًا في الإعدادات.",
+    "invite": "لديك رمز دعوة؟ <link>استخدمه هنا</link>.",
+    "faqHeading": "أسئلة شائعة",
     "faq": {
       "sift": {
-        "q": "What is a sift?",
-        "a": "One pass of Sifty's AI over a task: it fills in details, sets priority and labels, picks a due date, breaks the work into steps, and explains why. Re-running on the same task counts as another sift."
+        "q": "ما هي عملية الفرز؟",
+        "a": "مرور واحد لذكاء Sifty الاصطناعي على مهمة: يملأ التفاصيل، ويحدد الأولوية والتصنيفات، ويختار تاريخ الاستحقاق، ويقسّم العمل إلى خطوات، ويشرح السبب. وإعادة تشغيله على المهمة نفسها تُحتسب عملية فرز أخرى."
       },
       "trialEnds": {
-        "q": "What happens when my trial ends?",
-        "a": "Your account becomes a Free account. Everything you captured stays, sync keeps working, and you get {count, plural, one {# sift} other {# sifts}} a day. Nothing is deleted and you are never charged without choosing a plan."
+        "q": "ماذا يحدث عند انتهاء الفترة التجريبية؟",
+        "a": "يتحول حسابك إلى حساب مجاني. يبقى كل ما دوّنته، وتستمر المزامنة، وتحصل على {count, plural, zero {بلا عمليات فرز} one {عملية فرز واحدة} two {عمليتي فرز} few {# عمليات فرز} many {# عملية فرز} other {# عملية فرز}} يوميًا. لا يُحذف شيء، ولن تُحاسَب أبدًا دون أن تختار خطة."
       },
       "cancel": {
-        "q": "Can I cancel?",
-        "a": "Yes, from Settings → Billing at any time. You keep Pro until the end of the period you paid for, then move to Free."
+        "q": "هل يمكنني الإلغاء؟",
+        "a": "نعم، من الإعدادات ← الفوترة في أي وقت. تحتفظ بـPro حتى نهاية الفترة التي دفعت مقابلها، ثم تنتقل إلى الخطة المجانية."
       },
       "rollingOut": {
-        "q": "What does “rolling out” mean?",
-        "a": "Those features are being built now and will switch on for Pro accounts as they ship. We list them so you know what you are paying toward, not to charge you for them before they exist."
+        "q": "ماذا تعني «قيد الإطلاق»؟",
+        "a": "تلك الميزات يجري بناؤها الآن، وستُفعَّل لحسابات Pro فور إطلاقها. نذكرها لتعرف ما الذي تدفع من أجله، لا لنحاسبك عليها قبل أن تتوفر."
       }
     }
   },
   "plans": {
-    "forever": "forever",
-    "perMonth": "per month",
-    "yearly": "or {price} a year (save {percent}%)",
-    "startFree": "Start free",
-    "startTrial": "Start {days}-day Pro trial",
+    "forever": "إلى الأبد",
+    "perMonth": "شهريًا",
+    "yearly": "أو {price} سنويًا (وفّر {percent}‎%‎)",
+    "startFree": "ابدأ مجانًا",
+    "startTrial": "ابدأ تجربة Pro لمدة {days} يومًا",
     "free": {
-      "tagline": "Capture everything. Sift a little every day.",
-      "footnote": "{count, plural, one {# sift} other {# sifts}} a day. Everything you capture is always yours.",
+      "tagline": "دوِّن كل شيء. وافرز قليلًا كل يوم.",
+      "footnote": "{count, plural, zero {بلا عمليات فرز} one {عملية فرز واحدة} two {عمليتا فرز} few {# عمليات فرز} many {# عملية فرز} other {# عملية فرز}} يوميًا. كل ما تدوّنه يبقى ملكك دائمًا.",
       "features": {
-        "unlimitedTasks": "Unlimited tasks, labels, and memories",
-        "capture": "Capture from anywhere with one keystroke",
-        "sync": "Sync across devices, offline edits replay",
-        "dailySifts": "{count, plural, one {# sift} other {# sifts}} a day",
-        "reminders": "Reminders"
+        "unlimitedTasks": "مهام وتصنيفات وعناصر ذاكرة بلا حدود",
+        "capture": "التدوين من أي مكان بضغطة زر واحدة",
+        "sync": "مزامنة بين الأجهزة، وتطبيق التعديلات التي تمت دون اتصال",
+        "dailySifts": "{count, plural, zero {بلا عمليات فرز} one {عملية فرز واحدة} two {عمليتا فرز} few {# عمليات فرز} many {# عملية فرز} other {# عملية فرز}} يوميًا",
+        "reminders": "تذكيرات"
       }
     },
     "pro": {
-      "tagline": "Everything in Free, plus Sifty does the work.",
-      "footnote": "No card for the trial. After it ends you drop to Free unless you choose to pay. Cancel anytime.",
+      "tagline": "كل ما في الخطة المجانية، ويؤدي Sifty العمل أيضًا.",
+      "footnote": "لا حاجة إلى بطاقة للتجربة. بعد انتهائها تنتقل إلى الخطة المجانية ما لم تختر الدفع. ألغِ في أي وقت.",
       "features": {
-        "unlimitedSifting": "Unlimited sifting",
-        "betterModels": "Higher-quality models",
-        "executionBudget": "Monthly budget for autonomous execution",
-        "connectors": "Connectors to email, calendar, and tools"
+        "unlimitedSifting": "فرز بلا حدود",
+        "betterModels": "نماذج أعلى جودة",
+        "executionBudget": "ميزانية شهرية للتنفيذ الذاتي",
+        "connectors": "موصِّلات بالبريد الإلكتروني والتقويم والأدوات"
       }
     }
   },
   "legal": {
-    "eyebrow": "Legal",
-    "updated": "Last updated <time>{date}</time>",
-    "draft": "<strong>Draft.</strong> This document is a plain-language starting point awaiting review by {entity}. It describes how Sifty actually works today, but it has not yet been reviewed by a lawyer and may change before launch.",
-    "translation": "This translation is provided for convenience. If it differs from the English version, the English version prevails."
+    "eyebrow": "قانوني",
+    "updated": "آخر تحديث <time>{date}</time>",
+    "draft": "<strong>مسودة.</strong> هذه الوثيقة نقطة انطلاق بلغة واضحة بانتظار مراجعة {entity}. تصف كيف يعمل Sifty فعليًا اليوم، لكنها لم تُراجَع بعد من قِبل محامٍ وقد تتغير قبل الإطلاق.",
+    "translation": "هذه الترجمة مقدَّمة للتيسير. وفي حال اختلافها عن النسخة الإنجليزية، تكون النسخة الإنجليزية هي المعتمدة."
   },
   "privacy": {
-    "title": "Privacy policy",
-    "metaDescription": "How {entity} collects, uses, and protects your data when you use Sifty.",
+    "title": "سياسة الخصوصية",
+    "metaDescription": "كيف تجمع {entity} بياناتك وتستخدمها وتحميها عند استخدامك Sifty.",
     "who": {
-      "title": "Who we are",
-      "body": "Sifty is operated by {entity} (“we”, “us”). This policy explains what we collect when you use Sifty, why, who processes it on our behalf, and the choices you have. Questions go to <email>{address}</email>."
+      "title": "من نحن",
+      "body": "تتولى {entity} («نحن») تشغيل Sifty. توضّح هذه السياسة ما نجمعه حين تستخدم Sifty، ولماذا، ومن يعالجه نيابةً عنا، والخيارات المتاحة لك. يمكنك إرسال أسئلتك إلى <email>{address}</email>."
     },
     "collect": {
-      "title": "What we collect",
-      "account": "<strong>Account data:</strong> your email address, a display name, and a salted hash of your password. We never store the password itself.",
-      "content": "<strong>Your content:</strong> the tasks you capture, everything Sifty fills in (titles, details, priorities, labels, subtasks, reasoning), your edits, and the memories you ask Sifty to keep.",
-      "usage": "<strong>Usage records:</strong> which AI runs happened, when, with which model, and roughly what they cost, so we can enforce plan limits and understand costs.",
-      "billing": "<strong>Billing data:</strong> if you subscribe, Stripe handles your card. We store only Stripe’s customer and subscription identifiers and the status of your subscription.",
-      "technical": "<strong>Technical data:</strong> request logs (IP address, browser, timestamps) and error reports needed to keep the service running.",
-      "noSelling": "We do not buy data about you, and we do not run advertising or third-party trackers."
+      "title": "ما نجمعه",
+      "account": "<strong>بيانات الحساب:</strong> عنوان بريدك الإلكتروني، واسم معروض، وتجزئة مملّحة لكلمة مرورك. لا نخزّن كلمة المرور نفسها أبدًا.",
+      "content": "<strong>محتواك:</strong> المهام التي تدوّنها، وكل ما يملؤه Sifty (العناوين، والتفاصيل، والأولويات، والتصنيفات، والمهام الفرعية، والمنطق)، وتعديلاتك، وعناصر الذاكرة التي تطلب من Sifty الاحتفاظ بها.",
+      "usage": "<strong>سجلات الاستخدام:</strong> عمليات الذكاء الاصطناعي التي جرت، ومتى، وبأي نموذج، وتكلفتها التقريبية، لنتمكن من تطبيق حدود الخطط وفهم التكاليف.",
+      "billing": "<strong>بيانات الفوترة:</strong> إن اشتركت، يتولى Stripe التعامل مع بطاقتك. ولا نخزّن سوى معرّفات العميل والاشتراك في Stripe وحالة اشتراكك.",
+      "technical": "<strong>البيانات التقنية:</strong> سجلات الطلبات (عنوان IP، والمتصفح، والطوابع الزمنية) وتقارير الأخطاء اللازمة لإبقاء الخدمة تعمل.",
+      "noSelling": "لا نشتري بيانات عنك، ولا نعرض إعلانات ولا نستخدم أدوات تتبّع تابعة لجهات خارجية."
     },
     "use": {
-      "title": "How we use it",
-      "provide": "To provide Sifty: store and sync your tasks, sift them with AI, and remind you.",
-      "account": "To run your account: sign you in, bill you if you subscribe, and answer support.",
-      "health": "To keep the service healthy: rate limiting, abuse prevention, and fixing errors.",
-      "noTraining": "We do not use your tasks or memories to train AI models, and our AI providers are contractually prohibited from doing so with the requests we send."
+      "title": "كيف نستخدمها",
+      "provide": "لتقديم Sifty: تخزين مهامك ومزامنتها، وفرزها بالذكاء الاصطناعي، وتذكيرك.",
+      "account": "لإدارة حسابك: تسجيل دخولك، وإصدار الفواتير إن اشتركت، والرد على طلبات الدعم.",
+      "health": "للحفاظ على سلامة الخدمة: تحديد معدل الطلبات، ومنع إساءة الاستخدام، وإصلاح الأخطاء.",
+      "noTraining": "لا نستخدم مهامك أو عناصر ذاكرتك لتدريب نماذج الذكاء الاصطناعي، ومزوّدو الذكاء الاصطناعي لدينا ممنوعون تعاقديًا من فعل ذلك بالطلبات التي نرسلها."
     },
     "ai": {
-      "title": "AI processing",
-      "sifting": "When Sifty sifts a task, the text of that task, relevant memories, and your settings are sent to an AI model provider through Vercel AI Gateway to produce the result. Only the content needed for that task is sent. Sifted output is stored with the task so you can review, edit, or discard it.",
-      "execution": "Autonomous execution (where Sifty performs work for you through connected tools) is being built. When it launches, it will be off by default, each connection will be opt-in, and this policy will be updated before anything runs on your behalf."
+      "title": "المعالجة بالذكاء الاصطناعي",
+      "sifting": "حين يفرز Sifty مهمة، يُرسَل نص تلك المهمة وعناصر الذاكرة ذات الصلة وإعداداتك إلى مزوّد نموذج ذكاء اصطناعي عبر Vercel AI Gateway لإنتاج النتيجة. لا يُرسل إلا المحتوى اللازم لتلك المهمة. وتُخزَّن نتيجة الفرز مع المهمة لتتمكن من مراجعتها أو تعديلها أو تجاهلها.",
+      "execution": "التنفيذ الذاتي (حيث يؤدي Sifty العمل نيابةً عنك عبر أدوات متصلة) قيد البناء. وعند إطلاقه سيكون متوقفًا افتراضيًا، وسيكون كل اتصال اختياريًا، وستُحدَّث هذه السياسة قبل تنفيذ أي شيء نيابةً عنك."
     },
     "processors": {
-      "title": "Who processes your data",
-      "intro": "We use a small number of service providers. Each only receives what it needs for its purpose and is bound by a data-processing agreement.",
-      "provider": "Provider",
-      "purpose": "Purpose",
-      "location": "Location",
+      "title": "من يعالج بياناتك",
+      "intro": "نستعين بعدد قليل من مزوّدي الخدمات. لا يتلقى كل منهم إلا ما يحتاجه لغرضه، وهو ملزم باتفاقية لمعالجة البيانات.",
+      "provider": "المزوّد",
+      "purpose": "الغرض",
+      "location": "الموقع",
       "purposes": {
-        "vercel": "Hosting, serverless compute, and request logs",
-        "neon": "Postgres database storing your account and tasks",
-        "stripe": "Payments and subscription billing",
-        "resend": "Transactional email (verification, receipts)",
-        "aiGateway": "Routes task text to AI model providers for sifting",
-        "sentry": "Error monitoring and crash reports"
+        "vercel": "الاستضافة، والحوسبة دون خادم، وسجلات الطلبات",
+        "neon": "قاعدة بيانات Postgres تخزّن حسابك ومهامك",
+        "stripe": "المدفوعات وفوترة الاشتراكات",
+        "resend": "رسائل البريد الإلكتروني التشغيلية (التحقق، والإيصالات)",
+        "aiGateway": "توجيه نص المهام إلى مزوّدي نماذج الذكاء الاصطناعي للفرز",
+        "sentry": "مراقبة الأخطاء وتقارير الأعطال"
       },
       "regions": {
-        "US": "US"
+        "US": "الولايات المتحدة"
       },
-      "transfer": "Sifty is hosted in the United States. If you use it from elsewhere, your data is transferred to and processed there."
+      "transfer": "يُستضاف Sifty في الولايات المتحدة. إن كنت تستخدمه من مكان آخر، فستُنقل بياناتك إلى هناك وتُعالَج فيها."
     },
     "cookies": {
-      "title": "Cookies and local storage",
-      "body": "Sifty sets one cookie, <code>sifty_session</code>, to keep you signed in. It is strictly necessary, so no consent banner is shown. We use your browser’s local storage to remember your theme and to keep a copy of your tasks so the app works offline. There are no analytics or advertising cookies."
+      "title": "ملفات تعريف الارتباط والتخزين المحلي",
+      "body": "يضبط Sifty ملف تعريف ارتباط واحدًا، <code>sifty_session</code>، لإبقائك مسجّل الدخول. وهو ضروري تمامًا، لذا لا تظهر لافتة طلب موافقة. ونستخدم التخزين المحلي في متصفحك لتذكّر المظهر الذي اخترته وللاحتفاظ بنسخة من مهامك ليعمل التطبيق دون اتصال. لا توجد ملفات تعريف ارتباط للتحليلات أو الإعلانات."
     },
     "retention": {
-      "title": "How long we keep it",
-      "body": "Your content stays as long as your account exists. When you delete a task it is removed from your views and purged from our database. Request logs and error reports are kept for a short period (currently up to 30 days) and then discarded. If you delete your account we remove your data within 30 days, except records we must keep for tax or accounting."
+      "title": "مدة الاحتفاظ",
+      "body": "يبقى محتواك ما دام حسابك موجودًا. وحين تحذف مهمة، تُزال من قوائمك وتُمحى من قاعدة بياناتنا. وتُحفظ سجلات الطلبات وتقارير الأخطاء لفترة قصيرة (حاليًا حتى 30 يومًا) ثم تُتلَف. وإن حذفت حسابك نزيل بياناتك خلال 30 يومًا، باستثناء السجلات التي يلزمنا الاحتفاظ بها لأغراض ضريبية أو محاسبية."
     },
     "rights": {
-      "title": "Your choices and rights",
-      "body": "You can edit or delete any task or memory from inside Sifty. To export your data or delete your account, email <email>{address}</email> from your account address and we will do it within 30 days; in-app export and deletion are on the way. Depending on where you live you may also have rights to access, correct, port, or object to processing of your data. Email us and we will help."
+      "title": "خياراتك وحقوقك",
+      "body": "يمكنك تعديل أي مهمة أو عنصر في الذاكرة أو حذفه من داخل Sifty. ولتصدير بياناتك أو حذف حسابك، راسلنا على <email>{address}</email> من عنوان حسابك وسننفذ ذلك خلال 30 يومًا، والتصدير والحذف من داخل التطبيق في الطريق. وبحسب مكان إقامتك، قد تكون لك أيضًا حقوق في الوصول إلى بياناتك أو تصحيحها أو نقلها أو الاعتراض على معالجتها. راسلنا وسنساعدك."
     },
     "security": {
-      "title": "Security",
-      "body": "Data is encrypted in transit and at rest by our hosting and database providers. Passwords are hashed with bcrypt. Access to production systems is limited to the people who operate Sifty. If you find a vulnerability, see our <link>security.txt</link> for how to report it."
+      "title": "الأمان",
+      "body": "تُشفَّر البيانات أثناء النقل وأثناء التخزين لدى مزوّدي الاستضافة وقاعدة البيانات. وتُجزَّأ كلمات المرور باستخدام bcrypt. ويقتصر الوصول إلى أنظمة الإنتاج على الأشخاص الذين يشغّلون Sifty. وإن اكتشفت ثغرة، فاطّلع على ملف <link>security.txt</link> لمعرفة طريقة الإبلاغ عنها."
     },
     "children": {
-      "title": "Children",
-      "body": "Sifty is not directed to children under 16 and we do not knowingly collect their data."
+      "title": "الأطفال",
+      "body": "Sifty غير موجّه للأطفال دون سن 16، ولا نجمع بياناتهم عن علم."
     },
     "changes": {
-      "title": "Changes",
-      "body": "When this policy changes in a way that matters, we will update the date at the top and, for significant changes, tell you by email or in the app before they take effect."
+      "title": "التغييرات",
+      "body": "حين تتغير هذه السياسة تغييرًا مهمًا، سنحدّث التاريخ في أعلاها، وفي حالة التغييرات الجوهرية سنخبرك عبر البريد الإلكتروني أو داخل التطبيق قبل سريانها."
     }
   },
   "terms": {
-    "title": "Terms of service",
-    "metaDescription": "The terms under which {entity} provides Sifty.",
+    "title": "شروط الخدمة",
+    "metaDescription": "الشروط التي تقدّم {entity} بموجبها Sifty.",
     "agreement": {
-      "title": "The agreement",
-      "body": "These terms are a contract between you and {entity} (“we”, “us”) covering your use of Sifty, the website, and the apps. By creating an account you agree to them. If you are using Sifty for an organization, you confirm you can bind that organization."
+      "title": "الاتفاقية",
+      "body": "هذه الشروط عقد بينك وبين {entity} («نحن») يغطي استخدامك لـSifty والموقع والتطبيقات. وبإنشائك حسابًا فإنك توافق عليها. وإن كنت تستخدم Sifty لصالح مؤسسة، فإنك تؤكد أنك مخوّل بإلزام تلك المؤسسة."
     },
     "service": {
-      "title": "What Sifty is",
-      "body": "Sifty is a task tool that uses AI to organize, prioritize, and break down what you capture, and, as those features ship, to carry out work on your behalf. It is in early access: features change, some are labeled “rolling out” before they exist, and occasional downtime or bugs are likely. We will be straightforward about what works."
+      "title": "ما هو Sifty",
+      "body": "Sifty أداة مهام تستخدم الذكاء الاصطناعي لتنظيم ما تدوّنه وترتيب أولوياته وتقسيمه، ومع إطلاق الميزات المعنية، لتنفيذ العمل نيابةً عنك. وهو في مرحلة الوصول المبكر: الميزات تتغير، وبعضها يحمل وسم «قيد الإطلاق» قبل أن يتوفر، ومن المرجّح حدوث انقطاعات أو أخطاء من حين لآخر. وسنكون صريحين بشأن ما يعمل."
     },
     "account": {
-      "title": "Your account",
-      "body": "You need an account to use Sifty. Keep your password private and tell us right away if you think someone else is using your account. You are responsible for activity under it. You must be at least 16 years old."
+      "title": "حسابك",
+      "body": "تحتاج إلى حساب لاستخدام Sifty. احتفظ بكلمة مرورك سرًّا وأخبرنا فورًا إن ظننت أن شخصًا آخر يستخدم حسابك. أنت مسؤول عن النشاط الذي يجري من خلاله. ويجب ألا يقل عمرك عن 16 عامًا."
     },
     "content": {
-      "title": "Your content",
-      "body": "You own what you put into Sifty and what Sifty produces from it. You give us only the permission we need to store, process, sync, and display that content to run the service for you, including sending task text to AI providers as described in the <link>privacy policy</link>. We do not use your content to train AI models."
+      "title": "محتواك",
+      "body": "أنت تملك ما تضعه في Sifty وما ينتجه Sifty منه. ولا تمنحنا إلا الإذن اللازم لتخزين ذلك المحتوى ومعالجته ومزامنته وعرضه لتشغيل الخدمة لك، بما في ذلك إرسال نص المهام إلى مزوّدي الذكاء الاصطناعي كما هو موضح في <link>سياسة الخصوصية</link>. ولا نستخدم محتواك لتدريب نماذج الذكاء الاصطناعي."
     },
     "ai": {
-      "title": "AI output and autonomous actions",
-      "body": "AI output can be wrong. Priorities, due dates, summaries, and drafts are suggestions; check anything that matters before you rely on it. When autonomous execution launches, Sifty will only act through tools you explicitly connect and, by default, will prepare work for your approval rather than send or submit anything itself. You remain responsible for what you approve."
+      "title": "مخرجات الذكاء الاصطناعي والإجراءات الذاتية",
+      "body": "قد تكون مخرجات الذكاء الاصطناعي خاطئة. فالأولويات وتواريخ الاستحقاق والملخصات والمسودات مجرد اقتراحات، فتحقق من أي شيء مهم قبل الاعتماد عليه. وعند إطلاق التنفيذ الذاتي، لن يتصرف Sifty إلا عبر الأدوات التي تربطها صراحةً، وسيُعِدّ العمل افتراضيًا لموافقتك بدلًا من إرسال أي شيء أو تقديمه بنفسه. وتبقى مسؤولًا عمّا توافق عليه."
     },
     "acceptable": {
-      "title": "Acceptable use",
-      "intro": "You agree not to:",
-      "law": "break the law, or use Sifty to harass, defraud, or harm anyone;",
-      "interfere": "probe, overload, or interfere with the service or other people’s accounts;",
-      "resell": "resell access, scrape the service, or build a competing product from our output;",
-      "rights": "upload content you have no right to share.",
-      "research": "Security research is welcome; see our security.txt for how to report findings."
+      "title": "الاستخدام المقبول",
+      "intro": "توافق على ألا:",
+      "law": "تخالف القانون، أو تستخدم Sifty لمضايقة أي شخص أو الاحتيال عليه أو إيذائه؛",
+      "interfere": "تفحص الخدمة أو تُثقل عليها أو تتدخل فيها أو في حسابات الآخرين؛",
+      "resell": "تعيد بيع الوصول، أو تستخرج بيانات الخدمة آليًا، أو تبني منتجًا منافسًا من مخرجاتنا؛",
+      "rights": "ترفع محتوى لا يحق لك مشاركته.",
+      "research": "نرحّب بالأبحاث الأمنية، واطّلع على ملف security.txt لمعرفة طريقة الإبلاغ عن النتائج."
     },
     "plans": {
-      "title": "Plans, trials, and payment",
-      "body": "New accounts get a Pro trial with no card required. When it ends you move to the Free plan unless you subscribe. Paid plans are billed in advance through Stripe, monthly or yearly, and renew automatically until you cancel in Settings → Billing. Cancelling keeps Pro until the end of the period you paid for. We do not offer refunds for partial periods except where the law requires it. Prices may change; we will tell you at least 30 days before a change affects a renewal. Invite codes grant the access stated when issued and may be revoked if misused."
+      "title": "الخطط والفترات التجريبية والدفع",
+      "body": "تحصل الحسابات الجديدة على تجربة Pro دون الحاجة إلى بطاقة. وعند انتهائها تنتقل إلى الخطة المجانية ما لم تشترك. وتُفوتَر الخطط المدفوعة مقدمًا عبر Stripe، شهريًا أو سنويًا، وتتجدد تلقائيًا إلى أن تلغيها من الإعدادات ← الفوترة. والإلغاء يُبقي Pro حتى نهاية الفترة التي دفعت مقابلها. ولا نقدّم استردادًا عن الفترات الجزئية إلا حيث يقتضي القانون ذلك. وقد تتغير الأسعار، وسنخبرك قبل 30 يومًا على الأقل من تأثير أي تغيير على التجديد. وتمنح رموز الدعوة الوصول المحدد عند إصدارها، وقد تُلغى إن أُسيء استخدامها."
     },
     "termination": {
-      "title": "Ending the relationship",
-      "body": "You can stop using Sifty and ask us to delete your account at any time by emailing <email>{address}</email>. We may suspend or close accounts that break these terms, with notice where practical. If we shut Sifty down, we will give you at least 30 days’ notice and a way to export your data."
+      "title": "إنهاء العلاقة",
+      "body": "يمكنك التوقف عن استخدام Sifty وطلب حذف حسابك في أي وقت بمراسلتنا على <email>{address}</email>. وقد نعلّق الحسابات التي تخالف هذه الشروط أو نغلقها، مع إشعار مسبق حيثما أمكن. وإن أوقفنا Sifty، فسنمنحك إشعارًا قبل 30 يومًا على الأقل وطريقة لتصدير بياناتك."
     },
     "warranty": {
-      "title": "Warranty and liability",
-      "body": "Sifty is provided “as is”. To the extent the law allows, we disclaim implied warranties, and our total liability to you for any claim related to Sifty is limited to the amount you paid us in the twelve months before the claim. We are not liable for indirect or consequential losses, including lost data or missed deadlines. Nothing here limits liability that cannot be limited by law."
+      "title": "الضمان والمسؤولية",
+      "body": "يُقدَّم Sifty «كما هو». وإلى الحد الذي يسمح به القانون، نُخلي مسؤوليتنا من أي ضمانات ضمنية، وتقتصر مسؤوليتنا الإجمالية تجاهك عن أي مطالبة تتعلق بـSifty على المبلغ الذي دفعته لنا خلال الاثني عشر شهرًا السابقة للمطالبة. ولسنا مسؤولين عن الخسائر غير المباشرة أو التبعية، بما في ذلك فقدان البيانات أو تفويت المواعيد النهائية. ولا شيء هنا يحدّ من المسؤولية التي لا يجوز قانونًا الحد منها."
     },
     "law": {
-      "title": "Governing law",
-      "body": "These terms are governed by the laws of the State of Delaware, United States, and disputes will be resolved in its courts, unless the law where you live gives you other rights.",
-      "reviewNote": "[Review note: confirm governing law matches {entity}’s state of incorporation.]"
+      "title": "القانون الحاكم",
+      "body": "تخضع هذه الشروط لقوانين ولاية ديلاوير في الولايات المتحدة، وتُحسم النزاعات أمام محاكمها، ما لم يمنحك قانون مكان إقامتك حقوقًا أخرى.",
+      "reviewNote": "[ملاحظة للمراجعة: تأكد من أن القانون الحاكم يطابق ولاية تأسيس {entity}.]"
     },
     "changes": {
-      "title": "Changes to these terms",
-      "body": "We may update these terms. The date at the top shows the current version. For material changes we will notify you by email or in the app before they take effect; continuing to use Sifty after that means you accept them."
+      "title": "التغييرات على هذه الشروط",
+      "body": "قد نحدّث هذه الشروط. ويبيّن التاريخ في الأعلى النسخة الحالية. وفي حالة التغييرات الجوهرية سنخطرك عبر البريد الإلكتروني أو داخل التطبيق قبل سريانها، واستمرارك في استخدام Sifty بعد ذلك يعني قبولك لها."
     }
   },
   "og": {
-    "line1": "Write it down.",
-    "line2": "Sifty does the rest."
+    "line1": "دوِّنها.",
+    "line2": "وSifty يتولى الباقي."
   }
 }

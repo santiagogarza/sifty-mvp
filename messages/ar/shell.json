@@ -1,81 +1,81 @@
 {
   "nav": {
-    "today": "Today",
-    "decisions": "Decisions",
-    "memory": "Memory",
-    "settings": "Settings",
-    "billing": "Billing",
-    "waitingOnYou": "Waiting on you",
-    "more": "More",
-    "tipLabel": "Tip",
-    "tipTooltip": "Pro tip: press / to open the command palette and c to capture.",
-    "tipBody": "Press <key>c</key> anywhere to capture. Press <key>/</key> to search and navigate."
+    "today": "اليوم",
+    "decisions": "القرارات",
+    "memory": "الذاكرة",
+    "settings": "الإعدادات",
+    "billing": "الفوترة",
+    "waitingOnYou": "بانتظارك",
+    "more": "المزيد",
+    "tipLabel": "نصيحة",
+    "tipTooltip": "نصيحة: اضغط / لفتح لوحة الأوامر، واضغط c للتدوين.",
+    "tipBody": "اضغط <key>c</key> في أي مكان للتدوين. واضغط <key>/</key> للبحث والتنقل."
   },
   "topBar": {
-    "openCommandPalette": "Open command palette",
-    "searchAndJump": "Search & jump",
-    "capture": "Capture",
-    "captureTask": "Capture task",
-    "decisionsWaiting": "{count, plural, =0 {Decisions} other {Decisions, # waiting}}"
+    "openCommandPalette": "فتح لوحة الأوامر",
+    "searchAndJump": "بحث وانتقال",
+    "capture": "تدوين",
+    "captureTask": "تدوين مهمة",
+    "decisionsWaiting": "{count, plural, =0 {القرارات} zero {القرارات} one {القرارات، قرار واحد بانتظارك} two {القرارات، قراران بانتظارك} few {القرارات، # قرارات بانتظارك} many {القرارات، # قرارًا بانتظارك} other {القرارات، # قرار بانتظارك}}"
   },
   "sync": {
-    "offline": "Can't reach Sifty — changes are saved locally and will sync.",
-    "rejected": "{count, plural, one {One change} other {# changes}} couldn't sync to your account — kept on this device."
+    "offline": "تعذّر الوصول إلى Sifty — التغييرات محفوظة على هذا الجهاز وستُزامَن لاحقًا.",
+    "rejected": "{count, plural, zero {لم يُزامَن أي تغيير} one {تعذّرت مزامنة تغيير واحد} two {تعذّرت مزامنة تغييرين} few {تعذّرت مزامنة # تغييرات} many {تعذّرت مزامنة # تغييرًا} other {تعذّرت مزامنة # تغيير}} مع حسابك — بقيت محفوظة على هذا الجهاز."
   },
   "palette": {
-    "title": "Command palette",
-    "description": "Search the app, jump to a task, or run a command.",
-    "placeholder": "Search or run a command…",
-    "empty": "Nothing matches “{query}”.",
+    "title": "لوحة الأوامر",
+    "description": "ابحث في التطبيق، أو انتقل إلى مهمة، أو نفّذ أمرًا.",
+    "placeholder": "ابحث أو نفّذ أمرًا…",
+    "empty": "لا شيء يطابق «{query}».",
     "groups": {
-      "task": "Tasks",
-      "navigate": "Navigate",
-      "system": "System"
+      "task": "المهام",
+      "navigate": "التنقل",
+      "system": "النظام"
     },
-    "goTo": "Go to {view}",
-    "captureNew": "Capture new task",
-    "switchToList": "Switch to list view",
-    "switchToBoard": "Switch to board view",
-    "toggleTheme": "Toggle theme",
-    "shortcuts": "Keyboard shortcuts"
+    "goTo": "الانتقال إلى {view}",
+    "captureNew": "تدوين مهمة جديدة",
+    "switchToList": "التبديل إلى عرض القائمة",
+    "switchToBoard": "التبديل إلى عرض اللوحة",
+    "toggleTheme": "تبديل المظهر",
+    "shortcuts": "اختصارات لوحة المفاتيح"
   },
   "shortcuts": {
-    "title": "Shortcuts",
-    "description": "Work the list without touching the mouse.",
-    "then": "then",
-    "or": "or",
+    "title": "الاختصارات",
+    "description": "أدِر قائمتك دون أن تلمس الفأرة.",
+    "then": "ثم",
+    "or": "أو",
     "keys": {
       "click": "نقرة"
     },
     "groups": {
-      "capture": "Capture",
-      "navigate": "Navigate",
-      "tasks": "Tasks",
-      "decisions": "Decisions",
-      "help": "Help"
+      "capture": "التدوين",
+      "navigate": "التنقل",
+      "tasks": "المهام",
+      "decisions": "القرارات",
+      "help": "المساعدة"
     },
     "items": {
-      "capture": "Capture a task",
-      "submitCapture": "Submit the capture",
-      "closeCapture": "Close capture (your draft is kept)",
-      "commandPalette": "Command palette",
-      "moveDown": "Move down the list",
-      "moveUp": "Move up the list",
-      "openTask": "Open the highlighted task",
-      "closeOverlay": "Close the open overlay or clear a selection",
-      "snoozeTomorrow": "Snooze until tomorrow",
-      "snoozeNextWeek": "Snooze until next week",
-      "selectRange": "Select a range of tasks",
-      "duplicate": "Duplicate the open task",
-      "answerQuestion": "Type an answer to the highlighted question",
-      "pickAnswer": "Pick a suggested answer",
-      "letSiftyDecide": "Let Sifty decide",
-      "toggleSheet": "Show or hide this sheet"
+      "capture": "تدوين مهمة",
+      "submitCapture": "إرسال ما دوّنته",
+      "closeCapture": "إغلاق التدوين (تبقى مسودتك محفوظة)",
+      "commandPalette": "لوحة الأوامر",
+      "moveDown": "النزول في القائمة",
+      "moveUp": "الصعود في القائمة",
+      "openTask": "فتح المهمة المحددة",
+      "closeOverlay": "إغلاق النافذة المفتوحة أو مسح التحديد",
+      "snoozeTomorrow": "التأجيل إلى الغد",
+      "snoozeNextWeek": "التأجيل إلى الأسبوع القادم",
+      "selectRange": "تحديد مجموعة متتالية من المهام",
+      "duplicate": "تكرار المهمة المفتوحة",
+      "answerQuestion": "كتابة إجابة عن السؤال المحدد",
+      "pickAnswer": "اختيار إجابة مقترحة",
+      "letSiftyDecide": "دَع Sifty يقرّر",
+      "toggleSheet": "إظهار هذه اللوحة أو إخفاؤها"
     }
   },
   "notFound": {
-    "title": "This corner is empty.",
-    "body": "Maybe the link is old, or the task moved on. Either way, your inbox is over here.",
-    "back": "Back to Today"
+    "title": "هذه الزاوية فارغة.",
+    "body": "ربما الرابط قديم، أو أن المهمة انتقلت. على أي حال، صندوق الوارد هنا.",
+    "back": "العودة إلى اليوم"
   }
 }

@@ -5,11 +5,12 @@ import { STATUS_ICONS } from "@/components/tasks/status-icon";
 import { Tooltip, TooltipProvider } from "@/components/ui/tooltip";
 import { STATUS_VIEWS } from "@/lib/domain/status";
 import type { Lifecycle } from "@/lib/domain/types";
+import { type Locale, localeDirection } from "@/lib/i18n/config";
 import { type TaskCounts, useTaskCounts } from "@/lib/store/selectors";
 import { useStore } from "@/lib/store/store";
 import { cn } from "@/lib/utils/cn";
 import { Brain, MessageCircleQuestion, Settings, Sun } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as React from "react";
@@ -36,6 +37,7 @@ export function Sidebar() {
   const openDecisions = useOpenDecisionCount();
   const t = useTranslations("shell.nav");
   const tStatus = useTranslations("common.status");
+  const rtl = localeDirection(useLocale() as Locale) === "rtl";
 
   // Today first (the smart lens / homepage), then the statuses in pipeline
   // order — the same order, words, and icons as the Status picker.
@@ -140,7 +142,7 @@ export function Sidebar() {
         </div>
 
         <div className="mt-auto px-2">
-          <Tooltip label={t("tipTooltip")} side="right">
+          <Tooltip label={t("tipTooltip")} side={rtl ? "left" : "right"}>
             <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] p-3 text-[12px] text-[var(--fg-muted)] leading-[1.5]">
               <div className="text-eyebrow mb-1">{t("tipLabel")}</div>
               {t.rich("tipBody", {
