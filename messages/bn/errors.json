@@ -1,66 +1,66 @@
 {
-  "notSignedIn": "Not signed in",
-  "notFound": "Not found",
-  "invalidInput": "Invalid input",
-  "invalidBody": "Invalid body",
-  "taskIdTaken": "Task id is not available",
-  "memoryIdTaken": "Memory id is not available",
-  "taskNotSynced": "Task not found on the server yet. Try again in a moment.",
-  "aiNotConfigured": "AI is not configured on this server. Check the AI_TRANSPORT settings.",
-  "briefFailed": "Brief generation failed — try again.",
-  "siftCouldNotStart": "Sifting could not start — try again.",
+  "notSignedIn": "সাইন ইন করা নেই",
+  "notFound": "পাওয়া যায়নি",
+  "invalidInput": "ইনপুট সঠিক নয়",
+  "invalidBody": "অনুরোধের বডি সঠিক নয়",
+  "taskIdTaken": "এই কাজের আইডি পাওয়া যাচ্ছে না",
+  "memoryIdTaken": "এই মেমরির আইডি পাওয়া যাচ্ছে না",
+  "taskNotSynced": "কাজটি এখনও সার্ভারে পৌঁছায়নি। একটু পরে আবার চেষ্টা করুন।",
+  "aiNotConfigured": "এই সার্ভারে AI কনফিগার করা নেই। AI_TRANSPORT সেটিংস দেখুন।",
+  "briefFailed": "ব্রিফ তৈরি করা যায়নি — আবার চেষ্টা করুন।",
+  "siftCouldNotStart": "বাছাই শুরু করা যায়নি — আবার চেষ্টা করুন।",
   "rateLimited": {
-    "attempts": "Too many attempts. Try again in a minute.",
-    "checkout": "Too many checkout requests. Try again in a moment.",
-    "portal": "Too many portal requests. Try again in a moment.",
-    "export": "Too many export requests. Try again in a minute.",
-    "ai": "Too many AI requests. Slow down a bit."
+    "attempts": "অনেকবার চেষ্টা করা হয়েছে। এক মিনিট পরে আবার চেষ্টা করুন।",
+    "checkout": "চেকআউটের অনুরোধ অনেক বেশি। একটু পরে আবার চেষ্টা করুন।",
+    "portal": "পোর্টালের অনুরোধ অনেক বেশি। একটু পরে আবার চেষ্টা করুন।",
+    "export": "এক্সপোর্টের অনুরোধ অনেক বেশি। এক মিনিট পরে আবার চেষ্টা করুন।",
+    "ai": "AI-এর অনুরোধ অনেক বেশি। একটু ধীরে করুন।"
   },
   "invite": {
-    "required": "Enter an invite code.",
-    "failed": "Could not redeem the code right now.",
-    "malformed": "That doesn't look like a Sifty invite code. Codes start with sifty- and have 20 characters.",
-    "unknown": "We don't recognize that invite code. Check it for typos.",
-    "revoked": "That invite code has been revoked.",
-    "expired": "That invite code has expired.",
-    "exhausted": "That invite code has already been used the maximum number of times.",
-    "already_redeemed": "You've already redeemed this code."
+    "required": "একটি আমন্ত্রণ কোড দিন।",
+    "failed": "এই মুহূর্তে কোডটি রিডিম করা যাচ্ছে না।",
+    "malformed": "এটি Sifty-র আমন্ত্রণ কোড বলে মনে হচ্ছে না। কোড sifty- দিয়ে শুরু হয় এবং এতে ২০টি অক্ষর থাকে।",
+    "unknown": "এই আমন্ত্রণ কোডটি আমরা চিনতে পারছি না। বানান ঠিক আছে কি না দেখুন।",
+    "revoked": "এই আমন্ত্রণ কোডটি বাতিল করা হয়েছে।",
+    "expired": "এই আমন্ত্রণ কোডের মেয়াদ শেষ।",
+    "exhausted": "এই আমন্ত্রণ কোডটি সর্বোচ্চ সংখ্যকবার ব্যবহার হয়ে গেছে।",
+    "already_redeemed": "আপনি এই কোডটি আগেই রিডিম করেছেন।"
   },
   "decision": {
-    "alreadyResolved": "Already resolved",
-    "answerEmpty": "Answer is empty",
-    "memoryProposal": "A memory proposal is confirmed with Remember or dismissed.",
-    "otherAccount": "This link belongs to another account"
+    "alreadyResolved": "আগেই সমাধান হয়েছে",
+    "answerEmpty": "উত্তর খালি",
+    "memoryProposal": "মেমরির প্রস্তাব “মনে রাখুন” দিয়ে নিশ্চিত বা বাতিল করা হয়।",
+    "otherAccount": "এই লিংকটি অন্য একটি অ্যাকাউন্টের"
   },
-  "invalidLink": "Invalid or expired link",
+  "invalidLink": "লিংকটি সঠিক নয় বা মেয়াদ শেষ",
   "push": {
-    "notConfigured": "Push notifications are not configured on this server.",
-    "invalidSubscription": "Invalid subscription",
-    "httpsOnly": "Push endpoints must be https",
-    "tooManyDevices": "Too many devices. Turn notifications off on one you no longer use.",
-    "noSubscriptions": "This account has no push subscriptions.",
-    "unavailable": "Push is not configured."
+    "notConfigured": "এই সার্ভারে পুশ নোটিফিকেশন কনফিগার করা নেই।",
+    "invalidSubscription": "সাবস্ক্রিপশন সঠিক নয়",
+    "httpsOnly": "পুশ এন্ডপয়েন্ট অবশ্যই https হতে হবে",
+    "tooManyDevices": "ডিভাইস অনেক বেশি। যেটি আর ব্যবহার করেন না, তাতে নোটিফিকেশন বন্ধ করুন।",
+    "noSubscriptions": "এই অ্যাকাউন্টে কোনো পুশ সাবস্ক্রিপশন নেই।",
+    "unavailable": "পুশ কনফিগার করা নেই।"
   },
   "billing": {
-    "alreadySubscribed": "You already have an active subscription. Manage it from the billing portal.",
-    "noCustomer": "No Stripe customer for this account. Start a checkout first."
+    "alreadySubscribed": "আপনার আগেই একটি সক্রিয় সাবস্ক্রিপশন আছে। বিলিং পোর্টাল থেকে এটি পরিচালনা করুন।",
+    "noCustomer": "এই অ্যাকাউন্টের জন্য কোনো Stripe গ্রাহক নেই। আগে চেকআউট শুরু করুন।"
   },
   "account": {
-    "deleteBypass": "Account deletion is not available with SIFTY_DISABLE_AUTH.",
-    "emailMismatch": "The email you typed does not match this account.",
-    "billingCancelFailed": "Couldn't cancel billing for this account. Nothing was deleted; try again."
+    "deleteBypass": "SIFTY_DISABLE_AUTH চালু থাকলে অ্যাকাউন্ট মোছা যায় না।",
+    "emailMismatch": "আপনার লেখা ইমেইল এই অ্যাকাউন্টের সাথে মিলছে না।",
+    "billingCancelFailed": "এই অ্যাকাউন্টের বিলিং বাতিল করা যায়নি। কিছুই মোছা হয়নি; আবার চেষ্টা করুন।"
   },
   "plan": {
-    "proOnly": "Daily planning is part of Sifty Pro. Upgrade to have Sifty plan your day.",
-    "running": "A plan is already running.",
-    "alreadyToday": "Already planned today.",
-    "couldNotStart": "Planning could not start — try again."
+    "proOnly": "দৈনিক পরিকল্পনা Sifty Pro-র অংশ। Sifty-কে দিয়ে দিনের পরিকল্পনা করাতে আপগ্রেড করুন।",
+    "running": "একটি পরিকল্পনা ইতিমধ্যে চলছে।",
+    "alreadyToday": "আজকের পরিকল্পনা আগেই হয়ে গেছে।",
+    "couldNotStart": "পরিকল্পনা শুরু করা যায়নি — আবার চেষ্টা করুন।"
   },
-  "workflowStartFailed": "Workflow could not be started on this deployment.",
-  "botDetected": "Automated requests are not allowed here.",
+  "workflowStartFailed": "এই ডেপ্লয়মেন্টে ওয়ার্কফ্লো শুরু করা যায়নি।",
+  "botDetected": "এখানে স্বয়ংক্রিয় অনুরোধ অনুমোদিত নয়।",
   "preferences": {
-    "unknownTimeZone": "Unknown time zone",
-    "quietHoursIncomplete": "Quiet hours need both a start and an end",
-    "quietHoursSame": "Quiet hours cannot start and end at the same hour"
+    "unknownTimeZone": "অজানা টাইম জোন",
+    "quietHoursIncomplete": "নীরব সময়ের শুরু ও শেষ দুটোই দিতে হবে",
+    "quietHoursSame": "নীরব সময় একই ঘণ্টায় শুরু ও শেষ হতে পারে না"
   }
 }

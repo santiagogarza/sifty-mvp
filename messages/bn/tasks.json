@@ -1,131 +1,131 @@
 {
   "greeting": {
-    "late": "Late one",
-    "morning": "Good morning",
-    "afternoon": "Good afternoon",
-    "evening": "Good evening"
+    "late": "এত রাতেও জেগে",
+    "morning": "সুপ্রভাত",
+    "afternoon": "শুভ অপরাহ্ন",
+    "evening": "শুভ সন্ধ্যা"
   },
   "views": {
     "today": {
-      "pageTitle": "Today",
-      "title": "What matters today",
-      "description": "Overdue, due today, and anything Sifty believes belongs in your top of mind.",
-      "emptyTitle": "Nothing pressing today.",
-      "emptyDescription": "When something needs your attention, it'll show up here. Until then, enjoy the quiet."
+      "pageTitle": "আজ",
+      "title": "আজ যা জরুরি",
+      "description": "মেয়াদোত্তীর্ণ, আজ শেষ তারিখ, আর Sifty-র মতে যা আপনার মাথায় রাখা উচিত।",
+      "emptyTitle": "আজ তেমন জরুরি কিছু নেই।",
+      "emptyDescription": "কোনো কিছুতে আপনার নজর দরকার হলে তা এখানে দেখা যাবে। ততক্ষণ নিশ্চিন্তে থাকুন।"
     },
     "focus": {
-      "description": "Work you've committed to, sorted by Sifty's read on what to do next. Sliding the priority moves things; letting AI re-triage rebalances.",
-      "emptyTitle": "Nothing in Focus.",
-      "emptyDescription": "Move tasks here from Inbox when you're ready to commit to them."
+      "description": "যে কাজগুলোর দায়িত্ব নিয়েছেন, Sifty-র বিচারে পরের করণীয় অনুযায়ী সাজানো। অগ্রাধিকার সরালে ক্রম বদলায়; AI দিয়ে আবার বাছাই করালে সব নতুন করে ভারসাম্য পায়।",
+      "emptyTitle": "ফোকাসে কিছু নেই।",
+      "emptyDescription": "কোনো কাজে হাত দিতে প্রস্তুত হলে ইনবক্স থেকে এখানে সরিয়ে আনুন।"
     },
     "inbox": {
-      "description": "Newly captured tasks. Review, then move them into Focus, Waiting on, or Someday — or just leave them; Today will pull what matters.",
-      "emptyTitle": "Inbox zero.",
-      "emptyDescription": "Capture anything on your mind. Sifty will organize it before you next check."
+      "description": "নতুন টুকে রাখা কাজ। দেখে নিয়ে ফোকাস, অপেক্ষায় বা কোনো একদিন-এ সরান — কিংবা রেখে দিন; জরুরিগুলো আজ নিজেই টেনে নেবে।",
+      "emptyTitle": "ইনবক্স একদম খালি।",
+      "emptyDescription": "মাথায় যা আছে টুকে রাখুন। আপনি আবার দেখার আগেই Sifty তা গুছিয়ে রাখবে।"
     },
     "waiting": {
-      "description": "Things you've handed off — to a person, an agent, or a process. Move them back to Focus when the ball returns; Today will nudge you when a deadline arrives.",
-      "emptyTitle": "Nothing in flight."
+      "description": "যা অন্যের হাতে দিয়েছেন — কোনো মানুষ, এজেন্ট বা প্রক্রিয়ার কাছে। দায়িত্ব ফিরে এলে আবার ফোকাসে সরান; সময়সীমা এলে আজ আপনাকে মনে করিয়ে দেবে।",
+      "emptyTitle": "অপেক্ষায় কিছু নেই।"
     },
     "someday": {
-      "description": "A quiet shelf for ideas that aren't urgent. Revisit when the season is right.",
-      "emptyTitle": "Empty shelf."
+      "description": "জরুরি নয় এমন ভাবনার জন্য একটি শান্ত তাক। সময় হলে আবার দেখে নিন।",
+      "emptyTitle": "তাক খালি।"
     },
     "done": {
-      "description": "Finished work, newest first. Uncheck anything to send it back to Focus.",
-      "emptyTitle": "Nothing finished yet.",
-      "emptyDescription": "Completed tasks land here, so checking one off never loses it."
+      "description": "শেষ হওয়া কাজ, নতুনগুলো আগে। টিক তুলে দিলে কাজটি আবার ফোকাসে ফিরে যাবে।",
+      "emptyTitle": "এখনও কিছু শেষ হয়নি।",
+      "emptyDescription": "সম্পন্ন কাজ এখানে জমা হয়, তাই টিক দিলেও কিছু হারায় না।"
     }
   },
   "board": {
-    "title": "Board",
-    "description": "Everything on the board, by status. Drag a card to move it.",
-    "emptyTitle": "Nothing on the board yet.",
-    "emptyDescription": "Capture a task and it will land in the Inbox column.",
-    "column": "{status} column",
-    "dropHere": "Drop here",
-    "moreCompleted": "+{count} more completed"
+    "title": "বোর্ড",
+    "description": "বোর্ডের সব কাজ, অবস্থা অনুযায়ী। সরাতে কার্ড টেনে নিন।",
+    "emptyTitle": "বোর্ডে এখনও কিছু নেই।",
+    "emptyDescription": "একটি কাজ টুকে রাখুন, সেটি ইনবক্স কলামে চলে আসবে।",
+    "column": "{status} কলাম",
+    "dropHere": "এখানে ছাড়ুন",
+    "moreCompleted": "আরও {count}টি সম্পন্ন"
   },
   "viewMode": {
-    "group": "View mode",
-    "list": "List view",
-    "board": "Board view"
+    "group": "ভিউ মোড",
+    "list": "তালিকা ভিউ",
+    "board": "বোর্ড ভিউ"
   },
   "empty": {
-    "capture": "Capture a task",
-    "orPress": "or press <key>C</key>"
+    "capture": "একটি কাজ টুকে রাখুন",
+    "orPress": "অথবা <key>C</key> চাপুন"
   },
   "welcome": {
-    "dismiss": "Dismiss welcome",
-    "eyebrow": "Welcome",
-    "title": "Three example tasks, already sifted.",
-    "body": "Capture anything in your own words — press <key>C</key>. Sifty sifts it into a clear title, the next step, priority, effort, labels, and subtasks. Every field stays editable, and the sheet shows why it decided what it did.",
-    "limits": "Capture is unlimited. Free accounts get {sifts, plural, one {# sift} other {# sifts}} a day; your first {days} days include unlimited sifting.",
-    "captureFirst": "Capture your first task",
-    "removeExamples": "Remove the examples"
+    "dismiss": "স্বাগত বার্তা সরিয়ে দিন",
+    "eyebrow": "স্বাগতম",
+    "title": "তিনটি উদাহরণ কাজ, আগেই বাছাই করা।",
+    "body": "যেকোনো কিছু নিজের ভাষায় টুকে রাখুন — <key>C</key> চাপুন। Sifty সেটি বাছাই করে স্পষ্ট শিরোনাম, পরবর্তী পদক্ষেপ, অগ্রাধিকার, পরিশ্রম, লেবেল আর উপকাজে ভাগ করে দেয়। প্রতিটি ঘর সম্পাদনা করা যায়, আর শিটে দেখা যায় কেন সে এমন সিদ্ধান্ত নিল।",
+    "limits": "টুকে রাখা সীমাহীন। ফ্রি অ্যাকাউন্টে দিনে {sifts, plural, one {#টি বাছাই} other {#টি বাছাই}} পাওয়া যায়; প্রথম {days} দিন বাছাই সীমাহীন।",
+    "captureFirst": "প্রথম কাজটি টুকে রাখুন",
+    "removeExamples": "উদাহরণগুলো সরিয়ে দিন"
   },
   "list": {
-    "label": "Tasks",
+    "label": "কাজ",
     "bulk": {
-      "label": "Bulk actions",
-      "selected": "<n>{count}</n> selected",
-      "moveTo": "Move to {status}",
-      "moved": "Moved {count} to {status}",
-      "clear": "Clear"
+      "label": "একসাথে একাধিক কাজ",
+      "selected": "<n>{count}</n>টি নির্বাচিত",
+      "moveTo": "{status}-এ সরান",
+      "moved": "{count}টি কাজ {status}-এ সরানো হয়েছে",
+      "clear": "মুছুন"
     },
     "snooze": {
-      "hint": "Snooze until",
-      "cancel": "· Esc to cancel",
-      "done": "Snoozed until {date}"
+      "hint": "কবে পর্যন্ত পিছিয়ে দেবেন",
+      "cancel": "· বাতিল করতে Esc",
+      "done": "{date} পর্যন্ত পিছিয়ে দেওয়া হয়েছে"
     }
   },
   "row": {
-    "markDone": "Mark as done",
-    "markNotDone": "Mark as not done"
+    "markDone": "সম্পন্ন হিসেবে চিহ্নিত করুন",
+    "markNotDone": "অসম্পন্ন হিসেবে চিহ্নিত করুন"
   },
   "plan": {
-    "eyebrow": "Daily plan",
-    "running": "Sifty is planning your day…",
-    "stale": "The last plan did not finish. Re-plan to try again.",
-    "failed": "Planning failed — try again.",
-    "idle": "Sifty can re-rank Today against everything on your list.",
-    "replan": "Re-plan today",
-    "planning": "Planning…",
-    "more": "and {count} more",
+    "eyebrow": "দৈনিক পরিকল্পনা",
+    "running": "Sifty আপনার দিনের পরিকল্পনা করছে…",
+    "stale": "শেষ পরিকল্পনাটি সম্পূর্ণ হয়নি। আবার চেষ্টা করতে নতুন করে পরিকল্পনা করুন।",
+    "failed": "পরিকল্পনা ব্যর্থ হয়েছে — আবার চেষ্টা করুন।",
+    "idle": "আপনার তালিকার সবকিছু বিবেচনা করে Sifty আজকের ক্রম নতুন করে সাজাতে পারে।",
+    "replan": "আজকের পরিকল্পনা আবার করুন",
+    "planning": "পরিকল্পনা চলছে…",
+    "more": "এবং আরও {count}টি",
     "move": {
-      "moved_in": "Moved into Today",
-      "moved_out": "Moved out of Today",
-      "rescored": "Re-ranked",
+      "moved_in": "আজ-এ আনা হয়েছে",
+      "moved_out": "আজ থেকে সরানো হয়েছে",
+      "rescored": "ক্রম বদলানো হয়েছে",
       "withReason": "{move}: {reason}"
     },
-    "planned": "Planned {time} · {moves, plural, =0 {nothing moved} one {# move} other {# moves}} · {considered, plural, one {# open task} other {# open tasks}} considered",
-    "attempted": "Attempted {time}",
+    "planned": "পরিকল্পনা {time} · {moves, plural, =0 {কিছুই সরানো হয়নি} one {#টি পরিবর্তন} other {#টি পরিবর্তন}} · {considered, plural, one {#টি খোলা কাজ} other {#টি খোলা কাজ}} বিবেচনা করা হয়েছে",
+    "attempted": "চেষ্টা করা হয়েছে {time}",
     "errors": {
-      "couldNotStart": "Planning could not start — try again.",
-      "offline": "Can't reach Sifty — try again in a moment.",
-      "proFeature": "Daily planning is part of Sifty Pro. Upgrade to have Sifty plan your day.",
-      "fairUseCap": "You've hit today's fair-use limit for sifting. It resets tomorrow."
+      "couldNotStart": "পরিকল্পনা শুরু করা যায়নি — আবার চেষ্টা করুন।",
+      "offline": "Sifty-র সাথে সংযোগ হচ্ছে না — একটু পরে আবার চেষ্টা করুন।",
+      "proFeature": "দৈনিক পরিকল্পনা Sifty Pro-র অংশ। Sifty-কে দিয়ে দিনের পরিকল্পনা করাতে আপগ্রেড করুন।",
+      "fairUseCap": "আজকের বাছাইয়ের ন্যায্য ব্যবহারের সীমা পূর্ণ হয়েছে। আগামীকাল আবার চালু হবে।"
     }
   },
   "ai": {
-    "organizing": "Organizing",
-    "failed": "Couldn't organize",
-    "thinking": "Sifty is organizing this…",
+    "organizing": "গোছানো হচ্ছে",
+    "failed": "গোছানো যায়নি",
+    "thinking": "Sifty এটি গোছাচ্ছে…",
     "stageRunning": "{stage}…",
-    "stageStep": "{stage} (step {step} of {total})",
+    "stageStep": "{stage} (ধাপ {step}/{total})",
     "stages": {
-      "enrich": "Enriching",
-      "prioritize": "Prioritizing",
-      "triage": "Triaging",
-      "subtasks": "Breaking down",
-      "plan": "Planning"
+      "enrich": "তথ্য যোগ হচ্ছে",
+      "prioritize": "অগ্রাধিকার ঠিক হচ্ছে",
+      "triage": "বাছাই হচ্ছে",
+      "subtasks": "ভাগ করা হচ্ছে",
+      "plan": "পরিকল্পনা হচ্ছে"
     }
   },
   "confidence": {
-    "unsure": "Unsure",
-    "sifted": "Sifted · {pct}%",
-    "aria": "Sifty confidence {pct}%",
-    "ariaLow": "Sifty confidence {pct}%, low",
-    "tooltip": "Confidence: {pct}%"
+    "unsure": "অনিশ্চিত",
+    "sifted": "বাছাই হয়েছে · {pct}%",
+    "aria": "Sifty-র আস্থা {pct}%",
+    "ariaLow": "Sifty-র আস্থা {pct}%, কম",
+    "tooltip": "আস্থা: {pct}%"
   }
 }

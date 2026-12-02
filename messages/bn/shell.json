@@ -1,81 +1,81 @@
 {
   "nav": {
-    "today": "Today",
-    "decisions": "Decisions",
-    "memory": "Memory",
-    "settings": "Settings",
-    "billing": "Billing",
-    "waitingOnYou": "Waiting on you",
-    "more": "More",
-    "tipLabel": "Tip",
-    "tipTooltip": "Pro tip: press / to open the command palette and c to capture.",
-    "tipBody": "Press <key>c</key> anywhere to capture. Press <key>/</key> to search and navigate."
+    "today": "আজ",
+    "decisions": "সিদ্ধান্ত",
+    "memory": "মেমরি",
+    "settings": "সেটিংস",
+    "billing": "বিলিং",
+    "waitingOnYou": "আপনার অপেক্ষায়",
+    "more": "আরও",
+    "tipLabel": "টিপস",
+    "tipTooltip": "প্রো টিপস: কমান্ড প্যালেট খুলতে / চাপুন, আর টুকে রাখতে c চাপুন।",
+    "tipBody": "যেকোনো জায়গা থেকে টুকে রাখতে <key>c</key> চাপুন। খুঁজতে ও অন্য পাতায় যেতে <key>/</key> চাপুন।"
   },
   "topBar": {
-    "openCommandPalette": "Open command palette",
-    "searchAndJump": "Search & jump",
-    "capture": "Capture",
-    "captureTask": "Capture task",
-    "decisionsWaiting": "{count, plural, =0 {Decisions} other {Decisions, # waiting}}"
+    "openCommandPalette": "কমান্ড প্যালেট খুলুন",
+    "searchAndJump": "খুঁজুন ও যান",
+    "capture": "টুকে রাখুন",
+    "captureTask": "কাজ টুকে রাখুন",
+    "decisionsWaiting": "{count, plural, =0 {সিদ্ধান্ত} one {সিদ্ধান্ত, #টি অপেক্ষায়} other {সিদ্ধান্ত, #টি অপেক্ষায়}}"
   },
   "sync": {
-    "offline": "Can't reach Sifty — changes are saved locally and will sync.",
-    "rejected": "{count, plural, one {One change} other {# changes}} couldn't sync to your account — kept on this device."
+    "offline": "Sifty-র সাথে সংযোগ হচ্ছে না — পরিবর্তনগুলো এই ডিভাইসে সংরক্ষিত আছে, পরে সিঙ্ক হবে।",
+    "rejected": "{count, plural, one {#টি পরিবর্তন} other {#টি পরিবর্তন}} আপনার অ্যাকাউন্টে সিঙ্ক করা যায়নি — এই ডিভাইসে রাখা আছে।"
   },
   "palette": {
-    "title": "Command palette",
-    "description": "Search the app, jump to a task, or run a command.",
-    "placeholder": "Search or run a command…",
-    "empty": "Nothing matches “{query}”.",
+    "title": "কমান্ড প্যালেট",
+    "description": "অ্যাপে খুঁজুন, কোনো কাজে যান, বা একটি কমান্ড চালান।",
+    "placeholder": "খুঁজুন বা কমান্ড চালান…",
+    "empty": "“{query}”-এর সাথে কিছু মেলেনি।",
     "groups": {
-      "task": "Tasks",
-      "navigate": "Navigate",
-      "system": "System"
+      "task": "কাজ",
+      "navigate": "যান",
+      "system": "সিস্টেম"
     },
-    "goTo": "Go to {view}",
-    "captureNew": "Capture new task",
-    "switchToList": "Switch to list view",
-    "switchToBoard": "Switch to board view",
-    "toggleTheme": "Toggle theme",
-    "shortcuts": "Keyboard shortcuts"
+    "goTo": "{view}-এ যান",
+    "captureNew": "নতুন কাজ টুকে রাখুন",
+    "switchToList": "তালিকা ভিউতে যান",
+    "switchToBoard": "বোর্ড ভিউতে যান",
+    "toggleTheme": "থিম বদলান",
+    "shortcuts": "কিবোর্ড শর্টকাট"
   },
   "shortcuts": {
-    "title": "Shortcuts",
-    "description": "Work the list without touching the mouse.",
-    "then": "then",
-    "or": "or",
+    "title": "শর্টকাট",
+    "description": "মাউস না ছুঁয়েই তালিকায় কাজ করুন।",
+    "then": "তারপর",
+    "or": "অথবা",
     "keys": {
       "click": "ক্লিক"
     },
     "groups": {
-      "capture": "Capture",
-      "navigate": "Navigate",
-      "tasks": "Tasks",
-      "decisions": "Decisions",
-      "help": "Help"
+      "capture": "টুকে রাখা",
+      "navigate": "চলাচল",
+      "tasks": "কাজ",
+      "decisions": "সিদ্ধান্ত",
+      "help": "সাহায্য"
     },
     "items": {
-      "capture": "Capture a task",
-      "submitCapture": "Submit the capture",
-      "closeCapture": "Close capture (your draft is kept)",
-      "commandPalette": "Command palette",
-      "moveDown": "Move down the list",
-      "moveUp": "Move up the list",
-      "openTask": "Open the highlighted task",
-      "closeOverlay": "Close the open overlay or clear a selection",
-      "snoozeTomorrow": "Snooze until tomorrow",
-      "snoozeNextWeek": "Snooze until next week",
-      "selectRange": "Select a range of tasks",
-      "duplicate": "Duplicate the open task",
-      "answerQuestion": "Type an answer to the highlighted question",
-      "pickAnswer": "Pick a suggested answer",
-      "letSiftyDecide": "Let Sifty decide",
-      "toggleSheet": "Show or hide this sheet"
+      "capture": "একটি কাজ টুকে রাখুন",
+      "submitCapture": "টুকে রাখা কাজ জমা দিন",
+      "closeCapture": "টুকে রাখার বক্স বন্ধ করুন (খসড়া রাখা থাকবে)",
+      "commandPalette": "কমান্ড প্যালেট",
+      "moveDown": "তালিকায় নিচে যান",
+      "moveUp": "তালিকায় উপরে যান",
+      "openTask": "হাইলাইট করা কাজটি খুলুন",
+      "closeOverlay": "খোলা প্যানেল বন্ধ করুন বা নির্বাচন মুছুন",
+      "snoozeTomorrow": "আগামীকাল পর্যন্ত পিছিয়ে দিন",
+      "snoozeNextWeek": "পরের সপ্তাহ পর্যন্ত পিছিয়ে দিন",
+      "selectRange": "একাধিক কাজ একসাথে নির্বাচন করুন",
+      "duplicate": "খোলা কাজটির একটি কপি তৈরি করুন",
+      "answerQuestion": "হাইলাইট করা প্রশ্নের উত্তর লিখুন",
+      "pickAnswer": "প্রস্তাবিত একটি উত্তর বেছে নিন",
+      "letSiftyDecide": "Sifty-কে সিদ্ধান্ত নিতে দিন",
+      "toggleSheet": "এই তালিকা দেখান বা লুকান"
     }
   },
   "notFound": {
-    "title": "This corner is empty.",
-    "body": "Maybe the link is old, or the task moved on. Either way, your inbox is over here.",
-    "back": "Back to Today"
+    "title": "এই কোণটা ফাঁকা।",
+    "body": "হয়তো লিংকটি পুরোনো, কিংবা কাজটি অন্য কোথাও সরে গেছে। যা-ই হোক, আপনার ইনবক্স এখানে।",
+    "back": "আজ-এ ফিরে যান"
   }
 }
