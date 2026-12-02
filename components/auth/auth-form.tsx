@@ -145,7 +145,7 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
             {mode === "sign-in" ? (
               <Link
                 href="/forgot-password"
-                className="text-[12px] text-[var(--fg-muted)] hover:text-[var(--fg)]"
+                className="relative text-[12px] text-[var(--fg-muted)] after:absolute after:inset-x-0 after:-top-3 after:-bottom-[7px] hover:text-[var(--fg)]"
               >
                 Forgot password?
               </Link>
