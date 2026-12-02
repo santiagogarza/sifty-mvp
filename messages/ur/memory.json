@@ -1,17 +1,17 @@
 {
-  "title": "Memory",
-  "eyebrow": "Sifty's memory of you",
-  "heading": "What Sifty assumes",
-  "description": "Pinned notes are included in AI context when triaging. Anything here is editable. Sifty never saves a memory on its own — you write it, or confirm what it noticed in Decisions.",
-  "placeholder": "A preference, a fact, or a piece of context Sifty should remember…",
-  "add": "Add memory",
-  "empty": "No memories yet.",
+  "title": "یادداشت",
+  "eyebrow": "Sifty کو آپ کے بارے میں کیا یاد ہے",
+  "heading": "Sifty کیا فرض کرتا ہے",
+  "description": "پن کیے گئے نوٹس چھانٹی کے وقت AI کے سیاق و سباق میں شامل ہوتے ہیں۔ یہاں ہر چیز میں ترمیم ہو سکتی ہے۔ Sifty کبھی خود سے کوئی یادداشت محفوظ نہیں کرتا — یا تو آپ لکھتے ہیں، یا فیصلے میں اس کی نوٹ کی ہوئی بات کی تصدیق کرتے ہیں۔",
+  "placeholder": "کوئی پسند، حقیقت، یا سیاق و سباق جو Sifty کو یاد رکھنا چاہیے…",
+  "add": "یادداشت شامل کریں",
+  "empty": "ابھی کوئی یادداشت نہیں۔",
   "kind": {
-    "preference": "preference",
-    "fact": "fact",
-    "context": "context"
+    "preference": "پسند",
+    "fact": "حقیقت",
+    "context": "سیاق و سباق"
   },
-  "pin": "Pin",
-  "unpin": "Unpin",
-  "delete": "Delete memory"
+  "pin": "پن کریں",
+  "unpin": "پن ہٹائیں",
+  "delete": "یادداشت حذف کریں"
 }
