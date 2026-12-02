@@ -11,6 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { MEMORY_LIMITS } from "@/lib/domain/limits";
 import type { Memory } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
+import { deleteMemoryWithUndo } from "@/lib/store/undoable-delete";
 import { cn } from "@/lib/utils/cn";
 import { Brain, Pin, Plus, Trash2 } from "lucide-react";
 import * as React from "react";
@@ -75,7 +76,7 @@ function MemoryList({ memories }: { memories: Memory[] }) {
   const [draft, setDraft] = React.useState("");
   const addMemory = useStore((s) => s.addMemory);
   const update = useStore((s) => s.updateMemory);
-  const remove = useStore((s) => s.removeMemory);
+  const textBeforeEdit = React.useRef(new Map<string, string>());
 
   const add = () => {
     const text = draft.trim();
@@ -123,11 +124,17 @@ function MemoryList({ memories }: { memories: Memory[] }) {
                 aria-label="Memory"
                 value={m.text}
                 maxLength={MEMORY_LIMITS.text}
+                onFocus={() => textBeforeEdit.current.set(m.id, m.text)}
                 onChange={(e) => update(m.id, { text: e.target.value })}
                 onBlur={() => {
                   // An emptied memory is a deleted memory — don't keep a
-                  // blank row around (or try to sync one).
-                  if (!m.text.trim()) remove(m.id);
+                  // blank row around (or try to sync one). Undo brings back
+                  // the text it had before this edit.
+                  const before = textBeforeEdit.current.get(m.id);
+                  textBeforeEdit.current.delete(m.id);
+                  if (!m.text.trim()) {
+                    deleteMemoryWithUndo(m.id, before?.trim() ? { ...m, text: before } : undefined);
+                  }
                 }}
                 className="flex-1 min-w-0 bg-transparent text-[13.5px] leading-[1.5] text-[var(--fg)] focus:outline-none"
               />
@@ -157,7 +164,7 @@ function MemoryList({ memories }: { memories: Memory[] }) {
               </button>
               <button
                 type="button"
-                onClick={() => remove(m.id)}
+                onClick={() => deleteMemoryWithUndo(m.id)}
                 className="size-7 inline-flex items-center justify-center rounded-[var(--radius-sm)] text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--warn)]"
                 aria-label="Delete memory"
               >
