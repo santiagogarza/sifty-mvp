@@ -33,6 +33,7 @@ import {
 import { isSiftCapMessage } from "@/lib/entitlements/entitlements";
 import { getSyncHooks, useStore } from "@/lib/store/store";
 import { useSyncStatus } from "@/lib/store/sync";
+import { deleteTaskWithUndo } from "@/lib/store/undoable-delete";
 import { cn } from "@/lib/utils/cn";
 import { formatExactTime, formatRelativeDay, isOverdue } from "@/lib/utils/dates";
 import { NETWORK_ERROR, friendlyError } from "@/lib/utils/friendly-error";
@@ -160,7 +161,6 @@ function DetailBody({
   onDuplicate: () => void;
 }) {
   const updateTask = useStore((s) => s.updateTask);
-  const deleteTask = useStore((s) => s.deleteTask);
   const labels = useStore((s) => s.labels);
   const ensureLabel = useStore((s) => s.ensureLabel);
   const addSubtask = useStore((s) => s.addSubtask);
@@ -512,10 +512,8 @@ function DetailBody({
             variant="ghost"
             size="sm"
             onClick={() => {
-              if (confirm("Delete this task?")) {
-                deleteTask(task.id);
-                onClose();
-              }
+              deleteTaskWithUndo(task.id);
+              onClose();
             }}
             aria-label="Delete task"
           >

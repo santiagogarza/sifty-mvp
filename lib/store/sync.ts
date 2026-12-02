@@ -6,7 +6,7 @@ import { LABEL_LIMITS, MEMORY_LIMITS, TASK_LIMITS } from "@/lib/domain/limits";
 import { toLocalIsoDate } from "@/lib/domain/snooze";
 import type { Label, Memory, Task } from "@/lib/domain/types";
 import * as React from "react";
-import { type SyncHooks, registerSyncHooks, useStore } from "./store";
+import { type SyncHooks, pendingDeletes, registerSyncHooks, useStore } from "./store";
 
 /**
  * Server sync.
@@ -747,6 +747,9 @@ const hooks: SyncHooks = {
   isTaskDirty(taskId) {
     return isDirty("tasks", taskId) || patchTimers.has(`tasks:${taskId}`);
   },
+  pendingKeys(kind, id) {
+    return dirtyKeys(kind, id) ?? [];
+  },
 };
 
 registerSyncHooks(hooks);
@@ -961,7 +964,7 @@ function reconcile(serverTasks: Task[], serverLabels: Label[], serverMemories: M
   const serverTaskIds = new Set(serverTasks.map((t) => t.id));
   const localTaskById = new Map(local.tasks.map((t) => [t.id, t]));
   const mergedTasks: Task[] = serverTasks
-    .filter((t) => !ledger.deleted.tasks.includes(t.id))
+    .filter((t) => !ledger.deleted.tasks.includes(t.id) && !pendingDeletes.tasks.has(t.id))
     .map((serverTask) => {
       const localTask = localTaskById.get(serverTask.id);
       const keys = localTask ? dirtyKeys("tasks", serverTask.id) : null;
@@ -988,7 +991,7 @@ function reconcile(serverTasks: Task[], serverLabels: Label[], serverMemories: M
   const serverMemoryIds = new Set(serverMemories.map((m) => m.id));
   const localMemoryById = new Map(local.memories.map((m) => [m.id, m]));
   const mergedMemories: Memory[] = serverMemories
-    .filter((m) => !ledger.deleted.memories.includes(m.id))
+    .filter((m) => !ledger.deleted.memories.includes(m.id) && !pendingDeletes.memories.has(m.id))
     .map((serverMemory) => {
       const localMemory = localMemoryById.get(serverMemory.id);
       const keys = localMemory ? dirtyKeys("memories", serverMemory.id) : null;
@@ -1046,6 +1049,7 @@ function flushPending(): void {
     void replay("labels", id, () => pushLabelJob(id));
   }
   for (const id of Object.keys(ledger.dirty.tasks)) {
+    if (pendingDeletes.tasks.has(id)) continue;
     if (!state.tasks.some((t) => t.id === id)) {
       clearDirty("tasks", id);
       continue;
@@ -1054,6 +1058,7 @@ function flushPending(): void {
     void replay("tasks", id, () => pushTaskPatchJob(id));
   }
   for (const id of Object.keys(ledger.dirty.memories)) {
+    if (pendingDeletes.memories.has(id)) continue;
     if (!state.memories.some((m) => m.id === id)) {
       clearDirty("memories", id);
       continue;

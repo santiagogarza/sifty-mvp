@@ -62,10 +62,22 @@ export interface SyncHooks {
   /** Resolves when the task's create push has settled (ok or not). */
   waitForTask(taskId: string): Promise<void>;
   isTaskDirty(taskId: string): boolean;
+  /** Keys with edits not yet confirmed by the server; `["*"]` means all. */
+  pendingKeys(kind: "tasks" | "memories", id: string): readonly string[];
 }
 
 /** How task pages render: linear list, or the kanban board. */
 export type TaskViewMode = "list" | "board";
+
+/**
+ * Rows deleted with an Undo window still open: hidden locally, not yet
+ * deleted on the server. A pull must neither put them back nor drop their
+ * pending changes.
+ */
+export const pendingDeletes = {
+  tasks: new Set<string>(),
+  memories: new Set<string>(),
+};
 
 let syncHooks: SyncHooks | null = null;
 
