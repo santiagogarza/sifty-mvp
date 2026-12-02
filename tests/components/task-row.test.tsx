@@ -159,6 +159,20 @@ describe("TaskRow complete circle", () => {
     expect(screen.queryByTestId("repeat-glyph")).toBeNull();
   });
 
+  it("keeps a fixed-width pill cell on phones so titles align, ranked or not (T7)", () => {
+    for (const bucket of ["do_now", "schedule", "drop", "unset"] as const) {
+      const { unmount } = render(
+        <TaskRow
+          task={makeTask({ id: `t_${bucket}`, lifecycle: "active", priorityBucket: bucket })}
+          onOpen={vi.fn()}
+          labels={[]}
+        />,
+      );
+      expect(screen.getByTestId("priority-cell")).toHaveClass("min-w-18", "sm:min-w-[6px]");
+      unmount();
+    }
+  });
+
   it("clicking the title opens the sheet and leaves lifecycle alone", async () => {
     const task = makeTask({ id: "task_4", lifecycle: "active", title: "Draft launch post" });
     const { updateTask, onOpen } = renderRow(task);

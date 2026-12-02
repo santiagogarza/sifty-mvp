@@ -71,6 +71,32 @@ describe("PriorityPill", () => {
     expect(pill).toHaveAttribute("aria-label", "Priority: Urgent + important");
   });
 
+  // jsdom can't evaluate media queries, so the phone/`sm` split is pinned by
+  // its classes: word on phones only, dot and full label from `sm` up.
+  it("compact form shows the word below sm and the dot and full label from sm up (T7)", () => {
+    render(<PriorityPill bucket="do_now" compact />);
+    const pill = screen.getByTestId("priority-pill");
+    const word = [...pill.children].find((el) => el.textContent === priorityShortLabel("do_now"));
+    const dot = pill.firstElementChild!;
+    const label = [...pill.children].find((el) => el.textContent === priorityPillLabel("do_now"));
+
+    expect(word).not.toBe(label);
+    expect(word).toHaveClass("sm:hidden");
+    expect(word).toHaveAttribute("aria-hidden");
+    expect(dot).toHaveClass("hidden", "sm:block");
+    expect(dot.textContent).toBe("");
+    expect(label).toHaveClass("hidden", "sm:inline");
+    expect(label).not.toHaveAttribute("aria-hidden");
+  });
+
+  it("the full form shows the dot and label at every width", () => {
+    render(<PriorityPill bucket="schedule" />);
+    const pill = screen.getByTestId("priority-pill");
+    for (const el of pill.children) {
+      expect(el.className).not.toMatch(/(^|\s)(hidden|sm:hidden)(\s|$)/);
+    }
+  });
+
   it("the full form has no phone word", () => {
     render(<PriorityPill bucket="do_now" />);
     expect(screen.getByTestId("priority-pill").textContent).toBe("Urgent + important");
