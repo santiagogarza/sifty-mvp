@@ -5,7 +5,7 @@ import * as React from "react";
 
 /**
  * Empty inbox. An empty Decisions view is good news, so the headline says
- * so, and the three lines explain what will arrive here so the view is
+ * so, and the lines below explain what will arrive here so the view is
  * understood before it is ever needed.
  */
 export function DecisionsEmptyState() {
@@ -36,13 +36,6 @@ export function DecisionsEmptyState() {
           <span>
             <span className="text-[var(--fg)]">Memory suggestions</span> — preferences Sifty notices
             in your edits, for you to keep or drop.
-          </span>
-        </li>
-        <li className="flex items-start gap-2.5">
-          <CheckCheck size={13} className="mt-[3px] shrink-0 text-[var(--done)]" />
-          <span>
-            <span className="text-[var(--fg)]">Approvals</span> — drafts and actions an agent
-            prepared, waiting for your go-ahead.
           </span>
         </li>
       </ul>

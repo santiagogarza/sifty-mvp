@@ -270,6 +270,6 @@ describe("DecisionsInbox", () => {
     expect(screen.getByTestId("decisions-empty")).toHaveTextContent("Nothing waiting on you.");
     expect(screen.getByTestId("decisions-empty")).toHaveTextContent("Clarifying questions");
     expect(screen.getByTestId("decisions-empty")).toHaveTextContent("Memory suggestions");
-    expect(screen.getByTestId("decisions-empty")).toHaveTextContent("Approvals");
+    expect(screen.getByTestId("decisions-empty")).not.toHaveTextContent("Approvals");
   });
 });

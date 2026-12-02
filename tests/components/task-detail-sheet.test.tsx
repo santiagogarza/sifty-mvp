@@ -417,3 +417,24 @@ describe("TaskDetailSheet title", () => {
     await waitFor(() => expect(title.selectionStart).toBe("Weekly and monthly".length));
   });
 });
+
+describe("TaskDetailSheet disclosures", () => {
+  it("AI rationale and Original capture announce open/closed and point at their panels", async () => {
+    const user = userEvent.setup();
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    for (const name of [/AI rationale/, /Original capture/]) {
+      const toggle = screen.getByRole("button", { name });
+      expect(toggle).toHaveAttribute("aria-expanded", "false");
+      await user.click(toggle);
+      expect(toggle).toHaveAttribute("aria-expanded", "true");
+      expect(document.getElementById(toggle.getAttribute("aria-controls")!)).not.toBeNull();
+    }
+  });
+
+  it("a fresh task's meta cells read 'None' and 'Not set'", () => {
+    useStore.setState({ tasks: [{ ...task, due: null, delegationCandidate: "unsure" }] });
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    expect(screen.getByText("None")).toBeInTheDocument();
+    expect(screen.getByText("Not set")).toBeInTheDocument();
+  });
+});
