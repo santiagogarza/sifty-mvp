@@ -33,21 +33,13 @@ export const ALLOWLIST: AllowEntry[] = [
     rule: "label-content-name-mismatch",
     task: "SP-24",
     reason: 'top-bar "Search & jump" named "Open command palette"; Capture text not in its name',
-    match:
-      /aria-label="(Open command palette|Capture task)"|<button type="button" class="flex h-9 items-center gap-2/,
+    match: /aria-label="(Open command palette|Capture task)"/,
   },
   {
     rule: "label-content-name-mismatch",
     task: "SP-24",
     reason: 'confidence pill shows "Unsure"/"76%" but is named "Sifty confidence …"',
     match: /data-testid="confidence-pill"/,
-  },
-  {
-    rule: "label",
-    task: "SP-38",
-    reason: "Memory textareas have no accessible name",
-    match: /<textarea/,
-    targets: ["memory"],
   },
 
   // Roles: controls nested inside focusable rows/cards.
@@ -56,13 +48,6 @@ export const ALLOWLIST: AllowEntry[] = [
     task: "SP-24",
     reason: 'task row role="option" contains the "Mark as done" button',
     match: /role="option"(?![^>]*decision-card)/,
-  },
-  {
-    rule: "nested-interactive",
-    task: "SP-39",
-    reason: 'Decisions card role="option" contains chips and the answer input',
-    match: /data-testid="decision-card"/,
-    targets: ["decisions"],
   },
   {
     rule: "nested-interactive",
@@ -76,14 +61,7 @@ export const ALLOWLIST: AllowEntry[] = [
     rule: "target-size",
     task: "SP-25",
     reason: "row completion circle and confidence pill under 24px",
-    match: /aria-label="Mark as (not )?done"|data-testid="confidence-pill"/,
-  },
-  {
-    rule: "target-size",
-    task: "SP-46",
-    reason: "Decisions card task-title button under 24px tall",
-    match: /class="group\/title/,
-    targets: ["decisions"],
+    match: /aria-label="Mark [^"]*(not )?done"|data-testid="confidence-pill"/,
   },
 ];
 
