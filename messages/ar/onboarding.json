@@ -1,29 +1,29 @@
 {
   "starterTasks": {
     "venue": {
-      "sourceText": "reply to dana about the venue deposit before friday, she needs a yes/no",
-      "title": "Reply to Dana about the venue deposit",
-      "description": "She needs a yes/no before Friday.",
-      "nextAction": "Check the budget line, then send Dana a one-line answer.",
-      "rationale": "Explicit deadline (Friday) and someone is blocked on the answer, so it is urgent and important. Quick: one decision and one short reply."
+      "sourceText": "الرد على دانة بخصوص عربون القاعة قبل الجمعة، تحتاج إلى نعم أو لا",
+      "title": "الرد على دانة بخصوص عربون القاعة",
+      "description": "تحتاج إلى إجابة بنعم أو لا قبل الجمعة.",
+      "nextAction": "راجع بند الميزانية، ثم أرسل لدانة ردًا من سطر واحد.",
+      "rationale": "موعد نهائي صريح (الجمعة) وهناك من ينتظر الإجابة ليتابع عمله، لذا فهي عاجلة ومهمة. سريعة: قرار واحد ورد قصير واحد."
     },
     "reading": {
-      "sourceText": "plan the q4 reading list — three books, one per month, mix fiction and work",
-      "title": "Plan the Q4 reading list",
-      "description": "Three books, one per month; mix fiction and work.",
-      "nextAction": "Write down six candidates, then pick three.",
-      "rationale": "Important to you but not time-bound — a schedule-it task, not a today task. Broken into the three steps the capture already implies.",
+      "sourceText": "خطة قراءة الربع الرابع — ثلاثة كتب، كتاب كل شهر، مزيج من الروايات وكتب العمل",
+      "title": "وضع قائمة قراءة الربع الرابع",
+      "description": "ثلاثة كتب، كتاب كل شهر، مزيج من الروايات وكتب العمل.",
+      "nextAction": "اكتب ستة كتب مرشحة، ثم اختر ثلاثة منها.",
+      "rationale": "مهمة بالنسبة لك لكنها غير مرتبطة بموعد — مهمة للجدولة لا لليوم. قُسِّمت إلى الخطوات الثلاث التي يتضمنها النص المدوَّن أصلًا.",
       "subtasks": {
-        "list": "List six candidates",
-        "pick": "Pick one per month",
-        "order": "Order or reserve the first one"
+        "list": "إدراج ستة كتب مرشحة",
+        "pick": "اختيار كتاب لكل شهر",
+        "order": "طلب الكتاب الأول أو حجزه"
       }
     },
     "dentist": {
-      "sourceText": "dentist",
-      "title": "Dentist",
-      "clarifyingQuestion": "Book an appointment, or prepare for one that's already booked?",
-      "rationale": "One word, no verb. Rather than guess, Sifty asks one question — answer it and the task gets sifted again."
+      "sourceText": "طبيب الأسنان",
+      "title": "طبيب الأسنان",
+      "clarifyingQuestion": "هل تريد حجز موعد، أم الاستعداد لموعد محجوز مسبقًا؟",
+      "rationale": "كلمتان بلا فعل. بدلًا من التخمين، يطرح Sifty سؤالًا واحدًا — أجِب عنه وسيُعاد فرز المهمة."
     }
   },
   "labels": {

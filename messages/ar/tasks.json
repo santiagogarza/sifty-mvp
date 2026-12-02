@@ -1,131 +1,131 @@
 {
   "greeting": {
-    "late": "Late one",
-    "morning": "Good morning",
-    "afternoon": "Good afternoon",
-    "evening": "Good evening"
+    "late": "سهرة طويلة",
+    "morning": "صباح الخير",
+    "afternoon": "نهارك سعيد",
+    "evening": "مساء الخير"
   },
   "views": {
     "today": {
-      "pageTitle": "Today",
-      "title": "What matters today",
-      "description": "Overdue, due today, and anything Sifty believes belongs in your top of mind.",
-      "emptyTitle": "Nothing pressing today.",
-      "emptyDescription": "When something needs your attention, it'll show up here. Until then, enjoy the quiet."
+      "pageTitle": "اليوم",
+      "title": "ما يهم اليوم",
+      "description": "المتأخر، وما يستحق اليوم، وكل ما يرى Sifty أنه يستحق أن يكون في مقدمة اهتمامك.",
+      "emptyTitle": "لا شيء ملحّ اليوم.",
+      "emptyDescription": "حين يحتاج أمر ما إلى انتباهك، سيظهر هنا. وحتى ذلك الحين، استمتع بالهدوء."
     },
     "focus": {
-      "description": "Work you've committed to, sorted by Sifty's read on what to do next. Sliding the priority moves things; letting AI re-triage rebalances.",
-      "emptyTitle": "Nothing in Focus.",
-      "emptyDescription": "Move tasks here from Inbox when you're ready to commit to them."
+      "description": "مهام التزمت بها، مرتبة حسب تقدير Sifty لما يجب فعله تاليًا. تحريك الأولوية يغيّر الترتيب، وترك الذكاء الاصطناعي يعيد الفرز يوازن القائمة من جديد.",
+      "emptyTitle": "لا شيء في التركيز.",
+      "emptyDescription": "انقل المهام إلى هنا من الوارد حين تكون مستعدًا للالتزام بها."
     },
     "inbox": {
-      "description": "Newly captured tasks. Review, then move them into Focus, Waiting on, or Someday — or just leave them; Today will pull what matters.",
-      "emptyTitle": "Inbox zero.",
-      "emptyDescription": "Capture anything on your mind. Sifty will organize it before you next check."
+      "description": "مهام دُوِّنت حديثًا. راجعها ثم انقلها إلى التركيز أو قيد الانتظار أو يومًا ما — أو اتركها كما هي، فقائمة اليوم ستسحب منها ما يهم.",
+      "emptyTitle": "الوارد فارغ.",
+      "emptyDescription": "دوِّن أي شيء يشغل بالك. سينظّمه Sifty قبل أن تعود لتتفقده."
     },
     "waiting": {
-      "description": "Things you've handed off — to a person, an agent, or a process. Move them back to Focus when the ball returns; Today will nudge you when a deadline arrives.",
-      "emptyTitle": "Nothing in flight."
+      "description": "أمور سلّمتها لغيرك — لشخص أو وكيل أو عملية ما. أعِدها إلى التركيز حين تعود الكرة إليك، وستنبّهك قائمة اليوم عند حلول الموعد النهائي.",
+      "emptyTitle": "لا شيء قيد الانتظار."
     },
     "someday": {
-      "description": "A quiet shelf for ideas that aren't urgent. Revisit when the season is right.",
-      "emptyTitle": "Empty shelf."
+      "description": "رفّ هادئ للأفكار غير العاجلة. عُد إليها حين يحين وقتها.",
+      "emptyTitle": "الرف فارغ."
     },
     "done": {
-      "description": "Finished work, newest first. Uncheck anything to send it back to Focus.",
-      "emptyTitle": "Nothing finished yet.",
-      "emptyDescription": "Completed tasks land here, so checking one off never loses it."
+      "description": "الأعمال المنجزة، الأحدث أولًا. ألغِ تحديد أي مهمة لإعادتها إلى التركيز.",
+      "emptyTitle": "لم يُنجَز شيء بعد.",
+      "emptyDescription": "المهام المكتملة تنتقل إلى هنا، فلا تضيع أي مهمة عند إنجازها."
     }
   },
   "board": {
-    "title": "Board",
-    "description": "Everything on the board, by status. Drag a card to move it.",
-    "emptyTitle": "Nothing on the board yet.",
-    "emptyDescription": "Capture a task and it will land in the Inbox column.",
-    "column": "{status} column",
-    "dropHere": "Drop here",
-    "moreCompleted": "+{count} more completed"
+    "title": "اللوحة",
+    "description": "كل المهام على اللوحة، حسب الحالة. اسحب بطاقة لنقلها.",
+    "emptyTitle": "لا شيء على اللوحة بعد.",
+    "emptyDescription": "دوِّن مهمة وستظهر في عمود الوارد.",
+    "column": "عمود {status}",
+    "dropHere": "أفلِت هنا",
+    "moreCompleted": "‎+{count} مكتملة أخرى"
   },
   "viewMode": {
-    "group": "View mode",
-    "list": "List view",
-    "board": "Board view"
+    "group": "طريقة العرض",
+    "list": "عرض القائمة",
+    "board": "عرض اللوحة"
   },
   "empty": {
-    "capture": "Capture a task",
-    "orPress": "or press <key>C</key>"
+    "capture": "دوِّن مهمة",
+    "orPress": "أو اضغط <key>C</key>"
   },
   "welcome": {
-    "dismiss": "Dismiss welcome",
-    "eyebrow": "Welcome",
-    "title": "Three example tasks, already sifted.",
-    "body": "Capture anything in your own words — press <key>C</key>. Sifty sifts it into a clear title, the next step, priority, effort, labels, and subtasks. Every field stays editable, and the sheet shows why it decided what it did.",
-    "limits": "Capture is unlimited. Free accounts get {sifts, plural, one {# sift} other {# sifts}} a day; your first {days} days include unlimited sifting.",
-    "captureFirst": "Capture your first task",
-    "removeExamples": "Remove the examples"
+    "dismiss": "إخفاء الترحيب",
+    "eyebrow": "مرحبًا",
+    "title": "ثلاث مهام تجريبية، مفروزة مسبقًا.",
+    "body": "دوِّن أي شيء بكلماتك — اضغط <key>C</key>. يفرزه Sifty إلى عنوان واضح، وخطوة تالية، وأولوية، وجهد، وتصنيفات، ومهام فرعية. يبقى كل حقل قابلًا للتعديل، وتوضّح اللوحة سبب كل قرار اتخذه.",
+    "limits": "التدوين بلا حدود. تحصل الحسابات المجانية على {sifts, plural, zero {بلا عمليات فرز} one {عملية فرز واحدة} two {عمليتي فرز} few {# عمليات فرز} many {# عملية فرز} other {# عملية فرز}} يوميًا، وتشمل أول {days} يومًا فرزًا بلا حدود.",
+    "captureFirst": "دوِّن مهمتك الأولى",
+    "removeExamples": "إزالة الأمثلة"
   },
   "list": {
-    "label": "Tasks",
+    "label": "المهام",
     "bulk": {
-      "label": "Bulk actions",
-      "selected": "<n>{count}</n> selected",
-      "moveTo": "Move to {status}",
-      "moved": "Moved {count} to {status}",
-      "clear": "Clear"
+      "label": "إجراءات جماعية",
+      "selected": "<n>{count}</n> محددة",
+      "moveTo": "نقل إلى {status}",
+      "moved": "نُقلت {count} إلى {status}",
+      "clear": "مسح"
     },
     "snooze": {
-      "hint": "Snooze until",
-      "cancel": "· Esc to cancel",
-      "done": "Snoozed until {date}"
+      "hint": "تأجيل حتى",
+      "cancel": "· Esc للإلغاء",
+      "done": "أُجِّلت حتى {date}"
     }
   },
   "row": {
-    "markDone": "Mark as done",
-    "markNotDone": "Mark as not done"
+    "markDone": "وضع علامة كمُنجَزة",
+    "markNotDone": "وضع علامة كغير مُنجَزة"
   },
   "plan": {
-    "eyebrow": "Daily plan",
-    "running": "Sifty is planning your day…",
-    "stale": "The last plan did not finish. Re-plan to try again.",
-    "failed": "Planning failed — try again.",
-    "idle": "Sifty can re-rank Today against everything on your list.",
-    "replan": "Re-plan today",
-    "planning": "Planning…",
-    "more": "and {count} more",
+    "eyebrow": "خطة اليوم",
+    "running": "يخطط Sifty ليومك…",
+    "stale": "لم تكتمل الخطة الأخيرة. أعِد التخطيط للمحاولة مجددًا.",
+    "failed": "فشل التخطيط — حاول مجددًا.",
+    "idle": "يستطيع Sifty إعادة ترتيب قائمة اليوم مقارنةً بكل ما في قوائمك.",
+    "replan": "إعادة تخطيط اليوم",
+    "planning": "جارٍ التخطيط…",
+    "more": "و{count} أخرى",
     "move": {
-      "moved_in": "Moved into Today",
-      "moved_out": "Moved out of Today",
-      "rescored": "Re-ranked",
+      "moved_in": "نُقلت إلى اليوم",
+      "moved_out": "أُخرجت من اليوم",
+      "rescored": "أُعيد ترتيبها",
       "withReason": "{move}: {reason}"
     },
-    "planned": "Planned {time} · {moves, plural, =0 {nothing moved} one {# move} other {# moves}} · {considered, plural, one {# open task} other {# open tasks}} considered",
-    "attempted": "Attempted {time}",
+    "planned": "خُطِّط {time} · {moves, plural, =0 {لم يتغير شيء} zero {لم يتغير شيء} one {تعديل واحد} two {تعديلان} few {# تعديلات} many {# تعديلًا} other {# تعديل}} · رُوجعت {considered, plural, zero {# مهمة مفتوحة} one {مهمة مفتوحة واحدة} two {مهمتان مفتوحتان} few {# مهام مفتوحة} many {# مهمة مفتوحة} other {# مهمة مفتوحة}}",
+    "attempted": "جرت المحاولة {time}",
     "errors": {
-      "couldNotStart": "Planning could not start — try again.",
-      "offline": "Can't reach Sifty — try again in a moment.",
-      "proFeature": "Daily planning is part of Sifty Pro. Upgrade to have Sifty plan your day.",
-      "fairUseCap": "You've hit today's fair-use limit for sifting. It resets tomorrow."
+      "couldNotStart": "تعذّر بدء التخطيط — حاول مجددًا.",
+      "offline": "تعذّر الوصول إلى Sifty — حاول مجددًا بعد لحظة.",
+      "proFeature": "التخطيط اليومي جزء من Sifty Pro. قم بالترقية ليخطط Sifty ليومك.",
+      "fairUseCap": "بلغت حد الاستخدام العادل للفرز اليوم. يُعاد ضبطه غدًا."
     }
   },
   "ai": {
-    "organizing": "Organizing",
-    "failed": "Couldn't organize",
-    "thinking": "Sifty is organizing this…",
+    "organizing": "جارٍ التنظيم",
+    "failed": "تعذّر التنظيم",
+    "thinking": "ينظّم Sifty هذه المهمة…",
     "stageRunning": "{stage}…",
-    "stageStep": "{stage} (step {step} of {total})",
+    "stageStep": "{stage} (الخطوة {step} من {total})",
     "stages": {
-      "enrich": "Enriching",
-      "prioritize": "Prioritizing",
-      "triage": "Triaging",
-      "subtasks": "Breaking down",
-      "plan": "Planning"
+      "enrich": "إثراء التفاصيل",
+      "prioritize": "تحديد الأولوية",
+      "triage": "الفرز",
+      "subtasks": "التقسيم إلى خطوات",
+      "plan": "التخطيط"
     }
   },
   "confidence": {
-    "unsure": "Unsure",
-    "sifted": "Sifted · {pct}%",
-    "aria": "Sifty confidence {pct}%",
-    "ariaLow": "Sifty confidence {pct}%, low",
-    "tooltip": "Confidence: {pct}%"
+    "unsure": "غير متأكد",
+    "sifted": "مفروزة · {pct}‎%‎",
+    "aria": "ثقة Sifty {pct}‎%‎",
+    "ariaLow": "ثقة Sifty {pct}‎%‎، منخفضة",
+    "tooltip": "الثقة: {pct}‎%‎"
   }
 }

@@ -1,66 +1,66 @@
 {
-  "title": "Decisions",
-  "eyebrow": "Waiting on you",
-  "description": "Questions Sifty could not answer on its own, and things it noticed, in one place.",
+  "title": "القرارات",
+  "eyebrow": "بانتظارك",
+  "description": "أسئلة لم يستطع Sifty الإجابة عنها وحده، وأمور لاحظها، في مكان واحد.",
   "waiting": {
-    "both": "{questions, plural, one {One question} other {# questions}} Sifty could not answer on its own, and {proposals, plural, one {one thing Sifty noticed about you} other {# things Sifty noticed about you}}. One tap each.",
-    "questions": "{questions, plural, one {One question} other {# questions}} Sifty could not answer on its own. One tap each, or let it decide.",
-    "proposals": "{proposals, plural, one {One thing Sifty noticed about you} other {# things Sifty noticed about you}}. Remember it, or not."
+    "both": "{questions, plural, zero {لا أسئلة} one {سؤال واحد} two {سؤالان} few {# أسئلة} many {# سؤالًا} other {# سؤال}} لم يستطع Sifty الإجابة عنها وحده، و{proposals, plural, zero {لا ملاحظات عنك} one {أمر واحد لاحظه Sifty عنك} two {أمران لاحظهما Sifty عنك} few {# أمور لاحظها Sifty عنك} many {# أمرًا لاحظه Sifty عنك} other {# أمر لاحظه Sifty عنك}}. نقرة واحدة لكلٍّ منها.",
+    "questions": "{questions, plural, zero {لا أسئلة} one {سؤال واحد} two {سؤالان} few {# أسئلة} many {# سؤالًا} other {# سؤال}} لم يستطع Sifty الإجابة عنها وحده. نقرة واحدة لكلٍّ منها، أو دَعه يقرّر.",
+    "proposals": "{proposals, plural, zero {لم يلاحظ Sifty شيئًا عنك} one {أمر واحد لاحظه Sifty عنك} two {أمران لاحظهما Sifty عنك} few {# أمور لاحظها Sifty عنك} many {# أمرًا لاحظه Sifty عنك} other {# أمر لاحظه Sifty عنك}}. احفظه في الذاكرة، أو تجاهله."
   },
-  "loadError": "Could not load decisions — {error}",
+  "loadError": "تعذّر تحميل القرارات — {error}",
   "link": {
-    "answered": "Answered — Sifty is re-sifting with your reply.",
-    "dismissed": "Dismissed — Sifty kept its own read.",
-    "used": "That question was already answered.",
-    "gone": "That question is no longer open.",
-    "busy": "Too many taps in a minute — the question is still open below.",
-    "expired": "That link expired. Anything still open is listed here.",
-    "invalid": "That link is not valid. Anything still open is listed here."
+    "answered": "تمت الإجابة — يعيد Sifty الفرز بناءً على ردك.",
+    "dismissed": "تم التجاهل — أبقى Sifty على تقديره.",
+    "used": "تمت الإجابة عن هذا السؤال من قبل.",
+    "gone": "هذا السؤال لم يعد مفتوحًا.",
+    "busy": "نقرات كثيرة خلال دقيقة — السؤال ما زال مفتوحًا أدناه.",
+    "expired": "انتهت صلاحية هذا الرابط. كل ما زال مفتوحًا مُدرج هنا.",
+    "invalid": "هذا الرابط غير صالح. كل ما زال مفتوحًا مُدرج هنا."
   },
   "inbox": {
-    "listLabel": "Decisions",
-    "noticedTitle": "Something Sifty noticed",
-    "untitledTask": "A task",
-    "rememberThis": "Remember this?",
-    "rationale": "From: “{rationale}”",
-    "remember": "Remember",
-    "notThis": "Not this",
-    "fallbackQuestion": "Sifty needs your input.",
-    "suggestedAnswers": "Suggested answers",
-    "placeholderOr": "Or type an answer…",
-    "placeholder": "Type an answer…",
-    "answerLabel": "Your answer",
-    "answer": "Answer",
-    "letSiftyDecide": "Let Sifty decide",
+    "listLabel": "القرارات",
+    "noticedTitle": "أمر لاحظه Sifty",
+    "untitledTask": "مهمة",
+    "rememberThis": "هل تريد حفظ هذا؟",
+    "rationale": "من: «{rationale}»",
+    "remember": "احفظ",
+    "notThis": "ليس هذا",
+    "fallbackQuestion": "يحتاج Sifty إلى رأيك.",
+    "suggestedAnswers": "إجابات مقترحة",
+    "placeholderOr": "أو اكتب إجابة…",
+    "placeholder": "اكتب إجابة…",
+    "answerLabel": "إجابتك",
+    "answer": "أجِب",
+    "letSiftyDecide": "دَع Sifty يقرّر",
     "toast": {
-      "remembered": "Remembered — Sifty will use it from the next sift on.",
-      "resifting": "Answered — Sifty is re-sifting “{title}”",
-      "answered": "Answered",
-      "noted": "Noted — Sifty won't suggest that again.",
-      "keptRead": "Sifty kept its own read of “{title}”. Re-sift the task anytime.",
-      "answerFailed": "Couldn’t send that answer. Try again.",
-      "dismissFailed": "Couldn’t skip that question. Try again."
+      "remembered": "تم الحفظ — سيستخدمه Sifty بدءًا من عملية الفرز التالية.",
+      "resifting": "تمت الإجابة — يعيد Sifty فرز «{title}»",
+      "answered": "تمت الإجابة",
+      "noted": "تم — لن يقترح Sifty ذلك مجددًا.",
+      "keptRead": "أبقى Sifty على تقديره لـ«{title}». يمكنك إعادة فرز المهمة في أي وقت.",
+      "answerFailed": "تعذّر إرسال هذه الإجابة. حاول مجددًا.",
+      "dismissFailed": "تعذّر تخطي هذا السؤال. حاول مجددًا."
     },
     "keys": {
-      "move": "move",
-      "answer": "type an answer",
-      "pick": "pick an option",
-      "decide": "let Sifty decide"
+      "move": "للتنقل",
+      "answer": "لكتابة إجابة",
+      "pick": "لاختيار خيار",
+      "decide": "ليقرّر Sifty"
     }
   },
   "empty": {
-    "title": "Nothing waiting on you.",
-    "subtitle": "Sifty only interrupts when a guess would be worse than a question.",
-    "questions": "<hl>Clarifying questions</hl> — when a sift is unsure what you meant, one short question shows up here instead of a wrong guess.",
-    "memory": "<hl>Memory suggestions</hl> — preferences Sifty notices in your edits, for you to keep or drop.",
-    "approvals": "<hl>Approvals</hl> — drafts and actions an agent prepared, waiting for your go-ahead."
+    "title": "لا شيء بانتظارك.",
+    "subtitle": "لا يقاطعك Sifty إلا حين يكون التخمين أسوأ من السؤال.",
+    "questions": "<hl>أسئلة توضيحية</hl> — حين لا يكون الفرز متأكدًا مما تقصده، يظهر هنا سؤال قصير واحد بدلًا من تخمين خاطئ.",
+    "memory": "<hl>اقتراحات للذاكرة</hl> — تفضيلات يلاحظها Sifty في تعديلاتك، لتحتفظ بها أو تتجاهلها.",
+    "approvals": "<hl>موافقات</hl> — مسودات وإجراءات أعدّها وكيل، تنتظر موافقتك."
   },
   "linkPage": {
     "title": "{label} — Sifty",
-    "answerLabel": "Answer “{option}”",
-    "dismissLabel": "Let Sifty decide",
-    "answerQuestion": "Send this answer to Sifty?",
-    "dismissQuestion": "Skip this question and keep Sifty’s own read of the task?",
-    "openInstead": "Open in Sifty instead"
+    "answerLabel": "الإجابة بـ«{option}»",
+    "dismissLabel": "دَع Sifty يقرّر",
+    "answerQuestion": "هل تريد إرسال هذه الإجابة إلى Sifty؟",
+    "dismissQuestion": "هل تريد تخطي هذا السؤال والإبقاء على تقدير Sifty للمهمة؟",
+    "openInstead": "الفتح في Sifty بدلًا من ذلك"
   }
 }

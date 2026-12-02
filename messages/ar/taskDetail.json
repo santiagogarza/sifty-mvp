@@ -1,173 +1,173 @@
 {
   "capture": {
-    "title": "Capture",
-    "description": "Type the task as you'd say it. Sifty organizes it.",
-    "placeholder": "What do you need to do?",
-    "dueChip": "Due {day}",
-    "removeDue": "Remove due date",
-    "removeDueHint": "Keep the date in the text instead",
-    "dueSource": "from “{phrase}”",
-    "context": "Context",
-    "contextPlaceholder": "Anything Sifty should know — links, deadlines, who's involved.",
-    "addContext": "Add context",
-    "hideContext": "Hide context",
-    "discard": "Discard",
-    "submitHint": "to capture",
-    "submit": "Capture"
+    "title": "تدوين",
+    "description": "اكتب المهمة كما تقولها، وسينظّمها Sifty.",
+    "placeholder": "ما الذي عليك فعله؟",
+    "dueChip": "تستحق {day}",
+    "removeDue": "إزالة تاريخ الاستحقاق",
+    "removeDueHint": "إبقاء التاريخ في النص بدلًا من ذلك",
+    "dueSource": "من «{phrase}»",
+    "context": "السياق",
+    "contextPlaceholder": "أي شيء ينبغي أن يعرفه Sifty — روابط، مواعيد نهائية، الأشخاص المعنيون.",
+    "addContext": "إضافة سياق",
+    "hideContext": "إخفاء السياق",
+    "discard": "تجاهل",
+    "submitHint": "للتدوين",
+    "submit": "تدوين"
   },
   "sheet": {
-    "fallbackTitle": "Task details",
-    "reorganize": "Reorganize with Sifty",
-    "markDone": "Mark as done",
-    "markNotDone": "Mark as not done",
-    "titlePlaceholder": "Task title",
-    "nextAction": "Next action",
-    "nextActionPlaceholder": "What's the very next concrete step?",
-    "unset": "Unset",
+    "fallbackTitle": "تفاصيل المهمة",
+    "reorganize": "إعادة التنظيم مع Sifty",
+    "markDone": "وضع علامة كمُنجَزة",
+    "markNotDone": "وضع علامة كغير مُنجَزة",
+    "titlePlaceholder": "عنوان المهمة",
+    "nextAction": "الخطوة التالية",
+    "nextActionPlaceholder": "ما الخطوة العملية التالية تحديدًا؟",
+    "unset": "غير محدد",
     "fields": {
-      "due": "Due",
-      "effort": "Effort",
-      "delegate": "Delegate",
-      "status": "Status",
-      "priority": "Priority",
-      "labels": "Labels",
-      "subtasks": "Subtasks",
-      "urgency": "Urgency",
-      "importance": "Importance"
+      "due": "الاستحقاق",
+      "effort": "الجهد",
+      "delegate": "التفويض",
+      "status": "الحالة",
+      "priority": "الأولوية",
+      "labels": "التصنيفات",
+      "subtasks": "المهام الفرعية",
+      "urgency": "الإلحاح",
+      "importance": "الأهمية"
     },
-    "rationale": "AI rationale",
-    "noRationale": "No rationale recorded yet.",
-    "confidence": "Confidence",
-    "originalCapture": "Original capture",
-    "contextDivider": "— Context —",
-    "updated": "Updated {time}",
-    "duplicate": "Duplicate",
-    "duplicateTask": "Duplicate task",
-    "duplicateHint": "Duplicate task (Shift+D)",
-    "deleteTask": "Delete task",
-    "deleteConfirm": "Delete this task?"
+    "rationale": "تعليل الذكاء الاصطناعي",
+    "noRationale": "لا يوجد تعليل مسجّل بعد.",
+    "confidence": "الثقة",
+    "originalCapture": "النص الأصلي",
+    "contextDivider": "— السياق —",
+    "updated": "حُدِّثت {time}",
+    "duplicate": "تكرار",
+    "duplicateTask": "تكرار المهمة",
+    "duplicateHint": "تكرار المهمة (Shift+D)",
+    "deleteTask": "حذف المهمة",
+    "deleteConfirm": "هل تريد حذف هذه المهمة؟"
   },
   "organizeFailed": {
-    "message": "Sifty couldn't organize this.",
-    "seePlans": "See plans",
-    "retry": "Retry"
+    "message": "تعذّر على Sifty تنظيم هذه المهمة.",
+    "seePlans": "عرض الخطط",
+    "retry": "إعادة المحاولة"
   },
   "filing": {
-    "moveTo": "Move to",
-    "movedTo": "Moved to <hl>{status}</hl>"
+    "moveTo": "نقل إلى",
+    "movedTo": "نُقلت إلى <hl>{status}</hl>"
   },
   "agentBrief": {
-    "title": "Agent brief",
-    "preparing": "Preparing…",
-    "regenerate": "Regenerate",
-    "prepare": "Prepare for agent",
-    "failed": "Brief generation failed",
-    "ready": "Handoff brief — ready to copy",
-    "copy": "Copy brief",
-    "copied": "Copied"
+    "title": "موجز للوكيل",
+    "preparing": "جارٍ التحضير…",
+    "regenerate": "إعادة الإنشاء",
+    "prepare": "تحضير للوكيل",
+    "failed": "فشل إنشاء الموجز",
+    "ready": "موجز التسليم — جاهز للنسخ",
+    "copy": "نسخ الموجز",
+    "copied": "تم النسخ"
   },
   "question": {
-    "eyebrow": "Sifty asks",
-    "placeholderWithOptions": "Or answer in your own words…",
-    "placeholder": "Answer briefly…",
-    "reply": "Reply",
-    "letSiftyDecide": "Let Sifty decide",
-    "assumptions": "Sifted on Sifty's own assumptions — you skipped its question. <resift>Re-sift</resift> if it got something wrong.",
-    "answerFailed": "Couldn’t send that answer. Try again.",
-    "dismissFailed": "Couldn’t skip that question. Try again."
+    "eyebrow": "Sifty يسأل",
+    "placeholderWithOptions": "أو أجِب بكلماتك…",
+    "placeholder": "أجِب باختصار…",
+    "reply": "رد",
+    "letSiftyDecide": "دَع Sifty يقرّر",
+    "assumptions": "فُرزت بناءً على افتراضات Sifty، لأنك تخطيت سؤاله. <resift>أعِد الفرز</resift> إن أخطأ في شيء.",
+    "answerFailed": "تعذّر إرسال هذه الإجابة. حاول مجددًا.",
+    "dismissFailed": "تعذّر تخطي هذا السؤال. حاول مجددًا."
   },
   "due": {
-    "inThreeDays": "In 3 days",
-    "clear": "Clear date"
+    "inThreeDays": "بعد 3 أيام",
+    "clear": "مسح التاريخ"
   },
   "effort": {
     "label": {
-      "quick": "Quick",
-      "small": "Small",
-      "medium": "Medium",
-      "deep": "Deep"
+      "quick": "سريعة",
+      "small": "صغيرة",
+      "medium": "متوسطة",
+      "deep": "معمّقة"
     },
     "hint": {
-      "quick": "<10 min",
-      "small": "<30 min",
-      "medium": "1–3 hr",
-      "deep": "Multi-session"
+      "quick": "أقل من 10 دقائق",
+      "small": "أقل من 30 دقيقة",
+      "medium": "1–3 ساعات",
+      "deep": "عدة جلسات"
     }
   },
   "delegation": {
     "label": {
-      "self": "Me",
-      "ai": "AI agent",
-      "person": "Person",
-      "unsure": "Unsure"
+      "self": "أنا",
+      "ai": "وكيل ذكاء اصطناعي",
+      "person": "شخص",
+      "unsure": "غير متأكد"
     },
-    "namePlaceholder": "Type a name",
-    "nameLabel": "Person name",
-    "clearName": "Clear name"
+    "namePlaceholder": "اكتب اسمًا",
+    "nameLabel": "اسم الشخص",
+    "clearName": "مسح الاسم"
   },
   "labels": {
-    "remove": "Remove {name}",
-    "namePlaceholder": "Label name",
-    "add": "Add label",
-    "new": "New label"
+    "remove": "إزالة {name}",
+    "namePlaceholder": "اسم التصنيف",
+    "add": "إضافة تصنيف",
+    "new": "تصنيف جديد"
   },
   "subtasks": {
-    "markComplete": "Mark complete",
-    "markIncomplete": "Mark incomplete",
-    "remove": "Remove subtask",
-    "addPlaceholder": "Add a subtask"
+    "markComplete": "وضع علامة كمكتملة",
+    "markIncomplete": "وضع علامة كغير مكتملة",
+    "remove": "إزالة المهمة الفرعية",
+    "addPlaceholder": "إضافة مهمة فرعية"
   },
   "priority": {
-    "aria": "Priority: {label}",
-    "scores": "Urgency {urgency} · Importance {importance}",
+    "aria": "الأولوية: {label}",
+    "scores": "الإلحاح {urgency} · الأهمية {importance}",
     "label": {
-      "do_now": "Urgent + important",
-      "schedule": "Important",
-      "delegate": "Urgent",
-      "drop": "Low priority",
-      "unset": "Not ranked"
+      "do_now": "عاجلة + مهمة",
+      "schedule": "مهمة",
+      "delegate": "عاجلة",
+      "drop": "أولوية منخفضة",
+      "unset": "غير مرتّبة"
     },
     "hint": {
-      "do_now": "Urgent and important — your ball, today.",
-      "schedule": "Important but not urgent — worth scheduling before it becomes urgent.",
-      "delegate": "Urgent but not important — do quickly, hand off, or question it.",
-      "drop": "Neither urgent nor important right now.",
-      "unset": "Sifty has not ranked this yet."
+      "do_now": "عاجلة ومهمة — مسؤوليتك أنت، واليوم.",
+      "schedule": "مهمة لكنها غير عاجلة — تستحق الجدولة قبل أن تصبح عاجلة.",
+      "delegate": "عاجلة لكنها غير مهمة — أنجزها بسرعة، أو فوّضها، أو راجع جدواها.",
+      "drop": "ليست عاجلة ولا مهمة حاليًا.",
+      "unset": "لم يرتّب Sifty هذه المهمة بعد."
     }
   },
   "recurrence": {
     "freq": {
-      "daily": "Daily",
-      "weekdays": "Weekdays",
-      "weekly": "Weekly",
-      "monthly": "Monthly"
+      "daily": "يوميًا",
+      "weekdays": "أيام العمل",
+      "weekly": "أسبوعيًا",
+      "monthly": "شهريًا"
     },
     "describe": {
-      "daily": "{form, select, title {Repeats daily} other {Daily}}",
-      "weekdays": "{form, select, title {Repeats weekdays} other {Weekdays}}",
-      "weekly": "{form, select, title {Repeats weekly} other {Weekly}}",
-      "monthly": "{form, select, title {Repeats monthly} other {Monthly}}",
-      "weeklyOn": "{form, select, title {Repeats weekly on {days}} other {Weekly on {days}}}",
-      "monthlyOn": "{form, select, title {Repeats monthly on the {day, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}} other {Monthly on the {day, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}}}",
-      "afterCompletion": "{base} · after completion"
+      "daily": "{form, select, title {تتكرر يوميًا} other {يوميًا}}",
+      "weekdays": "{form, select, title {تتكرر في أيام العمل} other {أيام العمل}}",
+      "weekly": "{form, select, title {تتكرر أسبوعيًا} other {أسبوعيًا}}",
+      "monthly": "{form, select, title {تتكرر شهريًا} other {شهريًا}}",
+      "weeklyOn": "{form, select, title {تتكرر أسبوعيًا يوم {days}} other {أسبوعيًا يوم {days}}}",
+      "monthlyOn": "{form, select, title {تتكرر شهريًا في اليوم {day, selectordinal, other {#}} من الشهر} other {شهريًا في اليوم {day, selectordinal, other {#}}}}",
+      "afterCompletion": "{base} · بعد الإنجاز"
     },
-    "none": "Doesn't repeat",
-    "editingInstance": "Editing this instance",
-    "hasInstanceEdits": "Has instance edits",
-    "on": "On",
-    "daysOfWeek": "Days of the week",
-    "onDay": "On day",
-    "dayOfMonth": "Day of month",
-    "shorterMonths": "Shorter months use their last day.",
-    "schedule": "Schedule",
-    "fixed": "Fixed schedule",
-    "fixedHint": "The next one keeps the calendar, however early or late this one is done.",
-    "afterCompletion": "After completion",
-    "afterCompletionHint": "The next one is due one period after the day you finish this one.",
-    "editsApplyTo": "Edits apply to",
-    "allFuture": "All future",
-    "thisInstance": "This instance",
-    "instanceScopeHint": "Changes to the title, next action, priority, labels, and subtasks stay on this one; the next instance keeps the series' values.",
-    "seriesScopeHint": "Changes to this task carry over to every future instance."
+    "none": "لا تتكرر",
+    "editingInstance": "تعديل هذا التكرار",
+    "hasInstanceEdits": "بها تعديلات خاصة",
+    "on": "في",
+    "daysOfWeek": "أيام الأسبوع",
+    "onDay": "في اليوم",
+    "dayOfMonth": "يوم الشهر",
+    "shorterMonths": "الأشهر الأقصر تستخدم آخر يوم فيها.",
+    "schedule": "الجدول",
+    "fixed": "جدول ثابت",
+    "fixedHint": "التكرار التالي يلتزم بالتقويم، مهما أنجزت هذا التكرار مبكرًا أو متأخرًا.",
+    "afterCompletion": "بعد الإنجاز",
+    "afterCompletionHint": "يستحق التكرار التالي بعد فترة واحدة من يوم إنجازك لهذا التكرار.",
+    "editsApplyTo": "تُطبَّق التعديلات على",
+    "allFuture": "كل التكرارات القادمة",
+    "thisInstance": "هذا التكرار",
+    "instanceScopeHint": "التغييرات على العنوان والخطوة التالية والأولوية والتصنيفات والمهام الفرعية تبقى على هذا التكرار وحده، ويحتفظ التكرار التالي بقيم السلسلة.",
+    "seriesScopeHint": "التغييرات على هذه المهمة تنتقل إلى كل التكرارات القادمة."
   }
 }

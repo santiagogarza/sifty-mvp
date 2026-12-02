@@ -1,87 +1,87 @@
 {
   "actions": {
-    "back": "Back",
-    "cancel": "Cancel",
-    "close": "Close",
-    "confirm": "Confirm",
-    "continue": "Continue",
-    "delete": "Delete",
-    "dismiss": "Dismiss",
-    "edit": "Edit",
-    "retry": "Try again",
-    "save": "Save",
-    "undo": "Undo"
+    "back": "رجوع",
+    "cancel": "إلغاء",
+    "close": "إغلاق",
+    "confirm": "تأكيد",
+    "continue": "متابعة",
+    "delete": "حذف",
+    "dismiss": "تجاهل",
+    "edit": "تعديل",
+    "retry": "حاول مجددًا",
+    "save": "حفظ",
+    "undo": "تراجع"
   },
   "states": {
-    "loading": "Loading…",
-    "saving": "Saving…",
-    "saved": "Saved"
+    "loading": "جارٍ التحميل…",
+    "saving": "جارٍ الحفظ…",
+    "saved": "تم الحفظ"
   },
   "status": {
     "inbox": {
-      "label": "Inbox",
-      "short": "Inbox",
-      "description": "New — not yet sorted"
+      "label": "الوارد",
+      "short": "الوارد",
+      "description": "جديدة — لم تُفرز بعد"
     },
     "active": {
-      "label": "Focus",
-      "short": "Focus",
-      "description": "Committed — working on it"
+      "label": "التركيز",
+      "short": "التركيز",
+      "description": "ملتزم بها — قيد العمل"
     },
     "waiting": {
-      "label": "Waiting on",
-      "short": "Waiting on",
-      "description": "Handed off — the ball is with someone else"
+      "label": "قيد الانتظار",
+      "short": "قيد الانتظار",
+      "description": "سُلِّمت لغيرك — الكرة الآن في ملعب شخص آخر"
     },
     "someday": {
-      "label": "Someday",
-      "short": "Someday",
-      "description": "Not now, maybe later"
+      "label": "يومًا ما",
+      "short": "يومًا ما",
+      "description": "ليس الآن، ربما لاحقًا"
     },
     "done": {
-      "label": "Done",
-      "short": "Done",
-      "description": "Finished"
+      "label": "مُنجَز",
+      "short": "مُنجَز",
+      "description": "اكتملت"
     },
     "dropped": {
-      "label": "Dropped",
-      "short": "Dropped",
-      "description": "Let go — kept for reference"
+      "label": "متروك",
+      "short": "متروك",
+      "description": "تُركت — محفوظة للرجوع إليها"
     }
   },
   "tiers": {
     "label": {
-      "creator": "Creator",
+      "creator": "المُنشئ",
       "comped": "Pro",
       "pro": "Pro",
-      "trialing": "Pro trial",
-      "free": "Free"
+      "trialing": "تجربة Pro",
+      "free": "مجاني"
     },
     "summary": {
-      "creator": "Creator — unlimited",
-      "comped": "Pro via invite code",
-      "compedUntil": "Pro via invite code — until {date}",
-      "pro": "Sifty Pro — subscription active",
-      "trialing": "Pro trial",
-      "trialingUntil": "Pro trial — ends {date}",
-      "free": "Free — {count, plural, one {# sift} other {# sifts}} a day"
+      "creator": "المُنشئ — بلا حدود",
+      "comped": "Pro عبر رمز دعوة",
+      "compedUntil": "Pro عبر رمز دعوة — حتى {date}",
+      "pro": "Sifty Pro — الاشتراك فعّال",
+      "trialing": "تجربة Pro",
+      "trialingUntil": "تجربة Pro — تنتهي في {date}",
+      "free": "مجاني — {count, plural, zero {بلا عمليات فرز} one {عملية فرز واحدة} two {عمليتا فرز} few {# عمليات فرز} many {# عملية فرز} other {# عملية فرز}} يوميًا"
     }
   },
   "dates": {
-    "today": "Today",
-    "tomorrow": "Tomorrow",
-    "yesterday": "Yesterday",
-    "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
-    "justNow": "just now",
-    "minutesAgo": "{count}m ago",
-    "hoursAgo": "{count}h ago"
+    "today": "اليوم",
+    "tomorrow": "غدًا",
+    "yesterday": "أمس",
+    "daysAgo": "{count, plural, zero {اليوم} one {منذ يوم} two {منذ يومين} few {منذ # أيام} many {منذ # يومًا} other {منذ # يوم}}",
+    "justNow": "الآن",
+    "minutesAgo": "منذ {count} د",
+    "hoursAgo": "منذ {count} س"
   },
   "snooze": {
-    "tomorrow": "Tomorrow",
-    "next_week": "Next week"
+    "tomorrow": "غدًا",
+    "next_week": "الأسبوع القادم"
   },
   "language": {
-    "label": "Language",
-    "change": "Change language (current: {language})"
+    "label": "اللغة",
+    "change": "تغيير اللغة (الحالية: {language})"
   }
 }
