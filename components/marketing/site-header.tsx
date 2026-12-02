@@ -3,7 +3,7 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { cn } from "@/lib/utils/cn";
 import Link from "next/link";
 
-const TAP = "h-11 px-2.5 sm:h-8 sm:px-3";
+const TAP = "h-11 px-2 min-[360px]:px-2.5 sm:h-8 sm:px-3";
 const GHOST = cn(buttonVariants({ variant: "ghost", size: "sm" }), TAP);
 const PRIMARY = cn(buttonVariants({ variant: "primary", size: "sm" }), TAP);
 
