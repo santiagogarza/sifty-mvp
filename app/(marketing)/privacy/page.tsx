@@ -132,7 +132,7 @@ export default function PrivacyPage() {
           is shown. <code className="font-mono text-[13px]">sifty.session_token</code> keeps you
           signed in for up to 30 days. Two short-lived cookies protect sign-in itself:{" "}
           <code className="font-mono text-[13px]">sifty.signup_binding</code> for up to an hour
-          after you sign up with a password, and{" "}
+          after you sign up, or sign in with a password before verifying your email, and{" "}
           <code className="font-mono text-[13px]">sifty.state</code> for a few minutes while you
           sign in with Google. Our sign-in library also defines{" "}
           <code className="font-mono text-[13px]">sifty.session_data</code> and{" "}
@@ -158,10 +158,11 @@ export default function PrivacyPage() {
       <Section id="rights" title="Your choices and rights">
         <p>
           You can edit or delete any task or memory from inside Sifty. To get a copy of your data,
-          use Export your data in Settings: it downloads a JSON file with your tasks, labels,
-          memories, and AI runs. To delete your account and everything in it, use Delete account in
-          Settings; it also cancels any subscription. Depending on where you live you may also have
-          rights to access, correct, port, or object to processing of your data. Email{" "}
+          use Export your data in Settings: it downloads a JSON file with your profile and plan,
+          tasks and their history, labels, memories, and AI runs. To delete your account and
+          everything in it, use Delete account in Settings; it also cancels any subscription.
+          Depending on where you live you may also have rights to access, correct, port, or object
+          to processing of your data. Email{" "}
           <a href={`mailto:${support}`} className="underline underline-offset-2">
             {support}
           </a>{" "}
