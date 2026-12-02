@@ -1,66 +1,66 @@
 {
-  "title": "Decisions",
-  "eyebrow": "Waiting on you",
-  "description": "Questions Sifty could not answer on its own, and things it noticed, in one place.",
+  "title": "সিদ্ধান্ত",
+  "eyebrow": "আপনার অপেক্ষায়",
+  "description": "যেসব প্রশ্নের উত্তর Sifty নিজে দিতে পারেনি, আর যা সে লক্ষ করেছে — সব এক জায়গায়।",
   "waiting": {
-    "both": "{questions, plural, one {One question} other {# questions}} Sifty could not answer on its own, and {proposals, plural, one {one thing Sifty noticed about you} other {# things Sifty noticed about you}}. One tap each.",
-    "questions": "{questions, plural, one {One question} other {# questions}} Sifty could not answer on its own. One tap each, or let it decide.",
-    "proposals": "{proposals, plural, one {One thing Sifty noticed about you} other {# things Sifty noticed about you}}. Remember it, or not."
+    "both": "{questions, plural, one {#টি প্রশ্ন} other {#টি প্রশ্ন}} Sifty নিজে উত্তর দিতে পারেনি, আর {proposals, plural, one {আপনার সম্পর্কে #টি বিষয় Sifty লক্ষ করেছে} other {আপনার সম্পর্কে #টি বিষয় Sifty লক্ষ করেছে}}। প্রতিটির জন্য একটি ট্যাপই যথেষ্ট।",
+    "questions": "{questions, plural, one {#টি প্রশ্ন} other {#টি প্রশ্ন}} Sifty নিজে উত্তর দিতে পারেনি। প্রতিটিতে একটি ট্যাপ, অথবা Sifty-কেই সিদ্ধান্ত নিতে দিন।",
+    "proposals": "{proposals, plural, one {আপনার সম্পর্কে #টি বিষয় Sifty লক্ষ করেছে} other {আপনার সম্পর্কে #টি বিষয় Sifty লক্ষ করেছে}}। মনে রাখবেন কি না, আপনিই ঠিক করুন।"
   },
-  "loadError": "Could not load decisions — {error}",
+  "loadError": "সিদ্ধান্তগুলো লোড করা যায়নি — {error}",
   "link": {
-    "answered": "Answered — Sifty is re-sifting with your reply.",
-    "dismissed": "Dismissed — Sifty kept its own read.",
-    "used": "That question was already answered.",
-    "gone": "That question is no longer open.",
-    "busy": "Too many taps in a minute — the question is still open below.",
-    "expired": "That link expired. Anything still open is listed here.",
-    "invalid": "That link is not valid. Anything still open is listed here."
+    "answered": "উত্তর দেওয়া হয়েছে — আপনার উত্তর নিয়ে Sifty আবার বাছাই করছে।",
+    "dismissed": "সরিয়ে দেওয়া হয়েছে — Sifty নিজের বিচারই রেখেছে।",
+    "used": "এই প্রশ্নের উত্তর আগেই দেওয়া হয়েছে।",
+    "gone": "এই প্রশ্নটি আর খোলা নেই।",
+    "busy": "এক মিনিটে অনেকবার ট্যাপ করা হয়েছে — প্রশ্নটি নিচে এখনও খোলা আছে।",
+    "expired": "লিংকটির মেয়াদ শেষ। যা এখনও খোলা আছে, তা এখানে দেওয়া হলো।",
+    "invalid": "লিংকটি সঠিক নয়। যা এখনও খোলা আছে, তা এখানে দেওয়া হলো।"
   },
   "inbox": {
-    "listLabel": "Decisions",
-    "noticedTitle": "Something Sifty noticed",
-    "untitledTask": "A task",
-    "rememberThis": "Remember this?",
-    "rationale": "From: “{rationale}”",
-    "remember": "Remember",
-    "notThis": "Not this",
-    "fallbackQuestion": "Sifty needs your input.",
-    "suggestedAnswers": "Suggested answers",
-    "placeholderOr": "Or type an answer…",
-    "placeholder": "Type an answer…",
-    "answerLabel": "Your answer",
-    "answer": "Answer",
-    "letSiftyDecide": "Let Sifty decide",
+    "listLabel": "সিদ্ধান্ত",
+    "noticedTitle": "Sifty যা লক্ষ করেছে",
+    "untitledTask": "একটি কাজ",
+    "rememberThis": "এটি মনে রাখা হোক?",
+    "rationale": "সূত্র: “{rationale}”",
+    "remember": "মনে রাখুন",
+    "notThis": "এটি নয়",
+    "fallbackQuestion": "Sifty-র আপনার মতামত দরকার।",
+    "suggestedAnswers": "প্রস্তাবিত উত্তর",
+    "placeholderOr": "অথবা একটি উত্তর লিখুন…",
+    "placeholder": "একটি উত্তর লিখুন…",
+    "answerLabel": "আপনার উত্তর",
+    "answer": "উত্তর দিন",
+    "letSiftyDecide": "Sifty-কে সিদ্ধান্ত নিতে দিন",
     "toast": {
-      "remembered": "Remembered — Sifty will use it from the next sift on.",
-      "resifting": "Answered — Sifty is re-sifting “{title}”",
-      "answered": "Answered",
-      "noted": "Noted — Sifty won't suggest that again.",
-      "keptRead": "Sifty kept its own read of “{title}”. Re-sift the task anytime.",
-      "answerFailed": "Couldn’t send that answer. Try again.",
-      "dismissFailed": "Couldn’t skip that question. Try again."
+      "remembered": "মনে রাখা হয়েছে — পরের বাছাই থেকে Sifty এটি কাজে লাগাবে।",
+      "resifting": "উত্তর দেওয়া হয়েছে — Sifty “{title}” আবার বাছাই করছে",
+      "answered": "উত্তর দেওয়া হয়েছে",
+      "noted": "বুঝেছি — Sifty এটি আর প্রস্তাব করবে না।",
+      "keptRead": "“{title}” নিয়ে Sifty নিজের বিচারই রেখেছে। যেকোনো সময় কাজটি আবার বাছাই করতে পারেন।",
+      "answerFailed": "উত্তরটি পাঠানো যায়নি। আবার চেষ্টা করুন।",
+      "dismissFailed": "প্রশ্নটি এড়ানো যায়নি। আবার চেষ্টা করুন।"
     },
     "keys": {
-      "move": "move",
-      "answer": "type an answer",
-      "pick": "pick an option",
-      "decide": "let Sifty decide"
+      "move": "সরান",
+      "answer": "উত্তর লিখুন",
+      "pick": "একটি বিকল্প বেছে নিন",
+      "decide": "Sifty-কে সিদ্ধান্ত নিতে দিন"
     }
   },
   "empty": {
-    "title": "Nothing waiting on you.",
-    "subtitle": "Sifty only interrupts when a guess would be worse than a question.",
-    "questions": "<hl>Clarifying questions</hl> — when a sift is unsure what you meant, one short question shows up here instead of a wrong guess.",
-    "memory": "<hl>Memory suggestions</hl> — preferences Sifty notices in your edits, for you to keep or drop.",
-    "approvals": "<hl>Approvals</hl> — drafts and actions an agent prepared, waiting for your go-ahead."
+    "title": "আপনার অপেক্ষায় কিছু নেই।",
+    "subtitle": "অনুমান যখন প্রশ্নের চেয়ে খারাপ হতো, কেবল তখনই Sifty আপনাকে বিরক্ত করে।",
+    "questions": "<hl>স্পষ্ট করার প্রশ্ন</hl> — বাছাইয়ের সময় আপনি কী বোঝাতে চেয়েছেন তা নিয়ে নিশ্চিত না হলে, ভুল অনুমানের বদলে একটি ছোট প্রশ্ন এখানে আসে।",
+    "memory": "<hl>মেমরির প্রস্তাব</hl> — আপনার সম্পাদনা থেকে Sifty যে পছন্দগুলো লক্ষ করে, রাখবেন না বাদ দেবেন আপনিই ঠিক করুন।",
+    "approvals": "<hl>অনুমোদন</hl> — কোনো এজেন্টের তৈরি খসড়া ও কাজ, আপনার সম্মতির অপেক্ষায়।"
   },
   "linkPage": {
     "title": "{label} — Sifty",
-    "answerLabel": "Answer “{option}”",
-    "dismissLabel": "Let Sifty decide",
-    "answerQuestion": "Send this answer to Sifty?",
-    "dismissQuestion": "Skip this question and keep Sifty’s own read of the task?",
-    "openInstead": "Open in Sifty instead"
+    "answerLabel": "“{option}” উত্তর দিন",
+    "dismissLabel": "Sifty-কে সিদ্ধান্ত নিতে দিন",
+    "answerQuestion": "এই উত্তরটি Sifty-কে পাঠাবেন?",
+    "dismissQuestion": "প্রশ্নটি এড়িয়ে গিয়ে কাজটি নিয়ে Sifty-র নিজের বিচারই রাখবেন?",
+    "openInstead": "বরং Sifty-তে খুলুন"
   }
 }

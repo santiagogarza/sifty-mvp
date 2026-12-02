@@ -1,87 +1,87 @@
 {
   "actions": {
-    "back": "Back",
-    "cancel": "Cancel",
-    "close": "Close",
-    "confirm": "Confirm",
-    "continue": "Continue",
-    "delete": "Delete",
-    "dismiss": "Dismiss",
-    "edit": "Edit",
-    "retry": "Try again",
-    "save": "Save",
-    "undo": "Undo"
+    "back": "ফিরে যান",
+    "cancel": "বাতিল",
+    "close": "বন্ধ করুন",
+    "confirm": "নিশ্চিত করুন",
+    "continue": "চালিয়ে যান",
+    "delete": "মুছুন",
+    "dismiss": "সরিয়ে দিন",
+    "edit": "সম্পাদনা",
+    "retry": "আবার চেষ্টা করুন",
+    "save": "সংরক্ষণ করুন",
+    "undo": "পূর্বাবস্থায় ফেরান"
   },
   "states": {
-    "loading": "Loading…",
-    "saving": "Saving…",
-    "saved": "Saved"
+    "loading": "লোড হচ্ছে…",
+    "saving": "সংরক্ষণ হচ্ছে…",
+    "saved": "সংরক্ষিত"
   },
   "status": {
     "inbox": {
-      "label": "Inbox",
-      "short": "Inbox",
-      "description": "New — not yet sorted"
+      "label": "ইনবক্স",
+      "short": "ইনবক্স",
+      "description": "নতুন — এখনও সাজানো হয়নি"
     },
     "active": {
-      "label": "Focus",
-      "short": "Focus",
-      "description": "Committed — working on it"
+      "label": "ফোকাস",
+      "short": "ফোকাস",
+      "description": "প্রতিশ্রুত — কাজ চলছে"
     },
     "waiting": {
-      "label": "Waiting on",
-      "short": "Waiting on",
-      "description": "Handed off — the ball is with someone else"
+      "label": "অপেক্ষায়",
+      "short": "অপেক্ষায়",
+      "description": "অন্যকে দেওয়া — এখন অন্যের হাতে"
     },
     "someday": {
-      "label": "Someday",
-      "short": "Someday",
-      "description": "Not now, maybe later"
+      "label": "কোনো একদিন",
+      "short": "একদিন",
+      "description": "এখন নয়, হয়তো পরে"
     },
     "done": {
-      "label": "Done",
-      "short": "Done",
-      "description": "Finished"
+      "label": "সম্পন্ন",
+      "short": "সম্পন্ন",
+      "description": "শেষ হয়েছে"
     },
     "dropped": {
-      "label": "Dropped",
-      "short": "Dropped",
-      "description": "Let go — kept for reference"
+      "label": "বাদ দেওয়া",
+      "short": "বাদ",
+      "description": "ছেড়ে দেওয়া — রেফারেন্সের জন্য রাখা আছে"
     }
   },
   "tiers": {
     "label": {
-      "creator": "Creator",
+      "creator": "ক্রিয়েটর",
       "comped": "Pro",
       "pro": "Pro",
-      "trialing": "Pro trial",
-      "free": "Free"
+      "trialing": "Pro ট্রায়াল",
+      "free": "ফ্রি"
     },
     "summary": {
-      "creator": "Creator — unlimited",
-      "comped": "Pro via invite code",
-      "compedUntil": "Pro via invite code — until {date}",
-      "pro": "Sifty Pro — subscription active",
-      "trialing": "Pro trial",
-      "trialingUntil": "Pro trial — ends {date}",
-      "free": "Free — {count, plural, one {# sift} other {# sifts}} a day"
+      "creator": "ক্রিয়েটর — সীমাহীন",
+      "comped": "আমন্ত্রণ কোডের মাধ্যমে Pro",
+      "compedUntil": "আমন্ত্রণ কোডের মাধ্যমে Pro — {date} পর্যন্ত",
+      "pro": "Sifty Pro — সাবস্ক্রিপশন সক্রিয়",
+      "trialing": "Pro ট্রায়াল",
+      "trialingUntil": "Pro ট্রায়াল — শেষ হবে {date}",
+      "free": "ফ্রি — দিনে {count, plural, one {#টি বাছাই} other {#টি বাছাই}}"
     }
   },
   "dates": {
-    "today": "Today",
-    "tomorrow": "Tomorrow",
-    "yesterday": "Yesterday",
-    "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
-    "justNow": "just now",
-    "minutesAgo": "{count}m ago",
-    "hoursAgo": "{count}h ago"
+    "today": "আজ",
+    "tomorrow": "আগামীকাল",
+    "yesterday": "গতকাল",
+    "daysAgo": "{count, plural, one {# দিন আগে} other {# দিন আগে}}",
+    "justNow": "এইমাত্র",
+    "minutesAgo": "{count, number} মিনিট আগে",
+    "hoursAgo": "{count, number} ঘণ্টা আগে"
   },
   "snooze": {
-    "tomorrow": "Tomorrow",
-    "next_week": "Next week"
+    "tomorrow": "আগামীকাল",
+    "next_week": "পরের সপ্তাহে"
   },
   "language": {
-    "label": "Language",
-    "change": "Change language (current: {language})"
+    "label": "ভাষা",
+    "change": "ভাষা পরিবর্তন করুন (বর্তমান: {language})"
   }
 }

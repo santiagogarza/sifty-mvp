@@ -1,35 +1,35 @@
 {
   "starterTasks": {
     "venue": {
-      "sourceText": "reply to dana about the venue deposit before friday, she needs a yes/no",
-      "title": "Reply to Dana about the venue deposit",
-      "description": "She needs a yes/no before Friday.",
-      "nextAction": "Check the budget line, then send Dana a one-line answer.",
-      "rationale": "Explicit deadline (Friday) and someone is blocked on the answer, so it is urgent and important. Quick: one decision and one short reply."
+      "sourceText": "শুক্রবারের আগে ভেন্যুর অগ্রিম নিয়ে দানাকে উত্তর দিতে হবে, ওর হ্যাঁ/না দরকার",
+      "title": "ভেন্যুর অগ্রিম নিয়ে দানাকে উত্তর দিন",
+      "description": "শুক্রবারের আগে তার হ্যাঁ/না জানা দরকার।",
+      "nextAction": "বাজেটের হিসাবটা দেখে নিয়ে দানাকে এক লাইনে উত্তর পাঠান।",
+      "rationale": "নির্দিষ্ট সময়সীমা (শুক্রবার) আছে এবং উত্তরের জন্য একজন আটকে আছেন, তাই এটি জরুরি ও গুরুত্বপূর্ণ। ঝটপট: একটি সিদ্ধান্ত আর একটি ছোট উত্তর।"
     },
     "reading": {
-      "sourceText": "plan the q4 reading list — three books, one per month, mix fiction and work",
-      "title": "Plan the Q4 reading list",
-      "description": "Three books, one per month; mix fiction and work.",
-      "nextAction": "Write down six candidates, then pick three.",
-      "rationale": "Important to you but not time-bound — a schedule-it task, not a today task. Broken into the three steps the capture already implies.",
+      "sourceText": "চতুর্থ প্রান্তিকের পড়ার তালিকা ঠিক করা — তিনটা বই, মাসে একটা, গল্প আর কাজের বই মিলিয়ে",
+      "title": "চতুর্থ প্রান্তিকের পড়ার তালিকা ঠিক করুন",
+      "description": "তিনটি বই, মাসে একটি; গল্প ও কাজের বই মিলিয়ে।",
+      "nextAction": "ছয়টি সম্ভাব্য বইয়ের নাম লিখে তার থেকে তিনটি বেছে নিন।",
+      "rationale": "আপনার কাছে গুরুত্বপূর্ণ, কিন্তু সময়ে বাঁধা নয় — এটি সময় ঠিক করে রাখার কাজ, আজকের কাজ নয়। লেখাতেই যে তিনটি ধাপের ইঙ্গিত ছিল, সেভাবেই ভাগ করা হয়েছে।",
       "subtasks": {
-        "list": "List six candidates",
-        "pick": "Pick one per month",
-        "order": "Order or reserve the first one"
+        "list": "ছয়টি সম্ভাব্য বইয়ের তালিকা করুন",
+        "pick": "প্রতি মাসের জন্য একটি বেছে নিন",
+        "order": "প্রথম বইটি অর্ডার বা রিজার্ভ করুন"
       }
     },
     "dentist": {
-      "sourceText": "dentist",
-      "title": "Dentist",
-      "clarifyingQuestion": "Book an appointment, or prepare for one that's already booked?",
-      "rationale": "One word, no verb. Rather than guess, Sifty asks one question — answer it and the task gets sifted again."
+      "sourceText": "ডেন্টিস্ট",
+      "title": "ডেন্টিস্ট",
+      "clarifyingQuestion": "অ্যাপয়েন্টমেন্ট নেবেন, নাকি আগে থেকে নেওয়া অ্যাপয়েন্টমেন্টের প্রস্তুতি?",
+      "rationale": "একটিমাত্র শব্দ, কোনো ক্রিয়া নেই। অনুমান না করে Sifty একটি প্রশ্ন করে — উত্তর দিলেই কাজটি আবার বাছাই হবে।"
     }
   },
   "labels": {
     "example": "উদাহরণ",
     "personal": "ব্যক্তিগত",
-    "work": "কাজ",
+    "work": "অফিস",
     "writing": "লেখা",
     "admin": "প্রশাসনিক",
     "errand": "বাইরের কাজ"

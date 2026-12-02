@@ -47,7 +47,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import Link from "next/link";
 import * as React from "react";
 import { AiThinking } from "./ai-status";
@@ -165,6 +165,7 @@ function DetailBody({
   const tStatus = useTranslations("common.status");
   const tActions = useTranslations("common.actions");
   const { relativeDay, exactTime } = useDateCopy();
+  const format = useFormatter();
 
   const isDone = task.lifecycle === "done";
   const overdue = isOverdue(task.due);
@@ -411,7 +412,9 @@ function DetailBody({
                 <div className="mt-2 flex items-center gap-2 text-[11.5px] text-[var(--fg-subtle)]">
                   <span className="text-eyebrow">{t("sheet.confidence")}</span>
                   <ConfidenceMeter value={task.confidence} />
-                  <span className="text-num">{Math.round(task.confidence * 100)}%</span>
+                  <span className="text-num">
+                    {format.number(Math.round(task.confidence * 100) / 100, { style: "percent" })}
+                  </span>
                 </div>
               ) : null}
             </div>
@@ -1245,12 +1248,13 @@ function Slider({
   value: number;
   onChange: (v: number) => void;
 }) {
+  const format = useFormatter();
   return (
     <label className="block">
       <div className="flex items-center justify-between mb-1">
         <span className="text-eyebrow">{label}</span>
         <span className="text-[11px] text-num text-[var(--fg-subtle)]">
-          {Math.round(value * 100)}
+          {format.number(Math.round(value * 100))}
         </span>
       </div>
       <input

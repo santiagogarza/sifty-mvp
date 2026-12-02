@@ -1,17 +1,17 @@
 {
-  "title": "Memory",
-  "eyebrow": "Sifty's memory of you",
-  "heading": "What Sifty assumes",
-  "description": "Pinned notes are included in AI context when triaging. Anything here is editable. Sifty never saves a memory on its own — you write it, or confirm what it noticed in Decisions.",
-  "placeholder": "A preference, a fact, or a piece of context Sifty should remember…",
-  "add": "Add memory",
-  "empty": "No memories yet.",
+  "title": "মেমরি",
+  "eyebrow": "আপনার সম্পর্কে Sifty যা মনে রাখে",
+  "heading": "Sifty যা ধরে নেয়",
+  "description": "বাছাইয়ের সময় পিন করা নোটগুলো AI-এর প্রসঙ্গে যোগ হয়। এখানের সবকিছু সম্পাদনা করা যায়। Sifty কখনো নিজে থেকে কিছু মনে রাখে না — আপনি লেখেন, অথবা সিদ্ধান্ত পাতায় সে যা লক্ষ করেছে তা নিশ্চিত করেন।",
+  "placeholder": "কোনো পছন্দ, তথ্য, বা প্রসঙ্গ যা Sifty-র মনে রাখা উচিত…",
+  "add": "মেমরি যোগ করুন",
+  "empty": "এখনও কোনো মেমরি নেই।",
   "kind": {
-    "preference": "preference",
-    "fact": "fact",
-    "context": "context"
+    "preference": "পছন্দ",
+    "fact": "তথ্য",
+    "context": "প্রসঙ্গ"
   },
-  "pin": "Pin",
-  "unpin": "Unpin",
-  "delete": "Delete memory"
+  "pin": "পিন করুন",
+  "unpin": "পিন সরান",
+  "delete": "মেমরি মুছুন"
 }
