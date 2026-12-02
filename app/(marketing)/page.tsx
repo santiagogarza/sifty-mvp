@@ -99,7 +99,7 @@ export default async function LandingPage() {
           id="how-heading"
           className="text-display text-[28px] sm:text-[34px] text-[var(--fg)] text-balance"
         >
-          You capture, Sifty sifts. Doing is next.
+          You capture, Sifty&nbsp;sifts. Doing is&nbsp;next.
         </h2>
         <ol className="mt-8 grid gap-6 md:grid-cols-3">
           {STEPS.map((step, i) => {

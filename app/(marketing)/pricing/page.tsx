@@ -35,7 +35,7 @@ export default function PricingPage() {
       <div className="max-w-2xl">
         <div className="text-eyebrow mb-4">Pricing</div>
         <h1 className="text-display text-[36px] sm:text-[48px] text-[var(--fg)] text-balance">
-          Free to capture. Pro for unlimited sifting.
+          Free to capture. <span className="inline-block">Pro for unlimited sifting.</span>
         </h1>
         <p className="mt-4 text-[16px] sm:text-[17px] leading-[1.5] text-[var(--fg-muted)]">
           Every new account starts with {PRO_TRIAL_DAYS} days of Pro, no card. Prices are in USD and
