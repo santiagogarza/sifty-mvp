@@ -5,7 +5,7 @@ import { isDemoSeedEnabled, seedDemoWorkspaceIfEmpty } from "@/lib/demo/seed-dem
 import { sendTemplate } from "@/lib/email/templates";
 import { TRIAL_DAYS, creatorSnapshot, withResolvedTier } from "@/lib/entitlements/entitlements";
 import { reportError } from "@/lib/observability/report-error";
-import { VISITOR_TIME_ZONE_HEADER, seedStarterWorkspaceIfEmpty } from "@/lib/onboarding/seed";
+import { seedStarterWorkspaceIfEmpty } from "@/lib/onboarding/seed";
 import { id as makeId } from "@/lib/utils/ids";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
@@ -210,7 +210,7 @@ function createAuth(repos: Repos) {
             },
           }),
           after: async (user, ctx) => {
-            await onUserCreated(repos, user, ctx?.headers?.get(VISITOR_TIME_ZONE_HEADER));
+            await onUserCreated(repos, user);
             if (ctx && !user.emailVerified) setSignupBinding(ctx, user.id);
           },
         },
@@ -289,11 +289,7 @@ function isVerifiedCreator(user: Pick<AuthUser, "email" | "emailVerified">): boo
  * into the repos when they are not the same store as Better Auth's, grants
  * the creator or trial entitlement, and seeds the workspace.
  */
-async function onUserCreated(
-  repos: Repos,
-  user: AuthUser,
-  timeZone?: string | null,
-): Promise<void> {
+async function onUserCreated(repos: Repos, user: AuthUser): Promise<void> {
   const isCreator = isVerifiedCreator(user);
   const existing = await repos.users.getById(user.id);
   if (!existing) {
@@ -314,7 +310,7 @@ async function onUserCreated(
   if (isDemoSeedEnabled()) {
     await seedDemoWorkspaceIfEmpty(repos, user.id);
   } else {
-    await seedStarterWorkspaceIfEmpty(repos, user.id, { timeZone });
+    await seedStarterWorkspaceIfEmpty(repos, user.id);
   }
 
   // OAuth sign-ups arrive verified and never pass through
