@@ -25,5 +25,13 @@
       "clarifyingQuestion": "Book an appointment, or prepare for one that's already booked?",
       "rationale": "One word, no verb. Rather than guess, Sifty asks one question — answer it and the task gets sifted again."
     }
+  },
+  "labels": {
+    "example": "示例",
+    "personal": "个人",
+    "work": "工作",
+    "writing": "写作",
+    "admin": "事务",
+    "errand": "跑腿"
   }
 }

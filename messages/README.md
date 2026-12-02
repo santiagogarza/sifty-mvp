@@ -249,6 +249,14 @@ to render a template in any locale.
   no setting to change.
 - AI-written text (task titles Sifty rewrites, rationales, questions,
   daily-plan summaries) comes from the model, not the catalogs.
+- `onboarding.labels` names the label chips a new account starts with
+  (Example, Personal, Work…). They are seeded once, in the account's
+  language at sign-up, and become the user's own labels; changing the
+  catalog later doesn't rename existing ones. Keep them to one or two
+  short words. "Cursor" is a brand label and is not translated.
+- `shell.shortcuts.keys.click` is the mouse click in "Shift + click" on the
+  shortcuts sheet (`?`). Keyboard key names (Shift, Esc, Ctrl) stay as
+  printed on the keyboard.
 
 ## For developers
 

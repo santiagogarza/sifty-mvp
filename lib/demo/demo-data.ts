@@ -11,13 +11,21 @@ import { id } from "@/lib/utils/ids";
  * agent brief.
  */
 
-export const DEFAULT_LABELS: Array<{ name: string; tone: LabelTone }> = [
-  { name: "Personal", tone: "sand" },
-  { name: "Work", tone: "neutral" },
-  { name: "Cursor", tone: "ember" },
-  { name: "Writing", tone: "mist" },
-  { name: "Admin", tone: "neutral" },
-  { name: "Errand", tone: "sage" },
+export type DefaultLabelKey = "personal" | "work" | "cursor" | "writing" | "admin" | "errand";
+
+/**
+ * The default palette. `key` is stable across languages; `name` is the
+ * English name the demo workspace uses. A new account gets the names from
+ * `onboarding.labels.<key>` in its own language, except the brand label
+ * (Cursor), which keeps its name everywhere.
+ */
+export const DEFAULT_LABELS: Array<{ key: DefaultLabelKey; name: string; tone: LabelTone }> = [
+  { key: "personal", name: "Personal", tone: "sand" },
+  { key: "work", name: "Work", tone: "neutral" },
+  { key: "cursor", name: "Cursor", tone: "ember" },
+  { key: "writing", name: "Writing", tone: "mist" },
+  { key: "admin", name: "Admin", tone: "neutral" },
+  { key: "errand", name: "Errand", tone: "sage" },
 ];
 
 export interface DemoTask {

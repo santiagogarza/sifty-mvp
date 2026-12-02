@@ -25,5 +25,13 @@
       "clarifyingQuestion": "Book an appointment, or prepare for one that's already booked?",
       "rationale": "One word, no verb. Rather than guess, Sifty asks one question — answer it and the task gets sifted again."
     }
+  },
+  "labels": {
+    "example": "उदाहरण",
+    "personal": "निजी",
+    "work": "काम",
+    "writing": "लेखन",
+    "admin": "प्रशासन",
+    "errand": "बाहर के काम"
   }
 }

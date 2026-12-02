@@ -25,5 +25,13 @@
       "clarifyingQuestion": "¿Pedir una cita o prepararte para una que ya tienes?",
       "rationale": "Una palabra, sin verbo. En lugar de adivinar, Sifty hace una pregunta: respóndela y la tarea se vuelve a clasificar."
     }
+  },
+  "labels": {
+    "example": "Ejemplo",
+    "personal": "Personal",
+    "work": "Trabajo",
+    "writing": "Escritura",
+    "admin": "Trámites",
+    "errand": "Recados"
   }
 }

@@ -14,7 +14,7 @@ vi.mock("@/components/app-shell/app-frame", () => ({
   useFrame: () => ({ openDetail: vi.fn(), openCapture, openCommand: vi.fn() }),
 }));
 
-const EXAMPLE: Label = { id: "label_ex", name: "Example", tone: "mist" };
+const EXAMPLE: Label = { id: "label_example_1", name: "Ejemplo", tone: "mist" };
 const WORK: Label = { id: "label_work", name: "Work", tone: "neutral" };
 
 function makeTask(id: string, labelIds: string[]): Task {
@@ -56,9 +56,9 @@ function makeTask(id: string, labelIds: string[]): Task {
 }
 
 const examples = [
-  makeTask("ex_1", ["label_ex"]),
-  makeTask("ex_2", ["label_ex", "label_work"]),
-  makeTask("ex_3", ["label_ex"]),
+  makeTask("ex_1", ["label_example_1"]),
+  makeTask("ex_2", ["label_example_1", "label_work"]),
+  makeTask("ex_3", ["label_example_1"]),
 ];
 
 beforeEach(() => {

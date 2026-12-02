@@ -1,9 +1,9 @@
 import { isoDaysFromNow } from "@/lib/demo/demo-data";
+import type { DefaultLabelKey } from "@/lib/demo/demo-data";
 import type { Subtask, Task } from "@/lib/domain/types";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { translatorFor } from "@/lib/i18n/translate";
 import { id } from "@/lib/utils/ids";
-import { EXAMPLE_LABEL_NAME } from "./example-label";
 
 /**
  * First-run examples for a brand-new account (no demo flag involved).
@@ -12,17 +12,19 @@ import { EXAMPLE_LABEL_NAME } from "./example-label";
  * a clear title, the next step, priority, effort, labels, subtasks, and a
  * visible rationale — including one deliberately ambiguous capture so the
  * "Sifty asks" path is seen before it happens to the user's own task. Each
- * carries the `Example` label so they are recognizable and removable.
- * Task copy is seeded in the account's language; label names stay English
- * because the welcome card finds the examples by that label's name.
+ * carries the example label so they are recognizable and removable.
+ * Everything is seeded in the account's language; labels are referenced by
+ * stable key (`onboarding.labels.<key>` holds the names), and the welcome
+ * card finds the example label by its id, never its name.
  */
 
-export { EXAMPLE_LABEL_NAME };
+export const EXAMPLE_LABEL_KEY = "example";
+export type StarterLabelKey = DefaultLabelKey | typeof EXAMPLE_LABEL_KEY;
 
 export interface StarterTask {
   sourceText: string;
   sourceContext: string | null;
-  labelNames: string[];
+  labelKeys: StarterLabelKey[];
   patch: {
     title: string;
     description: string | null;
@@ -55,7 +57,7 @@ export function starterTasks(locale: Locale = DEFAULT_LOCALE): StarterTask[] {
     {
       sourceText: t("starterTasks.venue.sourceText"),
       sourceContext: null,
-      labelNames: [EXAMPLE_LABEL_NAME, "Admin"],
+      labelKeys: [EXAMPLE_LABEL_KEY, "admin"],
       patch: {
         title: t("starterTasks.venue.title"),
         description: t("starterTasks.venue.description"),
@@ -80,7 +82,7 @@ export function starterTasks(locale: Locale = DEFAULT_LOCALE): StarterTask[] {
     {
       sourceText: t("starterTasks.reading.sourceText"),
       sourceContext: null,
-      labelNames: [EXAMPLE_LABEL_NAME, "Personal"],
+      labelKeys: [EXAMPLE_LABEL_KEY, "personal"],
       patch: {
         title: t("starterTasks.reading.title"),
         description: t("starterTasks.reading.description"),
@@ -106,7 +108,7 @@ export function starterTasks(locale: Locale = DEFAULT_LOCALE): StarterTask[] {
     {
       sourceText: t("starterTasks.dentist.sourceText"),
       sourceContext: null,
-      labelNames: [EXAMPLE_LABEL_NAME, "Personal"],
+      labelKeys: [EXAMPLE_LABEL_KEY, "personal"],
       patch: {
         title: t("starterTasks.dentist.title"),
         description: null,
