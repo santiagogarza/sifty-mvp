@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { authClient, authErrorMessage } from "@/lib/auth/client";
+import { authClient, authErrorMessage, credentialsError } from "@/lib/auth/client";
 import { safeNextPath } from "@/lib/auth/safe-next";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -18,6 +18,9 @@ interface AuthFormProps {
 
 type Sent = { kind: "verify" | "magic"; email: string } | null;
 
+/** The input(s) an error is about; "form" errors aren't tied to one. */
+type ErrorField = "email" | "password" | "both" | "form";
+
 export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
   const router = useRouter();
   // Origin only matters for the same-origin comparison; the result is a path.
@@ -25,13 +28,21 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [displayName, setDisplayName] = React.useState("");
-  const [error, setError] = React.useState<string | null>(null);
+  const [errorState, setErrorState] = React.useState<{
+    message: string;
+    field: ErrorField;
+  } | null>(null);
+  const error = errorState?.message ?? null;
+  const setError = (message: string | null, field: ErrorField = "form") =>
+    setErrorState(message === null ? null : { message, field });
   const [pending, setPending] = React.useState<"password" | "magic" | "google" | null>(null);
   const [sent, setSent] = React.useState<Sent>(null);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    const invalid = credentialsError(mode, email, password);
+    if (invalid) return setError(invalid.message, invalid.field);
     setPending("password");
     try {
       if (mode === "sign-up") {
