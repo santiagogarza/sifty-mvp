@@ -177,7 +177,7 @@ function AppFrameInner({
       <SyncNotice
         error={sync.hydrated ? sync.error : null}
         rejected={sync.rejected}
-        onRetry={sync.retry}
+        onRetry={workspaceUnknown ? undefined : sync.retry}
       />
     </FrameContext.Provider>
   );

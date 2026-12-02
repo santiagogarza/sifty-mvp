@@ -40,16 +40,32 @@ function failTasks(client: ClientHandle) {
   );
 }
 
-let timeouts: Array<{ ms: number; controller: AbortController }>;
+let deadlines: Array<{ fire: () => void; cleared: boolean }>;
 
-beforeEach(() => {
+beforeEach(async () => {
   window.localStorage.clear();
-  timeouts = [];
-  vi.spyOn(AbortSignal, "timeout").mockImplementation((ms: number) => {
-    const controller = new AbortController();
-    timeouts.push({ ms, controller });
-    return controller.signal;
-  });
+  deadlines = [];
+  const { PULL_TIMEOUT_MS } = await import("@/lib/store/sync");
+  const realSet = globalThis.setTimeout;
+  const realClear = globalThis.clearTimeout;
+  const ids = new Map<unknown, (typeof deadlines)[number]>();
+  vi.spyOn(globalThis, "setTimeout").mockImplementation(((
+    fn: () => void,
+    ms?: number,
+    ...rest: unknown[]
+  ) => {
+    if (ms !== PULL_TIMEOUT_MS) return realSet(fn, ms, ...rest);
+    const deadline = { fire: fn, cleared: false };
+    const id = Symbol("pull-deadline");
+    ids.set(id, deadline);
+    deadlines.push(deadline);
+    return id;
+  }) as unknown as typeof setTimeout);
+  vi.spyOn(globalThis, "clearTimeout").mockImplementation(((id?: unknown) => {
+    const deadline = ids.get(id);
+    if (deadline) deadline.cleared = true;
+    else realClear(id as Parameters<typeof clearTimeout>[0]);
+  }) as typeof clearTimeout);
 });
 
 afterEach(() => {
@@ -63,8 +79,15 @@ describe("pull timeout", () => {
     const { result } = renderHook(() => sync.useServerSync());
     await waitFor(() => expect(result.current.hydrated).toBe(true));
     expect(result.current.error).toBeNull();
-    expect(timeouts.map((t) => t.ms)).toEqual(PULL_PATHS.map(() => sync.PULL_TIMEOUT_MS));
+    expect(deadlines).toHaveLength(PULL_PATHS.length);
     expect(sync.PULL_TIMEOUT_MS).toBe(10_000);
+  });
+
+  it("stops the deadline once headers arrive, so a slow body can finish", async () => {
+    const client = await bootClient();
+    const { result } = renderHook(() => client.sync.useServerSync());
+    await waitFor(() => expect(result.current.hydrated).toBe(true));
+    expect(deadlines.every((d) => d.cleared)).toBe(true);
   });
 
   it("turns a hung request into the error state when it times out", async () => {
@@ -73,13 +96,11 @@ describe("pull timeout", () => {
       method === "GET" && path === "/api/tasks" ? new Promise<Response>(() => {}) : null,
     );
     const { result } = renderHook(() => client.sync.useServerSync());
-    await waitFor(() => expect(timeouts).toHaveLength(PULL_PATHS.length));
+    await waitFor(() => expect(deadlines).toHaveLength(PULL_PATHS.length));
     expect(result.current.hydrated).toBe(false);
 
     act(() => {
-      for (const t of timeouts) {
-        t.controller.abort(new DOMException("The operation timed out.", "TimeoutError"));
-      }
+      for (const d of deadlines) if (!d.cleared) d.fire();
     });
     await waitFor(() => expect(result.current.hydrated).toBe(true));
     expect(result.current.error).not.toBeNull();

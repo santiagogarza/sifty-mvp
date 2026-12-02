@@ -93,6 +93,8 @@ describe("AppFrame workspaceUnknown", () => {
     sync = { ...sync, error: "Failed to load workspace" };
     const { rerender } = renderFrame();
     expect(screen.getByTestId("probe")).toHaveTextContent("true");
+    // The view's error card owns retrying here; the pill doesn't repeat it.
+    expect(screen.queryByRole("button", { name: "Retry" })).toBeNull();
 
     act(() => useStore.setState({ tasks: [localTask] }));
     rerender(
@@ -116,5 +118,6 @@ describe("AppFrame workspaceUnknown", () => {
     sync = { ...sync, error: "Failed to load workspace" };
     renderFrame();
     expect(screen.getByTestId("probe")).toHaveTextContent("false");
+    expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument();
   });
 });

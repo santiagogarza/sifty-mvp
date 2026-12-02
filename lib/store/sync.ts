@@ -840,8 +840,19 @@ export function useServerSync(): ServerSyncState {
   return { ...state, ...status, retry: pull };
 }
 
-function pullGet(path: string): Promise<Response> {
-  return fetch(path, { credentials: "include", signal: AbortSignal.timeout(PULL_TIMEOUT_MS) });
+// The deadline covers the wait for response headers only: a hung server
+// times out, but a slow link still gets to finish downloading the body.
+async function pullGet(path: string): Promise<Response> {
+  const controller = new AbortController();
+  const deadline = setTimeout(
+    () => controller.abort(new DOMException("The operation timed out.", "TimeoutError")),
+    PULL_TIMEOUT_MS,
+  );
+  try {
+    return await fetch(path, { credentials: "include", signal: controller.signal });
+  } finally {
+    clearTimeout(deadline);
+  }
 }
 
 async function pullAndReconcile(): Promise<PullResult> {
