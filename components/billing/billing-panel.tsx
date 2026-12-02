@@ -42,6 +42,11 @@ export function BillingPanel({
           setPending(false);
           return;
         }
+        if (res.status === 401) {
+          setError("Your session ended. Sign in again to upgrade.");
+          setPending(false);
+          return;
+        }
         throw new Error(data.error ?? `Checkout failed (${res.status})`);
       }
       const { url } = (await res.json()) as { url: string };

@@ -114,4 +114,14 @@ describe("BillingPanel checkout errors", () => {
       /already have an active subscription/,
     );
   });
+
+  it("asks a signed-out user to sign in again rather than retry", async () => {
+    stubCheckout(401, { error: "Not signed in." });
+    renderPanel({ entitlement: ent("trialing") });
+    fireEvent.click(screen.getAllByRole("button", { name: /Upgrade/ })[0]!);
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Your session ended. Sign in again to upgrade.",
+    );
+    expect(screen.queryByText(/Try again in a minute/)).toBeNull();
+  });
 });
