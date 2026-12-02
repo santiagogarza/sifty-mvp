@@ -56,7 +56,6 @@ export function PriorityPill({
           <span
             data-testid="priority-pill"
             data-bucket={bucket}
-            aria-label={`Priority: ${label}`}
             className={cn(
               "inline-flex shrink-0 items-center gap-1.5 rounded-full border text-[11px] font-medium leading-[18px]",
               compact ? "px-2 sm:pl-1.5 sm:pr-2" : "pl-1.5 pr-2",
@@ -81,10 +80,13 @@ export function PriorityPill({
                 tone === "neutral" && "bg-[var(--fg-subtle)]",
               )}
             />
+            {/* Named by its visible word, so a row naming itself from its cells
+                says what it shows (WCAG 2.5.3). */}
+            <span className="sr-only">Priority:</span>{" "}
             {compact ? (
-              <span aria-hidden className="sm:hidden">
-                {priorityShortLabel(bucket)}
-              </span>
+              <>
+                <span className="sm:hidden">{priorityShortLabel(bucket)}</span>{" "}
+              </>
             ) : null}
             <span className={cn(compact && "hidden sm:inline")}>{label}</span>
           </span>

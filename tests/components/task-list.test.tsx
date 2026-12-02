@@ -157,7 +157,7 @@ describe("TaskList focus recovery", () => {
     const user = userEvent.setup();
     const { rerenderWith } = renderList(three);
 
-    await user.click(screen.getAllByRole("button", { name: /^Mark ".*" as done$/ })[0]!);
+    await user.click(screen.getAllByLabelText(/^Mark ".*" as done$/, { selector: "button" })[0]!);
     // Simulate Safari: the click did not leave focus on the button.
     (document.activeElement as HTMLElement | null)?.blur();
     expect(document.activeElement).toBe(document.body);
@@ -386,7 +386,7 @@ describe("TaskList bulk select", () => {
     await user.keyboard("{/Shift}");
     expect(screen.getByTestId("bulk-bar")).toHaveTextContent("2 selected");
 
-    const circles = screen.getAllByRole("button", { name: /^Mark ".*" as done$/ });
+    const circles = screen.getAllByLabelText(/^Mark ".*" as done$/, { selector: "button" });
     await user.click(circles[4]!);
     expect(useStore.getState().tasks.find((t) => t.id === "e")!.lifecycle).toBe("done");
     expect(screen.getByTestId("bulk-bar")).toHaveTextContent("2 selected");
@@ -552,7 +552,7 @@ describe("TaskList keyboard completion and tab order", () => {
         <button type="button">After</button>
       </>,
     );
-    const circles = screen.getAllByRole("button", { name: /^Mark ".*" as done$/ });
+    const circles = screen.getAllByLabelText(/^Mark ".*" as done$/, { selector: "button" });
     expect(circles.every((c) => c.tabIndex === -1)).toBe(true);
 
     expect(screen.getByRole("listbox")).toHaveFocus();

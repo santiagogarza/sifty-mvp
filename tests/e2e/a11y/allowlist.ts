@@ -40,14 +40,6 @@ export const ALLOWLIST: AllowEntry[] = [
     maxNodes: 1,
     match: /aria-label="(Open command palette|Capture task)"/,
   },
-  {
-    rule: "label-content-name-mismatch",
-    task: "SP-66",
-    reason:
-      "task row named by its title only (#197) while its visible text starts with the priority label. #207's aria-hidden approach does not clear it under axe 4.14 (the rule compares rendered text); the name must include the visible priority word",
-    maxNodes: 6,
-    match: /role="option"[^>]*class="group relative grid/,
-  },
 
   // Roles: controls nested inside focusable rows/cards.
   {

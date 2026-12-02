@@ -76,11 +76,9 @@ export function ConfidencePill({
             tabIndex={tabIndex}
             data-testid="confidence-pill"
             data-band={band}
-            aria-label={
-              compact
-                ? `${label}, Sifty confidence ${pct}%`
-                : `${label} confidence${low ? ", low" : ""}`
-            }
+            // Compact sits inside a list row or board card, whose name is built
+            // from what it shows; there the name must be the visible word alone.
+            aria-label={compact ? undefined : `${label} confidence${low ? ", low" : ""}`}
             className={cn(
               // A 24px-tall box (the WCAG 2.2 target-size minimum, which
               // ignores pseudo elements) with the visible 20px pill drawn by

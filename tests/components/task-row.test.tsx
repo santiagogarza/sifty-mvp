@@ -68,7 +68,7 @@ describe("TaskRow complete circle", () => {
     const task = makeTask({ id: "task_1", lifecycle: "active" });
     const { updateTask, onOpen } = renderRow(task);
 
-    await userEvent.click(screen.getByRole("button", { name: 'Mark "task_1" as done' }));
+    await userEvent.click(screen.getByLabelText('Mark "task_1" as done', { selector: "button" }));
 
     expect(updateTask).toHaveBeenCalledTimes(1);
     expect(updateTask).toHaveBeenCalledWith("task_1", { lifecycle: "done" });
@@ -79,7 +79,9 @@ describe("TaskRow complete circle", () => {
     const task = makeTask({ id: "task_2", lifecycle: "done" });
     const { updateTask } = renderRow(task, "waiting");
 
-    await userEvent.click(screen.getByRole("button", { name: 'Mark "task_2" as not done' }));
+    await userEvent.click(
+      screen.getByLabelText('Mark "task_2" as not done', { selector: "button" }),
+    );
 
     expect(updateTask).toHaveBeenCalledWith("task_2", { lifecycle: "waiting" });
   });
@@ -88,7 +90,9 @@ describe("TaskRow complete circle", () => {
     const task = makeTask({ id: "task_3", lifecycle: "done" });
     const { updateTask } = renderRow(task);
 
-    await userEvent.click(screen.getByRole("button", { name: 'Mark "task_3" as not done' }));
+    await userEvent.click(
+      screen.getByLabelText('Mark "task_3" as not done', { selector: "button" }),
+    );
 
     expect(updateTask).toHaveBeenCalledWith("task_3", { lifecycle: "active" });
   });
@@ -114,7 +118,7 @@ describe("TaskRow complete circle", () => {
     });
     render(<TaskRow task={task} onOpen={vi.fn()} labels={[]} />);
     expect(screen.getByTestId("priority-pill")).toHaveTextContent("Important");
-    expect(screen.getByRole("img", { name: "Repeats weekly on Mon, Thu" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Repeats weekly on Mon, Thu")).toBeInTheDocument();
   });
 
   it("keeps the warm pill for open work and desaturates it once done (T13)", () => {
@@ -186,7 +190,7 @@ describe("TaskRow complete circle", () => {
 
 /** Task views T10: rows are named by their title, with priority and due as the description. */
 describe("TaskRow screen reader labels", () => {
-  it("names the option by title and describes priority and due", () => {
+  it("names the option by the cells it shows and leaves visible text out of the description", () => {
     const task = makeTask({
       id: "task_sr",
       lifecycle: "active",
@@ -195,14 +199,19 @@ describe("TaskRow screen reader labels", () => {
       nextAction: "Pull the headline metrics.",
     });
     render(<TaskRow task={task} onOpen={vi.fn()} labels={[]} />);
-    const option = screen.getByRole("option", { name: "Send investor update" });
-    expect(option).toHaveAccessibleDescription("Urgent + important. Pull the headline metrics.");
+    // jsdom applies no CSS, so both the phone word ("Top") and the sm+ label are
+    // in the name here; a browser keeps only the one on screen.
+    const option = screen.getByRole("option", {
+      name: "Priority: Top Urgent + important Send investor update Pull the headline metrics.",
+    });
+    expect(option).not.toHaveAttribute("aria-label");
+    expect(option).not.toHaveAttribute("aria-describedby");
     expect(
-      screen.getByRole("button", { name: 'Mark "Send investor update" as done' }),
+      screen.getByRole("button", { name: 'Mark "Send investor update" as done', hidden: false }),
     ).toBeInTheDocument();
   });
 
-  it("adds the due date and leaves an unranked, undated row undescribed", () => {
+  it("describes due wording and leaves a plain row named by its title alone", () => {
     const due = new Date();
     due.setDate(due.getDate() + 1);
     const day = `${due.getFullYear()}-${String(due.getMonth() + 1).padStart(2, "0")}-${String(due.getDate()).padStart(2, "0")}`;
@@ -213,9 +222,9 @@ describe("TaskRow screen reader labels", () => {
         labels={[]}
       />,
     );
-    expect(screen.getByRole("option", { name: "t_due" })).toHaveAccessibleDescription(
-      "Important. Due Tomorrow",
-    );
+    expect(
+      screen.getByRole("option", { name: "Priority: Important Important t_due Tomorrow" }),
+    ).toHaveAccessibleDescription("Due Tomorrow");
     unmount();
 
     render(
@@ -228,7 +237,7 @@ describe("TaskRow screen reader labels", () => {
     expect(screen.getByRole("option", { name: "t_plain" })).not.toHaveAttribute("aria-describedby");
   });
 
-  it("describes what else the row shows: Unsure, labels, who it's waiting on, repeat", () => {
+  it("describes what the cells can't say: the confidence figure, labels, who, repeat", () => {
     const task = makeTask({
       id: "t_rich",
       lifecycle: "waiting",
@@ -246,12 +255,15 @@ describe("TaskRow screen reader labels", () => {
       { id: "l_admin", name: "Admin", tone: "sand" },
     ];
     render(<TaskRow task={task} onOpen={vi.fn()} labels={labels} />);
-    expect(screen.getByRole("option", { name: "Legal review" })).toHaveAccessibleDescription(
-      /^Important\. Check in with counsel\. Unsure, Sifty confidence 38%\. Labels: Work, Admin\. Waiting on Counsel\. Repeats weekly/,
+    const option = screen.getByRole("option", {
+      name: "Priority: Important Important Legal review Unsure Check in with counsel. Work Admin Counsel",
+    });
+    expect(option).toHaveAccessibleDescription(
+      /^Unsure, Sifty confidence 38%\. Labels: Work, Admin\. Waiting on Counsel\. Repeats weekly/,
     );
   });
 
-  it("describes the sift status while organizing and after a failure", () => {
+  it("names the sift status from the row, so the description stays empty", () => {
     const { rerender } = render(
       <TaskRow
         task={makeTask({ id: "t_ai", lifecycle: "inbox", aiStatus: "pending", confidence: 0.2 })}
@@ -260,7 +272,7 @@ describe("TaskRow screen reader labels", () => {
       />,
     );
     // Not sifted yet, so no confidence: "Organizing" alone, never "Unsure".
-    expect(screen.getByRole("option")).toHaveAccessibleDescription("Organizing");
+    expect(screen.getByRole("option")).toHaveAccessibleName("t_ai Organizing");
     rerender(
       <TaskRow
         task={makeTask({ id: "t_ai", lifecycle: "inbox", aiStatus: "running", siftStage: "plan" })}
@@ -268,7 +280,7 @@ describe("TaskRow screen reader labels", () => {
         labels={[]}
       />,
     );
-    expect(screen.getByRole("option")).toHaveAccessibleDescription("Planning");
+    expect(screen.getByRole("option")).toHaveAccessibleName("t_ai Planning");
     rerender(
       <TaskRow
         task={makeTask({ id: "t_ai", lifecycle: "inbox", aiStatus: "failed" })}
@@ -276,7 +288,8 @@ describe("TaskRow screen reader labels", () => {
         labels={[]}
       />,
     );
-    expect(screen.getByRole("option")).toHaveAccessibleDescription("Couldn't organize");
+    expect(screen.getByRole("option")).toHaveAccessibleName("t_ai Couldn't organize");
+    expect(screen.getByRole("option")).not.toHaveAttribute("aria-describedby");
   });
 
   it("says Overdue for a past due date", () => {
@@ -290,9 +303,7 @@ describe("TaskRow screen reader labels", () => {
         labels={[]}
       />,
     );
-    expect(screen.getByRole("option")).toHaveAccessibleDescription(
-      "Urgent + important. Overdue, Yesterday",
-    );
+    expect(screen.getByRole("option")).toHaveAccessibleDescription("Overdue, Yesterday");
   });
 
   it("describes a done row as Done, keeping its labels but not its old due date", () => {
@@ -319,5 +330,57 @@ describe("TaskRow screen reader labels", () => {
     expect(screen.getByRole("option")).toHaveAttribute("aria-selected", "false");
     rerender(<TaskRow task={task} onOpen={vi.fn()} labels={[]} active selected />);
     expect(screen.getByRole("option")).toHaveAttribute("aria-selected", "true");
+  });
+});
+
+describe("TaskRow label in name (WCAG 2.5.3)", () => {
+  /** Every on-screen word in the row, in order: what voice control users read. */
+  function shownText(option: HTMLElement) {
+    const walker = document.createTreeWalker(option, NodeFilter.SHOW_TEXT);
+    const words: string[] = [];
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (n.parentElement?.closest(".sr-only")) continue;
+      words.push(n.textContent ?? "");
+    }
+    return words.join("").replace(/\s+/g, " ").trim();
+  }
+
+  it("names the option with all of its shown text, keeping the complete button exposed", () => {
+    const task = makeTask({
+      id: "task_name",
+      title: "Send investor update",
+      lifecycle: "waiting",
+      priorityBucket: "do_now",
+      nextAction: "Pull the metrics.",
+      aiStatus: "ready",
+      confidence: 0.4,
+      delegationCandidate: "person",
+      assigneeName: "Dana",
+      labelIds: ["l_a", "l_b", "l_c"],
+      recurrence: { freq: "weekly", mode: "after_completion" },
+      due: "2026-01-02",
+    });
+    const labels: Label[] = [
+      { id: "l_a", name: "Work", tone: "mist" },
+      { id: "l_b", name: "Admin", tone: "sand" },
+      { id: "l_c", name: "Q1", tone: "sage" },
+    ];
+    render(<TaskRow task={task} onOpen={vi.fn()} labels={labels} />);
+    const option = screen.getByRole("option");
+    const name = option.getAttribute("aria-labelledby")!;
+    expect(name.split(" ")).toHaveLength(4);
+
+    const shown = shownText(option);
+    expect(shown).toMatch(
+      /^Top Urgent \+ important Send investor update Unsure Pull the metrics\. Work Admin \+1 Dana /,
+    );
+    // Name = "Priority: " + exactly the shown words: nothing on screen is left
+    // out, nothing hidden is slipped in (the repeat icon names itself elsewhere).
+    expect(option).toHaveAccessibleName(`Priority: ${shown}`);
+    expect(screen.getByTestId("repeat-glyph").closest("[aria-hidden='true']")).not.toBeNull();
+
+    const complete = screen.getByRole("button", { name: 'Mark "Send investor update" as done' });
+    expect(complete).not.toHaveAttribute("aria-hidden");
+    expect(option).toHaveAccessibleDescription(/Repeats weekly/);
   });
 });

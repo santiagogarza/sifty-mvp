@@ -38,7 +38,9 @@ describe("PriorityPill", () => {
     const pill = screen.getByTestId("priority-pill");
     expect(pill).toHaveTextContent("Urgent + important");
     expect(pill).toHaveAttribute("data-bucket", "do_now");
-    expect(pill).toHaveAttribute("aria-label", "Priority: Urgent + important");
+    // Named by its words (a row names itself from its cells), not an aria-label.
+    expect(pill).not.toHaveAttribute("aria-label");
+    expect(pill.querySelector(".sr-only")).toHaveTextContent("Priority:");
   });
 
   it("pill text uses the AA text tokens, not the raw fills (T4)", () => {
@@ -68,7 +70,7 @@ describe("PriorityPill", () => {
     render(<PriorityPill bucket="do_now" compact />);
     const pill = screen.getByTestId("priority-pill");
     expect(pill).toHaveTextContent("Top");
-    expect(pill).toHaveAttribute("aria-label", "Priority: Urgent + important");
+    expect(pill).not.toHaveAttribute("aria-label");
   });
 
   // jsdom can't evaluate media queries, so the phone/`sm` split is pinned by
@@ -82,7 +84,7 @@ describe("PriorityPill", () => {
 
     expect(word).not.toBe(label);
     expect(word).toHaveClass("sm:hidden");
-    expect(word).toHaveAttribute("aria-hidden");
+    expect(word).not.toHaveAttribute("aria-hidden");
     expect(dot).toHaveClass("hidden", "sm:block");
     expect(dot.textContent).toBe("");
     expect(label).toHaveClass("hidden", "sm:inline");
@@ -99,7 +101,7 @@ describe("PriorityPill", () => {
 
   it("the full form has no phone word", () => {
     render(<PriorityPill bucket="do_now" />);
-    expect(screen.getByTestId("priority-pill").textContent).toBe("Urgent + important");
+    expect(screen.getByTestId("priority-pill").textContent).toBe("Priority: Urgent + important");
   });
 
   it("the full form shows an unranked task as such", () => {
