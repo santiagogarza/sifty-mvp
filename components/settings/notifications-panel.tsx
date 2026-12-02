@@ -62,6 +62,7 @@ export function NotificationsPanel({
   const [saved, setSaved] = React.useState(initial?.saved ?? false);
   const [saveState, setSaveState] = React.useState<SaveState>("idle");
   const [loadError, setLoadError] = React.useState(false);
+  const [retrying, setRetrying] = React.useState(false);
   /** Which section's heading carries the save-failure message. */
   const [saveError, setSaveError] = React.useState<SaveSection | null>(null);
   const [pushBusy, setPushBusy] = React.useState(false);
@@ -97,12 +98,16 @@ export function NotificationsPanel({
     setPrefs(next.saved ? next.prefs : { ...next.prefs, timezone: browserTimeZone() });
   }, []);
 
+  // The error notice stays mounted while retrying so keyboard focus stays on Try again.
   const tryLoad = React.useCallback(() => {
-    setLoadError(false);
-    load().catch((err) => {
-      console.error("Loading notification preferences failed:", err);
-      setLoadError(true);
-    });
+    setRetrying(true);
+    load()
+      .then(() => setLoadError(false))
+      .catch((err) => {
+        console.error("Loading notification preferences failed:", err);
+        setLoadError(true);
+      })
+      .finally(() => setRetrying(false));
   }, [load]);
 
   const hasInitialData = initialData !== null;
@@ -119,6 +124,14 @@ export function NotificationsPanel({
       .then((s) => setThisDeviceSubscribed(!!s))
       .catch(() => undefined);
   }, [tryLoad, hasInitialData]);
+
+  const scheduleAlertRef = React.useRef<HTMLSpanElement>(null);
+  const footerErrorRef = React.useRef<HTMLSpanElement>(null);
+  React.useEffect(() => {
+    if (saveError !== "schedule") return;
+    if (inViewport(scheduleAlertRef.current) || inViewport(footerErrorRef.current)) return;
+    footerErrorRef.current?.scrollIntoView?.({ block: "nearest" });
+  }, [saveError]);
 
   const save = React.useCallback(async (next: NotificationPreferencesInput) => {
     setSaveState("saving");
@@ -257,8 +270,15 @@ export function NotificationsPanel({
           <Notice tone="warn">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span>Couldn&apos;t load notification settings.</span>
-              <Button variant="secondary" size="sm" onClick={tryLoad}>
-                Try again
+              <Button
+                variant="secondary"
+                size="sm"
+                aria-disabled={retrying || undefined}
+                onClick={() => {
+                  if (!retrying) tryLoad();
+                }}
+              >
+                {retrying ? "Trying again…" : "Try again"}
               </Button>
             </div>
           </Notice>
@@ -274,12 +294,24 @@ export function NotificationsPanel({
 
   const saveErrorFor = (section: SaveSection) =>
     saveError === section ? (
-      <span role="alert" className="text-[12px] text-[var(--warn)]">
+      <span
+        ref={section === "schedule" ? scheduleAlertRef : undefined}
+        role="alert"
+        className="text-[12px] text-[var(--warn)]"
+      >
         {SAVE_ERROR}
       </span>
     ) : null;
 
   const showIosHint = isIOS() && !isStandalone();
+  const statusText =
+    saveState === "saving"
+      ? "Saving…"
+      : saveState === "saved"
+        ? "Saved"
+        : saved && saveState !== "error"
+          ? "Changes save automatically."
+          : "";
 
   return (
     <div className="max-w-2xl" data-testid="notifications-panel">
@@ -514,13 +546,18 @@ export function NotificationsPanel({
         </div>
         <div className="mt-2 flex items-center justify-between text-[12px] text-[var(--fg-subtle)]">
           <span role="status">
-            {saveState === "saving"
-              ? "Saving…"
-              : saveState === "saved"
-                ? "Saved"
-                : saved && saveState !== "error"
-                  ? "Changes save automatically."
-                  : ""}
+            {saveError === "schedule" ? (
+              // The heading alert already announces it; this repeats it beside the control for short screens.
+              <span
+                ref={footerErrorRef}
+                aria-hidden
+                className="scroll-mb-[calc(96px+env(safe-area-inset-bottom))] text-[var(--warn)] md:scroll-mb-4"
+              >
+                Couldn&apos;t save. Try again.
+              </span>
+            ) : (
+              statusText
+            )}
           </span>
           {saved ? (
             <Button
@@ -586,6 +623,19 @@ function pushDetail(
   return total > 0
     ? `Off here; on for ${total} other device${total === 1 ? "" : "s"}.`
     : "Reminders as system notifications, even when Sifty is closed.";
+}
+
+// Measures the live app chrome: the sticky top bar grows with the safe-area inset on
+// installed iPhones, and the fixed bottom nav only shows below md.
+function inViewport(el: HTMLElement | null): boolean {
+  if (!el || typeof window === "undefined") return false;
+  const rect = el.getBoundingClientRect();
+  const top = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+  const nav = Array.from(document.querySelectorAll("nav")).find(
+    (n) => getComputedStyle(n).position === "fixed" && n.getClientRects().length > 0,
+  );
+  const bottom = nav ? nav.getBoundingClientRect().top : window.innerHeight;
+  return rect.top >= top && rect.bottom <= bottom;
 }
 
 /** The first save is triggered from the banner above Channels, so it reports there. */
