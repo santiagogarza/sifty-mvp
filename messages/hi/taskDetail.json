@@ -1,173 +1,173 @@
 {
   "capture": {
-    "title": "Capture",
-    "description": "Type the task as you'd say it. Sifty organizes it.",
-    "placeholder": "What do you need to do?",
-    "dueChip": "Due {day}",
-    "removeDue": "Remove due date",
-    "removeDueHint": "Keep the date in the text instead",
-    "dueSource": "from “{phrase}”",
-    "context": "Context",
-    "contextPlaceholder": "Anything Sifty should know — links, deadlines, who's involved.",
-    "addContext": "Add context",
-    "hideContext": "Hide context",
-    "discard": "Discard",
-    "submitHint": "to capture",
-    "submit": "Capture"
+    "title": "कैप्चर",
+    "description": "टास्क वैसे ही लिखें जैसे आप बोलते हैं। बाकी Sifty व्यवस्थित कर देगा।",
+    "placeholder": "आपको क्या करना है?",
+    "dueChip": "{day} तक",
+    "removeDue": "डेडलाइन हटाएँ",
+    "removeDueHint": "तारीख को टेक्स्ट में ही रहने दें",
+    "dueSource": "“{phrase}” से",
+    "context": "संदर्भ",
+    "contextPlaceholder": "जो कुछ Sifty को पता होना चाहिए — लिंक, डेडलाइन, कौन-कौन शामिल है।",
+    "addContext": "संदर्भ जोड़ें",
+    "hideContext": "संदर्भ छिपाएँ",
+    "discard": "छोड़ दें",
+    "submitHint": "कैप्चर करने के लिए",
+    "submit": "कैप्चर करें"
   },
   "sheet": {
-    "fallbackTitle": "Task details",
-    "reorganize": "Reorganize with Sifty",
-    "markDone": "Mark as done",
-    "markNotDone": "Mark as not done",
-    "titlePlaceholder": "Task title",
-    "nextAction": "Next action",
-    "nextActionPlaceholder": "What's the very next concrete step?",
-    "unset": "Unset",
+    "fallbackTitle": "टास्क का विवरण",
+    "reorganize": "Sifty से फिर से व्यवस्थित करें",
+    "markDone": "पूरा हुआ मार्क करें",
+    "markNotDone": "अधूरा मार्क करें",
+    "titlePlaceholder": "टास्क का शीर्षक",
+    "nextAction": "अगला कदम",
+    "nextActionPlaceholder": "ठीक अगला ठोस कदम क्या है?",
+    "unset": "तय नहीं",
     "fields": {
-      "due": "Due",
-      "effort": "Effort",
-      "delegate": "Delegate",
-      "status": "Status",
-      "priority": "Priority",
-      "labels": "Labels",
-      "subtasks": "Subtasks",
-      "urgency": "Urgency",
-      "importance": "Importance"
+      "due": "डेडलाइन",
+      "effort": "मेहनत",
+      "delegate": "किसे सौंपा",
+      "status": "स्टेटस",
+      "priority": "प्राथमिकता",
+      "labels": "लेबल",
+      "subtasks": "सब-टास्क",
+      "urgency": "अर्जेंसी",
+      "importance": "अहमियत"
     },
-    "rationale": "AI rationale",
-    "noRationale": "No rationale recorded yet.",
-    "confidence": "Confidence",
-    "originalCapture": "Original capture",
-    "contextDivider": "— Context —",
-    "updated": "Updated {time}",
-    "duplicate": "Duplicate",
-    "duplicateTask": "Duplicate task",
-    "duplicateHint": "Duplicate task (Shift+D)",
-    "deleteTask": "Delete task",
-    "deleteConfirm": "Delete this task?"
+    "rationale": "AI का कारण",
+    "noRationale": "अभी तक कोई कारण दर्ज नहीं है।",
+    "confidence": "भरोसा",
+    "originalCapture": "मूल कैप्चर",
+    "contextDivider": "— संदर्भ —",
+    "updated": "{time} अपडेट हुआ",
+    "duplicate": "कॉपी बनाएँ",
+    "duplicateTask": "टास्क की कॉपी बनाएँ",
+    "duplicateHint": "टास्क की कॉपी बनाएँ (Shift+D)",
+    "deleteTask": "टास्क हटाएँ",
+    "deleteConfirm": "यह टास्क हटाएँ?"
   },
   "organizeFailed": {
-    "message": "Sifty couldn't organize this.",
-    "seePlans": "See plans",
-    "retry": "Retry"
+    "message": "Sifty इसे व्यवस्थित नहीं कर सका।",
+    "seePlans": "प्लान देखें",
+    "retry": "फिर से कोशिश करें"
   },
   "filing": {
-    "moveTo": "Move to",
-    "movedTo": "Moved to <hl>{status}</hl>"
+    "moveTo": "यहाँ भेजें",
+    "movedTo": "यहाँ भेजा गया: <hl>{status}</hl>"
   },
   "agentBrief": {
-    "title": "Agent brief",
-    "preparing": "Preparing…",
-    "regenerate": "Regenerate",
-    "prepare": "Prepare for agent",
-    "failed": "Brief generation failed",
-    "ready": "Handoff brief — ready to copy",
-    "copy": "Copy brief",
-    "copied": "Copied"
+    "title": "एजेंट के लिए ब्रीफ़",
+    "preparing": "तैयार हो रहा है…",
+    "regenerate": "फिर से बनाएँ",
+    "prepare": "एजेंट के लिए तैयार करें",
+    "failed": "ब्रीफ़ नहीं बन सका",
+    "ready": "हैंडऑफ़ ब्रीफ़ — कॉपी करने के लिए तैयार",
+    "copy": "ब्रीफ़ कॉपी करें",
+    "copied": "कॉपी हो गया"
   },
   "question": {
-    "eyebrow": "Sifty asks",
-    "placeholderWithOptions": "Or answer in your own words…",
-    "placeholder": "Answer briefly…",
-    "reply": "Reply",
-    "letSiftyDecide": "Let Sifty decide",
-    "assumptions": "Sifted on Sifty's own assumptions — you skipped its question. <resift>Re-sift</resift> if it got something wrong.",
-    "answerFailed": "Couldn’t send that answer. Try again.",
-    "dismissFailed": "Couldn’t skip that question. Try again."
+    "eyebrow": "Sifty पूछ रहा है",
+    "placeholderWithOptions": "या अपने शब्दों में जवाब दें…",
+    "placeholder": "छोटा-सा जवाब दें…",
+    "reply": "जवाब दें",
+    "letSiftyDecide": "Sifty को तय करने दें",
+    "assumptions": "आपने सवाल छोड़ दिया, इसलिए Sifty ने अपने अनुमान से छाँटा है। अगर कुछ गलत लगे तो <resift>फिर से छाँटें</resift>।",
+    "answerFailed": "जवाब नहीं भेजा जा सका। फिर से कोशिश करें।",
+    "dismissFailed": "सवाल छोड़ा नहीं जा सका। फिर से कोशिश करें।"
   },
   "due": {
-    "inThreeDays": "In 3 days",
-    "clear": "Clear date"
+    "inThreeDays": "3 दिन में",
+    "clear": "तारीख हटाएँ"
   },
   "effort": {
     "label": {
-      "quick": "Quick",
-      "small": "Small",
-      "medium": "Medium",
-      "deep": "Deep"
+      "quick": "झटपट",
+      "small": "छोटा",
+      "medium": "मध्यम",
+      "deep": "गहरा"
     },
     "hint": {
-      "quick": "<10 min",
-      "small": "<30 min",
-      "medium": "1–3 hr",
-      "deep": "Multi-session"
+      "quick": "<10 मिनट",
+      "small": "<30 मिनट",
+      "medium": "1–3 घंटे",
+      "deep": "कई बैठकों में"
     }
   },
   "delegation": {
     "label": {
-      "self": "Me",
-      "ai": "AI agent",
-      "person": "Person",
-      "unsure": "Unsure"
+      "self": "मैं",
+      "ai": "AI एजेंट",
+      "person": "कोई व्यक्ति",
+      "unsure": "पक्का नहीं"
     },
-    "namePlaceholder": "Type a name",
-    "nameLabel": "Person name",
-    "clearName": "Clear name"
+    "namePlaceholder": "नाम लिखें",
+    "nameLabel": "व्यक्ति का नाम",
+    "clearName": "नाम हटाएँ"
   },
   "labels": {
-    "remove": "Remove {name}",
-    "namePlaceholder": "Label name",
-    "add": "Add label",
-    "new": "New label"
+    "remove": "{name} हटाएँ",
+    "namePlaceholder": "लेबल का नाम",
+    "add": "लेबल जोड़ें",
+    "new": "नया लेबल"
   },
   "subtasks": {
-    "markComplete": "Mark complete",
-    "markIncomplete": "Mark incomplete",
-    "remove": "Remove subtask",
-    "addPlaceholder": "Add a subtask"
+    "markComplete": "पूरा मार्क करें",
+    "markIncomplete": "अधूरा मार्क करें",
+    "remove": "सब-टास्क हटाएँ",
+    "addPlaceholder": "सब-टास्क जोड़ें"
   },
   "priority": {
-    "aria": "Priority: {label}",
-    "scores": "Urgency {urgency} · Importance {importance}",
+    "aria": "प्राथमिकता: {label}",
+    "scores": "अर्जेंसी {urgency} · अहमियत {importance}",
     "label": {
-      "do_now": "Urgent + important",
-      "schedule": "Important",
-      "delegate": "Urgent",
-      "drop": "Low priority",
-      "unset": "Not ranked"
+      "do_now": "अर्जेंट + अहम",
+      "schedule": "अहम",
+      "delegate": "अर्जेंट",
+      "drop": "कम प्राथमिकता",
+      "unset": "क्रम तय नहीं"
     },
     "hint": {
-      "do_now": "Urgent and important — your ball, today.",
-      "schedule": "Important but not urgent — worth scheduling before it becomes urgent.",
-      "delegate": "Urgent but not important — do quickly, hand off, or question it.",
-      "drop": "Neither urgent nor important right now.",
-      "unset": "Sifty has not ranked this yet."
+      "do_now": "अर्जेंट और अहम — आपकी ज़िम्मेदारी, आज ही।",
+      "schedule": "अहम पर अर्जेंट नहीं — अर्जेंट बनने से पहले इसके लिए समय तय कर लें।",
+      "delegate": "अर्जेंट पर अहम नहीं — जल्दी निपटाएँ, किसी को सौंप दें, या सोचें कि ज़रूरी है भी या नहीं।",
+      "drop": "अभी न अर्जेंट, न अहम।",
+      "unset": "Sifty ने अभी इसका क्रम तय नहीं किया है।"
     }
   },
   "recurrence": {
     "freq": {
-      "daily": "Daily",
-      "weekdays": "Weekdays",
-      "weekly": "Weekly",
-      "monthly": "Monthly"
+      "daily": "रोज़",
+      "weekdays": "कामकाजी दिन",
+      "weekly": "हर हफ़्ते",
+      "monthly": "हर महीने"
     },
     "describe": {
-      "daily": "{form, select, title {Repeats daily} other {Daily}}",
-      "weekdays": "{form, select, title {Repeats weekdays} other {Weekdays}}",
-      "weekly": "{form, select, title {Repeats weekly} other {Weekly}}",
-      "monthly": "{form, select, title {Repeats monthly} other {Monthly}}",
-      "weeklyOn": "{form, select, title {Repeats weekly on {days}} other {Weekly on {days}}}",
-      "monthlyOn": "{form, select, title {Repeats monthly on the {day, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}} other {Monthly on the {day, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}}}",
-      "afterCompletion": "{base} · after completion"
+      "daily": "{form, select, title {रोज़ दोहराता है} other {रोज़}}",
+      "weekdays": "{form, select, title {कामकाजी दिनों में दोहराता है} other {कामकाजी दिन}}",
+      "weekly": "{form, select, title {हर हफ़्ते दोहराता है} other {हर हफ़्ते}}",
+      "monthly": "{form, select, title {हर महीने दोहराता है} other {हर महीने}}",
+      "weeklyOn": "{form, select, title {हर हफ़्ते {days} को दोहराता है} other {हर हफ़्ते {days} को}}",
+      "monthlyOn": "{form, select, title {हर महीने की {day} तारीख को दोहराता है} other {हर महीने की {day} तारीख को}}",
+      "afterCompletion": "{base} · पूरा होने के बाद"
     },
-    "none": "Doesn't repeat",
-    "editingInstance": "Editing this instance",
-    "hasInstanceEdits": "Has instance edits",
-    "on": "On",
-    "daysOfWeek": "Days of the week",
-    "onDay": "On day",
-    "dayOfMonth": "Day of month",
-    "shorterMonths": "Shorter months use their last day.",
-    "schedule": "Schedule",
-    "fixed": "Fixed schedule",
-    "fixedHint": "The next one keeps the calendar, however early or late this one is done.",
-    "afterCompletion": "After completion",
-    "afterCompletionHint": "The next one is due one period after the day you finish this one.",
-    "editsApplyTo": "Edits apply to",
-    "allFuture": "All future",
-    "thisInstance": "This instance",
-    "instanceScopeHint": "Changes to the title, next action, priority, labels, and subtasks stay on this one; the next instance keeps the series' values.",
-    "seriesScopeHint": "Changes to this task carry over to every future instance."
+    "none": "दोहराता नहीं",
+    "editingInstance": "सिर्फ़ इस बार का टास्क बदल रहे हैं",
+    "hasInstanceEdits": "इस बार के टास्क में बदलाव हैं",
+    "on": "किस दिन",
+    "daysOfWeek": "हफ़्ते के दिन",
+    "onDay": "किस तारीख को",
+    "dayOfMonth": "महीने की तारीख",
+    "shorterMonths": "छोटे महीनों में आखिरी दिन लिया जाएगा।",
+    "schedule": "शेड्यूल",
+    "fixed": "तय शेड्यूल",
+    "fixedHint": "अगला टास्क कैलेंडर के हिसाब से आएगा, चाहे यह वाला जल्दी पूरा हो या देर से।",
+    "afterCompletion": "पूरा होने के बाद",
+    "afterCompletionHint": "अगले टास्क की डेडलाइन, इसे पूरा करने के दिन से एक अवधि बाद होगी।",
+    "editsApplyTo": "बदलाव किस पर लागू हों",
+    "allFuture": "आगे के सभी",
+    "thisInstance": "सिर्फ़ यह वाला",
+    "instanceScopeHint": "शीर्षक, अगला कदम, प्राथमिकता, लेबल और सब-टास्क में बदलाव सिर्फ़ इसी पर रहेंगे; अगला टास्क सीरीज़ की मूल वैल्यू रखेगा।",
+    "seriesScopeHint": "इस टास्क में किए बदलाव आगे के हर टास्क पर लागू होंगे।"
   }
 }

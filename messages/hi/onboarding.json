@@ -1,29 +1,29 @@
 {
   "starterTasks": {
     "venue": {
-      "sourceText": "reply to dana about the venue deposit before friday, she needs a yes/no",
-      "title": "Reply to Dana about the venue deposit",
-      "description": "She needs a yes/no before Friday.",
-      "nextAction": "Check the budget line, then send Dana a one-line answer.",
-      "rationale": "Explicit deadline (Friday) and someone is blocked on the answer, so it is urgent and important. Quick: one decision and one short reply."
+      "sourceText": "शुक्रवार से पहले डाना को वेन्यू के एडवांस के बारे में जवाब देना है, उसे हाँ/ना चाहिए",
+      "title": "वेन्यू के एडवांस के बारे में डाना को जवाब दें",
+      "description": "उसे शुक्रवार से पहले हाँ/ना चाहिए।",
+      "nextAction": "बजट देखें, फिर डाना को एक लाइन में जवाब भेजें।",
+      "rationale": "साफ़ डेडलाइन (शुक्रवार) है और कोई आपके जवाब के इंतज़ार में अटका है, इसलिए यह अर्जेंट भी है और अहम भी। झटपट: एक फ़ैसला और एक छोटा-सा जवाब।"
     },
     "reading": {
-      "sourceText": "plan the q4 reading list — three books, one per month, mix fiction and work",
-      "title": "Plan the Q4 reading list",
-      "description": "Three books, one per month; mix fiction and work.",
-      "nextAction": "Write down six candidates, then pick three.",
-      "rationale": "Important to you but not time-bound — a schedule-it task, not a today task. Broken into the three steps the capture already implies.",
+      "sourceText": "q4 की रीडिंग लिस्ट बनानी है — तीन किताबें, हर महीने एक, कहानी और काम दोनों तरह की",
+      "title": "Q4 की रीडिंग लिस्ट बनाएँ",
+      "description": "तीन किताबें, हर महीने एक; कहानी और काम दोनों तरह की।",
+      "nextAction": "छह किताबों के नाम लिखें, फिर उनमें से तीन चुनें।",
+      "rationale": "आपके लिए अहम है पर किसी समय-सीमा से बँधा नहीं — इसके लिए समय तय करना है, आज ही करना नहीं। कैप्चर में जो तीन कदम छिपे थे, उन्हीं में बाँटा गया है।",
       "subtasks": {
-        "list": "List six candidates",
-        "pick": "Pick one per month",
-        "order": "Order or reserve the first one"
+        "list": "छह किताबें चुनकर लिखें",
+        "pick": "हर महीने के लिए एक चुनें",
+        "order": "पहली किताब मँगवाएँ या रिज़र्व करें"
       }
     },
     "dentist": {
-      "sourceText": "dentist",
-      "title": "Dentist",
-      "clarifyingQuestion": "Book an appointment, or prepare for one that's already booked?",
-      "rationale": "One word, no verb. Rather than guess, Sifty asks one question — answer it and the task gets sifted again."
+      "sourceText": "डेंटिस्ट",
+      "title": "डेंटिस्ट",
+      "clarifyingQuestion": "अपॉइंटमेंट बुक करना है, या पहले से बुक अपॉइंटमेंट की तैयारी करनी है?",
+      "rationale": "एक ही शब्द, कोई क्रिया नहीं। अंदाज़ा लगाने के बजाय Sifty एक सवाल पूछता है — जवाब दें और टास्क फिर से छाँटा जाएगा।"
     }
   },
   "labels": {
