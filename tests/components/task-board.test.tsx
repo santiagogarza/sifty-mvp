@@ -3,6 +3,7 @@ import {
   BOARD_KEYBOARD_INSTRUCTIONS,
   TaskBoard,
   adjacentBoardColumn,
+  spotlightScrollLeft,
 } from "@/components/tasks/task-board";
 import type { Task } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
@@ -298,5 +299,39 @@ describe("TaskBoard keyboard move", () => {
     await press("Space", " ");
     expect(setLifecycle).not.toHaveBeenCalled();
     expect(card).not.toHaveAttribute("aria-pressed", "true");
+  });
+});
+
+describe("TaskBoard spotlight", () => {
+  const view = { scrollLeft: 0, width: 1000, padLeft: 32, padRight: 32 };
+
+  it("leaves a fully visible column where it is", () => {
+    expect(spotlightScrollLeft({ left: 292, width: 248 }, view)).toBeNull();
+  });
+
+  it("scrolls a column cut off on the right until its right edge clears the gutter", () => {
+    expect(spotlightScrollLeft({ left: 1072, width: 248 }, view)).toBe(1072 + 248 - 1000 + 32);
+  });
+
+  it("scrolls back to a column hidden on the left, keeping the gutter", () => {
+    expect(spotlightScrollLeft({ left: 32, width: 248 }, { ...view, scrollLeft: 300 })).toBe(0);
+  });
+
+  it("outlines the page's column briefly", () => {
+    vi.useFakeTimers();
+    try {
+      render(<TaskBoard onOpen={vi.fn()} spotlight="inbox" />);
+      const inbox = screen.getByRole("region", { name: "Inbox column" });
+      expect(inbox).toHaveAttribute("data-outlined");
+      expect(screen.getByRole("region", { name: "Focus column" })).not.toHaveAttribute(
+        "data-outlined",
+      );
+      act(() => {
+        vi.advanceTimersByTime(2000);
+      });
+      expect(inbox).not.toHaveAttribute("data-outlined");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

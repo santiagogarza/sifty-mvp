@@ -129,12 +129,36 @@ function columnName(id: unknown): string {
     : "no column";
 }
 
+/** How long the page's column stays outlined after the board opens on it. */
+const SPOTLIGHT_MS = 1600;
+
+/**
+ * The horizontal scroll that brings `column` fully into view inside a
+ * scroller of `viewWidth` (padding already excluded), or null when it is
+ * visible already. Columns are measured from the scroller's content edge.
+ */
+export function spotlightScrollLeft(
+  column: { left: number; width: number },
+  view: { scrollLeft: number; width: number; padLeft: number; padRight: number },
+): number | null {
+  const viewLeft = view.scrollLeft + view.padLeft;
+  const viewRight = view.scrollLeft + view.width - view.padRight;
+  if (column.left < viewLeft) return column.left - view.padLeft;
+  if (column.left + column.width > viewRight) {
+    return column.left + column.width - view.width + view.padRight;
+  }
+  return null;
+}
+
 export function TaskBoard({
   onOpen,
   emptyState,
+  spotlight,
 }: {
   onOpen: (id: string) => void;
   emptyState?: React.ReactNode;
+  /** Column for the current page: scrolled into view and briefly outlined. */
+  spotlight?: BoardLifecycle;
 }) {
   const tasks = useStore((s) => s.tasks);
   const labels = useStore((s) => s.labels);
@@ -158,6 +182,36 @@ export function TaskBoard({
       },
     }),
   );
+
+  const scrollerRef = React.useRef<HTMLDivElement>(null);
+  const [outlined, setOutlined] = React.useState<BoardLifecycle | null>(null);
+  const hasColumns = !tasks.every((t) => t.lifecycle === "dropped");
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `hasColumns` re-runs it once the columns replace the empty state.
+  React.useEffect(() => {
+    const scroller = scrollerRef.current;
+    const column = spotlight
+      ? scroller?.querySelector<HTMLElement>(`[data-column="${spotlight}"]`)
+      : null;
+    if (!scroller || !column || !spotlight) return;
+    const style = getComputedStyle(scroller);
+    const left = spotlightScrollLeft(
+      { left: column.offsetLeft, width: column.offsetWidth },
+      {
+        scrollLeft: scroller.scrollLeft,
+        width: scroller.clientWidth,
+        padLeft: Number.parseFloat(style.paddingLeft) || 0,
+        padRight: Number.parseFloat(style.paddingRight) || 0,
+      },
+    );
+    if (left != null) {
+      const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      scroller.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
+    }
+    setOutlined(spotlight);
+    const timer = window.setTimeout(() => setOutlined(null), SPOTLIGHT_MS);
+    return () => window.clearTimeout(timer);
+  }, [spotlight, hasColumns]);
 
   // The first "over" fires right after pick-up for the card's own column;
   // skipping repeats keeps it from replacing the pick-up instructions.
@@ -224,7 +278,7 @@ export function TaskBoard({
     setLifecycle(task.id, target);
   };
 
-  if (tasks.every((t) => t.lifecycle === "dropped") && emptyState) {
+  if (!hasColumns && emptyState) {
     return <>{emptyState}</>;
   }
 
@@ -247,8 +301,9 @@ export function TaskBoard({
           highlighting text; card text is readable in the detail sheet. */}
       <div className={cn(BOARD_BREAKOUT_CLASS, "select-none")}>
         <div
+          ref={scrollerRef}
           className={cn(
-            "flex gap-3 overflow-x-auto pb-10 snap-x snap-proximity",
+            "relative flex gap-3 overflow-x-auto pb-10 snap-x snap-proximity",
             BOARD_GUTTER_CLASS,
           )}
         >
@@ -259,6 +314,7 @@ export function TaskBoard({
               labelMap={labelMap}
               onOpen={onOpen}
               dragging={activeId != null}
+              outlined={outlined === column.lifecycle}
             />
           ))}
         </div>
@@ -275,11 +331,13 @@ function BoardColumnView({
   labelMap,
   onOpen,
   dragging,
+  outlined,
 }: {
   column: BoardColumn;
   labelMap: Map<string, Label>;
   onOpen: (id: string) => void;
   dragging: boolean;
+  outlined: boolean;
 }) {
   const { setNodeRef, isOver } = useDroppable({ id: column.lifecycle });
   const isDone = column.lifecycle === "done";
@@ -290,13 +348,18 @@ function BoardColumnView({
     <section
       ref={setNodeRef}
       aria-label={`${statusLabel(column.lifecycle)} column`}
+      data-column={column.lifecycle}
+      data-outlined={outlined || undefined}
       className={cn(
         "flex w-[248px] min-w-[248px] flex-1 snap-start flex-col self-start",
         "rounded-[var(--radius-lg)] border p-1.5",
-        "transition-colors duration-150 ease-[var(--ease-product)]",
+        "transition-[background-color,border-color,box-shadow] duration-150 ease-[var(--ease-product)]",
         isOver
           ? "border-[var(--border-strong)] bg-[var(--surface-muted)]"
           : "border-transparent bg-[var(--bg-sunken)]/60",
+        outlined &&
+          !isOver &&
+          "bg-[var(--surface-muted)] ring-2 ring-inset ring-[var(--border-strong)]",
       )}
     >
       <header className="flex items-center gap-2 px-2 pt-1.5 pb-2">

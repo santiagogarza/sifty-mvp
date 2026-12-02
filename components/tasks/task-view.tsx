@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/app-shell/page-header";
 import { LoadError } from "@/components/ui/load-error";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Lifecycle, Task } from "@/lib/domain/types";
+import type { BoardLifecycle } from "@/lib/store/selectors";
 import { useStore } from "@/lib/store/store";
 import { cn } from "@/lib/utils/cn";
 import * as React from "react";
@@ -21,7 +22,8 @@ import { WelcomeCard } from "./welcome-card";
  *
  * Board mode is workspace-wide: the columns are the lifecycle stages, so the
  * same board renders on every task page (the tabs already are the statuses).
- * The header swaps to a generic "Board" title to keep that honest.
+ * The header swaps to a generic "Board" title (no page eyebrow) to keep
+ * that honest, and the page's own column is brought into view.
  */
 export function TaskView({
   eyebrow,
@@ -33,6 +35,7 @@ export function TaskView({
   emptyCapture,
   rightSlot,
   aboveList,
+  boardColumn,
 }: {
   eyebrow?: string;
   title: string;
@@ -45,6 +48,8 @@ export function TaskView({
   rightSlot?: React.ReactNode;
   /** Rendered between the welcome card and the list, in list mode only. */
   aboveList?: React.ReactNode;
+  /** This page's lifecycle column, scrolled to and outlined in board mode. */
+  boardColumn?: BoardLifecycle;
 }) {
   const { openDetail, serverReady, syncError, workspaceUnknown, retrySync } = useFrame();
   const tasks = useStore((s) => s.tasks);
@@ -64,7 +69,7 @@ export function TaskView({
 
   const header = (
     <PageHeader
-      eyebrow={eyebrow}
+      eyebrow={board ? undefined : eyebrow}
       title={board ? "Board" : title}
       description={
         board ? "Everything on the board, by status. Drag a card to move it." : description
@@ -114,6 +119,7 @@ export function TaskView({
           {board ? (
             <TaskBoard
               onOpen={openDetail}
+              spotlight={boardColumn}
               emptyState={
                 <TaskEmptyState
                   title="Nothing on the board yet."
