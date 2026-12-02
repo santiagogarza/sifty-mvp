@@ -67,7 +67,7 @@ export function TaskList({
 
   const { ghosts, dismissGhost } = useCompletionGhosts(tasks);
 
-  // Range selection (Shift+click). The anchor is the last plainly clicked
+  // Range selection (Shift+click, Shift+arrows). The anchor is the last plainly clicked
   // or keyboard-active row; selection only ever contains visible ids.
   const [selectedIds, setSelectedIds] = React.useState<ReadonlySet<string>>(() => new Set());
   const anchorRef = React.useRef<string | null>(null);
@@ -97,6 +97,21 @@ export function TaskList({
     if (range.length === 0) return;
     anchorRef.current = anchor;
     setSelectedIds(new Set(range));
+  };
+
+  // Shift+Up/Down: move the active row and extend the selection to it. A
+  // fresh range starts at the row the keyboard is on, not a stale click.
+  const extendSelection = (step: 1 | -1) => {
+    const from = tasks[activeIndex];
+    const next = from ? Math.min(tasks.length - 1, Math.max(0, activeIndex + step)) : 0;
+    const target = tasks[next];
+    if (!target) return;
+    const anchor = anchorRef.current;
+    if (selectedIds.size === 0 || !anchor || !visibleIds.includes(anchor)) {
+      anchorRef.current = (from ?? target).id;
+    }
+    selectRangeTo(target.id);
+    setActiveIndex(next);
   };
 
   const openRow = (id: string) => {
@@ -163,10 +178,16 @@ export function TaskList({
       if (cancelled || selectedIds.size > 0) e.preventDefault();
       return;
     }
+    // The bulk bar sits inside the listbox: Enter and letters there belong
+    // to its buttons, not to row navigation.
+    if ((e.target as HTMLElement).closest('[role="toolbar"]')) return;
     if (tasks.length === 0) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (handleSnoozeKey(e)) return;
-    if (e.key === "ArrowDown" || e.key === "j") {
+    if (e.shiftKey && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+      e.preventDefault();
+      extendSelection(e.key === "ArrowDown" ? 1 : -1);
+    } else if (e.key === "ArrowDown" || e.key === "j") {
       e.preventDefault();
       setActiveIndex((i) => Math.min(tasks.length - 1, Math.max(0, i + 1)));
     } else if (e.key === "ArrowUp" || e.key === "k") {

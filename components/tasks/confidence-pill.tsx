@@ -68,7 +68,11 @@ export function ConfidencePill({
             tabIndex={tabIndex}
             data-testid="confidence-pill"
             data-band={band}
-            aria-label={`Sifty confidence ${pct}%${low ? ", low" : ""}`}
+            aria-label={
+              compact
+                ? `${label}, Sifty confidence ${pct}%`
+                : `${label} confidence${low ? ", low" : ""}`
+            }
             className={cn(
               "inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 text-[11px] leading-[18px]",
               "transition-colors duration-150 ease-[var(--ease-product)]",

@@ -2,14 +2,16 @@
 
 import { Badge } from "@/components/ui/badge";
 import { assigneeDisplayValue } from "@/lib/domain/assignee";
+import { priorityPillLabel } from "@/lib/domain/priority";
+import { recurrenceTitle } from "@/lib/domain/recurrence";
 import type { Label, Lifecycle, Task } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
 import { cn } from "@/lib/utils/cn";
 import { formatRelativeDay, isOverdue, isToday } from "@/lib/utils/dates";
 import { Check } from "lucide-react";
 import * as React from "react";
-import { AiStatusInline } from "./ai-status";
-import { ConfidencePill } from "./confidence-pill";
+import { AiStatusInline, aiStatusText } from "./ai-status";
+import { ConfidencePill, confidenceBand, confidencePercent } from "./confidence-pill";
 import { PriorityPill } from "./priority-pill";
 import { RepeatGlyph } from "./repeat-glyph";
 
@@ -25,6 +27,10 @@ import { RepeatGlyph } from "./repeat-glyph";
  *  - The complete-button is a real <button> with a 32px hit target. It is
  *    out of the Tab order so a list is one stop; `x` completes from the
  *    keyboard instead.
+ *  - Screen readers hear the title first (the option's name); the rest of
+ *    the row (priority, due date, next action, sift status, labels, who
+ *    it's waiting on, repeat) follows as its description, so rows don't
+ *    all start alike.
  */
 export const TaskRow = React.forwardRef<
   HTMLDivElement,
@@ -79,12 +85,34 @@ export const TaskRow = React.forwardRef<
   };
 
   const isDone = task.lifecycle === "done";
+  const descriptionId = React.useId();
+  // The option's aria-label replaces its subtree, so everything the row
+  // shows besides the title has to be repeated here.
+  const unsure = confidenceBand(task) === "low";
+  const description = [
+    ...(isDone
+      ? ["Done"]
+      : [
+          task.priorityBucket !== "unset" ? priorityPillLabel(task.priorityBucket) : null,
+          dueLabel ? (overdue ? `Overdue, ${dueLabel}` : `Due ${dueLabel}`) : null,
+          task.nextAction,
+          aiStatusText(task.aiStatus, task.siftStage),
+          unsure ? `Unsure, Sifty confidence ${confidencePercent(task.confidence)}%` : null,
+        ]),
+    taskLabels.length > 0 ? `Labels: ${taskLabels.map((l) => l.name).join(", ")}` : null,
+    assignee ? `Waiting on ${assignee}` : null,
+    task.recurrence ? recurrenceTitle(task.recurrence) : null,
+  ]
+    .filter((part): part is string => Boolean(part))
+    .reduce((out, part) => (out ? `${out}${/[.!?]$/.test(out) ? "" : "."} ${part}` : part), "");
 
   return (
     <div
       ref={ref}
       role="option"
-      aria-selected={active || selected}
+      aria-label={task.title}
+      aria-describedby={description ? descriptionId : undefined}
+      aria-selected={selected}
       data-selected={selected || undefined}
       tabIndex={tabIndex}
       onClick={(e) => {
@@ -118,7 +146,7 @@ export const TaskRow = React.forwardRef<
         type="button"
         tabIndex={-1}
         onClick={onComplete}
-        aria-label={isDone ? "Mark as not done" : "Mark as done"}
+        aria-label={isDone ? `Mark "${task.title}" as not done` : `Mark "${task.title}" as done`}
         className={cn(
           // The visible circle is 20px; the ::after pseudo pads the hit
           // target to ~32px (Fitts) without changing the layout.
@@ -132,6 +160,11 @@ export const TaskRow = React.forwardRef<
       >
         {isDone ? <Check size={12} className="text-white" strokeWidth={3} /> : null}
       </button>
+      {description ? (
+        <span id={descriptionId} className="sr-only">
+          {description}
+        </span>
+      ) : null}
 
       {/* An unranked task renders no pill; the empty cell keeps the title column aligned. */}
       <span className="flex min-w-[6px] items-center">

@@ -226,6 +226,18 @@ describe("ShortcutsSheet", () => {
     expect(down).not.toHaveTextContent("then");
     const snooze = screen.getByText("Snooze until tomorrow").closest("li")!;
     expect(snooze).toHaveTextContent(/s\s*then\s*t/);
+    // `also` lists alternatives, so several of them are each joined by "or".
+    const pick = screen.getByText("Pick a suggested answer").closest("li")!;
+    expect(pick).toHaveTextContent(/1\s*or\s*2\s*or\s*3\s*or\s*4/);
+    expect(pick).not.toHaveTextContent("then");
+  });
+
+  it("lists Shift+click and Shift+↑/↓ as separate single chords", () => {
+    render(<ShortcutsSheet open onOpenChange={vi.fn()} />);
+    const click = screen.getByText("Select a range of tasks").closest("li")!;
+    expect(click).toHaveTextContent(/^Select a range of tasks\s*Shift\s*click$/);
+    const arrows = screen.getByText("Select a range from the keyboard").closest("li")!;
+    expect(arrows).toHaveTextContent(/^Select a range from the keyboard\s*Shift\s*↑\/↓$/);
   });
 
   it("Escape closes it", async () => {

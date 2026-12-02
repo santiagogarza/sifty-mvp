@@ -45,6 +45,7 @@ export const SHORTCUT_GROUPS: ReadonlyArray<ShortcutGroup> = [
       { keys: [["s"], ["t"]], description: "Snooze until tomorrow" },
       { keys: [["s"], ["w"]], description: "Snooze until next week" },
       { keys: [["Shift", "click"]], description: "Select a range of tasks" },
+      { keys: [["Shift", "↑/↓"]], description: "Select a range from the keyboard" },
       { keys: [["Shift", "D"]], description: "Duplicate the open task" },
     ],
   },

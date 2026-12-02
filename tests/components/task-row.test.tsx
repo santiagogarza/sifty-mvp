@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { TaskRow } from "@/components/tasks/task-row";
-import type { Lifecycle, Task } from "@/lib/domain/types";
+import type { Label, Lifecycle, Task } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -68,7 +68,7 @@ describe("TaskRow complete circle", () => {
     const task = makeTask({ id: "task_1", lifecycle: "active" });
     const { updateTask, onOpen } = renderRow(task);
 
-    await userEvent.click(screen.getByRole("button", { name: "Mark as done" }));
+    await userEvent.click(screen.getByRole("button", { name: 'Mark "task_1" as done' }));
 
     expect(updateTask).toHaveBeenCalledTimes(1);
     expect(updateTask).toHaveBeenCalledWith("task_1", { lifecycle: "done" });
@@ -79,7 +79,7 @@ describe("TaskRow complete circle", () => {
     const task = makeTask({ id: "task_2", lifecycle: "done" });
     const { updateTask } = renderRow(task, "waiting");
 
-    await userEvent.click(screen.getByRole("button", { name: "Mark as not done" }));
+    await userEvent.click(screen.getByRole("button", { name: 'Mark "task_2" as not done' }));
 
     expect(updateTask).toHaveBeenCalledWith("task_2", { lifecycle: "waiting" });
   });
@@ -88,7 +88,7 @@ describe("TaskRow complete circle", () => {
     const task = makeTask({ id: "task_3", lifecycle: "done" });
     const { updateTask } = renderRow(task);
 
-    await userEvent.click(screen.getByRole("button", { name: "Mark as not done" }));
+    await userEvent.click(screen.getByRole("button", { name: 'Mark "task_3" as not done' }));
 
     expect(updateTask).toHaveBeenCalledWith("task_3", { lifecycle: "active" });
   });
@@ -167,5 +167,143 @@ describe("TaskRow complete circle", () => {
 
     expect(onOpen).toHaveBeenCalledWith("task_4");
     expect(updateTask).not.toHaveBeenCalled();
+  });
+});
+
+/** Task views T10: rows are named by their title, with priority and due as the description. */
+describe("TaskRow screen reader labels", () => {
+  it("names the option by title and describes priority and due", () => {
+    const task = makeTask({
+      id: "task_sr",
+      lifecycle: "active",
+      title: "Send investor update",
+      priorityBucket: "do_now",
+      nextAction: "Pull the headline metrics.",
+    });
+    render(<TaskRow task={task} onOpen={vi.fn()} labels={[]} />);
+    const option = screen.getByRole("option", { name: "Send investor update" });
+    expect(option).toHaveAccessibleDescription("Urgent + important. Pull the headline metrics.");
+    expect(
+      screen.getByRole("button", { name: 'Mark "Send investor update" as done' }),
+    ).toBeInTheDocument();
+  });
+
+  it("adds the due date and leaves an unranked, undated row undescribed", () => {
+    const due = new Date();
+    due.setDate(due.getDate() + 1);
+    const day = `${due.getFullYear()}-${String(due.getMonth() + 1).padStart(2, "0")}-${String(due.getDate()).padStart(2, "0")}`;
+    const { unmount } = render(
+      <TaskRow
+        task={makeTask({ id: "t_due", lifecycle: "active", priorityBucket: "schedule", due: day })}
+        onOpen={vi.fn()}
+        labels={[]}
+      />,
+    );
+    expect(screen.getByRole("option", { name: "t_due" })).toHaveAccessibleDescription(
+      "Important. Due Tomorrow",
+    );
+    unmount();
+
+    render(
+      <TaskRow
+        task={makeTask({ id: "t_plain", lifecycle: "inbox" })}
+        onOpen={vi.fn()}
+        labels={[]}
+      />,
+    );
+    expect(screen.getByRole("option", { name: "t_plain" })).not.toHaveAttribute("aria-describedby");
+  });
+
+  it("describes what else the row shows: Unsure, labels, who it's waiting on, repeat", () => {
+    const task = makeTask({
+      id: "t_rich",
+      lifecycle: "waiting",
+      title: "Legal review",
+      priorityBucket: "schedule",
+      nextAction: "Check in with counsel.",
+      confidence: 0.38,
+      delegationCandidate: "person",
+      assigneeName: "Counsel",
+      labelIds: ["l_work", "l_admin"],
+      recurrence: { freq: "weekly", mode: "after_completion" },
+    });
+    const labels: Label[] = [
+      { id: "l_work", name: "Work", tone: "mist" },
+      { id: "l_admin", name: "Admin", tone: "sand" },
+    ];
+    render(<TaskRow task={task} onOpen={vi.fn()} labels={labels} />);
+    expect(screen.getByRole("option", { name: "Legal review" })).toHaveAccessibleDescription(
+      /^Important\. Check in with counsel\. Unsure, Sifty confidence 38%\. Labels: Work, Admin\. Waiting on Counsel\. Repeats weekly/,
+    );
+  });
+
+  it("describes the sift status while organizing and after a failure", () => {
+    const { rerender } = render(
+      <TaskRow
+        task={makeTask({ id: "t_ai", lifecycle: "inbox", aiStatus: "pending", confidence: 0.2 })}
+        onOpen={vi.fn()}
+        labels={[]}
+      />,
+    );
+    // Not sifted yet, so no confidence: "Organizing" alone, never "Unsure".
+    expect(screen.getByRole("option")).toHaveAccessibleDescription("Organizing");
+    rerender(
+      <TaskRow
+        task={makeTask({ id: "t_ai", lifecycle: "inbox", aiStatus: "running", siftStage: "plan" })}
+        onOpen={vi.fn()}
+        labels={[]}
+      />,
+    );
+    expect(screen.getByRole("option")).toHaveAccessibleDescription("Planning");
+    rerender(
+      <TaskRow
+        task={makeTask({ id: "t_ai", lifecycle: "inbox", aiStatus: "failed" })}
+        onOpen={vi.fn()}
+        labels={[]}
+      />,
+    );
+    expect(screen.getByRole("option")).toHaveAccessibleDescription("Couldn't organize");
+  });
+
+  it("says Overdue for a past due date", () => {
+    const due = new Date();
+    due.setDate(due.getDate() - 1);
+    const day = `${due.getFullYear()}-${String(due.getMonth() + 1).padStart(2, "0")}-${String(due.getDate()).padStart(2, "0")}`;
+    render(
+      <TaskRow
+        task={makeTask({ id: "t_late", lifecycle: "active", priorityBucket: "do_now", due: day })}
+        onOpen={vi.fn()}
+        labels={[]}
+      />,
+    );
+    expect(screen.getByRole("option")).toHaveAccessibleDescription(
+      "Urgent + important. Overdue, Yesterday",
+    );
+  });
+
+  it("describes a done row as Done, keeping its labels but not its old due date", () => {
+    render(
+      <TaskRow
+        task={makeTask({
+          id: "t_done",
+          lifecycle: "done",
+          priorityBucket: "do_now",
+          due: "2026-01-02",
+          nextAction: "Ship it.",
+          labelIds: ["l_work"],
+        })}
+        onOpen={vi.fn()}
+        labels={[{ id: "l_work", name: "Work", tone: "mist" }]}
+      />,
+    );
+    expect(screen.getByRole("option")).toHaveAccessibleDescription("Done. Labels: Work");
+  });
+
+  it("is aria-selected only when part of a selection, not merely active", () => {
+    const task = makeTask({ id: "t_sel", lifecycle: "active" });
+    const { rerender } = render(<TaskRow task={task} onOpen={vi.fn()} labels={[]} active />);
+    expect(screen.getByRole("option")).toHaveAttribute("aria-selected", "false");
+    rerender(<TaskRow task={task} onOpen={vi.fn()} labels={[]} active selected />);
+    expect(screen.getByRole("option")).toHaveAttribute("aria-selected", "true");
   });
 });

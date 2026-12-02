@@ -157,7 +157,7 @@ describe("TaskList focus recovery", () => {
     const user = userEvent.setup();
     const { rerenderWith } = renderList(three);
 
-    await user.click(screen.getAllByRole("button", { name: "Mark as done" })[0]!);
+    await user.click(screen.getAllByRole("button", { name: /^Mark ".*" as done$/ })[0]!);
     // Simulate Safari: the click did not leave focus on the button.
     (document.activeElement as HTMLElement | null)?.blur();
     expect(document.activeElement).toBe(document.body);
@@ -266,6 +266,78 @@ describe("TaskList bulk select", () => {
     expect(useToastStore.getState().toasts.map((t) => t.message)).toEqual(["Moved 3 to Someday"]);
   });
 
+  it("Shift+Down/Up extend the selection from the keyboard-active row", async () => {
+    const user = userEvent.setup();
+    seedStore(five);
+    const { onOpen } = renderList(five);
+
+    // A stale click anchor on A must not leak into a fresh keyboard range.
+    await user.click(row("Task A"));
+    await user.keyboard("{Escape}{ArrowDown}");
+    expect(row("Task B")).toHaveFocus();
+
+    await user.keyboard("{Shift>}{ArrowDown}{ArrowDown}{/Shift}");
+    expect(row("Task D")).toHaveFocus();
+    expect(screen.getByTestId("bulk-bar")).toHaveTextContent("3 selected");
+    for (const name of ["Task B", "Task C", "Task D"]) {
+      expect(row(name)).toHaveAttribute("aria-selected", "true");
+    }
+    expect(row("Task A")).toHaveAttribute("aria-selected", "false");
+
+    await user.keyboard("{Shift>}{ArrowUp}{/Shift}");
+    expect(row("Task C")).toHaveFocus();
+    expect(screen.getByTestId("bulk-bar")).toHaveTextContent("2 selected");
+    expect(row("Task D")).toHaveAttribute("aria-selected", "false");
+
+    // Past the anchor the range flips direction.
+    await user.keyboard("{Shift>}{ArrowUp}{ArrowUp}{/Shift}");
+    expect(row("Task A")).toHaveFocus();
+    expect(screen.getByTestId("bulk-bar")).toHaveTextContent("2 selected");
+    expect(row("Task A")).toHaveAttribute("aria-selected", "true");
+    expect(row("Task C")).toHaveAttribute("aria-selected", "false");
+    expect(onOpen).toHaveBeenCalledTimes(1);
+  });
+
+  it("Enter and Space on the bulk bar press its buttons instead of opening a row", async () => {
+    const user = userEvent.setup();
+    seedStore(five);
+    const { onOpen } = renderList(five);
+
+    await user.click(row("Task A"));
+    await user.keyboard("{Escape}{ArrowDown}{Shift>}{ArrowDown}{/Shift}");
+    expect(screen.getByTestId("bulk-bar")).toHaveTextContent("2 selected");
+    screen.getByRole("button", { name: /Move to Someday/ }).focus();
+    await user.keyboard("{Enter}");
+
+    const lifecycle = (id: string) => useStore.getState().tasks.find((t) => t.id === id)!.lifecycle;
+    expect(lifecycle("b")).toBe("someday");
+    expect(lifecycle("c")).toBe("someday");
+    expect(screen.queryByTestId("bulk-bar")).toBeNull();
+
+    row("Task D").focus();
+    await user.keyboard("{Shift>}{ArrowDown}{/Shift}");
+    screen.getByRole("button", { name: /Move to Someday/ }).focus();
+    await user.keyboard(" ");
+    expect(lifecycle("d")).toBe("someday");
+    expect(lifecycle("e")).toBe("someday");
+
+    row("Task A").focus();
+    await user.keyboard("{Shift>}{ArrowDown}{/Shift}");
+    screen.getByRole("button", { name: "Clear" }).focus();
+    await user.keyboard("{Enter}");
+    expect(screen.queryByTestId("bulk-bar")).toBeNull();
+    expect(lifecycle("a")).toBe("active");
+
+    row("Task A").focus();
+    await user.keyboard("{Shift>}{ArrowDown}{/Shift}");
+    screen.getByRole("button", { name: "Clear" }).focus();
+    await user.keyboard(" ");
+    expect(screen.queryByTestId("bulk-bar")).toBeNull();
+
+    // Only the opening click on A opened a sheet.
+    expect(onOpen).toHaveBeenCalledTimes(1);
+  });
+
   it("an anchor that left the list is replaced by the active row", async () => {
     const user = userEvent.setup();
     seedStore(five);
@@ -314,7 +386,7 @@ describe("TaskList bulk select", () => {
     await user.keyboard("{/Shift}");
     expect(screen.getByTestId("bulk-bar")).toHaveTextContent("2 selected");
 
-    const circles = screen.getAllByRole("button", { name: "Mark as done" });
+    const circles = screen.getAllByRole("button", { name: /^Mark ".*" as done$/ });
     await user.click(circles[4]!);
     expect(useStore.getState().tasks.find((t) => t.id === "e")!.lifecycle).toBe("done");
     expect(screen.getByTestId("bulk-bar")).toHaveTextContent("2 selected");
@@ -356,7 +428,7 @@ describe("TaskList snooze keys", () => {
     render(<TaskList tasks={tasks} onOpen={vi.fn()} />);
 
     await user.click(row("Beta"));
-    expect(row("Beta")).toHaveAttribute("aria-selected", "true");
+    expect(row("Beta")).toHaveFocus();
     await user.keyboard("st");
     expect(useStore.getState().tasks.find((t) => t.id === "b")!.due).toBe(
       resolveSnooze("tomorrow"),
@@ -480,7 +552,7 @@ describe("TaskList keyboard completion and tab order", () => {
         <button type="button">After</button>
       </>,
     );
-    const circles = screen.getAllByRole("button", { name: "Mark as done" });
+    const circles = screen.getAllByRole("button", { name: /^Mark ".*" as done$/ });
     expect(circles.every((c) => c.tabIndex === -1)).toBe(true);
 
     expect(screen.getByRole("listbox")).toHaveFocus();

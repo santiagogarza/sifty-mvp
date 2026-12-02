@@ -57,10 +57,10 @@ export function ShortcutsSheet({
 }
 
 function Chords({ shortcut, mod }: { shortcut: Shortcut; mod: string }) {
-  const render = (seq: ReadonlyArray<ReadonlyArray<string>>) =>
+  const render = (seq: ReadonlyArray<ReadonlyArray<string>>, joiner: "then" | "or") =>
     seq.map((chord, i) => (
       <React.Fragment key={chord.join("+")}>
-        {i > 0 ? <span className="text-[10.5px] text-[var(--fg-subtle)]">then</span> : null}
+        {i > 0 ? <span className="text-[10.5px] text-[var(--fg-subtle)]">{joiner}</span> : null}
         <span className="inline-flex items-center gap-0.5">
           {chord.map((key) => (
             <Kbd key={key}>{key === MOD ? mod : key}</Kbd>
@@ -70,11 +70,11 @@ function Chords({ shortcut, mod }: { shortcut: Shortcut; mod: string }) {
     ));
   return (
     <span className="inline-flex shrink-0 items-center gap-1">
-      {render(shortcut.keys)}
+      {render(shortcut.keys, "then")}
       {shortcut.also ? (
         <>
           <span className="text-[10.5px] text-[var(--fg-subtle)]">or</span>
-          {render(shortcut.also)}
+          {render(shortcut.also, "or")}
         </>
       ) : null}
     </span>

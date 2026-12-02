@@ -65,7 +65,7 @@ test("completing a recurring task spawns its next instance", async ({ page }) =>
     .toBe("daily/ready");
 
   // Complete from the list: the server spawns the next instance.
-  await row.getByRole("button", { name: "Mark as done" }).click();
+  await row.getByRole("button", { name: /^Mark ".*" as done$/ }).click();
 
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
@@ -104,7 +104,7 @@ test("completing a recurring task spawns its next instance", async ({ page }) =>
     .filter({ hasText: "Tomorrow" });
   await expect(next).toBeVisible({ timeout: 15_000 });
   await expect(next.getByTestId("repeat-glyph")).toBeVisible();
-  await expect(next.getByRole("button", { name: "Mark as done" })).toBeVisible();
+  await expect(next.getByRole("button", { name: /^Mark ".*" as done$/ })).toBeVisible();
 
   // Completing again (a replay of the same transition) spawns nothing new.
   const [doneTask] = (await tasksTitled(page, marker)).filter((t) => t.lifecycle === "done");
