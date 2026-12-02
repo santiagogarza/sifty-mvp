@@ -138,7 +138,7 @@ export function DailyPlanCard() {
       data-testid="daily-plan-card"
       className="relative mb-6 rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-4 shadow-sm animate-fade-in"
     >
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between">
         <div className="min-w-0">
           <div className="flex items-center gap-2 text-[var(--ai)]">
             <CalendarCheck size={13} />

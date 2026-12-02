@@ -167,7 +167,6 @@ describe("requestLocale / errorText", () => {
     expect(errorText(req("https://s.test/api/x?lang=es"), "notSignedIn")).toBe(
       "No has iniciado sesión",
     );
-    // Untranslated locales fall back to English rather than a raw key.
-    expect(errorText(req("https://s.test/api/x?lang=bn"), "notSignedIn")).toBe("Not signed in");
+    expect(errorText(req("https://s.test/api/x?lang=bn"), "notSignedIn")).toBe("সাইন ইন করা নেই");
   });
 });

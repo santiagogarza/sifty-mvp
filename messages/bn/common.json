@@ -73,8 +73,8 @@
     "yesterday": "গতকাল",
     "daysAgo": "{count, plural, one {# দিন আগে} other {# দিন আগে}}",
     "justNow": "এইমাত্র",
-    "minutesAgo": "{count} মিনিট আগে",
-    "hoursAgo": "{count} ঘণ্টা আগে"
+    "minutesAgo": "{count, number} মিনিট আগে",
+    "hoursAgo": "{count, number} ঘণ্টা আগে"
   },
   "snooze": {
     "tomorrow": "আগামীকাল",

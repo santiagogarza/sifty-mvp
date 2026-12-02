@@ -54,7 +54,7 @@
   },
   "filing": {
     "moveTo": "সরান",
-    "movedTo": "<hl>{status}</hl>-এ সরানো হয়েছে"
+    "movedTo": "<hl>{status}</hl> তালিকায় সরানো হয়েছে"
   },
   "agentBrief": {
     "title": "এজেন্টের জন্য ব্রিফ",
@@ -119,7 +119,7 @@
   },
   "priority": {
     "aria": "অগ্রাধিকার: {label}",
-    "scores": "জরুরিতা {urgency} · গুরুত্ব {importance}",
+    "scores": "জরুরিতা {urgency, number} · গুরুত্ব {importance, number}",
     "label": {
       "do_now": "জরুরি + গুরুত্বপূর্ণ",
       "schedule": "গুরুত্বপূর্ণ",

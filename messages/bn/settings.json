@@ -6,8 +6,8 @@
     "descriptionBypass": "SIFTY_DISABLE_AUTH=1 দিয়ে চলছে — লোকাল ডেভেলপমেন্টের জন্য সাইন ইন এড়িয়ে যাওয়া হয়েছে।",
     "description": "টুকে রাখা, গোছানো ও সিঙ্ক সবার জন্য ফ্রি। প্ল্যানের পার্থক্য শুধু AI দিয়ে বাছাইয়ে।",
     "siftsUnlimited": "আজ {count, plural, one {#টি বাছাই} other {#টি বাছাই}} — সীমাহীন",
-    "siftsFree": "আজ {cap}টি ফ্রি বাছাইয়ের মধ্যে {used}টি ব্যবহৃত",
-    "siftsFairUse": "আজ {count, plural, one {#টি বাছাই} other {#টি বাছাই}} — সীমাহীন, ন্যায্য ব্যবহারের সীমা দিনে {cap}টি",
+    "siftsFree": "আজ {cap, number}টি ফ্রি বাছাইয়ের মধ্যে {used, number}টি ব্যবহৃত",
+    "siftsFairUse": "আজ {count, plural, one {#টি বাছাই} other {#টি বাছাই}} — সীমাহীন, ন্যায্য ব্যবহারের সীমা দিনে {cap, number}টি",
     "billing": "বিলিং",
     "notifications": "নোটিফিকেশন",
     "aiCosts": "AI খরচ",
@@ -27,8 +27,8 @@
     "browser": "ব্রাউজার",
     "browserOnOs": "{os}-এ {browser}",
     "justNow": "এইমাত্র",
-    "minutesAgo": "{count} মিনিট আগে",
-    "hoursAgo": "{count} ঘণ্টা আগে"
+    "minutesAgo": "{count, number} মিনিট আগে",
+    "hoursAgo": "{count, number} ঘণ্টা আগে"
   },
   "language": {
     "title": "ভাষা",
