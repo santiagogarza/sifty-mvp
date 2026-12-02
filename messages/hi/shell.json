@@ -32,7 +32,7 @@
       "navigate": "जाएँ",
       "system": "सिस्टम"
     },
-    "goTo": "{view} पर जाएँ",
+    "goTo": "खोलें: {view}",
     "captureNew": "नया टास्क कैप्चर करें",
     "switchToList": "सूची व्यू पर जाएँ",
     "switchToBoard": "बोर्ड व्यू पर जाएँ",
