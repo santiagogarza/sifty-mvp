@@ -32,7 +32,7 @@
   },
   "language": {
     "title": "भाषा",
-    "description": "इस ब्राउज़र पर Sifty किस भाषा में दिखे।"
+    "description": "यह वह भाषा है जिसमें Sifty आपके सभी डिवाइस और ईमेल में दिखता है।"
   },
   "appearance": {
     "title": "रूप-रंग",
@@ -44,6 +44,7 @@
   "model": {
     "title": "AI मॉडल",
     "description": "रफ़्तार और गहराई के बीच संतुलन चुनें। हर विकल्प एक मुख्य मॉडल और किसी दूसरी कंपनी का बैकअप मॉडल तय करता है, ताकि किसी आउटेज से आपकी सूची कभी न अटके। आपके किए बदलाव कभी ओवरराइट नहीं होते।",
+    "provider": "{provider, select, anthropic {Anthropic} openai {OpenAI} other {{provider}}}",
     "routes": "छँटाई: {fast} · योजना: {deep}",
     "options": {
       "recommended": {

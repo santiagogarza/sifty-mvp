@@ -44,6 +44,9 @@
     "description": "माउस छुए बिना सूची पर काम करें।",
     "then": "फिर",
     "or": "या",
+    "keys": {
+      "click": "क्लिक"
+    },
     "groups": {
       "capture": "कैप्चर",
       "navigate": "जाएँ",
