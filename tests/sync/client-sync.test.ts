@@ -610,3 +610,31 @@ describe("undoable delete", () => {
     );
   });
 });
+
+describe("undoable delete and a sift that finishes meanwhile", () => {
+  it("Undo does not overwrite a sift that finished on the server while the row was hidden", async () => {
+    const client = await bootAndPull();
+    const id = await captureSynced(client, "Book the dentist for Sam");
+    // Locally still organizing, as right after a capture.
+    client.store.setState((s) => ({
+      tasks: s.tasks.map((t) => (t.id === id ? { ...t, aiStatus: "running" as const } : t)),
+    }));
+    const { deleteTaskWithUndo } = await import("@/lib/store/undoable-delete");
+    const { useToastStore } = await import("@/components/ui/toast");
+
+    deleteTaskWithUndo(id);
+    // The sift lands server-side during the undo window.
+    await client.repos.tasks.update(client.userId, id, {
+      aiStatus: "ready",
+      urgency: 0.2,
+      importance: 0.2,
+    });
+    await vi.advanceTimersByTimeAsync(1500);
+    useToastStore.getState().toasts.at(-1)!.action!.run();
+    await settle(client);
+
+    const server = await client.repos.tasks.get(client.userId, id);
+    expect(server?.aiStatus).toBe("ready");
+    expect(server?.urgency).toBe(0.2);
+  });
+});

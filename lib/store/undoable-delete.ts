@@ -1,6 +1,7 @@
 "use client";
 
 import { toast } from "@/components/ui/toast";
+import { watchSift } from "@/lib/ai/run-triage";
 import type { Memory, Task } from "@/lib/domain/types";
 import { getSyncHooks, useStore } from "./store";
 
@@ -47,6 +48,11 @@ export function deleteTaskWithUndo(id: string): void {
   const index = tasks.findIndex((t) => t.id === id);
   const task: Task | undefined = tasks[index];
   if (!task) return;
+  // Edits not yet on the server. A debounced push that fires while the row
+  // is hidden finds nothing and is dropped, so Undo re-sends exactly these,
+  // and nothing else: the rest of the snapshot may be stale (a sift can
+  // finish while the row is hidden).
+  const unsent = getSyncHooks()?.pendingKeys("tasks", id) ?? [];
   useStore.setState((s) => ({ tasks: s.tasks.filter((t) => t.id !== id) }));
   schedule(
     `tasks:${id}`,
@@ -58,9 +64,15 @@ export function deleteTaskWithUndo(id: string): void {
     },
     () => {
       useStore.setState((s) => ({ tasks: insertAt(s.tasks, index, task) }));
-      // A debounced edit that fired while the row was hidden found nothing to
-      // send and was dropped; push the whole row so the server matches.
-      getSyncHooks()?.taskUpserted(task, { created: false });
+      if (unsent.length > 0 && !unsent.includes("*")) {
+        getSyncHooks()?.taskUpserted(task, {
+          created: false,
+          changedKeys: unsent as (keyof Task & string)[],
+        });
+      }
+      // The watcher stops when its row leaves the store; pick the sift back
+      // up so a result that landed meanwhile is adopted, not overwritten.
+      if (task.aiStatus === "pending" || task.aiStatus === "running") void watchSift(id);
     },
   );
 }
@@ -81,6 +93,7 @@ export function deleteMemoryWithUndo(id: string, restoreAs?: Memory): void {
     },
     () => {
       useStore.setState((s) => ({ memories: insertAt(s.memories, index, memory) }));
+      // Only the user writes memories, so the restored copy is the truth.
       getSyncHooks()?.memoryUpserted(memory, { created: false });
     },
   );

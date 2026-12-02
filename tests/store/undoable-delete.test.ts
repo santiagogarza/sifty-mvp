@@ -10,6 +10,10 @@ import {
 } from "@/lib/store/undoable-delete";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+const watchSift = vi.fn(async (_id: string) => {});
+vi.mock("@/lib/ai/run-triage", () => ({ watchSift: (id: string) => watchSift(id) }));
+let pendingKeys: string[] = [];
+
 const taskDeleted = vi.fn();
 const memoryDeleted = vi.fn();
 const taskUpserted = vi.fn();
@@ -25,7 +29,15 @@ beforeEach(() => {
   memoryDeleted.mockClear();
   taskUpserted.mockClear();
   memoryUpserted.mockClear();
-  registerSyncHooks({ taskDeleted, memoryDeleted, taskUpserted, memoryUpserted } as never);
+  watchSift.mockClear();
+  pendingKeys = [];
+  registerSyncHooks({
+    taskDeleted,
+    memoryDeleted,
+    taskUpserted,
+    memoryUpserted,
+    pendingKeys: () => pendingKeys,
+  } as never);
   useToastStore.setState({ toasts: [] });
   useStore.setState({
     tasks: [t("a"), t("b"), t("c")],
@@ -52,10 +64,9 @@ describe("deleteTaskWithUndo", () => {
     deleteTaskWithUndo("b");
     undo();
     expect(useStore.getState().tasks.map((x) => x.id)).toEqual(["a", "b", "c"]);
-    // The whole row is re-sent, so an edit dropped while it was hidden lands.
-    expect(taskUpserted).toHaveBeenCalledWith(expect.objectContaining({ id: "b" }), {
-      created: false,
-    });
+    // Nothing was pending, so nothing is re-sent (a stale snapshot must not
+    // overwrite server-side changes such as a finished sift).
+    expect(taskUpserted).not.toHaveBeenCalled();
     vi.advanceTimersByTime(UNDO_WINDOW_MS + 100);
     expect(taskDeleted).not.toHaveBeenCalled();
   });
@@ -71,6 +82,26 @@ describe("deleteTaskWithUndo", () => {
     deleteTaskWithUndo("a");
     window.dispatchEvent(new Event("pagehide"));
     expect(taskDeleted).toHaveBeenCalledWith("a");
+  });
+});
+
+describe("deleteTaskWithUndo and pending work", () => {
+  it("re-sends only the keys that were still unsent at delete time", () => {
+    pendingKeys = ["title"];
+    deleteTaskWithUndo("b");
+    undo();
+    expect(taskUpserted).toHaveBeenCalledWith(expect.objectContaining({ id: "b" }), {
+      created: false,
+      changedKeys: ["title"],
+    });
+  });
+
+  it("picks the sift watcher back up for a task that was still organizing", () => {
+    useStore.setState({ tasks: [t("a"), { ...t("b"), aiStatus: "running" } as Task] });
+    deleteTaskWithUndo("b");
+    undo();
+    expect(watchSift).toHaveBeenCalledWith("b");
+    expect(taskUpserted).not.toHaveBeenCalled();
   });
 });
 

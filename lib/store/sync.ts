@@ -747,6 +747,9 @@ const hooks: SyncHooks = {
   isTaskDirty(taskId) {
     return isDirty("tasks", taskId) || patchTimers.has(`tasks:${taskId}`);
   },
+  pendingKeys(kind, id) {
+    return dirtyKeys(kind, id) ?? [];
+  },
 };
 
 registerSyncHooks(hooks);

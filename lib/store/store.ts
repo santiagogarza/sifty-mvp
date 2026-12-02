@@ -62,6 +62,8 @@ export interface SyncHooks {
   /** Resolves when the task's create push has settled (ok or not). */
   waitForTask(taskId: string): Promise<void>;
   isTaskDirty(taskId: string): boolean;
+  /** Keys with edits not yet confirmed by the server; `["*"]` means all. */
+  pendingKeys(kind: "tasks" | "memories", id: string): readonly string[];
 }
 
 /** How task pages render: linear list, or the kanban board. */

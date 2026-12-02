@@ -39,6 +39,7 @@ async function setup(opts: { dirty?: () => boolean; waitForTask?: () => Promise<
     memoryDeleted: () => {},
     waitForTask: opts.waitForTask ?? (async () => {}),
     isTaskDirty: opts.dirty ?? (() => false),
+    pendingKeys: () => [],
   });
   return { useStore, registerSyncHooks };
 }

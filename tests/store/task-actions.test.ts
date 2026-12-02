@@ -64,6 +64,7 @@ beforeEach(() => {
     memoryDeleted: vi.fn(),
     waitForTask: vi.fn(),
     isTaskDirty: vi.fn(),
+    pendingKeys: vi.fn(() => []),
   };
   registerSyncHooks(hooks as unknown as SyncHooks);
 });
