@@ -3,7 +3,6 @@
 import { buttonVariants } from "@/components/ui/button-variants";
 import { getPublicSupportEmail } from "@/lib/site/config";
 import { cn } from "@/lib/utils/cn";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 
@@ -92,9 +91,10 @@ export function ErrorState({
         >
           {ERROR_COPY.retry}
         </button>
-        <Link href={backHref} className={buttonVariants({ variant: "secondary", size: "lg" })}>
+        {/* A full load: the boundary only resets on a pathname change, and backHref is often the failing page. */}
+        <a href={backHref} className={buttonVariants({ variant: "secondary", size: "lg" })}>
           {backLabel}
-        </Link>
+        </a>
       </div>
       {support ? (
         <p className="mt-6 text-[13.5px] leading-[1.6] text-[var(--fg-muted)]">
