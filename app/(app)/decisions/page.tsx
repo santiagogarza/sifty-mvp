@@ -95,7 +95,8 @@ function DecisionsView() {
         <LoadError
           testId="decisions-load-error"
           title="Couldn't load your decisions."
-          detail="Your answers are safe. Check your connection and try again."
+          reassurance="Your answers are safe."
+          error={error}
           onRetry={refresh}
         />
       ) : loaded && serverReady ? (
