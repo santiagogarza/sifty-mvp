@@ -1,16 +1,19 @@
 ---
-description: Always show a screen recording after building a new feature or fixing a bug to prove it works
+description: Always show a screen recording after building a new feature or fixing a bug to prove it works, and attach it to the PR and ticket
 alwaysApply: true
 ---
 
 # Screen recording proof
 
-Always show a screen recording after building a new feature or fixing a bug to prove it works.
+Always show a screen recording after building a new feature or fixing a bug to prove it works. The task is not done until the recording is attached everywhere the work is reported.
 
-- The final response must embed a recording of the real change running end-to-end:
-  `<video src="/opt/cursor/artifacts/<name>.mp4" controls></video>`
+- Record the real change running end-to-end in the app. Boot it keyless with `SIFTY_DISABLE_AUTH=1 SIFTY_AI_OFFLINE=1 pnpm dev`.
+- Attach the recording in all three places:
+  - Final response: `<video src="/opt/cursor/artifacts/<name>.mp4" controls></video>`
+  - PR description: a `## Demo` section with the recording link and one line per video saying what it shows.
+  - Linear ticket (SIF, via `linear-sifty`), when the task has one: a comment with the same link and line.
+- Keep it clean: start from a realistic state, 30-90 seconds per flow, no terminals, errors, or retries on camera. Never save a failed or partial take. Fix and re-record.
 - Follow `.cursor/skills/screen-recording-proof/SKILL.md` for how to record, review, and name it.
-- Never save or show a recording of a failed or partial demonstration. Fix and re-record.
-- If a recording cannot be produced, say so in one sentence and attach the strongest alternative evidence (test output, logs). Do not omit it silently.
+- If a recording cannot be produced, say why in one sentence in the final response and the PR, and attach the strongest alternative evidence (screenshots, test output). Do not omit it silently.
 
 Skip only for refactors with no observable change, docs-only edits, or when the user says `/no-test`.
