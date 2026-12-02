@@ -24,9 +24,9 @@ import { RepeatGlyph } from "./repeat-glyph";
  *    phones) so scanning a list feels like reading column-aligned text;
  *    the due date and repeat mark sit on the right.
  *  - Labels collapse to a single line and truncate gracefully.
- *  - The complete-button is a real <button> with a 32px hit target. It is
- *    out of the Tab order so a list is one stop; `x` completes from the
- *    keyboard instead.
+ *  - The complete-button is a real <button> with a 32px hit target (44px on
+ *    touch). It is out of the Tab order so a list is one stop; `x`
+ *    completes from the keyboard instead.
  *  - Screen readers hear the title first (the option's name); the rest of
  *    the row (priority, due date, next action, sift status, labels, who
  *    it's waiting on, repeat) follows as its description, so rows don't
@@ -149,9 +149,9 @@ export const TaskRow = React.forwardRef<
         aria-label={isDone ? `Mark "${task.title}" as not done` : `Mark "${task.title}" as done`}
         className={cn(
           // The visible circle is 20px; the ::after pseudo pads the hit
-          // target to ~32px (Fitts) without changing the layout.
+          // target to ~32px (Fitts), 44px on touch, without changing the layout.
           "relative size-5 rounded-full border flex items-center justify-center",
-          "after:absolute after:-inset-1.5 after:content-['']",
+          "after:absolute after:-inset-1.5 after:content-[''] pointer-coarse:after:-inset-3",
           "transition-all duration-150 ease-[var(--ease-product)]",
           !isDone &&
             "bg-[var(--surface-muted)] border-[var(--fg-muted)]/40 hover:bg-[var(--surface-hover)] hover:border-[var(--accent)]",
