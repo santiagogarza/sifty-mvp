@@ -19,7 +19,7 @@ Visit http://localhost:3000 — it redirects to `/today`.
 Useful scripts:
 
 ```bash
-pnpm dev          # Next.js dev server (webpack; Turbopack can't bundle Workflow on Next 15)
+pnpm dev          # Next.js dev server (Turbopack)
 pnpm build        # production build
 pnpm typecheck    # tsc --noEmit
 pnpm lint         # biome check
@@ -183,10 +183,7 @@ How it is wired:
   available on the Hobby plan with an included monthly allotment of events.
 - **Locally** (`pnpm dev`, `pnpm start`, Playwright) the bundled Local World
   runs inside the Next.js process and stores runs as JSON under
-  `.next/workflow-data/`. No extra service, no env var. `pnpm dev` uses
-  webpack: Turbopack on Next 15.1 cannot bundle the Workflow runtime
-  (`assert/strict` resolution in `@vercel/queue`), and `pnpm dev:turbo`
-  stays available for UI-only work that never enqueues.
+  `.next/workflow-data/`. No extra service, no env var.
 - `SIFTY_AI_OFFLINE=1` keeps every step deterministic (same heuristic as the
   synchronous triage), so the full pipeline runs in CI and demos without a
   provider key.
