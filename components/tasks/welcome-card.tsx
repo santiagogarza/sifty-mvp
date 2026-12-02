@@ -3,7 +3,6 @@
 import { useFrame } from "@/components/app-shell/app-frame";
 import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
-import { Skeleton } from "@/components/ui/skeleton";
 import type { Label, Task } from "@/lib/domain/types";
 import { FREE_SIFTS_PER_DAY, TRIAL_DAYS } from "@/lib/entitlements/entitlements";
 import { EXAMPLE_LABEL_NAME } from "@/lib/onboarding/starter-tasks";
@@ -101,25 +100,5 @@ export function WelcomeCard() {
         </Button>
       </div>
     </section>
-  );
-}
-
-/**
- * Holds the welcome card's space while a fresh browser waits for its first
- * pull, so the card doesn't push the list down when it arrives. The
- * min-heights follow the card's wrapped height at each breakpoint.
- */
-export function WelcomeCardPlaceholder() {
-  return (
-    <div
-      aria-hidden
-      data-testid="welcome-card-placeholder"
-      className="mb-6 min-h-[369px] min-[375px]:min-h-[349px] min-[430px]:min-h-[288px] sm:min-h-[267px] rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-4"
-    >
-      <Skeleton className="h-3 w-20" />
-      <Skeleton className="mt-3 h-4 w-[55%]" />
-      <Skeleton className="mt-3 h-3 w-[90%]" />
-      <Skeleton className="mt-2 h-3 w-[80%]" />
-    </div>
   );
 }
