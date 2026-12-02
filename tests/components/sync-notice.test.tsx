@@ -86,4 +86,22 @@ describe("SyncNotice Retry focus", () => {
     });
     await waitFor(() => expect(screen.getByRole("listbox")).toHaveFocus());
   });
+
+  it("falls back to the main region when there is no task list", async () => {
+    function Frame() {
+      const [error, setError] = React.useState<string | null>("offline");
+      return (
+        <main tabIndex={-1}>
+          <SyncNotice error={error} rejected={0} onRetry={async () => setError(null)} />
+        </main>
+      );
+    }
+    render(<Frame />);
+    const button = screen.getByRole("button", { name: "Retry" });
+    button.focus();
+    await act(async () => {
+      fireEvent.click(button);
+    });
+    await waitFor(() => expect(screen.getByRole("main")).toHaveFocus());
+  });
 });

@@ -5,10 +5,11 @@ import { useStore } from "@/lib/store/store";
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+let pathname = "/inbox";
 let sync = { hydrated: true, authenticated: true, error: null as string | null, rejected: 0 };
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
-  usePathname: () => "/inbox",
+  usePathname: () => pathname,
   useSearchParams: () => new URLSearchParams(),
 }));
 vi.mock("@/lib/store/sync", () => ({
@@ -82,6 +83,7 @@ beforeEach(() => {
       dispatchEvent: () => false,
     }) as MediaQueryList) as typeof window.matchMedia;
   useStore.setState({ hydrated: true, tasks: [] });
+  pathname = "/inbox";
 });
 
 afterEach(() => {
@@ -118,6 +120,14 @@ describe("AppFrame workspaceUnknown", () => {
     sync = { ...sync, error: "Failed to load workspace" };
     renderFrame();
     expect(screen.getByTestId("probe")).toHaveTextContent("false");
+    expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument();
+  });
+
+  it("keeps the pill's Retry on pages without the Try again card", () => {
+    pathname = "/decisions";
+    sync = { ...sync, error: "Failed to load workspace" };
+    renderFrame();
+    expect(screen.getByTestId("probe")).toHaveTextContent("true");
     expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument();
   });
 });

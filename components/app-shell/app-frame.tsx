@@ -179,7 +179,8 @@ function AppFrameInner({
       <SyncNotice
         error={sync.hydrated ? sync.error : null}
         rejected={sync.rejected}
-        onRetry={workspaceUnknown ? undefined : sync.retry}
+        // Only task views render the Try again card; elsewhere the pill keeps Retry.
+        onRetry={workspaceUnknown && isTaskView(pathname) ? undefined : sync.retry}
       />
     </FrameContext.Provider>
   );
@@ -187,6 +188,10 @@ function AppFrameInner({
 
 const MAIN_ID = "main-content";
 const TASK_VIEW_HREFS = ["/today", ...STATUS_VIEWS.map((v) => v.href)];
+
+function isTaskView(pathname: string | null): boolean {
+  return TASK_VIEW_HREFS.some((href) => pathname === href);
+}
 
 /**
  * First Tab stop on every app page. On a task view in list mode it lands
@@ -246,7 +251,10 @@ export function SyncNotice({
     if (!hadFocus) return;
     setTimeout(() => {
       if (!retryRef.current?.isConnected) {
-        document.querySelector<HTMLElement>('[role="listbox"]')?.focus();
+        (
+          document.querySelector<HTMLElement>('[role="listbox"]') ??
+          document.querySelector<HTMLElement>("main")
+        )?.focus();
       }
     }, 0);
   };
