@@ -27,9 +27,37 @@ test("unknown pages show the 404 and lead back into Sifty", async ({ page }) => 
   expect(response?.status()).toBe(404);
   await expect(page).toHaveTitle(/Page not found/);
   await expect(page.getByRole("main")).toHaveCount(1);
-  await page.getByRole("link", { name: "Go to Sifty" }).click();
+  const cta = page.getByRole("link", { name: "Go to Sifty" });
+  await expect(cta).toHaveAttribute("href", "/");
+  await page.evaluate(() => {
+    (window as { __404?: boolean }).__404 = true;
+  });
+  await cta.click();
   await expect(page).toHaveURL(/\/today$/);
+  // A full document load wipes the marker; a client-side navigation would keep it.
+  expect(await page.evaluate(() => (window as { __404?: boolean }).__404)).toBeUndefined();
 });
+
+for (const width of [280, 320]) {
+  test.describe(`marketing header at ${width}px`, () => {
+    test.use({ viewport: { width, height: 700 } });
+
+    test("fits beside the wordmark with 44px targets", async ({ page }) => {
+      await page.goto("/pricing", { waitUntil: "networkidle" });
+      const nav = page.getByRole("navigation", { name: "Site" });
+      const pricing = nav.getByRole("link", { name: "Pricing", exact: true });
+      if (width < 319) await expect(pricing).toBeHidden();
+      else await expect(pricing).toBeVisible();
+      const mark = await nav.getByRole("link", { name: "Sifty", exact: true }).boundingBox();
+      const first = await nav.getByRole("link").nth(1).boundingBox();
+      const start = await nav.getByRole("link", { name: "Start free" }).boundingBox();
+      expect(first!.x).toBeGreaterThan(mark!.x + mark!.width);
+      expect(start!.x + start!.width).toBeLessThanOrEqual(width - 20);
+      expect(start!.height).toBeGreaterThanOrEqual(44);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+    });
+  });
+}
 
 test("public pages render for anyone", async ({ page, request }) => {
   await page.goto("/pricing", { waitUntil: "networkidle" });
@@ -184,6 +212,40 @@ test("a date typed at capture becomes a due chip and a protected due date", asyn
     .toMatchObject({ due: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), protectedDue: true });
 });
 
+// T13: the list takes focus on load so j/k work at once, but that
+// programmatic focus must not draw the accent ring around the whole list.
+test("the auto-focused Today list shows no focus ring until the keyboard is used", async ({
+  page,
+  request,
+}) => {
+  const created = await request.post("/api/tasks?offline=1", {
+    data: { sourceText: `Focus ring smoke ${Date.now().toString(36)}` },
+  });
+  expect(created.status()).toBe(201);
+  const { task } = (await created.json()) as { task: { id: string } };
+  await expect
+    .poll(async () => (await (await request.get(`/api/tasks/${task.id}`)).json()).task.aiStatus, {
+      timeout: 90_000,
+    })
+    .toBe("ready");
+  const d = new Date();
+  const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const patched = await request.patch(`/api/tasks/${task.id}`, {
+    data: { lifecycle: "active", due: today, editedFields: ["due"] },
+  });
+  expect(patched.ok()).toBe(true);
+
+  await gotoApp(page, "/today");
+  const list = page.getByRole("listbox", { name: "Tasks" });
+  await expect(list).toBeFocused();
+  expect(await list.evaluate((el) => el.matches(":focus-visible"))).toBe(false);
+
+  await page.keyboard.press("j");
+  const row = page.getByRole("option").first();
+  await expect(row).toBeFocused();
+  expect(await row.evaluate((el) => el.matches(":focus-visible"))).toBe(true);
+});
+
 test.describe("mobile detail sheet", () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
@@ -213,6 +275,33 @@ test.describe("mobile detail sheet", () => {
     await expect(page.getByText("Original capture")).toBeInViewport();
     await expect(deleteButton).toBeInViewport();
     expect((await deleteButton.boundingBox())!.y).toBe(footerTopBefore);
+  });
+});
+
+test.describe("mobile More menu", () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  // T2: views without a bar slot are one tap away behind More, and More
+  // stays marked as the current place while you're on one of them.
+  test("More -> Someday lands on Someday with More marked current", async ({ page }) => {
+    await gotoApp(page, "/today");
+    const more = page.getByTestId("nav-more");
+    await expect(more).not.toHaveAttribute("aria-current");
+
+    await more.tap();
+    const sheet = page.getByRole("dialog", { name: "More" });
+    await expect(sheet).toBeVisible();
+    await sheet.getByRole("link", { name: /Someday/ }).tap();
+
+    await expect(page).toHaveURL(/\/someday$/);
+    await expect(sheet).toBeHidden();
+    await expect(more).toHaveAttribute("aria-current", "true");
+
+    await more.tap();
+    await expect(sheet.getByRole("link", { name: /Someday/ })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
   });
 });
 

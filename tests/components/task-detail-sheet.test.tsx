@@ -254,3 +254,14 @@ describe("TaskDetailSheet subtasks", () => {
     expect(useStore.getState().tasks[0]!.subtasks).toHaveLength(0);
   });
 });
+
+describe("TaskDetailSheet labels", () => {
+  it("names the title, next action, and new-subtask fields", () => {
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    expect(screen.getByRole("textbox", { name: "Task title" })).toHaveValue("Weekly review");
+    expect(screen.getByRole("textbox", { name: "Next action" })).toHaveValue(
+      "Open last week's notes",
+    );
+    expect(screen.getByRole("textbox", { name: "New subtask" })).toBeInTheDocument();
+  });
+});

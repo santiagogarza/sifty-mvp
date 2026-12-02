@@ -2,12 +2,14 @@ import { withBotId } from "botid/next/config";
 import type { NextConfig } from "next";
 import { withWorkflow } from "workflow/next";
 import { assertProductionEnv } from "./lib/env/production-guards";
+import { getSupportEmail } from "./lib/site/config";
 
 // Fail the production build, not just the boot, when the env is unsafe.
 assertProductionEnv();
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  env: { NEXT_PUBLIC_SUPPORT_EMAIL: getSupportEmail() },
 };
 
 // `withWorkflow` compiles the "use workflow" / "use step" directives in

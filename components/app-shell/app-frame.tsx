@@ -4,6 +4,7 @@ import { DecisionsSync } from "@/components/decisions/decisions-sync";
 import { CaptureDialog } from "@/components/tasks/capture-dialog";
 import { TaskDetailSheet } from "@/components/tasks/task-detail-sheet";
 import { Toaster } from "@/components/ui/toast";
+import type { Lifecycle } from "@/lib/domain/types";
 import { useServerSync } from "@/lib/store/sync";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import * as React from "react";
@@ -51,6 +52,7 @@ function AppFrameInner({
   const pathname = usePathname();
   const search = useSearchParams();
   const [captureOpen, setCaptureOpen] = React.useState(false);
+  const [captureLifecycle, setCaptureLifecycle] = React.useState<Lifecycle>("inbox");
   const [commandOpen, setCommandOpen] = React.useState(false);
   const [shortcutsOpen, setShortcutsOpen] = React.useState(false);
 
@@ -72,8 +74,11 @@ function AppFrameInner({
 
   // Capture and the palette replace the cheat sheet rather than stacking a
   // second dialog on it: `?` then `c` is "show me, then do it".
-  const openCapture = React.useCallback(() => {
+  // Buttons pass `openCapture` straight to `onClick`, so the argument can be
+  // a click event; anything without a lifecycle captures to the Inbox.
+  const openCapture = React.useCallback((opts?: { lifecycle?: Lifecycle }) => {
     setShortcutsOpen(false);
+    setCaptureLifecycle(opts?.lifecycle ?? "inbox");
     setCaptureOpen(true);
   }, []);
   const openCommand = React.useCallback(() => {
@@ -104,10 +109,12 @@ function AppFrameInner({
   // store trustworthy as "the workspace"; before that an empty store is
   // just "not loaded yet", and views should not flash their empty state.
   const serverReady = sync.hydrated;
+  const syncError = sync.hydrated ? sync.error : null;
+  const retrySync = sync.retry;
 
   const value = React.useMemo(
-    () => ({ openDetail, openCapture, openCommand, serverReady }),
-    [openDetail, openCapture, openCommand, serverReady],
+    () => ({ openDetail, openCapture, openCommand, serverReady, syncError, retrySync }),
+    [openDetail, openCapture, openCommand, serverReady, syncError, retrySync],
   );
 
   return (
@@ -122,7 +129,11 @@ function AppFrameInner({
         </main>
       </div>
       <BottomNav onCapture={openCapture} />
-      <CaptureDialog open={captureOpen} onOpenChange={setCaptureOpen} />
+      <CaptureDialog
+        open={captureOpen}
+        onOpenChange={setCaptureOpen}
+        lifecycle={captureLifecycle}
+      />
       <CommandPalette
         open={commandOpen}
         onOpenChange={setCommandOpen}
@@ -159,7 +170,7 @@ export function SyncNotice({ error, rejected }: { error: string | null; rejected
     <div
       role="status"
       data-testid="sync-notice"
-      className="fixed bottom-[92px] md:bottom-4 left-1/2 -translate-x-1/2 z-40 w-max max-w-[calc(100vw-2rem)] rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur px-3.5 py-1.5 text-[12px] text-[var(--fg-muted)] shadow-sm"
+      className="fixed bottom-[92px] md:bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40 w-max max-w-[calc(100vw-2rem)] rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur px-3.5 py-1.5 text-[12px] text-[var(--fg-muted)] shadow-sm"
     >
       {message}
     </div>
@@ -167,10 +178,15 @@ export function SyncNotice({ error, rejected }: { error: string | null; rejected
 }
 interface FrameApi {
   openDetail: (id: string) => void;
-  openCapture: () => void;
+  /** Opens capture; `lifecycle` files the new task there instead of the Inbox. */
+  openCapture: (opts?: { lifecycle?: Lifecycle }) => void;
   openCommand: () => void;
   /** First server pull has settled (successfully or not). */
   serverReady: boolean;
+  /** Why the latest settled pull failed; null when it succeeded. */
+  syncError: string | null;
+  /** Re-runs the server pull; resolves once its result is reflected. */
+  retrySync: () => Promise<void>;
 }
 
 const FrameContext = React.createContext<FrameApi | null>(null);

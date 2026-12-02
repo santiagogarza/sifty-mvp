@@ -127,7 +127,7 @@ test("the inbox is keyboard-driven: j moves, a digit answers", async ({ page, re
   expect(firstDecision && secondDecision).toBeTruthy();
 
   await gotoApp(page, "/decisions");
-  const list = page.getByRole("listbox", { name: "Decisions" });
+  const list = page.getByRole("list", { name: "Decisions" });
   await expect(list).toBeVisible();
   // Newest first: the second capture is the top card.
   const cards = page.getByTestId("decision-card");
@@ -137,7 +137,7 @@ test("the inbox is keyboard-driven: j moves, a digit answers", async ({ page, re
 
   await list.focus();
   await page.keyboard.press("j");
-  await expect(cards.nth(1)).toHaveAttribute("aria-selected", "true");
+  await expect(cards.nth(1)).toHaveAttribute("aria-current", "true");
   await page.keyboard.press("1");
   await expect(page.locator(`[data-decision-id="${nextId}"]`)).toHaveCount(0);
 

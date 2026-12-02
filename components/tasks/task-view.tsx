@@ -3,11 +3,12 @@
 import { useFrame } from "@/components/app-shell/app-frame";
 import { PageHeader } from "@/components/app-shell/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { Task } from "@/lib/domain/types";
+import type { Lifecycle, Task } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
 import { cn } from "@/lib/utils/cn";
 import * as React from "react";
 import { TaskEmptyState } from "./empty-state";
+import { TaskLoadErrorState } from "./load-error-state";
 import { BOARD_BREAKOUT_CLASS, BOARD_GUTTER_CLASS, TaskBoard } from "./task-board";
 import { TaskList } from "./task-list";
 import { ViewModeToggle } from "./view-mode-toggle";
@@ -29,6 +30,7 @@ export function TaskView({
   selector,
   emptyTitle,
   emptyDescription,
+  emptyCapture,
   rightSlot,
   aboveList,
 }: {
@@ -38,11 +40,13 @@ export function TaskView({
   selector: (tasks: Task[]) => Task[];
   emptyTitle: string;
   emptyDescription?: string;
+  /** Where the empty state's capture button files the task, or `false` to hide it. */
+  emptyCapture?: Lifecycle | false;
   rightSlot?: React.ReactNode;
   /** Rendered between the welcome card and the list, in list mode only. */
   aboveList?: React.ReactNode;
 }) {
-  const { openDetail, serverReady } = useFrame();
+  const { openDetail, serverReady, syncError, retrySync } = useFrame();
   const tasks = useStore((s) => s.tasks);
   const hydrated = useStore((s) => s.hydrated);
   const viewMode = useStore((s) => s.viewMode);
@@ -53,6 +57,9 @@ export function TaskView({
   // account never flashes "Inbox zero" before its starter tasks arrive.
   const ready = hydrated && (tasks.length > 0 || serverReady);
   const board = ready && viewMode === "board";
+  // A cached workspace still renders (the sync pill explains); only an empty
+  // cache would otherwise claim the user has no tasks.
+  const loadFailed = ready && tasks.length === 0 && syncError !== null;
 
   const header = (
     <PageHeader
@@ -80,10 +87,12 @@ export function TaskView({
       ) : (
         header
       )}
-      {ready ? <WelcomeCard /> : null}
-      {ready && !board ? aboveList : null}
+      {ready ? <WelcomeCard here={board ? undefined : visible} /> : null}
+      {ready && !board && !loadFailed ? aboveList : null}
       {!ready ? (
         <TaskListSkeleton />
+      ) : loadFailed ? (
+        <TaskLoadErrorState onRetry={retrySync} />
       ) : board ? (
         <TaskBoard
           onOpen={openDetail}
@@ -98,7 +107,13 @@ export function TaskView({
         <TaskList
           tasks={visible}
           onOpen={openDetail}
-          emptyState={<TaskEmptyState title={emptyTitle} description={emptyDescription} />}
+          emptyState={
+            <TaskEmptyState
+              title={emptyTitle}
+              description={emptyDescription}
+              capture={emptyCapture}
+            />
+          }
         />
       )}
     </>

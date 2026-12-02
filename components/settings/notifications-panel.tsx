@@ -319,9 +319,8 @@ export function NotificationsPanel({
       {!saved ? (
         <Notice tone="info">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span>
-              Reminders are off until you confirm your time zone ({prefs.timezone}). Check the
-              settings below, then turn them on.
+            <span id={STAGED_HINT_ID}>
+              Nothing is scheduled yet. Check your times and time zone, then turn on reminders.
             </span>
             <Button
               variant="primary"
@@ -351,6 +350,7 @@ export function NotificationsPanel({
               checked={prefs.emailEnabled}
               onChange={(v) => update({ emailEnabled: v })}
               label="Email digests"
+              staged={!saved}
             />
           }
         />
@@ -441,6 +441,7 @@ export function NotificationsPanel({
                 checked={prefs.morningPlanEnabled}
                 onChange={(v) => update({ morningPlanEnabled: v })}
                 label="Morning plan"
+                staged={!saved}
               />
             }
           >
@@ -459,6 +460,7 @@ export function NotificationsPanel({
                 checked={prefs.dueRemindersEnabled}
                 onChange={(v) => update({ dueRemindersEnabled: v })}
                 label="Due reminders"
+                staged={!saved}
               />
             }
           >
@@ -477,6 +479,7 @@ export function NotificationsPanel({
                 checked={prefs.weeklyReviewEnabled}
                 onChange={(v) => update({ weeklyReviewEnabled: v })}
                 label="Weekly review"
+                staged={!saved}
               />
             }
           >
@@ -508,6 +511,7 @@ export function NotificationsPanel({
                   )
                 }
                 label="Quiet hours"
+                staged={!saved}
               />
             }
           >
@@ -578,6 +582,8 @@ export function NotificationsPanel({
     </div>
   );
 }
+
+const STAGED_HINT_ID = "notifications-staged-hint";
 
 const selectClass =
   "h-8 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-2 text-[13px] text-[var(--fg)] disabled:opacity-40";
@@ -670,33 +676,42 @@ function Switch({
   checked,
   onChange,
   label,
+  staged = false,
 }: {
   checked: boolean;
   onChange: (next: boolean) => void;
   label: string;
+  /**
+   * Before the first save the choice is only staged: it stays editable, but
+   * drawn grey so it never reads as an active reminder.
+   */
+  staged?: boolean;
 }) {
+  const live = checked && !staged;
   return (
     <button
       type="button"
       role="switch"
       aria-checked={checked}
       aria-label={label}
+      aria-describedby={staged ? STAGED_HINT_ID : undefined}
       onClick={() => onChange(!checked)}
       className={cn(
-        "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors",
+        "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors after:absolute after:-inset-x-[5px] after:-inset-y-[13px]",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
-        checked
+        live
           ? "border-[var(--accent)] bg-[var(--accent)]"
           : "border-[var(--border-strong)] bg-[var(--surface-muted)]",
       )}
     >
       <span
         className={cn(
-          "inline-flex h-4 w-4 items-center justify-center rounded-full bg-white shadow transition-transform",
+          "inline-flex h-4 w-4 items-center justify-center rounded-full transition-transform",
           checked ? "translate-x-[18px]" : "translate-x-[2px]",
+          staged ? "bg-[var(--fg-subtle)]" : "bg-white shadow",
         )}
       >
-        {checked ? <Check size={10} className="text-[var(--accent)]" /> : null}
+        {live ? <Check size={10} className="text-[var(--accent)]" /> : null}
       </span>
     </button>
   );

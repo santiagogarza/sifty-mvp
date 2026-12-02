@@ -6,7 +6,12 @@ import {
   TooltipRoot,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { bucketTone, priorityPillHint, priorityPillLabel } from "@/lib/domain/priority";
+import {
+  bucketTone,
+  priorityPillHint,
+  priorityPillLabel,
+  priorityShortLabel,
+} from "@/lib/domain/priority";
 import type { PriorityBucket } from "@/lib/domain/types";
 import { cn } from "@/lib/utils/cn";
 import * as React from "react";
@@ -17,9 +22,10 @@ import * as React from "react";
  * so neither has to be learned; the tooltip spells out the two axes and
  * the scores behind them.
  *
- * `compact` is the list/board form: a colored dot everywhere, the label
- * from the `sm` breakpoint up so phone rows keep their title width. An
- * unranked task shows nothing compact — calm lists stay calm.
+ * `compact` is the list form: on phones a one-word label (no dot) so the
+ * title keeps its width without priority becoming color-only; the dot and
+ * full label from the `sm` breakpoint up. An unranked task shows nothing
+ * compact — calm lists stay calm.
  */
 export function PriorityPill({
   bucket,
@@ -53,11 +59,12 @@ export function PriorityPill({
             aria-label={`Priority: ${label}`}
             className={cn(
               "inline-flex shrink-0 items-center gap-1.5 rounded-full border text-[11px] font-medium leading-[18px]",
-              compact ? "px-1.5 sm:pl-1.5 sm:pr-2" : "pl-1.5 pr-2",
-              tone === "ember" && "border-transparent bg-[var(--accent-soft)] text-[var(--accent)]",
-              tone === "mist" && "border-transparent bg-[var(--ai-soft)] text-[var(--ai)]",
+              compact ? "px-2 sm:pl-1.5 sm:pr-2" : "pl-1.5 pr-2",
+              tone === "ember" &&
+                "border-transparent bg-[var(--accent-soft)] text-[var(--accent-text)]",
+              tone === "mist" && "border-transparent bg-[var(--ai-soft)] text-[var(--ai-text)]",
               tone === "sage" &&
-                "border-transparent bg-[oklch(94%_0.02_160)] text-[var(--done)] dark:bg-[oklch(20%_0.02_160)]",
+                "border-transparent bg-[oklch(94%_0.02_160)] text-[var(--done-text)] dark:bg-[oklch(20%_0.02_160)]",
               tone === "neutral" &&
                 "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--fg-muted)]",
               className,
@@ -67,12 +74,18 @@ export function PriorityPill({
               aria-hidden
               className={cn(
                 "block size-[6px] rounded-full",
+                compact && "hidden sm:block",
                 tone === "ember" && "bg-[var(--accent)]",
                 tone === "mist" && "bg-[var(--ai)]",
                 tone === "sage" && "bg-[var(--done)]",
                 tone === "neutral" && "bg-[var(--fg-subtle)]",
               )}
             />
+            {compact ? (
+              <span aria-hidden className="sm:hidden">
+                {priorityShortLabel(bucket)}
+              </span>
+            ) : null}
             <span className={cn(compact && "hidden sm:inline")}>{label}</span>
           </span>
         </TooltipTrigger>

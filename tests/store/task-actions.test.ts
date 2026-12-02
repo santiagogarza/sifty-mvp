@@ -92,6 +92,18 @@ describe("createTask with a capture due date", () => {
     expect(task.editedFields).toEqual([]);
     expect(task.title).toBe("Call the dentist");
   });
+
+  it("lands in the Inbox by default and in the given status when one is passed", () => {
+    expect(useStore.getState().createTask({ sourceText: "Call the dentist" }).lifecycle).toBe(
+      "inbox",
+    );
+    const parked = useStore
+      .getState()
+      .createTask({ sourceText: "Learn piano", lifecycle: "someday" });
+    expect(parked.lifecycle).toBe("someday");
+    expect(parked.aiStatus).toBe("pending");
+    expect(hooks.taskUpserted).toHaveBeenCalledWith(parked, { created: true });
+  });
 });
 
 describe("duplicateTask", () => {

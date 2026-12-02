@@ -56,7 +56,7 @@ export const PLANS: Record<PlanId, Plan> = {
   pro: {
     id: "pro",
     name: "Pro",
-    tagline: "Everything in Free, plus Sifty does the work.",
+    tagline: "Everything in Free, unlimited sifting, and execution as it ships.",
     features: [
       { label: "Unlimited sifting", status: "live" },
       { label: "Higher-quality models", status: "live" },

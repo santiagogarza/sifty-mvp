@@ -1,4 +1,4 @@
-import { CREATOR_EMAIL } from "@/lib/auth/session-shared";
+import { CREATOR_EMAIL } from "../auth/session-shared";
 
 /**
  * Public-site configuration: names, URLs, and contacts the marketing and
@@ -8,7 +8,7 @@ import { CREATOR_EMAIL } from "@/lib/auth/session-shared";
 export const SITE_NAME = "Sifty";
 export const LEGAL_ENTITY = "Waimaka, Inc";
 export const SITE_DESCRIPTION =
-  "Capture a task in a second. Sifty fills in the details, prioritizes it, breaks it down, and gets most of it done before you come back.";
+  "Capture a task in a second. Sifty fills in the details, prioritizes it, and breaks it down. Doing the work for you is next.";
 
 const DEFAULT_SITE_URL = "http://localhost:3000";
 
@@ -34,6 +34,15 @@ export function getSupportEmail(): string {
   const configured = process.env.SUPPORT_EMAIL?.trim();
   if (configured?.includes("@")) return configured;
   return CREATOR_EMAIL;
+}
+
+/**
+ * `getSupportEmail()` for client components (error pages), which cannot read
+ * server env. `next.config.ts` inlines it at build time, so this module must
+ * keep relative imports: the config loader does not resolve `@/` aliases.
+ */
+export function getPublicSupportEmail(): string | null {
+  return process.env.NEXT_PUBLIC_SUPPORT_EMAIL || null;
 }
 
 export interface Processor {

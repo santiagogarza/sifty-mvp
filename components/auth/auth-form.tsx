@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { authClient, authErrorMessage } from "@/lib/auth/client";
+import { authClient, authErrorMessage, credentialsError, emailError } from "@/lib/auth/client";
 import { safeNextPath } from "@/lib/auth/safe-next";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -18,6 +18,9 @@ interface AuthFormProps {
 
 type Sent = { kind: "verify" | "magic"; email: string } | null;
 
+/** The input(s) an error is about; "form" errors aren't tied to one. */
+type ErrorField = "email" | "password" | "both" | "form";
+
 export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
   const router = useRouter();
   // Origin only matters for the same-origin comparison; the result is a path.
@@ -25,13 +28,30 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [displayName, setDisplayName] = React.useState("");
-  const [error, setError] = React.useState<string | null>(null);
+  const [errorState, setErrorState] = React.useState<{
+    message: string;
+    field: ErrorField;
+  } | null>(null);
+  const error = errorState?.message ?? null;
+  const setError = (message: string | null, field: ErrorField = "form") =>
+    setErrorState(message === null ? null : { message, field });
   const [pending, setPending] = React.useState<"password" | "magic" | "google" | null>(null);
   const [sent, setSent] = React.useState<Sent>(null);
+  const emailRef = React.useRef<HTMLInputElement>(null);
+  const passwordRef = React.useRef<HTMLInputElement>(null);
+  const emailInvalid = errorState?.field === "email" || errorState?.field === "both";
+  const passwordInvalid = errorState?.field === "password" || errorState?.field === "both";
+
+  React.useEffect(() => {
+    if (errorState?.field === "email" || errorState?.field === "both") emailRef.current?.focus();
+    else if (errorState?.field === "password") passwordRef.current?.focus();
+  }, [errorState]);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    const invalid = credentialsError(mode, email, password);
+    if (invalid) return setError(invalid.message, invalid.field);
     setPending("password");
     try {
       if (mode === "sign-up") {
@@ -41,14 +61,14 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
           name: displayName.trim() || email.split("@")[0]!,
           callbackURL,
         });
-        if (error) return setError(authErrorMessage(error));
+        if (error) return setError(authErrorMessage(error), errorFieldFor(error.code));
         setSent({ kind: "verify", email });
         return;
       }
       const { error } = await authClient.signIn.email({ email, password, callbackURL });
       if (error) {
         if (error.code === "EMAIL_NOT_VERIFIED") setSent({ kind: "verify", email });
-        return setError(authErrorMessage(error));
+        return setError(authErrorMessage(error), errorFieldFor(error.code));
       }
       router.push(callbackURL);
       router.refresh();
@@ -60,12 +80,14 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
   }
 
   async function onMagicLink() {
+    const invalidEmail = emailError(email);
+    if (invalidEmail) return setError(invalidEmail.message, invalidEmail.field);
     setError(null);
-    if (!email) return setError("Enter your email first.");
+    if (!email) return setError("Enter your email first.", "email");
     setPending("magic");
     try {
       const { error } = await authClient.signIn.magicLink({ email, callbackURL });
-      if (error) return setError(authErrorMessage(error));
+      if (error) return setError(authErrorMessage(error), errorFieldFor(error.code));
       setSent({ kind: "magic", email });
     } finally {
       setPending(null);
@@ -111,10 +133,13 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
             Email
           </label>
           <Input
+            ref={emailRef}
             id="auth-email"
             type="email"
             autoComplete="email"
             required
+            aria-invalid={emailInvalid || undefined}
+            aria-describedby={emailInvalid ? "auth-error" : undefined}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="mt-1.5"
@@ -145,17 +170,20 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
             {mode === "sign-in" ? (
               <Link
                 href="/forgot-password"
-                className="text-[12px] text-[var(--fg-muted)] hover:text-[var(--fg)]"
+                className="relative text-[12px] text-[var(--fg-muted)] after:absolute after:inset-x-0 after:-top-3 after:-bottom-[7px] hover:text-[var(--fg)]"
               >
                 Forgot password?
               </Link>
             ) : null}
           </div>
           <Input
+            ref={passwordRef}
             id="auth-password"
             type="password"
             autoComplete={mode === "sign-up" ? "new-password" : "current-password"}
             required
+            aria-invalid={passwordInvalid || undefined}
+            aria-describedby={passwordInvalid ? "auth-error" : undefined}
             minLength={mode === "sign-up" ? 8 : undefined}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -165,6 +193,7 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
         </div>
         {error ? (
           <div
+            id="auth-error"
             role="alert"
             data-testid="auth-error"
             className="text-[13px] text-[var(--warn)] mt-1"
@@ -195,7 +224,26 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
           {pending === "magic" ? "Sending link…" : "Email me a sign-in link instead"}
         </Button>
       ) : null}
+
+      {mode === "sign-up" ? <TermsNotice /> : null}
     </div>
+  );
+}
+
+function TermsNotice() {
+  const link = "underline underline-offset-2 hover:text-[var(--fg)]";
+  return (
+    <p data-testid="auth-terms" className="text-[12px] leading-[1.5] text-[var(--fg-muted)]">
+      By continuing, you agree to the{" "}
+      <Link href="/terms" target="_blank" rel="noopener noreferrer" className={link}>
+        Terms<span className="sr-only"> (opens in a new tab)</span>
+      </Link>{" "}
+      and{" "}
+      <Link href="/privacy" target="_blank" rel="noopener noreferrer" className={link}>
+        Privacy Policy<span className="sr-only"> (opens in a new tab)</span>
+      </Link>
+      .
+    </p>
   );
 }
 
@@ -242,6 +290,22 @@ function CheckInbox({
       </div>
     </div>
   );
+}
+
+function errorFieldFor(code: string | undefined): ErrorField {
+  switch (code) {
+    case "INVALID_EMAIL":
+      return "email";
+    case "PASSWORD_TOO_SHORT":
+    case "PASSWORD_TOO_LONG":
+      return "password";
+    case "INVALID_EMAIL_OR_PASSWORD":
+    case "INVALID_PASSWORD":
+    case "VALIDATION_ERROR":
+      return "both";
+    default:
+      return "form";
+  }
 }
 
 function Divider() {

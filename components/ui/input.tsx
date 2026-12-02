@@ -15,6 +15,7 @@ export const Input = React.forwardRef<
         "placeholder:text-[var(--fg-subtle)]",
         "transition-colors duration-150 ease-[var(--ease-product)]",
         "focus:outline-none focus:border-[var(--border-focus)]",
+        "aria-[invalid=true]:border-[var(--warn)]!",
         "disabled:opacity-50",
         className,
       )}
