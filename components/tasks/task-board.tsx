@@ -127,6 +127,26 @@ function columnName(id: unknown): string {
 const SPOTLIGHT_MS = 1600;
 
 /**
+ * Leaving the board for the full Done list, then pressing Back: the browser
+ * restores the window's scroll but not the board's own sideways scroll, and
+ * the spotlight would move it to the page's column, leaving the user looking
+ * at empty space below short columns. The board's scroll is kept on the
+ * history entry it left from, so only returning to that entry (Back or
+ * Forward) brings it back; a fresh visit to the page gets a new entry.
+ */
+const RETURN_KEY = "siftyBoardScrollLeft";
+
+function saveBoardReturn(scrollLeft: number) {
+  window.history.replaceState({ ...window.history.state, [RETURN_KEY]: scrollLeft }, "");
+}
+
+/** The board scroll saved on this history entry, if the user is coming back to it. */
+export function takeBoardReturn(): number | null {
+  const left = (window.history.state as Record<string, unknown> | null)?.[RETURN_KEY];
+  return typeof left === "number" ? left : null;
+}
+
+/**
  * The horizontal scroll that brings `column` fully into view inside a
  * scroller of `viewWidth` (padding already excluded), or null when it is
  * visible already. Columns are measured from the scroller's content edge.
@@ -183,13 +203,20 @@ export function TaskBoard({
   const [outlined, setOutlined] = React.useState<BoardLifecycle | null>(null);
   const hasColumns = !tasks.every((t) => t.lifecycle === "dropped");
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `hasColumns` re-runs it once the columns replace the empty state.
+  // Read once per mount: effects can run twice (Strict Mode), and the entry is consumed.
+  const back = React.useRef<{ left: number | null; spotlight?: BoardLifecycle } | null>(null);
   React.useEffect(() => {
     const scroller = scrollerRef.current;
+    if (!scroller || !hasColumns) return;
+    back.current ??= { left: takeBoardReturn(), spotlight };
+    if (back.current.left != null && back.current.spotlight === spotlight) {
+      scroller.scrollLeft = back.current.left;
+      return;
+    }
     const column = spotlight
-      ? scroller?.querySelector<HTMLElement>(`[data-column="${spotlight}"]`)
+      ? scroller.querySelector<HTMLElement>(`[data-column="${spotlight}"]`)
       : null;
-    if (!scroller || !column || !spotlight) return;
+    if (!column || !spotlight) return;
     const style = getComputedStyle(scroller);
     const left = spotlightScrollLeft(
       { left: column.offsetLeft, width: column.offsetWidth },
@@ -304,6 +331,7 @@ export function TaskBoard({
             scrollerRef.current = el;
             setScroller(el);
           }}
+          data-board-scroller
           className={cn(
             "relative flex gap-3 overflow-x-auto pb-10 snap-x snap-proximity",
             "scroll-pl-4 sm:scroll-pl-6 md:scroll-pl-8",
@@ -426,6 +454,10 @@ function BoardColumnView({
         {hidden > 0 ? (
           <Link
             href={`/done?${VIEW_PARAM}=list`}
+            onClick={(e) => {
+              const scroller = e.currentTarget.closest<HTMLElement>("[data-board-scroller]");
+              if (scroller) saveBoardReturn(scroller.scrollLeft);
+            }}
             className="rounded-[var(--radius-sm)] px-2 py-1.5 text-[11.5px] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:underline"
           >
             +{hidden} more completed
