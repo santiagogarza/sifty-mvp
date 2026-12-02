@@ -42,7 +42,40 @@ test("sidebar and top bar run into the side safe areas on a notched landscape ph
   expect((headerBox?.x ?? 0) + (headerBox?.width ?? 0)).toBe(844);
 
   const capture = await header.getByRole("button", { name: "Capture task" }).boundingBox();
-  expect((capture?.x ?? 0) + (capture?.width ?? 0)).toBeLessThanOrEqual(844 - 47);
+  expect(capture).not.toBeNull();
+  // Controls keep the md:px-8 gutter inside the inset.
+  expect((capture?.x ?? 0) + (capture?.width ?? 0)).toBe(844 - 47 - 32);
+
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(0);
+});
+
+test("top bar runs into both side safe areas on a narrow landscape phone", async ({
+  page,
+  context,
+}) => {
+  // Below md: no sidebar, so the top bar meets the screen edge on both sides.
+  await page.setViewportSize({ width: 740, height: 360 });
+  const cdp = await context.newCDPSession(page);
+  await cdp.send("Emulation.setSafeAreaInsetsOverride", {
+    insets: { top: 0, left: 32, right: 32, bottom: 21 },
+  });
+  await gotoApp(page, "/today");
+
+  const header = page.locator("main > header");
+  const headerBox = await header.boundingBox();
+  expect(headerBox).not.toBeNull();
+  expect(headerBox?.x).toBe(0);
+  expect((headerBox?.x ?? 0) + (headerBox?.width ?? 0)).toBe(740);
+
+  // Controls keep the sm:px-6 gutter inside each inset.
+  const title = await header.getByRole("heading").boundingBox();
+  expect(title?.x).toBe(32 + 24);
+  const palette = await header.getByRole("button", { name: /command palette/ }).boundingBox();
+  expect(palette).not.toBeNull();
+  expect((palette?.x ?? 0) + (palette?.width ?? 0)).toBe(740 - 32 - 24);
 
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
