@@ -17,10 +17,10 @@ export function SiteHeader() {
       </a>
       <nav
         aria-label={t("navLabel")}
-        className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-5 sm:px-6"
+        className="mx-auto flex min-h-14 w-full max-w-5xl items-center justify-between gap-3 px-5 py-2 sm:px-6"
       >
         <SiftyWordmark />
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex min-w-0 flex-wrap items-center justify-end gap-1 sm:gap-2">
           <LanguageSwitcher />
           <Link
             href="/pricing"

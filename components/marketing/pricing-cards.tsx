@@ -36,7 +36,10 @@ export function PricingCards() {
         cta={
           <Link
             href="/sign-up"
-            className={cn(buttonVariants({ variant: "secondary", size: "lg" }), "w-full")}
+            className={cn(
+              buttonVariants({ variant: "secondary", size: "lg" }),
+              "h-auto min-h-11 w-full whitespace-normal py-2 text-center",
+            )}
           >
             {t("startFree")}
           </Link>
@@ -67,7 +70,10 @@ export function PricingCards() {
         cta={
           <Link
             href="/sign-up"
-            className={cn(buttonVariants({ variant: "primary", size: "lg" }), "w-full")}
+            className={cn(
+              buttonVariants({ variant: "primary", size: "lg" }),
+              "h-auto min-h-11 w-full whitespace-normal py-2 text-center",
+            )}
           >
             {t("startTrial", { days: PRO_TRIAL_DAYS })}
           </Link>
