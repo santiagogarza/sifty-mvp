@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { AdoptAccountLocale } from "@/components/i18n/adopt-account-locale";
+import { AdoptAccountLocale, ClearLocalePick } from "@/components/i18n/adopt-account-locale";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { LOCALES } from "@/lib/i18n/config";
@@ -14,9 +14,11 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh, push: vi.fn(), replace }),
   usePathname: () => "/",
 }));
-const setLocale = vi.fn(async (_locale: string) => {});
+const setLocale = vi.fn(async (_locale: string, _picked?: boolean) => {});
+const clearLocalePick = vi.fn(async () => {});
 vi.mock("@/lib/i18n/actions", () => ({
-  setLocale: (locale: string) => setLocale(locale),
+  setLocale: (...args: [string, boolean?]) => setLocale(...args),
+  clearLocalePick: () => clearLocalePick(),
 }));
 
 afterEach(() => {
@@ -77,6 +79,13 @@ describe("AdoptAccountLocale", () => {
   it("turns the account's language into this device's cookie, then re-renders", async () => {
     renderWithIntl(<AdoptAccountLocale locale="ru" />);
     await waitFor(() => expect(refresh).toHaveBeenCalledTimes(1));
-    expect(setLocale).toHaveBeenCalledWith("ru");
+    expect(setLocale).toHaveBeenCalledWith("ru", false);
+  });
+});
+
+describe("ClearLocalePick", () => {
+  it("drops the pick marker once mounted", async () => {
+    renderWithIntl(<ClearLocalePick />);
+    await waitFor(() => expect(clearLocalePick).toHaveBeenCalledTimes(1));
   });
 });

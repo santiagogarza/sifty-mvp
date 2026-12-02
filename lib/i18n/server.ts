@@ -6,6 +6,7 @@ import {
   type Locale,
   isLocale,
   localeDirection,
+  negotiateLocale,
 } from "./config";
 import { localeOrDefault, resolveLocale } from "./resolve";
 import { formatterFor, translatorFor } from "./translate";
@@ -73,29 +74,49 @@ export function errorText(
   return t(key, values as never);
 }
 
+/** What the app layout's client has to do after `syncAccountLocale`. */
+export type AccountLocaleSync =
+  | { adopt: Locale; clearPick?: never }
+  | { adopt?: never; clearPick: true }
+  | null;
+
 /**
- * Keep the device and the account in agreement. A language picked in the
- * switcher is saved on the account when they differ, so a choice made before
- * signing in (or on the marketing site) also reaches other devices and
- * server-sent mail. One that only came from a `?lang=` link stays on this
- * device. A device with no language yet gets the account's back, for the
- * caller to adopt (`AdoptAccountLocale`); per-request locale resolution never
- * reads the session, so it stays cheap on every route. Never fails the render.
+ * Keep the device and the account in agreement, from the signed-in app
+ * layout (per-request locale resolution never reads the session, so it stays
+ * cheap on every route). Never fails the render.
+ *
+ * - A language picked in the switcher is saved on the account once, so a
+ *   choice made before signing in (or on the marketing site) also reaches
+ *   other devices and server-sent mail. The caller then clears the pick, so
+ *   two devices with different picks don't keep overwriting each other.
+ * - A language that only came from a `?lang=` link stays on this device.
+ * - A device with no language yet takes the account's (`adopt`); an account
+ *   with none yet takes the browser's, so mail matches the pages.
  */
-export async function syncAccountLocale(user: UserProfile): Promise<Locale | null> {
+export async function syncAccountLocale(user: UserProfile): Promise<AccountLocaleSync> {
   try {
-    const { cookies } = await import("next/headers");
+    const { cookies, headers } = await import("next/headers");
     const store = await cookies();
     const current = store.get(LOCALE_COOKIE)?.value;
-    if (!isLocale(current)) return isLocale(user.locale) ? user.locale : null;
+    if (!isLocale(current)) {
+      if (isLocale(user.locale)) return { adopt: user.locale };
+      const browser = negotiateLocale((await headers()).get("accept-language"));
+      if (browser) await saveAccountLocale(user.id, browser);
+      return null;
+    }
     const picked = store.get(LOCALE_PICKED_COOKIE)?.value;
-    if (picked !== current || current === user.locale) return null;
-    const { getRepos } = await import("@/lib/db/repos");
-    await getRepos().users.setLocale(user.id, current);
+    if (picked === undefined) return null;
+    if (picked === current && current !== user.locale) await saveAccountLocale(user.id, current);
+    return { clearPick: true };
   } catch {
     // Best effort: the cookie still drives this device.
+    return null;
   }
-  return null;
+}
+
+async function saveAccountLocale(userId: string, locale: Locale): Promise<void> {
+  const { getRepos } = await import("@/lib/db/repos");
+  await getRepos().users.setLocale(userId, locale);
 }
 
 /**

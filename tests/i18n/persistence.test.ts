@@ -3,15 +3,20 @@ import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getTestRepos } from "../setup";
 
-const jar = new Map<string, { value: string; options?: Record<string, unknown> }>();
+type Jar = Map<string, { value: string; options?: Record<string, unknown> }>;
+let jar: Jar = new Map();
+let requestHeaders = new Headers();
 vi.mock("next/headers", () => ({
   cookies: async () => ({
     get: (name: string) => (jar.has(name) ? { name, value: jar.get(name)!.value } : undefined),
     set: (name: string, value: string, options?: Record<string, unknown>) => {
       jar.set(name, { value, options });
     },
+    delete: (name: string) => {
+      jar.delete(name);
+    },
   }),
-  headers: async () => new Headers(),
+  headers: async () => requestHeaders,
 }));
 
 let sessionUser: UserProfile | null = null;
@@ -19,7 +24,7 @@ vi.mock("@/lib/auth/session", () => ({
   getSession: async () => (sessionUser ? { user: sessionUser } : null),
 }));
 
-const { setLocale } = await import("@/lib/i18n/actions");
+const { setLocale, clearLocalePick } = await import("@/lib/i18n/actions");
 const { syncAccountLocale, recipientLocale } = await import("@/lib/i18n/server");
 const { middleware } = await import("@/middleware");
 
@@ -28,7 +33,8 @@ async function makeUser(email: string): Promise<UserProfile> {
 }
 
 beforeEach(() => {
-  jar.clear();
+  jar = new Map();
+  requestHeaders = new Headers();
   sessionUser = null;
   vi.stubEnv("SIFTY_DISABLE_AUTH", "");
 });
@@ -54,7 +60,7 @@ describe("setLocale (the switcher's server action)", () => {
     sessionUser = await makeUser("persist@example.com");
     await setLocale("ru");
     expect(jar.get("NEXT_LOCALE")?.value).toBe("ru");
-    expect(await syncAccountLocale(sessionUser)).toBeNull();
+    expect(await syncAccountLocale(sessionUser)).toEqual({ clearPick: true });
     expect((await getTestRepos().users.getById(sessionUser.id))?.locale).toBe("ru");
   });
 
@@ -80,7 +86,7 @@ describe("syncAccountLocale", () => {
     jar.set("NEXT_LOCALE", { value: "ar" });
     expect(await syncAccountLocale(saved)).toBeNull();
     jar.set("sifty-locale-picked", { value: "ru" });
-    expect(await syncAccountLocale(saved)).toBeNull();
+    expect(await syncAccountLocale(saved)).toEqual({ clearPick: true });
     expect((await getTestRepos().users.getById(user.id))?.locale).toBe("ru");
   });
 
@@ -95,9 +101,48 @@ describe("syncAccountLocale", () => {
     const user = await makeUser("adopt@example.com");
     await getTestRepos().users.setLocale(user.id, "ar");
     const saved = await getTestRepos().users.getById(user.id);
-    expect(await syncAccountLocale(saved!)).toBe("ar");
-    jar.set("NEXT_LOCALE", { value: "ar" });
+    expect(await syncAccountLocale(saved!)).toEqual({ adopt: "ar" });
+    await setLocale("ar", false);
+    expect(jar.has("sifty-locale-picked")).toBe(false);
     expect(await syncAccountLocale(saved!)).toBeNull();
+  });
+
+  it("saves each pick once, so two devices don't overwrite each other", async () => {
+    const user = await makeUser("two-devices@example.com");
+    const account = async () => (await getTestRepos().users.getById(user.id))!;
+    const render = async () => {
+      if ((await syncAccountLocale(await account()))?.clearPick) await clearLocalePick();
+    };
+    const laptop: Jar = new Map();
+    const phone: Jar = new Map();
+
+    jar = laptop;
+    await setLocale("es");
+    await render();
+    expect((await account()).locale).toBe("es");
+
+    jar = phone;
+    await setLocale("fr");
+    await render();
+    expect((await account()).locale).toBe("fr");
+
+    jar = laptop;
+    await render();
+    await render();
+    expect((await account()).locale).toBe("fr");
+    expect(laptop.get("NEXT_LOCALE")?.value).toBe("es");
+  });
+
+  it("gives an account with no language the browser's, when it is released", async () => {
+    const user = await makeUser("browser@example.com");
+    requestHeaders = new Headers({ "accept-language": "es-MX,es;q=0.9" });
+    expect(await syncAccountLocale(user)).toBeNull();
+    expect((await getTestRepos().users.getById(user.id))?.locale).toBe("es");
+
+    const other = await makeUser("browser-de@example.com");
+    requestHeaders = new Headers({ "accept-language": "de-DE" });
+    await syncAccountLocale(other);
+    expect((await getTestRepos().users.getById(other.id))?.locale ?? null).toBeNull();
   });
 });
 
