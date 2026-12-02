@@ -50,7 +50,7 @@ export const PLANS: Record<PlanId, Plan> = {
       { label: "Capture from anywhere with one keystroke", status: "live" },
       { label: "Sync across devices, offline edits replay", status: "live" },
       { label: `${FREE_SIFTS_PER_DAY} sifts a day`, status: "live" },
-      { label: "Reminders", status: "rolling-out" },
+      { label: "Morning plan, due reminders, and weekly review by email or push", status: "live" },
     ],
   },
   pro: {
