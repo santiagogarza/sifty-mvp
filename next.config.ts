@@ -10,6 +10,9 @@ assertProductionEnv();
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   env: { NEXT_PUBLIC_SUPPORT_EMAIL: getSupportEmail() },
+  // Lets the e2e signed-out dev server run beside the main one without both
+  // writing `.next` (see playwright.config.ts).
+  distDir: process.env.NEXT_DIST_DIR || ".next",
 };
 
 // `withWorkflow` compiles the "use workflow" / "use step" directives in
