@@ -1,17 +1,17 @@
 {
-  "title": "Memory",
-  "eyebrow": "Sifty's memory of you",
-  "heading": "What Sifty assumes",
-  "description": "Pinned notes are included in AI context when triaging. Anything here is editable. Sifty never saves a memory on its own — you write it, or confirm what it noticed in Decisions.",
-  "placeholder": "A preference, a fact, or a piece of context Sifty should remember…",
-  "add": "Add memory",
-  "empty": "No memories yet.",
+  "title": "Memori",
+  "eyebrow": "Memori Sifty tentangmu",
+  "heading": "Yang Sifty asumsikan",
+  "description": "Catatan yang disematkan disertakan dalam konteks AI saat memilah. Semua di sini bisa diedit. Sifty tidak pernah menyimpan memori sendiri — kamu yang menulisnya, atau mengonfirmasi apa yang Sifty perhatikan di Keputusan.",
+  "placeholder": "Preferensi, fakta, atau konteks yang perlu Sifty ingat…",
+  "add": "Tambah memori",
+  "empty": "Belum ada memori.",
   "kind": {
-    "preference": "preference",
-    "fact": "fact",
-    "context": "context"
+    "preference": "preferensi",
+    "fact": "fakta",
+    "context": "konteks"
   },
-  "pin": "Pin",
-  "unpin": "Unpin",
-  "delete": "Delete memory"
+  "pin": "Sematkan",
+  "unpin": "Lepas sematan",
+  "delete": "Hapus memori"
 }

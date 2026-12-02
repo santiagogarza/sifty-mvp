@@ -1,97 +1,97 @@
 {
-  "title": "Settings",
-  "description": "A small set of controls. The rest of Sifty stays out of your way.",
+  "title": "Pengaturan",
+  "description": "Sedikit pengaturan saja. Selebihnya, Sifty tidak akan merepotkanmu.",
   "account": {
-    "title": "Account",
-    "descriptionBypass": "Running with SIFTY_DISABLE_AUTH=1 — sign-in is bypassed for local development.",
-    "description": "Capture, organize, and sync are free for everyone. Sifting with AI is where plans differ.",
-    "siftsUnlimited": "{count, plural, one {# sift} other {# sifts}} today — unlimited",
-    "siftsFree": "{used} of {cap} free sifts used today",
-    "siftsFairUse": "{count, plural, one {# sift} other {# sifts}} today — unlimited, fair-use cap {cap}/day",
-    "billing": "Billing",
-    "notifications": "Notifications",
-    "aiCosts": "AI costs",
-    "signOut": "Sign out",
-    "signingOut": "Signing out…"
+    "title": "Akun",
+    "descriptionBypass": "Berjalan dengan SIFTY_DISABLE_AUTH=1 — proses masuk dilewati untuk pengembangan lokal.",
+    "description": "Mencatat, merapikan, dan sinkronisasi gratis untuk semua orang. Pemilahan dengan AI yang membedakan setiap paket.",
+    "siftsUnlimited": "{count, plural, other {# pemilahan}} hari ini — tanpa batas",
+    "siftsFree": "{used} dari {cap} pemilahan gratis terpakai hari ini",
+    "siftsFairUse": "{count, plural, other {# pemilahan}} hari ini — tanpa batas, batas pemakaian wajar {cap}/hari",
+    "billing": "Tagihan",
+    "notifications": "Notifikasi",
+    "aiCosts": "Biaya AI",
+    "signOut": "Keluar",
+    "signingOut": "Sedang keluar…"
   },
   "sessions": {
-    "title": "Sessions",
-    "description": "Every device signed in to this account. Signing out elsewhere takes effect immediately.",
-    "loading": "Loading sessions…",
-    "thisDevice": "This device",
-    "lastActive": "Last active {when}",
-    "signOut": "Sign out",
-    "signingOut": "Signing out…",
-    "signOutOthers": "{count, plural, one {Sign out # other device} other {Sign out # other devices}}",
-    "unknownDevice": "Unknown device",
+    "title": "Sesi",
+    "description": "Semua perangkat yang masuk ke akun ini. Mengeluarkan perangkat lain langsung berlaku.",
+    "loading": "Memuat sesi…",
+    "thisDevice": "Perangkat ini",
+    "lastActive": "Terakhir aktif {when}",
+    "signOut": "Keluar",
+    "signingOut": "Sedang keluar…",
+    "signOutOthers": "{count, plural, other {Keluarkan # perangkat lain}}",
+    "unknownDevice": "Perangkat tidak dikenal",
     "browser": "Browser",
-    "browserOnOs": "{browser} on {os}",
-    "justNow": "just now",
-    "minutesAgo": "{count} min ago",
-    "hoursAgo": "{count} h ago"
+    "browserOnOs": "{browser} di {os}",
+    "justNow": "baru saja",
+    "minutesAgo": "{count} mnt lalu",
+    "hoursAgo": "{count} jam lalu"
   },
   "language": {
-    "title": "Language",
-    "description": "The language Sifty uses on this browser."
+    "title": "Bahasa",
+    "description": "Bahasa yang dipakai Sifty di perangkatmu dan di email."
   },
   "appearance": {
-    "title": "Appearance",
-    "description": "Sifty looks best in the dark, but it's your call.",
-    "system": "System",
-    "light": "Light",
-    "dark": "Dark"
+    "title": "Tampilan",
+    "description": "Sifty paling cantik dalam mode gelap, tapi keputusannya ada di tanganmu.",
+    "system": "Ikuti sistem",
+    "light": "Terang",
+    "dark": "Gelap"
   },
   "model": {
-    "title": "AI model",
-    "description": "Pick the trade-off between speed and depth. Each choice sets a primary model and a fallback from another provider, so an outage never stalls your list. Edits you make are protected from being overwritten.",
+    "title": "Model AI",
+    "description": "Pilih keseimbangan antara kecepatan dan kedalaman. Setiap pilihan menetapkan model utama dan model cadangan dari penyedia lain, jadi gangguan layanan tidak akan menghentikan daftarmu. Editan yang kamu buat dilindungi agar tidak tertimpa.",
     "provider": "{provider, select, anthropic {Anthropic} openai {OpenAI} other {{provider}}}",
-    "routes": "Sift: {fast} · Plan: {deep}",
+    "routes": "Pilah: {fast} · Rencana: {deep}",
     "options": {
       "recommended": {
-        "label": "Recommended",
-        "description": "Claude Haiku for everyday sifting, Claude Sonnet when a task needs a plan."
+        "label": "Disarankan",
+        "description": "Claude Haiku untuk pemilahan sehari-hari, Claude Sonnet saat tugas butuh rencana."
       },
       "quality": {
-        "label": "Best quality",
-        "description": "Claude Sonnet for everything. Slower and pricier; worth it for high-stakes lists."
+        "label": "Kualitas terbaik",
+        "description": "Claude Sonnet untuk semuanya. Lebih lambat dan lebih mahal; sepadan untuk daftar yang penting."
       },
       "fast": {
-        "label": "Fastest",
-        "description": "Claude Haiku for everything, including planning. Best for capture-heavy days."
+        "label": "Tercepat",
+        "description": "Claude Haiku untuk semuanya, termasuk perencanaan. Cocok untuk hari dengan banyak catatan."
       },
       "openai": {
-        "label": "Prefer OpenAI",
-        "description": "GPT-5 mini and GPT-5 first, with Claude as the fallback."
+        "label": "Utamakan OpenAI",
+        "description": "GPT-5 mini dan GPT-5 lebih dulu, dengan Claude sebagai cadangan."
       }
     }
   },
   "behavior": {
-    "title": "AI behavior",
-    "description": "Provider keys and the transport (AI Gateway or direct) are set in the server environment. Sifty never asks for a key in the browser.",
-    "promptVersion": "Prompt version",
-    "triageModel": "Triage model",
-    "minDelay": "Min visible delay",
-    "editedProtected": "Edited fields protected",
-    "yes": "Yes"
+    "title": "Perilaku AI",
+    "description": "Kunci penyedia dan jalur koneksi (AI Gateway atau langsung) diatur di lingkungan server. Sifty tidak pernah meminta kunci di browser.",
+    "promptVersion": "Versi prompt",
+    "triageModel": "Model pemilahan",
+    "minDelay": "Jeda tampil minimum",
+    "editedProtected": "Kolom yang diedit dilindungi",
+    "yes": "Ya"
   },
   "data": {
     "title": "Data",
-    "description": "Tasks, labels, and memories sync to your account. This browser also keeps a local cache for instant loads — resetting it does not delete synced data.",
-    "export": "Export your data",
-    "resetCache": "Reset local cache",
-    "resetConfirm": "Reset this browser's local Sifty cache? Synced data is unaffected.",
-    "exportNote": "The export is a JSON file with your tasks, labels, memories, and AI runs."
+    "description": "Tugas, label, dan memori disinkronkan ke akunmu. Browser ini juga menyimpan cache lokal agar halaman langsung termuat — meresetnya tidak menghapus data yang sudah tersinkron.",
+    "export": "Ekspor datamu",
+    "resetCache": "Reset cache lokal",
+    "resetConfirm": "Reset cache lokal Sifty di browser ini? Data yang sudah tersinkron tidak terpengaruh.",
+    "exportNote": "Hasil ekspor berupa file JSON berisi tugas, label, memori, dan riwayat proses AI-mu."
   },
   "deleteAccount": {
-    "title": "Delete account",
-    "description": "Permanently deletes your account, every task, label, memory, and AI run, and cancels any subscription. There is no undo — export first if you want a copy.",
-    "open": "Delete account…",
-    "dialogTitle": "Delete your account?",
-    "dialogBody": "This removes everything in Sifty for <hl>{email}</hl> and cancels any subscription. It cannot be undone.",
-    "confirmLabel": "Type your email to confirm",
-    "keep": "Keep account",
-    "deleting": "Deleting…",
-    "confirm": "Delete everything",
-    "error": "Couldn't delete the account."
+    "title": "Hapus akun",
+    "description": "Menghapus akunmu secara permanen, beserta setiap tugas, label, memori, dan proses AI, serta membatalkan langganan apa pun. Tidak bisa diurungkan — ekspor dulu kalau kamu ingin menyimpan salinannya.",
+    "open": "Hapus akun…",
+    "dialogTitle": "Hapus akunmu?",
+    "dialogBody": "Tindakan ini menghapus semua data di Sifty untuk <hl>{email}</hl> dan membatalkan langganan apa pun. Tidak bisa diurungkan.",
+    "confirmLabel": "Ketik emailmu untuk konfirmasi",
+    "keep": "Pertahankan akun",
+    "deleting": "Menghapus…",
+    "confirm": "Hapus semuanya",
+    "error": "Akun tidak bisa dihapus."
   }
 }

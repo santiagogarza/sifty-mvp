@@ -1,29 +1,29 @@
 {
   "starterTasks": {
     "venue": {
-      "sourceText": "reply to dana about the venue deposit before friday, she needs a yes/no",
-      "title": "Reply to Dana about the venue deposit",
-      "description": "She needs a yes/no before Friday.",
-      "nextAction": "Check the budget line, then send Dana a one-line answer.",
-      "rationale": "Explicit deadline (Friday) and someone is blocked on the answer, so it is urgent and important. Quick: one decision and one short reply."
+      "sourceText": "balas dana soal DP venue sebelum jumat, dia perlu jawaban ya/tidak",
+      "title": "Balas Dana soal DP venue",
+      "description": "Dia perlu jawaban ya/tidak sebelum Jumat.",
+      "nextAction": "Cek pos anggaran, lalu kirim jawaban satu kalimat ke Dana.",
+      "rationale": "Tenggatnya jelas (Jumat) dan ada orang yang menunggu jawabannya, jadi tugas ini mendesak dan penting. Kilat: satu keputusan dan satu balasan singkat."
     },
     "reading": {
-      "sourceText": "plan the q4 reading list — three books, one per month, mix fiction and work",
-      "title": "Plan the Q4 reading list",
-      "description": "Three books, one per month; mix fiction and work.",
-      "nextAction": "Write down six candidates, then pick three.",
-      "rationale": "Important to you but not time-bound — a schedule-it task, not a today task. Broken into the three steps the capture already implies.",
+      "sourceText": "susun daftar bacaan Q4 — tiga buku, satu per bulan, campur fiksi dan kerja",
+      "title": "Susun daftar bacaan Q4",
+      "description": "Tiga buku, satu per bulan; campuran fiksi dan buku kerja.",
+      "nextAction": "Tulis enam kandidat, lalu pilih tiga.",
+      "rationale": "Penting bagimu tapi tidak terikat waktu — tugas untuk dijadwalkan, bukan untuk hari ini. Dipecah menjadi tiga langkah yang sudah tersirat di catatannya.",
       "subtasks": {
-        "list": "List six candidates",
-        "pick": "Pick one per month",
-        "order": "Order or reserve the first one"
+        "list": "Daftar enam kandidat",
+        "pick": "Pilih satu per bulan",
+        "order": "Pesan atau pinjam buku pertama"
       }
     },
     "dentist": {
-      "sourceText": "dentist",
-      "title": "Dentist",
-      "clarifyingQuestion": "Book an appointment, or prepare for one that's already booked?",
-      "rationale": "One word, no verb. Rather than guess, Sifty asks one question — answer it and the task gets sifted again."
+      "sourceText": "dokter gigi",
+      "title": "Dokter gigi",
+      "clarifyingQuestion": "Buat janji, atau bersiap untuk janji yang sudah dibuat?",
+      "rationale": "Hanya dua kata, tanpa kata kerja. Daripada menebak, Sifty mengajukan satu pertanyaan — jawab, dan tugasnya akan dipilah ulang."
     }
   },
   "labels": {

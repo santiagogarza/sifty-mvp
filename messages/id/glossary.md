@@ -9,36 +9,63 @@ Add rows for any other term you find yourself translating twice. See
 | --- | --- | --- |
 | Sifty | Sifty | Brand name. Never translate or transliterate. |
 | Sifty Pro | Sifty Pro | Plan name. Keep as is. |
-| task | | A single to-do item. |
-| subtask | | A step inside a task. |
-| capture (verb) | | Quickly writing a task down. |
-| sift (verb / noun) | | Sifty processing a task with AI. Pick one verb and reuse it. |
-| Today | | List of what to do today (sidebar). |
-| Focus | | Active list (sidebar). |
-| Inbox | | Unsorted tasks (sidebar). |
-| Waiting | | Delegated / blocked tasks (sidebar). |
-| Someday | | Maybe later (sidebar). |
-| Done | | Completed tasks (sidebar). |
-| Decisions | | Questions Sifty asks the user. |
-| Memory | | Facts Sifty remembers about the user. |
-| next action | | The very next physical step for a task. |
-| due date | | |
-| snooze | | Hide a task until later. |
-| delegate | | Hand a task to someone else. |
-| priority / urgency / importance | | |
-| effort | | How long a task takes. |
-| recurring / repeat | | |
-| plan (daily plan) | | Sifty's ordering of today's tasks. |
-| weekly review | | |
-| digest | | Summary email. |
-| invite code | | |
-| trial | | Free Pro period. |
-| sign in / sign up / sign out | | |
-| settings | | |
+| task | tugas | A single to-do item. Plural is also "tugas" (no reduplication: not "tugas-tugas"). |
+| subtask | subtugas | A step inside a task. |
+| capture (verb) | catat | Quickly writing a task down. Button: "Catat"; "Catat tugas". |
+| capture (noun) | catatan | "Catatan asli" (original capture), "# catatan menunggu di Kotak Masuk". |
+| sift (verb / noun) | memilah / pemilahan | Sifty processing a task with AI. "Sifty memilahnya", "5 pemilahan per hari", "dipilah" (sifted), "pilah ulang" (re-sift). |
+| Today | Hari Ini | List of what to do today (sidebar). |
+| Focus | Fokus | Active list (sidebar). |
+| Inbox | Kotak Masuk | Unsorted tasks (sidebar). |
+| Waiting | Menunggu | Delegated / blocked tasks (sidebar). "Waiting on" is also "Menunggu". |
+| Someday | Suatu Saat | Maybe later (sidebar). |
+| Done | Selesai | Completed tasks (sidebar). |
+| Dropped | Dilepas | Let go, kept for reference. |
+| Decisions | Keputusan | Questions Sifty asks the user. |
+| Memory | Memori | Facts Sifty remembers about the user. |
+| next action | langkah berikutnya | The very next physical step for a task. |
+| due date | tenggat | "Tenggat Jum" (due chip), "jatuh tempo hari ini" (due today) in counts. |
+| overdue | lewat tenggat | |
+| snooze | tunda | Hide a task until later. "Tunda sampai besok". |
+| delegate | delegasikan / delegasi | Hand a task to someone else. Field label: "Delegasi". |
+| priority / urgency / importance | prioritas / urgensi / kepentingan | |
+| effort | upaya | How long a task takes. |
+| recurring / repeat | berulang / ulangi | "Berulang setiap hari". |
+| plan (daily plan) | rencana harian | Sifty's ordering of today's tasks. "Rencanakan ulang" (re-plan). |
+| morning plan | rencana pagi | Notification. |
+| due reminder | pengingat tenggat | Notification. |
+| weekly review | tinjauan mingguan | |
+| digest | ringkasan | Summary email. |
+| quiet hours | jam tenang | |
+| invite code | kode undangan | "Tukarkan" (redeem). |
+| trial | masa uji coba | Free Pro period. "uji coba Pro". |
+| sign in / sign up / sign out | masuk / daftar / keluar | "Buat akun" for the create-account button. |
+| settings | Pengaturan | |
+| billing | Tagihan | |
+| subscription | langganan | |
+| Free (plan) | Gratis | |
+| Creator (tier) | Kreator | |
+| label | label | Same word in Indonesian. |
+| board | papan | Board view: "Tampilan papan". |
+| command palette | palet perintah | |
+| agent brief | arahan agen | Hand-off brief for an AI agent. |
+| rationale | alasan | "Alasan AI". |
+| confidence | keyakinan | "Keyakinan Sifty 82%". |
+| autonomous execution | eksekusi otomatis | |
+| connectors | konektor | |
+| fair-use cap | batas pemakaian wajar | |
+| email | email | Widely used; "surel" reads as bureaucratic. |
+| push notification | notifikasi push | Channel name: "push". |
 
 ## Style
 
-- Formality / register:
-- Punctuation and quotation marks:
+- Formality / register: friendly, direct "kamu" (not "Anda"), like modern
+  Indonesian consumer apps. Imperative buttons without "silakan". Sifty
+  speaks of itself in the third person ("Sifty memilahnya").
+- Punctuation and quotation marks: curly double quotes “ ” in running text;
+  ellipsis "…" kept from English; em dash "—" with spaces as in the source.
 - Number, date, and time conventions (handled by `Intl`; note exceptions):
-- Words to avoid:
+  none. Short units in copy: "mnt" (minutes), "jam" (hours).
+- Words to avoid: anglicized product verbs ("sift-kan", "di-capture",
+  "snooze"); "tugas-tugas" (reduplication is unnecessary after numbers);
+  over-formal "surel", "peramban", "silakan".
