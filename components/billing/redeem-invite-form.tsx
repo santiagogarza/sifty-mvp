@@ -31,9 +31,15 @@ export function RedeemInviteForm({
   const router = useRouter();
   const [code, setCode] = React.useState(initialCode);
   const [pending, setPending] = React.useState(false);
-  const [error, setError] = React.useState<string | null>(null);
+  // An object so repeating the same message still moves focus back to the input.
+  const [error, setErrorState] = React.useState<{ message: string } | null>(null);
+  const setError = React.useCallback(
+    (message: string | null) => setErrorState(message === null ? null : { message }),
+    [],
+  );
   const [done, setDone] = React.useState<{ tier: string; compedUntil: string | null } | null>(null);
   const submittedOnMount = React.useRef(false);
+  const inputRef = React.useRef<HTMLInputElement>(null);
 
   const submit = React.useCallback(
     async (value: string) => {
@@ -65,8 +71,12 @@ export function RedeemInviteForm({
         setPending(false);
       }
     },
-    [onRedeemed, router],
+    [onRedeemed, router, setError],
   );
+
+  React.useEffect(() => {
+    if (error) inputRef.current?.focus();
+  }, [error]);
 
   React.useEffect(() => {
     if (autoSubmit && initialCode && !submittedOnMount.current) {
@@ -107,6 +117,7 @@ export function RedeemInviteForm({
       </label>
       <div className="flex gap-2">
         <Input
+          ref={inputRef}
           id="invite-code"
           value={code}
           onChange={(e) => setCode(e.target.value)}
@@ -116,14 +127,16 @@ export function RedeemInviteForm({
           spellCheck={false}
           className="font-mono"
           disabled={pending}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? "invite-code-error" : undefined}
         />
         <Button type="submit" variant="secondary" disabled={pending}>
           {pending ? "Redeeming…" : "Redeem"}
         </Button>
       </div>
       {error ? (
-        <div role="alert" className="text-[13px] text-[var(--warn)]">
-          {error}
+        <div id="invite-code-error" role="alert" className="text-[13px] text-[var(--warn)]">
+          {error.message}
         </div>
       ) : null}
     </form>

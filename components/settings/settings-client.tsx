@@ -220,7 +220,12 @@ export function SettingsClient({ account }: { account: SettingsAccount }) {
                 <div className="text-[12px] text-[var(--fg-muted)] mt-1.5 leading-[1.5]">
                   {p.description}
                 </div>
-                <div className="text-[11px] text-[var(--fg-subtle)] mt-1">
+                <div
+                  className={cn(
+                    "text-[11px] mt-1",
+                    active ? "text-[var(--fg-muted)]" : "text-[var(--fg-subtle)]",
+                  )}
+                >
                   Sift: {routeLine(p.routes.fast)} · Plan: {routeLine(p.routes.deep)}
                 </div>
               </button>
@@ -361,16 +366,16 @@ function DeleteAccount({ email }: { email: string }) {
 
   return (
     <>
-      <Button
-        variant="secondary"
-        onClick={() => reset(true)}
-        className="border-[var(--warn)]/40 text-[var(--warn)] hover:bg-[var(--warn)]/10"
-      >
-        <Trash2 size={14} />
-        Delete account…
-      </Button>
-
       <Dialog open={open} onOpenChange={reset}>
+        <DialogTrigger asChild>
+          <Button
+            variant="secondary"
+            className="border-[var(--warn)]/40 text-[var(--warn)] hover:bg-[var(--warn)]/10"
+          >
+            <Trash2 size={14} />
+            Delete account…
+          </Button>
+        </DialogTrigger>
         <DialogContent placement="center" className="w-[min(480px,calc(100vw-32px))]">
           <div className="px-5 pt-5 pb-2">
             <DialogTitle>Delete your account?</DialogTitle>

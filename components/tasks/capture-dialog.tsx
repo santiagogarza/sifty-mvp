@@ -120,6 +120,13 @@ export function CaptureDialog({
     queueMicrotask(() => watchSift(task.id));
   };
 
+  const submitOnModEnter = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      submit();
+    }
+  };
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent placement="top" className="overflow-hidden">
@@ -140,12 +147,7 @@ export function CaptureDialog({
             value={text}
             maxLength={TASK_LIMITS.sourceText}
             onChange={(e) => onTextChange(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-                e.preventDefault();
-                submit();
-              }
-            }}
+            onKeyDown={submitOnModEnter}
             rows={3}
             className="text-[15px] leading-[1.55] border-transparent bg-[var(--surface-muted)] px-3.5 py-3 focus:border-transparent"
           />
@@ -186,6 +188,7 @@ export function CaptureDialog({
                 value={context}
                 maxLength={TASK_LIMITS.sourceContext}
                 onChange={(e) => setContext(e.target.value)}
+                onKeyDown={submitOnModEnter}
                 rows={3}
                 className="text-[14px] leading-[1.55] border-transparent bg-[var(--surface-muted)]"
               />
