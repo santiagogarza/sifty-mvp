@@ -640,4 +640,22 @@ describe("TaskList keyboard completion and tab order", () => {
     await user.tab({ shift: true });
     expect(row("Call")).toHaveFocus();
   });
+
+  it("ignores a held x (key repeat) and x with a modifier, so Cmd/Ctrl+X never completes", async () => {
+    const user = userEvent.setup();
+    useStore.setState({ tasks: three, labels: [] });
+    renderList(three);
+    await user.keyboard("{ArrowDown}");
+    const active = row("Alpha");
+    expect(active).toHaveFocus();
+
+    fireEvent.keyDown(active, { key: "x", repeat: true });
+    fireEvent.keyDown(active, { key: "x", ctrlKey: true });
+    fireEvent.keyDown(active, { key: "x", metaKey: true });
+    fireEvent.keyDown(active, { key: "x", altKey: true });
+    expect(useStore.getState().tasks.every((t) => t.lifecycle === "active")).toBe(true);
+
+    fireEvent.keyDown(active, { key: "x" });
+    expect(useStore.getState().tasks.find((t) => t.id === "a")!.lifecycle).toBe("done");
+  });
 });

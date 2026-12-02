@@ -41,7 +41,24 @@ export const useToastStore = create<ToastState>()((set) => ({
   dismiss: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
 }));
 
-const timers = new Map<string, ReturnType<typeof setTimeout>>();
+interface ToastTimer {
+  handle: ReturnType<typeof setTimeout> | null;
+  remainingMs: number;
+  startedAt: number;
+}
+
+const timers = new Map<string, ToastTimer>();
+
+function startTimer(id: string, ms: number) {
+  timers.set(id, {
+    remainingMs: ms,
+    startedAt: Date.now(),
+    handle: setTimeout(() => {
+      timers.delete(id);
+      useToastStore.getState().dismiss(id);
+    }, ms),
+  });
+}
 
 export function toast(
   message: string,
@@ -49,29 +66,103 @@ export function toast(
 ): string {
   const item: ToastItem = { id: makeId("toast"), message, action: opts.action };
   useToastStore.getState().push(item);
-  timers.set(
-    item.id,
-    setTimeout(() => {
-      timers.delete(item.id);
-      useToastStore.getState().dismiss(item.id);
-    }, opts.durationMs ?? DEFAULT_DURATION_MS),
-  );
+  const visible = new Set(useToastStore.getState().toasts.map((t) => t.id));
+  for (const [id, timer] of timers) {
+    if (visible.has(id)) continue;
+    if (timer.handle) clearTimeout(timer.handle);
+    timers.delete(id);
+  }
+  startTimer(item.id, opts.durationMs ?? DEFAULT_DURATION_MS);
   return item.id;
 }
 
 export function dismissToast(id: string): void {
   const timer = timers.get(id);
-  if (timer) clearTimeout(timer);
+  if (timer?.handle) clearTimeout(timer.handle);
   timers.delete(id);
   useToastStore.getState().dismiss(id);
 }
 
+/** Stops a toast's countdown, keeping the time it had left. */
+function pauseToast(id: string) {
+  const timer = timers.get(id);
+  if (!timer?.handle) return;
+  clearTimeout(timer.handle);
+  timer.handle = null;
+  timer.remainingMs = Math.max(0, timer.remainingMs - (Date.now() - timer.startedAt));
+}
+
+function resumeToast(id: string) {
+  const timer = timers.get(id);
+  if (!timer || timer.handle) return;
+  startTimer(id, timer.remainingMs);
+}
+
+/**
+ * Where focus goes when a toast that held it goes away (its button, or any
+ * other removal): back to the element that had focus before it entered the
+ * toasts (a task row, so j/k keep working), else the task list. A page with
+ * neither leaves focus on <body>. Toasts never time out while focused or
+ * hovered, so a keyboard or screen-reader user gets as long as they need.
+ */
+function restoreFocus(previous: HTMLElement | null) {
+  // Wait for React to commit the action and the dismissal: a row focused
+  // before the undone task is re-inserted would sync the list's highlight
+  // to a stale index. Leave focus alone if the action moved it somewhere.
+  setTimeout(() => {
+    const active = document.activeElement;
+    if (active && active !== document.body) return;
+    const target =
+      previous?.isConnected && previous !== document.body
+        ? previous
+        : document.querySelector<HTMLElement>('[role="listbox"]');
+    target?.focus({ preventScroll: true });
+  }, 0);
+}
+
 export function Toaster() {
   const toasts = useToastStore((s) => s.toasts);
+  const returnFocusRef = React.useRef<HTMLElement | null>(null);
+  const focusedToastRef = React.useRef<string | null>(null);
+
+  const release = React.useCallback(() => {
+    const previous = returnFocusRef.current;
+    returnFocusRef.current = null;
+    focusedToastRef.current = null;
+    return previous;
+  }, []);
+
+  // Safety net: the toast holding focus went away without going through
+  // its buttons (pushed out by newer toasts, or dismissed elsewhere).
+  React.useLayoutEffect(() => {
+    const id = focusedToastRef.current;
+    if (id && !toasts.some((t) => t.id === id)) restoreFocus(release());
+  }, [toasts, release]);
+
   if (toasts.length === 0) return null;
+
+  const finish = (id: string, run?: () => void) => {
+    const previous = release();
+    run?.();
+    dismissToast(id);
+    restoreFocus(previous);
+  };
+
   return (
     <div
       aria-live="polite"
+      onFocus={(e) => {
+        // Only remember focus arriving from outside the toasts.
+        const from = e.relatedTarget;
+        if (from instanceof HTMLElement && !e.currentTarget.contains(from)) {
+          returnFocusRef.current = from;
+        }
+      }}
+      onBlur={(e) => {
+        const to = e.relatedTarget;
+        if (to instanceof Node && e.currentTarget.contains(to)) return;
+        release();
+      }}
       className={cn(
         "pointer-events-none fixed z-40 flex flex-col items-center gap-2",
         // Clear of the bottom nav and of the sync notice's slot (it sits
@@ -81,39 +172,82 @@ export function Toaster() {
       )}
     >
       {toasts.map((t) => (
-        <div
+        <ToastCard
           key={t.id}
-          role="status"
-          data-testid="toast"
-          className={cn(
-            "pointer-events-auto flex items-center gap-3 rounded-full border border-[var(--border)]",
-            "bg-[var(--bg-elevated)]/95 backdrop-blur pl-4 pr-1.5 py-1.5 shadow-sm",
-            "text-[12.5px] text-[var(--fg)] animate-fade-in",
-          )}
-        >
-          <span>{t.message}</span>
-          {t.action ? (
-            <button
-              type="button"
-              onClick={() => {
-                t.action?.run();
-                dismissToast(t.id);
-              }}
-              className="rounded-full px-2.5 py-1 text-[12.5px] font-medium text-[var(--accent)] hover:bg-[var(--accent-soft)]"
-            >
-              {t.action.label}
-            </button>
-          ) : null}
-          <button
-            type="button"
-            onClick={() => dismissToast(t.id)}
-            aria-label="Dismiss"
-            className="rounded-full p-1 text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"
-          >
-            <X size={12} />
-          </button>
-        </div>
+          toast={t}
+          onFocusIn={() => {
+            focusedToastRef.current = t.id;
+          }}
+          onFinish={(run) => finish(t.id, run)}
+        />
       ))}
+    </div>
+  );
+}
+
+function ToastCard({
+  toast: t,
+  onFocusIn,
+  onFinish,
+}: {
+  toast: ToastItem;
+  onFocusIn: () => void;
+  onFinish: (run?: () => void) => void;
+}) {
+  const focused = React.useRef(false);
+  const hovered = React.useRef(false);
+  const sync = () => {
+    if (focused.current || hovered.current) pauseToast(t.id);
+    else resumeToast(t.id);
+  };
+
+  return (
+    <div
+      role="status"
+      data-testid="toast"
+      onFocus={() => {
+        onFocusIn();
+        focused.current = true;
+        sync();
+      }}
+      onBlur={(e) => {
+        const to = e.relatedTarget;
+        if (to instanceof Node && e.currentTarget.contains(to)) return;
+        focused.current = false;
+        sync();
+      }}
+      onPointerEnter={() => {
+        hovered.current = true;
+        sync();
+      }}
+      onPointerLeave={() => {
+        hovered.current = false;
+        sync();
+      }}
+      className={cn(
+        "pointer-events-auto flex items-center gap-3 rounded-full border border-[var(--border)]",
+        "bg-[var(--bg-elevated)]/95 backdrop-blur pl-4 pr-1.5 py-1.5 shadow-sm",
+        "text-[12.5px] text-[var(--fg)] animate-fade-in",
+      )}
+    >
+      <span>{t.message}</span>
+      {t.action ? (
+        <button
+          type="button"
+          onClick={() => onFinish(t.action?.run)}
+          className="rounded-full px-2.5 py-1 text-[12.5px] font-medium text-[var(--accent)] hover:bg-[var(--accent-soft)]"
+        >
+          {t.action.label}
+        </button>
+      ) : null}
+      <button
+        type="button"
+        onClick={() => onFinish()}
+        aria-label="Dismiss"
+        className="rounded-full p-1 text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"
+      >
+        <X size={12} />
+      </button>
     </div>
   );
 }
