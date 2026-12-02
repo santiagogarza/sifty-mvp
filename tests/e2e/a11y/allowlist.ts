@@ -39,7 +39,7 @@ export const ALLOWLIST: AllowEntry[] = [
     rule: "label-content-name-mismatch",
     task: "SP-24",
     reason:
-      "task row named by its title only (#197) while its visible text starts with the priority label",
+      "task row named by its title only (#197) while its visible text starts with the priority label; SP-24 follow-up",
     match: /role="option"[^>]*class="group relative grid/,
   },
 
@@ -48,21 +48,7 @@ export const ALLOWLIST: AllowEntry[] = [
     rule: "nested-interactive",
     task: "SP-24",
     reason: 'task row role="option" contains the "Mark as done" button',
-    match: /role="option"(?![^>]*decision-card)/,
-  },
-  {
-    rule: "nested-interactive",
-    task: "SP-18",
-    reason: "draggable board card (role=button) contains buttons",
-    match: /aria-roledescription="draggable"/,
-  },
-
-  // Tap targets (WCAG 2.2 target-size, 24px).
-  {
-    rule: "target-size",
-    task: "SP-25",
-    reason: "row completion circle and confidence pill under 24px",
-    match: /aria-label="Mark [^"]*(not )?done"|data-testid="confidence-pill"/,
+    match: /role="option"[^>]*class="group relative grid/,
   },
 ];
 
