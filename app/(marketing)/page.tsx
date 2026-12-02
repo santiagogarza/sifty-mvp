@@ -40,13 +40,13 @@ const TODAY = [
   "Capture from anywhere with a keystroke, on phone or laptop",
   "AI sifting: details, priority, labels, due dates, subtasks, and the reasoning behind them",
   "Today, Inbox, Focus, Waiting on, Someday, and Done views",
+  "Reminders by email or push: a morning plan, due-date reminders, and a weekly review",
   "A memory of your preferences that sifting learns from",
   "Sync across devices; edits made offline replay when you are back",
   "A ready-to-paste brief when you want to hand a task to an AI agent",
 ];
 
 const NEXT = [
-  "Reminders by push and email",
   "Autonomous execution: drafts, research, and bookings done for you, waiting for approval",
   "Connectors to your email, calendar, and tools",
 ];

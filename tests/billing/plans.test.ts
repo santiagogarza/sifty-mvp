@@ -38,6 +38,11 @@ describe("plan catalog", () => {
     expect(PLANS.pro.features.some((f) => f.label === "Unlimited sifting")).toBe(true);
   });
 
+  it("lists the shipped reminders as live on Free", () => {
+    const reminders = PLANS.free.features.find((f) => /reminder/i.test(f.label));
+    expect(reminders?.status).toBe("live");
+  });
+
   it("labels unshipped Pro features honestly", () => {
     const rolling = PLANS.pro.features
       .filter((f) => f.status === "rolling-out")
