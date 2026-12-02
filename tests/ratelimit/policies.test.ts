@@ -18,7 +18,7 @@ describe("rate-limit policies", () => {
     expect(TRIAGE_POLICY.capacity).toBe(30);
   });
 
-  it("only reference env vars statically, so the Edge middleware bundle inlines them", () => {
+  it("only reference env vars statically, so an Edge bundle inlines them", () => {
     // Next's Edge runtime does not populate `process.env[dynamicKey]`; a
     // dynamic read would silently pin every override to its default there.
     const src = readFileSync(path.resolve(__dirname, "../../lib/ratelimit/policies.ts"), "utf8");

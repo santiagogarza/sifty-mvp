@@ -1,9 +1,8 @@
 /**
- * Auth constants shared by both server and edge runtimes.
+ * Auth constants shared by the server and the proxy.
  *
- * These are split out from `session.ts` so the middleware (which runs in the
- * edge runtime) can import them without pulling in `next/headers` or the
- * repo layer.
+ * These are split out from `session.ts` so the proxy can import them without
+ * pulling in `next/headers` or the repo layer.
  */
 
 const RAW_CREATOR = process.env.CREATOR_EMAIL ?? "s.gonzalez.garza@gmail.com";

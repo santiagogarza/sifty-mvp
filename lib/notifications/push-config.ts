@@ -1,7 +1,7 @@
 /**
  * VAPID configuration check. Dependency-free on purpose: the production
- * boot guard (`lib/env/production-guards.ts`) runs in the Edge middleware
- * bundle and must not pull `web-push` in.
+ * boot guard (`lib/env/production-guards.ts`) is loaded by `next.config.ts`
+ * and instrumentation and must not pull `web-push` in.
  */
 
 export interface PushConfig {

@@ -1,4 +1,4 @@
-import { middleware } from "@/middleware";
+import { proxy } from "@/proxy";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -10,10 +10,10 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-describe("middleware", () => {
+describe("proxy", () => {
   it("redirects visitors without a session cookie away from protected routes", async () => {
     const req = new NextRequest("http://localhost/today");
-    const res = await middleware(req);
+    const res = await proxy(req);
     expect(res.status).toBe(307);
     const location = res.headers.get("location") ?? "";
     expect(location).toContain("/sign-in");
@@ -24,7 +24,7 @@ describe("middleware", () => {
     const req = new NextRequest("http://localhost/today", {
       headers: { cookie: "better-auth.session_token=abc; sifty_session=legacy-jwt" },
     });
-    const res = await middleware(req);
+    const res = await proxy(req);
     expect(res.status).toBe(307);
   });
 
@@ -32,7 +32,7 @@ describe("middleware", () => {
     const req = new NextRequest("http://localhost/today", {
       headers: { cookie: "sifty.session_token=tok.sig" },
     });
-    const res = await middleware(req);
+    const res = await proxy(req);
     expect(res.status).toBe(200);
     expect(res.headers.get("x-middleware-request-x-sifty-path")).toBe("/today");
   });
@@ -41,7 +41,7 @@ describe("middleware", () => {
     const req = new NextRequest("http://localhost/redeem?code=sifty-abc", {
       headers: { cookie: "sifty.session_token=tok.sig" },
     });
-    const res = await middleware(req);
+    const res = await proxy(req);
     expect(res.headers.get("x-middleware-request-x-sifty-path")).toBe("/redeem?code=sifty-abc");
   });
 
@@ -49,19 +49,19 @@ describe("middleware", () => {
     const req = new NextRequest("https://sifty.example/today", {
       headers: { cookie: "__Secure-sifty.session_token=tok.sig" },
     });
-    const res = await middleware(req);
+    const res = await proxy(req);
     expect(res.status).toBe(200);
   });
 
   it("does not gate non-protected paths", async () => {
     const req = new NextRequest("http://localhost/sign-in");
-    const res = await middleware(req);
+    const res = await proxy(req);
     expect(res.status).toBe(200);
   });
 
   it("gates /redeem and keeps the invite code in `next`", async () => {
     const req = new NextRequest("http://localhost/redeem?code=sifty-abc");
-    const res = await middleware(req);
+    const res = await proxy(req);
     expect(res.status).toBe(307);
     const location = new URL(res.headers.get("location") ?? "", "http://localhost");
     expect(location.pathname).toBe("/sign-in");
@@ -69,14 +69,14 @@ describe("middleware", () => {
   });
 
   it("gates /admin so a signed-out creator returns to the cost view after sign-in", async () => {
-    const res = await middleware(new NextRequest("http://localhost/admin/costs"));
+    const res = await proxy(new NextRequest("http://localhost/admin/costs"));
     expect(res.status).toBe(307);
     const location = new URL(res.headers.get("location") ?? "", "http://localhost");
     expect(location.searchParams.get("next")).toBe("/admin/costs");
   });
 
   it("gates /decisions and returns there after sign-in, focus included", async () => {
-    const res = await middleware(new NextRequest("http://localhost/decisions?focus=dec_1"));
+    const res = await proxy(new NextRequest("http://localhost/decisions?focus=dec_1"));
     expect(res.status).toBe(307);
     const location = new URL(res.headers.get("location") ?? "", "http://localhost");
     expect(location.pathname).toBe("/sign-in");
@@ -85,7 +85,7 @@ describe("middleware", () => {
 
   it("leaves the public site pages open to signed-out visitors", async () => {
     for (const path of ["/", "/pricing", "/privacy", "/terms"]) {
-      const res = await middleware(new NextRequest(`http://localhost${path}`));
+      const res = await proxy(new NextRequest(`http://localhost${path}`));
       expect(res.status, path).toBe(200);
     }
   });
@@ -93,7 +93,7 @@ describe("middleware", () => {
   it("SIFTY_DISABLE_AUTH=1 short-circuits the gate", async () => {
     vi.stubEnv("SIFTY_DISABLE_AUTH", "1");
     const req = new NextRequest("http://localhost/today");
-    const res = await middleware(req);
+    const res = await proxy(req);
     expect(res.status).toBe(200);
   });
 
@@ -101,7 +101,7 @@ describe("middleware", () => {
     vi.stubEnv("SIFTY_DISABLE_AUTH", "1");
     vi.stubEnv("VERCEL_ENV", "production");
     const req = new NextRequest("http://localhost/today");
-    const res = await middleware(req);
+    const res = await proxy(req);
     expect(res.status).toBe(307);
     expect(res.headers.get("location") ?? "").toContain("/sign-in");
   });

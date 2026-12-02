@@ -10,5 +10,5 @@ export async function register(): Promise<void> {
   initSentryServer();
 }
 
-/** Unhandled errors from route handlers, server components, and middleware. */
+/** Unhandled errors from route handlers, server components, and the proxy. */
 export const onRequestError = captureRequestError;

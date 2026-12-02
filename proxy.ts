@@ -5,7 +5,7 @@ import { getSessionCookie } from "better-auth/cookies";
 import { type NextRequest, NextResponse } from "next/server";
 
 /**
- * Middleware.
+ * Proxy (Next.js 16's name for middleware; runs on the Node runtime).
  *
  * Two responsibilities:
  *
@@ -17,22 +17,22 @@ import { type NextRequest, NextResponse } from "next/server";
  * 2. Gate the signed-in app routes (`/today`, `/focus`, ...) — redirect
  *    visitors without a session cookie to `/sign-in?next=<original>`.
  *
- * The gate is the optimistic check Better Auth recommends for middleware:
+ * The gate is the optimistic check Better Auth recommends for middleware/proxy:
  * it only looks for the cookie, it does not validate it (that needs the
  * database). The authoritative check is `getSession()` in the `(app)`
  * layout, which redirects when the cookie is stale or tampered with. The
- * middleware exists so an obviously signed-out visitor never renders the
+ * proxy exists so an obviously signed-out visitor never renders the
  * app shell.
  *
  * `SIFTY_DISABLE_AUTH=1` is the local-dev escape hatch — when set, the
- * middleware lets every page request through (matching the bypass in
+ * proxy lets every page request through (matching the bypass in
  * `getSession()`). The auth rate limit still applies.
  */
 
 const AUTH_API_PREFIX = "/api/auth";
 
 // Mirrors AUTH_COOKIE_PREFIX in lib/auth/auth.ts; that module pulls in the
-// database layer and cannot be imported from the edge runtime.
+// database layer, which the proxy runs ahead of on every page request.
 const COOKIE_PREFIX = "sifty";
 
 const PROTECTED_PREFIXES = [
@@ -51,7 +51,7 @@ const PROTECTED_PREFIXES = [
 
 const SIGN_IN_PATH = "/sign-in";
 
-export async function middleware(req: NextRequest): Promise<NextResponse> {
+export async function proxy(req: NextRequest): Promise<NextResponse> {
   const { pathname } = req.nextUrl;
 
   if (pathname === AUTH_API_PREFIX || pathname.startsWith(`${AUTH_API_PREFIX}/`)) {

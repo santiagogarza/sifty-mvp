@@ -7,7 +7,7 @@ import {
   setRateLimitStoreForTesting,
 } from "@/lib/ratelimit/limiter";
 import { setWorkflowClientForTesting } from "@/lib/workflows/dispatch";
-import { middleware } from "@/middleware";
+import { proxy } from "@/proxy";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mockResolvedProvider } from "../helpers/ai";
@@ -308,10 +308,10 @@ describe.each(STORES)("per-route rate limits — $name", ({ make }) => {
     await expect429(await magic());
   });
 
-  it("middleware: POST /api/auth/* is capped per IP; GET is not", async () => {
+  it("proxy: POST /api/auth/* is capped per IP; GET is not", async () => {
     vi.stubEnv("RATELIMIT_AUTH_IP_PER_MIN", "2");
     const post = (path: string, ip: string) =>
-      middleware(
+      proxy(
         new NextRequest(`http://localhost${path}`, {
           method: "POST",
           headers: { "x-forwarded-for": ip },
@@ -323,12 +323,12 @@ describe.each(STORES)("per-route rate limits — $name", ({ make }) => {
     const limited = await post("/api/auth/magic-link", "1.2.3.4");
     const body = await expect429(limited);
     // The sign-in form renders `message` (via `authErrorMessage`), so the
-    // middleware 429 must say the same thing as the per-email hook's 429.
+    // proxy 429 must say the same thing as the per-email hook's 429.
     expect(body.message).toBe(RATE_LIMIT_MESSAGE);
     expect(body.error).toBe(RATE_LIMIT_MESSAGE);
     // Other IPs and reads are unaffected.
     expect((await post("/api/auth/sign-in", "5.6.7.8")).status).toBe(200);
-    const read = await middleware(
+    const read = await proxy(
       new NextRequest("http://localhost/api/auth/me", {
         headers: { "x-forwarded-for": "1.2.3.4" },
       }),
@@ -336,11 +336,11 @@ describe.each(STORES)("per-route rate limits — $name", ({ make }) => {
     expect(read.status).toBe(200);
   });
 
-  it("middleware: the auth limit applies even with SIFTY_DISABLE_AUTH=1", async () => {
+  it("proxy: the auth limit applies even with SIFTY_DISABLE_AUTH=1", async () => {
     vi.stubEnv("SIFTY_DISABLE_AUTH", "1");
     vi.stubEnv("RATELIMIT_AUTH_IP_PER_MIN", "1");
     const post = () =>
-      middleware(
+      proxy(
         new NextRequest("http://localhost/api/auth/sign-in", {
           method: "POST",
           headers: { "x-forwarded-for": "1.2.3.4" },

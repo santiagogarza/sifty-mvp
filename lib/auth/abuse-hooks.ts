@@ -12,7 +12,7 @@ import { APIError, createAuthMiddleware } from "better-auth/api";
  *   takes an email: a password can only be guessed a few times a minute
  *   for one mailbox from anywhere, and reset / magic-link mail cannot be
  *   used to flood an inbox. The per-IP limit for `POST /api/auth/*` lives
- *   in `middleware.ts`.
+ *   in `proxy.ts`.
  * - Vercel BotID on sign-up.
  */
 

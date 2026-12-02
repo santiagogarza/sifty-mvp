@@ -18,9 +18,9 @@
  * Preview deployments keep the flags usable for smoke runs.
  *
  * Every variable is read as a literal `process.env.NAME` inside
- * `snapshotEnv()`. The Edge bundler (middleware runs there) only ships
- * variables it can see statically; an aliased `env[name]` read would come
- * back undefined on Vercel.
+ * `snapshotEnv()` so the module stays safe in an Edge bundle, which only
+ * ships variables it can see statically; an aliased `env[name]` read would
+ * come back undefined there.
  */
 
 // Relative on purpose: next.config.ts loads this file outside the `@/` alias.
@@ -39,7 +39,7 @@ type Env = Record<string, string | undefined>;
 
 const MIN_AUTH_SECRET_LENGTH = 32;
 
-/** The variables the guards care about, read statically so Edge sees them. */
+/** The variables the guards care about, read statically so an Edge bundle sees them. */
 export function snapshotEnv(): Env {
   return {
     VERCEL_ENV: process.env.VERCEL_ENV,

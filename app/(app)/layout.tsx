@@ -7,7 +7,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 /**
- * Authoritative gate for the signed-in app. The middleware only checks that
+ * Authoritative gate for the signed-in app. The proxy only checks that
  * a session cookie exists; this validates it against the session table (or
  * yields the bypass session under `SIFTY_DISABLE_AUTH=1`).
  *

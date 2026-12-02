@@ -20,7 +20,7 @@ import { clientIdFromRequest } from "./policies";
 export interface RouteLimitSpec {
   /** Key prefix, e.g. `"triage"`. One prefix per route family. */
   route: string;
-  /** Per-client-IP policy; omit when a prior call or middleware already applied one. */
+  /** Per-client-IP policy; omit when a prior call or the proxy already applied one. */
   ip?: RateLimitConfig | null;
   /** Per-subject policy; skipped when `id` is empty. */
   subject?: { id: string | null | undefined; policy: RateLimitConfig } | null;
@@ -65,7 +65,7 @@ function deny(
     scope,
     result,
     // `error` is what the app's own fetch helpers read; `message` is what the
-    // Better Auth client surfaces, so the middleware 429 on `/api/auth/*`
+    // Better Auth client surfaces, so the proxy 429 on `/api/auth/*`
     // shows the same sentence in the sign-in form as the per-email hook.
     response: NextResponse.json(
       { error: message, message, code: "rate_limited" },

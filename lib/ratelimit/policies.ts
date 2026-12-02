@@ -21,8 +21,8 @@ import type { RateLimitConfig } from "./limiter";
 
 const MINUTE = 60_000;
 
-// Takes a reader rather than a key: the Edge runtime (middleware) only
-// exposes env vars through static `process.env.NAME` references.
+// Takes a reader rather than a key: the Edge runtime only exposes env vars
+// through static `process.env.NAME` references.
 function perMinute(read: () => string | undefined, fallback: number): RateLimitConfig {
   return {
     get capacity() {
