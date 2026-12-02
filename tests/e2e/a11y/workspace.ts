@@ -36,9 +36,32 @@ async function snapshot(seed: typeof seedDemoWorkspaceIfEmpty): Promise<Workspac
   return { tasks, labels, memories, decisions: { decisions: [], tasks: [], count: 0 } };
 }
 
-/** The full demo workspace (`SIFTY_DEMO_SEED=1`) plus open decisions. */
+/**
+ * The full demo workspace (`SIFTY_DEMO_SEED=1`) plus what the seed lacks: a
+ * delegate-bucket task (urgent, not important), so its priority pill is
+ * scanned, and open decisions.
+ */
 export async function demoWorkspace(): Promise<Workspace> {
-  const ws = await snapshot(seedDemoWorkspaceIfEmpty);
+  const ws = await snapshot(async (repos, userId) => {
+    const seeded = await seedDemoWorkspaceIfEmpty(repos, userId);
+    const task = await repos.tasks.create(userId, {
+      sourceText: "Ask someone to pick up the dry cleaning before 6",
+      sourceContext: null,
+    });
+    await repos.tasks.update(userId, task.id, {
+      title: "Pick up the dry cleaning before 6",
+      nextAction: "Ask Sam if they can grab it on the way home.",
+      lifecycle: "active",
+      aiStatus: "ready",
+      urgency: 0.8,
+      importance: 0.3,
+      effort: "small",
+      delegationCandidate: "person",
+      confidence: 0.8,
+      rationale: "Time-bound but low stakes; easy to hand off.",
+    });
+    return seeded;
+  });
   const asking = ws.tasks.find((t) => t.clarifyingQuestion) ?? ws.tasks[0]!;
   const now = new Date().toISOString();
   const base = { status: "open", answer: null, resumeToken: null, resolvedAt: null } as const;
