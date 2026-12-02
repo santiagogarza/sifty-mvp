@@ -31,6 +31,27 @@ test("unknown pages show the 404 and lead back into Sifty", async ({ page }) => 
   await expect(page).toHaveURL(/\/today$/);
 });
 
+for (const width of [280, 320]) {
+  test.describe(`marketing header at ${width}px`, () => {
+    test.use({ viewport: { width, height: 700 } });
+
+    test("fits beside the wordmark with 44px targets", async ({ page }) => {
+      await page.goto("/pricing", { waitUntil: "networkidle" });
+      const nav = page.getByRole("navigation", { name: "Site" });
+      const pricing = nav.getByRole("link", { name: "Pricing", exact: true });
+      if (width < 319) await expect(pricing).toBeHidden();
+      else await expect(pricing).toBeVisible();
+      const mark = await nav.getByRole("link", { name: "Sifty", exact: true }).boundingBox();
+      const first = await nav.getByRole("link").nth(1).boundingBox();
+      const start = await nav.getByRole("link", { name: "Start free" }).boundingBox();
+      expect(first!.x).toBeGreaterThan(mark!.x + mark!.width);
+      expect(start!.x + start!.width).toBeLessThanOrEqual(width - 20);
+      expect(start!.height).toBeGreaterThanOrEqual(44);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+    });
+  });
+}
+
 test("public pages render for anyone", async ({ page, request }) => {
   await page.goto("/pricing", { waitUntil: "networkidle" });
   await expect(page).toHaveTitle("Pricing — Sifty");

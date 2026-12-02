@@ -3,6 +3,10 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { cn } from "@/lib/utils/cn";
 import Link from "next/link";
 
+const TAP = "h-11 px-2 min-[360px]:px-2.5 sm:h-8 sm:px-3";
+const GHOST = cn(buttonVariants({ variant: "ghost", size: "sm" }), TAP);
+const PRIMARY = cn(buttonVariants({ variant: "primary", size: "sm" }), TAP);
+
 export function SiteHeader() {
   return (
     <header className="relative z-10">
@@ -18,19 +22,13 @@ export function SiteHeader() {
       >
         <SiftyWordmark />
         <div className="flex items-center gap-1 sm:gap-2">
-          <Link
-            href="/pricing"
-            className={cn(
-              buttonVariants({ variant: "ghost", size: "sm" }),
-              "hidden sm:inline-flex",
-            )}
-          >
+          <Link href="/pricing" className={cn(GHOST, "max-[319px]:hidden")}>
             Pricing
           </Link>
-          <Link href="/sign-in" className={buttonVariants({ variant: "ghost", size: "sm" })}>
+          <Link href="/sign-in" className={GHOST}>
             Sign in
           </Link>
-          <Link href="/sign-up" className={buttonVariants({ variant: "primary", size: "sm" })}>
+          <Link href="/sign-up" className={PRIMARY}>
             Start free
           </Link>
         </div>
