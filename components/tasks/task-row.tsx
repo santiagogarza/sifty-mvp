@@ -3,14 +3,15 @@
 import { Badge } from "@/components/ui/badge";
 import { assigneeDisplayValue } from "@/lib/domain/assignee";
 import { priorityPillLabel } from "@/lib/domain/priority";
+import { recurrenceTitle } from "@/lib/domain/recurrence";
 import type { Label, Lifecycle, Task } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
 import { cn } from "@/lib/utils/cn";
 import { formatRelativeDay, isOverdue, isToday } from "@/lib/utils/dates";
 import { Check } from "lucide-react";
 import * as React from "react";
-import { AiStatusInline } from "./ai-status";
-import { ConfidencePill } from "./confidence-pill";
+import { AiStatusInline, aiStatusText } from "./ai-status";
+import { ConfidencePill, confidenceBand, confidencePercent } from "./confidence-pill";
 import { PriorityPill } from "./priority-pill";
 import { RepeatGlyph } from "./repeat-glyph";
 
@@ -26,9 +27,10 @@ import { RepeatGlyph } from "./repeat-glyph";
  *  - The complete-button is a real <button> with a 32px hit target. It is
  *    out of the Tab order so a list is one stop; `x` completes from the
  *    keyboard instead.
- *  - Screen readers hear the title first (the option's name); priority, due
- *    date, and next action follow as its description, so rows don't all
- *    start alike.
+ *  - Screen readers hear the title first (the option's name); the rest of
+ *    the row (priority, due date, next action, sift status, labels, who
+ *    it's waiting on, repeat) follows as its description, so rows don't
+ *    all start alike.
  */
 export const TaskRow = React.forwardRef<
   HTMLDivElement,
@@ -84,15 +86,25 @@ export const TaskRow = React.forwardRef<
 
   const isDone = task.lifecycle === "done";
   const descriptionId = React.useId();
-  const description = isDone
-    ? "Done"
-    : [
-        task.priorityBucket !== "unset" ? priorityPillLabel(task.priorityBucket) : null,
-        dueLabel ? (overdue ? `Overdue, ${dueLabel}` : `Due ${dueLabel}`) : null,
-        task.nextAction,
-      ]
-        .filter(Boolean)
-        .join(". ");
+  // The option's aria-label replaces its subtree, so everything the row
+  // shows besides the title has to be repeated here.
+  const unsure = confidenceBand(task) === "low";
+  const description = [
+    ...(isDone
+      ? ["Done"]
+      : [
+          task.priorityBucket !== "unset" ? priorityPillLabel(task.priorityBucket) : null,
+          dueLabel ? (overdue ? `Overdue, ${dueLabel}` : `Due ${dueLabel}`) : null,
+          task.nextAction,
+          aiStatusText(task.aiStatus, task.siftStage),
+          unsure ? `Unsure, Sifty confidence ${confidencePercent(task.confidence)}%` : null,
+        ]),
+    taskLabels.length > 0 ? `Labels: ${taskLabels.map((l) => l.name).join(", ")}` : null,
+    assignee ? `Waiting on ${assignee}` : null,
+    task.recurrence ? recurrenceTitle(task.recurrence) : null,
+  ]
+    .filter(Boolean)
+    .join(". ");
 
   return (
     <div

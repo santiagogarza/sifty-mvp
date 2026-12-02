@@ -178,6 +178,9 @@ export function TaskList({
       if (cancelled || selectedIds.size > 0) e.preventDefault();
       return;
     }
+    // The bulk bar sits inside the listbox: Enter and letters there belong
+    // to its buttons, not to row navigation.
+    if ((e.target as HTMLElement).closest('[role="toolbar"]')) return;
     if (tasks.length === 0) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (handleSnoozeKey(e)) return;

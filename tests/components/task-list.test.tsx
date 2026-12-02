@@ -298,6 +298,46 @@ describe("TaskList bulk select", () => {
     expect(onOpen).toHaveBeenCalledTimes(1);
   });
 
+  it("Enter and Space on the bulk bar press its buttons instead of opening a row", async () => {
+    const user = userEvent.setup();
+    seedStore(five);
+    const { onOpen } = renderList(five);
+
+    await user.click(row("Task A"));
+    await user.keyboard("{Escape}{ArrowDown}{Shift>}{ArrowDown}{/Shift}");
+    expect(screen.getByTestId("bulk-bar")).toHaveTextContent("2 selected");
+    screen.getByRole("button", { name: /Move to Someday/ }).focus();
+    await user.keyboard("{Enter}");
+
+    const lifecycle = (id: string) => useStore.getState().tasks.find((t) => t.id === id)!.lifecycle;
+    expect(lifecycle("b")).toBe("someday");
+    expect(lifecycle("c")).toBe("someday");
+    expect(screen.queryByTestId("bulk-bar")).toBeNull();
+
+    row("Task D").focus();
+    await user.keyboard("{Shift>}{ArrowDown}{/Shift}");
+    screen.getByRole("button", { name: /Move to Someday/ }).focus();
+    await user.keyboard(" ");
+    expect(lifecycle("d")).toBe("someday");
+    expect(lifecycle("e")).toBe("someday");
+
+    row("Task A").focus();
+    await user.keyboard("{Shift>}{ArrowDown}{/Shift}");
+    screen.getByRole("button", { name: "Clear" }).focus();
+    await user.keyboard("{Enter}");
+    expect(screen.queryByTestId("bulk-bar")).toBeNull();
+    expect(lifecycle("a")).toBe("active");
+
+    row("Task A").focus();
+    await user.keyboard("{Shift>}{ArrowDown}{/Shift}");
+    screen.getByRole("button", { name: "Clear" }).focus();
+    await user.keyboard(" ");
+    expect(screen.queryByTestId("bulk-bar")).toBeNull();
+
+    // Only the opening click on A opened a sheet.
+    expect(onOpen).toHaveBeenCalledTimes(1);
+  });
+
   it("an anchor that left the list is replaced by the active row", async () => {
     const user = userEvent.setup();
     seedStore(five);

@@ -228,6 +228,14 @@ describe("ShortcutsSheet", () => {
     expect(snooze).toHaveTextContent(/s\s*then\s*t/);
   });
 
+  it("lists Shift+click and Shift+↑/↓ as separate single chords", () => {
+    render(<ShortcutsSheet open onOpenChange={vi.fn()} />);
+    const click = screen.getByText("Select a range of tasks").closest("li")!;
+    expect(click).toHaveTextContent(/^Select a range of tasks\s*Shift\s*click$/);
+    const arrows = screen.getByText("Select a range from the keyboard").closest("li")!;
+    expect(arrows).toHaveTextContent(/^Select a range from the keyboard\s*Shift\s*↑\/↓$/);
+  });
+
   it("Escape closes it", async () => {
     const user = userEvent.setup();
     const onOpenChange = vi.fn();
