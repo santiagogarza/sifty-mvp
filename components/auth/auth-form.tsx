@@ -160,8 +160,13 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className="mt-1.5"
-            placeholder={mode === "sign-up" ? "At least 8 characters" : ""}
+            aria-describedby={mode === "sign-up" ? "auth-password-hint" : undefined}
           />
+          {mode === "sign-up" ? (
+            <p id="auth-password-hint" className="mt-1.5 text-[12px] text-[var(--fg-muted)]">
+              At least 8 characters
+            </p>
+          ) : null}
         </div>
         {error ? (
           <div

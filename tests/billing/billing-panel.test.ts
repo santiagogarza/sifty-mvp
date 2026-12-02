@@ -2,9 +2,9 @@
 import { BillingPanel } from "@/components/billing/billing-panel";
 import type { Entitlement } from "@/lib/domain/types";
 import { capsForTier } from "@/lib/entitlements/entitlements";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { createElement } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }),
@@ -70,5 +70,44 @@ describe("BillingPanel", () => {
     expect(screen.getByText("Creator")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Upgrade/ })).toBeNull();
     expect(screen.getByText(/Stripe never bills this account/)).toBeInTheDocument();
+  });
+});
+
+describe("BillingPanel checkout errors", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  function stubCheckout(status: number, body: unknown) {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(JSON.stringify(body), { status })),
+    );
+    return vi.spyOn(console, "error").mockImplementation(() => undefined);
+  }
+
+  it("shows one calm line for config and server failures, and logs the detail", async () => {
+    const logged = stubCheckout(503, {
+      error: "Stripe price for monthly is not configured. Set STRIPE_PRICE_MONTHLY.",
+    });
+    renderPanel({ entitlement: ent("trialing") });
+    fireEvent.click(screen.getAllByRole("button", { name: /Upgrade/ })[0]!);
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Checkout isn't available right now. Try again in a minute.",
+    );
+    expect(screen.queryByText(/STRIPE_PRICE/)).toBeNull();
+    expect(String(logged.mock.calls[0]?.[1])).toContain("STRIPE_PRICE_MONTHLY");
+  });
+
+  it("keeps the already-subscribed message, which is written for users", async () => {
+    stubCheckout(409, {
+      error: "You already have an active subscription. Manage it from the billing portal.",
+    });
+    renderPanel({ entitlement: ent("trialing") });
+    fireEvent.click(screen.getAllByRole("button", { name: /Upgrade/ })[0]!);
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      /already have an active subscription/,
+    );
   });
 });

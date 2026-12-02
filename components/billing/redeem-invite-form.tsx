@@ -117,7 +117,7 @@ export function RedeemInviteForm({
           className="font-mono"
           disabled={pending}
         />
-        <Button type="submit" variant="primary" disabled={pending}>
+        <Button type="submit" variant="secondary" disabled={pending}>
           {pending ? "Redeeming…" : "Redeem"}
         </Button>
       </div>

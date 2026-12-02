@@ -36,8 +36,8 @@ test("a new account sees three sifted examples, learns the free cap, and can rem
   // The ambiguous example is flagged as low confidence in the list.
   await expect(list.getByTestId("confidence-pill")).toHaveAttribute("data-band", "low");
 
-  // The dated example lands in Today.
-  await page.goto("/today", { waitUntil: "networkidle" });
+  // The dated example is important, not urgent: it waits in Focus.
+  await page.goto("/focus", { waitUntil: "networkidle" });
   await expect(page.getByText("Reply to Dana about the venue deposit")).toBeVisible();
 
   // Open the ambiguous one: it shows the clarifying question, and Delete works.

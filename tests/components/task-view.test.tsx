@@ -48,6 +48,17 @@ describe("TaskView first load", () => {
     expect(screen.getByText("Inbox zero.")).toBeInTheDocument();
   });
 
+  it("holds the welcome card's space while an empty cache waits, unless it was dismissed", () => {
+    const view = renderInbox();
+    expect(screen.getByTestId("welcome-card-placeholder")).toBeInTheDocument();
+    view.unmount();
+
+    useStore.setState({ welcomeDismissed: true });
+    renderInbox();
+    expect(screen.queryByTestId("welcome-card-placeholder")).toBeNull();
+    useStore.setState({ welcomeDismissed: false });
+  });
+
   it("renders a non-empty local cache immediately", () => {
     useStore.setState({
       tasks: [

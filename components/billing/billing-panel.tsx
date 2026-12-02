@@ -34,12 +34,19 @@ export function BillingPanel({
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        throw new Error(data.error ?? "Checkout failed");
+        // 409 (already subscribed) is the one server message written for users.
+        if (res.status === 409 && data.error) {
+          setError(data.error);
+          setPending(false);
+          return;
+        }
+        throw new Error(data.error ?? `Checkout failed (${res.status})`);
       }
       const { url } = (await res.json()) as { url: string };
       window.location.href = url;
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Checkout failed");
+      console.error("[billing] checkout:", err);
+      setError("Checkout isn't available right now. Try again in a minute.");
       setPending(false);
     }
   }

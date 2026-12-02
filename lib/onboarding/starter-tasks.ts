@@ -57,18 +57,19 @@ export function starterTasks(): StarterTask[] {
         lifecycle: "active",
         aiStatus: "ready",
         aiAttempts: 1,
-        urgency: 0.8,
+        // Important, not urgent: a first run should open calm, not on a
+        // warm "Urgent + important" chip. It waits in Focus with its date.
+        urgency: 0.4,
         importance: 0.7,
         effort: "quick",
         // Two days out, never "today": the seed runs on the server, whose
-        // calendar day can differ from the user's. Urgency × importance
-        // (do_now) is what puts this one in Today, not the date.
+        // calendar day can differ from the user's.
         due: isoDaysFromNow(2),
         delegationCandidate: "self",
         confidence: 0.86,
         clarifyingQuestion: null,
         rationale:
-          "Explicit deadline (Friday) and someone is blocked on the answer, so it is urgent and important. Quick: one decision and one short reply.",
+          "Someone is waiting on the answer, so it is important; Friday leaves room, so it is not urgent yet. Quick: one decision and one short reply.",
         subtasks: [],
       },
     },

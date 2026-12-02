@@ -11,7 +11,7 @@ import { TaskEmptyState } from "./empty-state";
 import { BOARD_BREAKOUT_CLASS, BOARD_GUTTER_CLASS, TaskBoard } from "./task-board";
 import { TaskList } from "./task-list";
 import { ViewModeToggle } from "./view-mode-toggle";
-import { WelcomeCard } from "./welcome-card";
+import { WelcomeCard, WelcomeCardPlaceholder } from "./welcome-card";
 
 /**
  * Reusable view that renders the standard structure for Today/Inbox/Focus/etc.
@@ -106,6 +106,16 @@ export function TaskView({
 }
 
 function TaskListSkeleton() {
+  const welcomeLikely = useStore((s) => !s.welcomeDismissed && s.tasks.length === 0);
+  return (
+    <>
+      {welcomeLikely ? <WelcomeCardPlaceholder /> : null}
+      <TaskRowsSkeleton />
+    </>
+  );
+}
+
+function TaskRowsSkeleton() {
   return (
     <div className="flex flex-col">
       {[0, 1, 2, 3].map((i) => (
