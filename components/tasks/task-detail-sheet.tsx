@@ -511,6 +511,7 @@ function TitleField({
   return (
     <textarea
       ref={ref}
+      dir="auto"
       rows={1}
       value={value}
       maxLength={TASK_LIMITS.title}

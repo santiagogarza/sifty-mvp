@@ -80,6 +80,7 @@ function MemoryList({ memories }: { memories: Memory[] }) {
           >
             <Brain size={14} className="text-[var(--ai)] mt-0.5" />
             <textarea
+              dir="auto"
               value={m.text}
               maxLength={MEMORY_LIMITS.text}
               onChange={(e) => update(m.id, { text: e.target.value })}

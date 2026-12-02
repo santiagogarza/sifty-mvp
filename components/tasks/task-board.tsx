@@ -279,6 +279,7 @@ function BoardCardContent({
       )}
     >
       <span
+        dir="auto"
         className={cn(
           "block min-w-0 text-[13px] leading-[1.4] tracking-[-0.005em] line-clamp-2",
           isDone ? "text-[var(--fg-subtle)] line-through decoration-[1.5px]" : "text-[var(--fg)]",

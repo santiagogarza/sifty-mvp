@@ -149,6 +149,7 @@ export const TaskRow = React.forwardRef<
       <div className="min-w-0">
         <div className="flex min-w-0 items-baseline gap-2">
           <span
+            dir="auto"
             className={cn(
               "truncate text-[14px] leading-[1.35] tracking-[-0.005em]",
               isDone
@@ -162,7 +163,7 @@ export const TaskRow = React.forwardRef<
           <ConfidencePill task={task} compact />
         </div>
         {task.nextAction && !isDone ? (
-          <div className="truncate text-[12px] text-[var(--fg-muted)] mt-0.5">
+          <div dir="auto" className="truncate text-[12px] text-[var(--fg-muted)] mt-0.5">
             {task.nextAction}
           </div>
         ) : null}

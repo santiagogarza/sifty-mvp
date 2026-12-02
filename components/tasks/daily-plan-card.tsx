@@ -185,6 +185,7 @@ export function DailyPlanCard() {
                   type="button"
                   onClick={() => openDetail(m.taskId)}
                   disabled={!inWorkspace}
+                  dir="auto"
                   className="text-start text-[var(--fg)] hover:underline disabled:no-underline disabled:opacity-70"
                 >
                   {m.title}
