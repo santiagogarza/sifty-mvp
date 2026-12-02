@@ -759,6 +759,8 @@ export interface ServerSyncState extends SyncStatus {
   hydrated: boolean;
   authenticated: boolean;
   error: string | null;
+  /** Re-runs the pull; resolves once the new result is in `state`. */
+  retry: () => Promise<void>;
 }
 
 interface PullResult {
@@ -791,29 +793,32 @@ export function useServerSync(): ServerSyncState {
     error: null,
   });
   const status = React.useSyncExternalStore(subscribeStatus, getSyncStatus, () => SERVER_STATUS);
+  const mounted = React.useRef(false);
 
-  React.useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const result = await syncFromServer();
-        if (!cancelled) setState({ hydrated: true, ...result });
-      } catch (err) {
-        if (!cancelled) {
-          setState({
-            hydrated: true,
-            authenticated: false,
-            error: err instanceof Error ? err.message : "Network error",
-          });
-        }
+  const pull = React.useCallback(async () => {
+    try {
+      const result = await syncFromServer();
+      if (mounted.current) setState({ hydrated: true, ...result });
+    } catch (err) {
+      if (mounted.current) {
+        setState({
+          hydrated: true,
+          authenticated: false,
+          error: err instanceof Error ? err.message : "Network error",
+        });
       }
-    })();
-    return () => {
-      cancelled = true;
-    };
+    }
   }, []);
 
-  return { ...state, ...status };
+  React.useEffect(() => {
+    mounted.current = true;
+    void pull();
+    return () => {
+      mounted.current = false;
+    };
+  }, [pull]);
+
+  return { ...state, ...status, retry: pull };
 }
 
 async function pullAndReconcile(): Promise<PullResult> {
