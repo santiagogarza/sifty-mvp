@@ -4,7 +4,7 @@
       "sourceText": "responder a dana sobre o sinal do espaço do evento antes de sexta, ela precisa de um sim ou não",
       "title": "Responder à Dana sobre o sinal do espaço",
       "description": "Ela precisa de um sim ou não antes de sexta.",
-      "nextAction": "Conferir a linha do orçamento e mandar uma resposta de uma linha para a Dana.",
+      "nextAction": "Conferir o orçamento e mandar um sim ou não para a Dana.",
       "rationale": "Prazo explícito (sexta) e tem alguém esperando a resposta, então é urgente e importante. Rápida: uma decisão e uma resposta curta."
     },
     "reading": {

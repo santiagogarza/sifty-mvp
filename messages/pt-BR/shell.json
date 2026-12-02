@@ -64,8 +64,8 @@
       "snoozeNextWeek": "Adiar até a próxima semana",
       "selectRange": "Selecionar um intervalo de tarefas",
       "duplicate": "Duplicar a tarefa aberta",
-      "answerQuestion": "Digitar uma resposta para a pergunta destacada",
-      "pickAnswer": "Escolher uma resposta sugerida",
+      "answerQuestion": "Responder à pergunta destacada",
+      "pickAnswer": "Escolher uma sugestão",
       "letSiftyDecide": "Deixar o Sifty decidir",
       "toggleSheet": "Mostrar ou ocultar este painel"
     }
