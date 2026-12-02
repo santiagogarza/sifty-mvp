@@ -1,20 +1,21 @@
 "use client";
 
 import { useSwitchLocale } from "@/components/i18n/use-switch-locale";
-import { LOCALES, LOCALE_NAMES, localeDirection } from "@/lib/i18n/config";
+import { LOCALE_NAMES, localeDirection, menuLocales } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils/cn";
 import { Check, Languages } from "lucide-react";
 
 /**
- * Every language as a card in Settings. Saved on this device and on the
- * account (see `useSwitchLocale`), so email and other devices follow it.
+ * Each offered language (`menuLocales`) as a card in Settings. Saved on this
+ * device and on the account (see `useSwitchLocale`), so email and other
+ * devices follow it.
  */
 export function LanguagePicker() {
   const { active, pending, choose } = useSwitchLocale();
 
   return (
     <div className="grid grid-cols-2 gap-2 max-w-xl sm:grid-cols-3">
-      {LOCALES.map((option) => {
+      {menuLocales(active).map((option) => {
         const isActive = option === active;
         return (
           <button

@@ -7,6 +7,7 @@ import {
   isReleasedLocale,
   localeDirection,
   matchLocale,
+  menuLocales,
   negotiateLocale,
 } from "@/lib/i18n/config";
 import { localeOrDefault, resolveLocale } from "@/lib/i18n/resolve";
@@ -92,6 +93,15 @@ describe("released locales", () => {
     expect(RELEASED_LOCALES).toContain("en");
     for (const locale of LOCALES) {
       expect(isReleasedLocale(locale)).toBe(LOCALE_STATUS[locale] === "complete");
+    }
+  });
+
+  it("the production switcher lists released locales plus the active one", () => {
+    for (const active of LOCALES) {
+      const menu = menuLocales(active, false);
+      expect(menu).toEqual(LOCALES.filter((l) => isReleasedLocale(l) || l === active));
+      expect(menu).toContain(active);
+      expect(menuLocales(active, true)).toEqual(LOCALES);
     }
   });
 

@@ -96,6 +96,18 @@ export function isReleasedLocale(locale: Locale): boolean {
   return RELEASED_LOCALES.includes(locale);
 }
 
+const SHOW_ALL_LOCALES =
+  process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_SIFTY_ALL_LOCALES === "1";
+
+/**
+ * Languages the switcher lists: released ones plus the active one. Local
+ * dev, tests and deployments with `NEXT_PUBLIC_SIFTY_ALL_LOCALES=1` list
+ * every locale, so translators can pick theirs while it is in progress.
+ */
+export function menuLocales(active: Locale, showAll = SHOW_ALL_LOCALES): readonly Locale[] {
+  return showAll ? LOCALES : LOCALES.filter((l) => isReleasedLocale(l) || l === active);
+}
+
 /**
  * Map any BCP 47 tag to a supported locale: exact match first
  * (`pt-BR`), then case-insensitive (`zh-cn`), then by language with

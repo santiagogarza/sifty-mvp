@@ -1,7 +1,7 @@
 "use client";
 
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { LOCALES, LOCALE_NAMES, localeDirection } from "@/lib/i18n/config";
+import { LOCALE_NAMES, localeDirection, menuLocales } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils/cn";
 import { Check, ChevronDown, Languages } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -51,7 +51,7 @@ export function LanguageSwitcher({
       <PopoverContent align={align} className="w-60 max-h-[70dvh] overflow-y-auto">
         <p className="px-2.5 pb-1.5 pt-1 text-eyebrow">{t("label")}</p>
         <ul aria-label={t("label")} className="flex flex-col">
-          {LOCALES.map((option) => {
+          {menuLocales(active).map((option) => {
             const isActive = option === active;
             return (
               <li key={option}>

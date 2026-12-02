@@ -184,8 +184,11 @@ matching placeholders, no extra keys).
 `complete` is also what releases the language to visitors. Only complete
 locales are picked from a browser's `Accept-Language` and listed in hreflang
 alternates and the sitemap (`messages/status.ts` reads every `meta.json`).
-An in-progress locale is still reachable with `?lang=<code>` and the switcher,
-so you can review it, but nobody lands on it by accident.
+Production builds also list only complete locales (plus the active one) in
+the language switcher. An in-progress locale is still reachable with
+`?lang=<code>` anywhere, and in the switcher in local dev (or on a deployment
+with `NEXT_PUBLIC_SIFTY_ALL_LOCALES=1`), so you can review it, but nobody
+lands on it by accident.
 
 ## Seeing your work
 
