@@ -1,3 +1,5 @@
+import { buttonVariants } from "@/components/ui/button-variants";
+import { cn } from "@/lib/utils/cn";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -14,10 +16,7 @@ export default function NotFound() {
         <p className="mt-2 text-[14px] text-[var(--fg-muted)]">
           Maybe the link is old, or the task moved on. Either way, Sifty is over here.
         </p>
-        <Link
-          href="/"
-          className="inline-flex mt-6 h-9 items-center rounded-[var(--radius-md)] bg-[var(--accent)] text-[var(--accent-fg)] px-4 text-[13.5px] font-medium"
-        >
+        <Link href="/" className={cn(buttonVariants({ variant: "primary", size: "lg" }), "mt-6")}>
           Go to Sifty
         </Link>
       </div>
