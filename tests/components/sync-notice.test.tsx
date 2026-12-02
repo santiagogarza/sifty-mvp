@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { SyncNotice } from "@/components/app-shell/app-frame";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import * as React from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 afterEach(() => {
@@ -63,5 +64,26 @@ describe("SyncNotice Retry", () => {
     unmount();
     render(<SyncNotice error={null} rejected={2} onRetry={vi.fn(async () => {})} />);
     expect(screen.queryByRole("button")).toBeNull();
+  });
+});
+
+describe("SyncNotice Retry focus", () => {
+  it("moves focus to the task list when a successful retry removes the pill", async () => {
+    function Frame() {
+      const [error, setError] = React.useState<string | null>("offline");
+      return (
+        <>
+          <div role="listbox" tabIndex={0} aria-label="Tasks" />
+          <SyncNotice error={error} rejected={0} onRetry={async () => setError(null)} />
+        </>
+      );
+    }
+    render(<Frame />);
+    const button = screen.getByRole("button", { name: "Retry" });
+    button.focus();
+    await act(async () => {
+      fireEvent.click(button);
+    });
+    await waitFor(() => expect(screen.getByRole("listbox")).toHaveFocus());
   });
 });

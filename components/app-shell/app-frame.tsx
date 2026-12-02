@@ -118,7 +118,9 @@ function AppFrameInner({
   // empty cache, tasks captured locally must not make the views claim the
   // workspace is loaded. Only a successful pull clears it.
   const [workspaceUnknown, setWorkspaceUnknown] = React.useState(false);
-  React.useEffect(() => {
+  // Layout effect: set before paint, so views never flash their empty state
+  // for the frame between the failed pull and the latch.
+  React.useLayoutEffect(() => {
     if (!sync.hydrated) return;
     if (sync.error === null) setWorkspaceUnknown(false);
     else if (useStore.getState().tasks.length === 0) setWorkspaceUnknown(true);
@@ -229,14 +231,24 @@ export function SyncNotice({
   onRetry?: () => Promise<void>;
 }) {
   const [retrying, setRetrying] = React.useState(false);
+  const retryRef = React.useRef<HTMLButtonElement>(null);
   const retry = async () => {
     if (retrying || !onRetry) return;
+    // The pill unmounts once the pull succeeds; keep keyboard users in the
+    // task list rather than dropping focus to <body>.
+    const hadFocus = document.activeElement === retryRef.current;
     setRetrying(true);
     try {
       await onRetry();
     } finally {
       setRetrying(false);
     }
+    if (!hadFocus) return;
+    setTimeout(() => {
+      if (!retryRef.current?.isConnected) {
+        document.querySelector<HTMLElement>('[role="listbox"]')?.focus();
+      }
+    }, 0);
   };
   const message = error
     ? "Can't reach Sifty. Saved on this device."
@@ -253,6 +265,7 @@ export function SyncNotice({
       {message}
       {error && onRetry ? (
         <button
+          ref={retryRef}
           type="button"
           onClick={retry}
           aria-disabled={retrying}
