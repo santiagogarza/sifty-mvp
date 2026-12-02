@@ -1,5 +1,11 @@
 import { CREATOR_EMAIL } from "@/lib/auth/session-shared";
-import { DEFAULT_LOCALE, LOCALES, LOCALE_QUERY_PARAM, type Locale } from "@/lib/i18n/config";
+import {
+  DEFAULT_LOCALE,
+  LOCALE_QUERY_PARAM,
+  type Locale,
+  RELEASED_LOCALES,
+  isReleasedLocale,
+} from "@/lib/i18n/config";
 
 /**
  * Public-site configuration: names, URLs, and contacts the marketing and
@@ -63,14 +69,18 @@ export function localizedPath(path: string, locale: Locale): string {
   return locale === DEFAULT_LOCALE ? path : `${path}?${LOCALE_QUERY_PARAM}=${locale}`;
 }
 
-/** `canonical` plus hreflang alternates for every locale and `x-default`. */
+/**
+ * `canonical` plus hreflang alternates for every released locale and
+ * `x-default`. A page in a locale still in translation is mostly English, so
+ * its canonical is the English page.
+ */
 export function localeAlternates(path: string, locale: Locale) {
-  const languages = Object.fromEntries(LOCALES.map((l) => [l, localizedPath(path, l)])) as Record<
-    Locale | "x-default",
-    string
-  >;
+  const languages = Object.fromEntries(
+    RELEASED_LOCALES.map((l) => [l, localizedPath(path, l)]),
+  ) as Partial<Record<Locale | "x-default", string>>;
   languages["x-default"] = path;
-  return { canonical: localizedPath(path, locale), languages };
+  const canonicalLocale = isReleasedLocale(locale) ? locale : DEFAULT_LOCALE;
+  return { canonical: localizedPath(path, canonicalLocale), languages };
 }
 
 /**

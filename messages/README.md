@@ -181,6 +181,12 @@ it to every rule, so later English changes can't silently leave it behind.
 While `in-progress`, CI checks only structure (no empty values, valid ICU,
 matching placeholders, no extra keys).
 
+`complete` is also what releases the language to visitors. Only complete
+locales are picked from a browser's `Accept-Language` and listed in hreflang
+alternates and the sitemap (`messages/status.ts` reads every `meta.json`).
+An in-progress locale is still reachable with `?lang=<code>` and the switcher,
+so you can review it, but nobody lands on it by accident.
+
 ## Seeing your work
 
 ```bash

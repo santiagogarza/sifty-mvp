@@ -1,3 +1,5 @@
+import { LOCALE_STATUS } from "../../messages/status";
+
 /**
  * Locales Sifty ships. English is the source language, the default, and the
  * fallback for any key a catalog has not translated yet. Edge-safe: imported
@@ -23,6 +25,14 @@ export const DEFAULT_LOCALE: Locale = "en";
 /** next-intl's conventional cookie name; holds the explicit user choice. */
 export const LOCALE_COOKIE = "NEXT_LOCALE";
 export const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+
+/**
+ * Set only by the language switcher, alongside `LOCALE_COOKIE`. A `?lang=`
+ * link also sets `LOCALE_COOKIE` (for this device), but only a picked
+ * language is saved on the account, so a shared link can't change which
+ * language someone's mail arrives in.
+ */
+export const LOCALE_PICKED_COOKIE = "sifty-locale-picked";
 
 /** `?lang=xx` on any page switches language (used by hreflang links). */
 export const LOCALE_QUERY_PARAM = "lang";
@@ -73,33 +83,53 @@ export function isLocale(value: unknown): value is Locale {
 }
 
 /**
+ * Locales whose `meta.json` says `complete`. Only these are offered
+ * automatically (browser negotiation, hreflang, sitemap); a locale still in
+ * translation is reachable only by choosing it (`?lang=`, the switcher), so
+ * nobody is served English copy under another language's `lang`/`dir`.
+ */
+export const RELEASED_LOCALES: readonly Locale[] = LOCALES.filter(
+  (l) => LOCALE_STATUS[l] === "complete",
+);
+
+export function isReleasedLocale(locale: Locale): boolean {
+  return RELEASED_LOCALES.includes(locale);
+}
+
+/**
  * Map any BCP 47 tag to a supported locale: exact match first
  * (`pt-BR`), then case-insensitive (`zh-cn`), then by language with
  * regional and script variants folded in (`zh-Hans-SG` → `zh-CN`,
  * `pt-PT` → `pt-BR`, `es-MX` → `es`).
  */
-export function matchLocale(tag: string | null | undefined): Locale | null {
+export function matchLocale(
+  tag: string | null | undefined,
+  candidates: readonly Locale[] = LOCALES,
+): Locale | null {
   if (!tag) return null;
   const clean = tag.trim().replace(/_/g, "-");
   if (!clean || clean === "*") return null;
-  if (isLocale(clean)) return clean;
   const lower = clean.toLowerCase();
-  const exact = LOCALES.find((l) => l.toLowerCase() === lower);
+  const exact = candidates.find((l) => l.toLowerCase() === lower);
   if (exact) return exact;
   const language = lower.split("-")[0];
   if (language === "zh") {
     // Traditional Chinese readers are better served by English than by
     // Simplified until a zh-TW catalog exists.
-    return /-(hant|tw|hk|mo)\b/.test(lower) ? null : "zh-CN";
+    if (/-(hant|tw|hk|mo)\b/.test(lower)) return null;
+    return candidates.includes("zh-CN") ? "zh-CN" : null;
   }
-  return LOCALES.find((l) => l.split("-")[0] === language) ?? null;
+  return candidates.find((l) => l.split("-")[0] === language) ?? null;
 }
 
 /**
- * Best supported locale for an `Accept-Language` header, honoring q-values
+ * Best released locale for an `Accept-Language` header, honoring q-values
  * and header order; null when nothing matches.
  */
-export function negotiateLocale(header: string | null | undefined): Locale | null {
+export function negotiateLocale(
+  header: string | null | undefined,
+  candidates: readonly Locale[] = RELEASED_LOCALES,
+): Locale | null {
   if (!header) return null;
   const ranked = header
     .split(",")
@@ -112,7 +142,7 @@ export function negotiateLocale(header: string | null | undefined): Locale | nul
     .filter((entry) => entry.tag && entry.quality > 0)
     .sort((a, b) => b.quality - a.quality || a.index - b.index);
   for (const { tag } of ranked) {
-    const match = matchLocale(tag);
+    const match = matchLocale(tag, candidates);
     if (match) return match;
   }
   return null;

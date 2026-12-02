@@ -1,4 +1,4 @@
-import { LOCALES } from "@/lib/i18n/config";
+import { RELEASED_LOCALES } from "@/lib/i18n/config";
 import { PUBLIC_ROUTES, getSiteUrl, localizedPath } from "@/lib/site/config";
 import type { MetadataRoute } from "next";
 
@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "/" ? 1 : path === "/pricing" ? 0.8 : 0.4,
     alternates: {
       languages: Object.fromEntries(
-        LOCALES.map((locale) => [locale, `${site}${localizedPath(path, locale)}`]),
+        RELEASED_LOCALES.map((locale) => [locale, `${site}${localizedPath(path, locale)}`]),
       ),
     },
   }));

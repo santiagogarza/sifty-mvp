@@ -40,12 +40,14 @@ afterEach(() => {
 describe("setLocale (the switcher's server action)", () => {
   it("stores the choice in a year-long cookie when signed out", async () => {
     await setLocale("ar");
-    expect(jar.get("NEXT_LOCALE")?.value).toBe("ar");
-    expect(jar.get("NEXT_LOCALE")?.options).toMatchObject({
-      path: "/",
-      maxAge: 60 * 60 * 24 * 365,
-      sameSite: "lax",
-    });
+    for (const name of ["NEXT_LOCALE", "sifty-locale-picked"]) {
+      expect(jar.get(name)?.value).toBe("ar");
+      expect(jar.get(name)?.options).toMatchObject({
+        path: "/",
+        maxAge: 60 * 60 * 24 * 365,
+        sameSite: "lax",
+      });
+    }
   });
 
   it("reaches the account through the app layout's sync", async () => {
@@ -66,8 +68,20 @@ describe("syncAccountLocale", () => {
   it("copies a choice made while signed out onto the account", async () => {
     const user = await makeUser("sync@example.com");
     jar.set("NEXT_LOCALE", { value: "hi" });
+    jar.set("sifty-locale-picked", { value: "hi" });
     await syncAccountLocale(user);
     expect((await getTestRepos().users.getById(user.id))?.locale).toBe("hi");
+  });
+
+  it("keeps a language from a ?lang= link on this device only", async () => {
+    const user = await makeUser("link@example.com");
+    await getTestRepos().users.setLocale(user.id, "ru");
+    const saved = (await getTestRepos().users.getById(user.id))!;
+    jar.set("NEXT_LOCALE", { value: "ar" });
+    expect(await syncAccountLocale(saved)).toBeNull();
+    jar.set("sifty-locale-picked", { value: "ru" });
+    expect(await syncAccountLocale(saved)).toBeNull();
+    expect((await getTestRepos().users.getById(user.id))?.locale).toBe("ru");
   });
 
   it("leaves the account alone without a valid cookie", async () => {
@@ -97,9 +111,9 @@ describe("recipientLocale (email and push)", () => {
 
   it("falls back to the triggering request, then English", async () => {
     const req = new Request("https://s.test/api/auth/sign-up", {
-      headers: { "accept-language": "bn-BD" },
+      headers: { "accept-language": "es-AR" },
     });
-    expect(await recipientLocale({ email: "new@example.com", request: req })).toBe("bn");
+    expect(await recipientLocale({ email: "new@example.com", request: req })).toBe("es");
     expect(await recipientLocale({ email: "new@example.com" })).toBe("en");
   });
 });
@@ -109,6 +123,7 @@ describe("middleware ?lang=", () => {
     const res = await middleware(new NextRequest("http://localhost/pricing?lang=ar"));
     expect(res.cookies.get("NEXT_LOCALE")?.value).toBe("ar");
     expect(res.headers.get("x-middleware-request-x-sifty-locale")).toBe("ar");
+    expect(res.cookies.get("sifty-locale-picked")).toBeUndefined();
   });
 
   it("normalizes tags and ignores unsupported ones", async () => {

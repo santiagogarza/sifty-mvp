@@ -2,13 +2,16 @@ import {
   DEFAULT_LOCALE,
   LOCALES,
   LOCALE_NAMES,
+  RELEASED_LOCALES,
   isLocale,
+  isReleasedLocale,
   localeDirection,
   matchLocale,
   negotiateLocale,
 } from "@/lib/i18n/config";
 import { localeOrDefault, resolveLocale } from "@/lib/i18n/resolve";
 import { errorText, requestLocale } from "@/lib/i18n/server";
+import { LOCALE_STATUS } from "@/messages/status";
 import { describe, expect, it } from "vitest";
 
 describe("registered locales", () => {
@@ -64,18 +67,39 @@ describe("matchLocale", () => {
 
 describe("negotiateLocale (Accept-Language)", () => {
   it("honors q-values over header order", () => {
-    expect(negotiateLocale("de-DE,de;q=0.9,ru;q=0.8,en;q=0.7")).toBe("ru");
-    expect(negotiateLocale("en;q=0.5, hi;q=0.9")).toBe("hi");
+    expect(negotiateLocale("de-DE,de;q=0.9,ru;q=0.8,en;q=0.7", LOCALES)).toBe("ru");
+    expect(negotiateLocale("en;q=0.5, hi;q=0.9", LOCALES)).toBe("hi");
   });
 
   it("keeps header order between equal weights and skips q=0", () => {
-    expect(negotiateLocale("fr-CA, es")).toBe("fr");
-    expect(negotiateLocale("ar;q=0, bn")).toBe("bn");
+    expect(negotiateLocale("fr-CA, es", LOCALES)).toBe("fr");
+    expect(negotiateLocale("ar;q=0, bn", LOCALES)).toBe("bn");
   });
 
   it("returns null when nothing is supported", () => {
-    expect(negotiateLocale("de, it;q=0.8")).toBeNull();
+    expect(negotiateLocale("de, it;q=0.8", LOCALES)).toBeNull();
     expect(negotiateLocale(null)).toBeNull();
+  });
+
+  it("only considers the given candidates", () => {
+    expect(negotiateLocale("fr-FR,fr;q=0.9,es;q=0.8,en;q=0.7", ["en", "es"])).toBe("es");
+    expect(negotiateLocale("zh-CN, ar", ["en", "es"])).toBeNull();
+  });
+});
+
+describe("released locales", () => {
+  it("are the locales whose meta.json says complete, English included", () => {
+    expect(RELEASED_LOCALES).toContain("en");
+    for (const locale of LOCALES) {
+      expect(isReleasedLocale(locale)).toBe(LOCALE_STATUS[locale] === "complete");
+    }
+  });
+
+  it.each(LOCALES)("a browser preferring %s gets it only once it is released", (locale) => {
+    const { locale: resolved } = resolveLocale({ acceptLanguage: `${locale},en;q=0.5` });
+    expect(resolved).toBe(isReleasedLocale(locale) ? locale : "en");
+    expect(resolveLocale({ query: locale }).locale).toBe(locale);
+    expect(resolveLocale({ cookie: locale, acceptLanguage: "en" }).locale).toBe(locale);
   });
 });
 
@@ -88,16 +112,16 @@ describe("resolveLocale", () => {
       locale: "ru",
       source: "account",
     });
-    expect(resolveLocale({ acceptLanguage: "hi-IN,en;q=0.5" })).toEqual({
-      locale: "hi",
+    expect(resolveLocale({ acceptLanguage: "es-MX,en;q=0.5" })).toEqual({
+      locale: "es",
       source: "browser",
     });
     expect(resolveLocale({})).toEqual({ locale: "en", source: "default" });
   });
 
   it("ignores junk in any signal and falls through", () => {
-    expect(resolveLocale({ query: "xx", cookie: "<script>", acceptLanguage: "ur" }).locale).toBe(
-      "ur",
+    expect(resolveLocale({ query: "xx", cookie: "<script>", acceptLanguage: "es" }).locale).toBe(
+      "es",
     );
   });
 
