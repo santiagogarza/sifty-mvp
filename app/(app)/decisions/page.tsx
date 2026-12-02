@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/app-shell/page-header";
 import { PageShell } from "@/components/app-shell/page-shell";
 import { DecisionsEmptyState } from "@/components/decisions/decisions-empty-state";
 import { DecisionsInbox } from "@/components/decisions/decisions-inbox";
+import { LoadError } from "@/components/ui/load-error";
 import { toast } from "@/components/ui/toast";
 import { useDecisionsStore } from "@/lib/decisions/client";
 import { describeWaiting } from "@/lib/decisions/copy";
@@ -84,12 +85,14 @@ function DecisionsView() {
             : describeWaiting(questions, proposals)
         }
       />
-      {error && loaded ? (
-        <p role="status" className="mb-3 text-[13px] text-[var(--warn)]">
-          Could not load decisions — {error}
-        </p>
-      ) : null}
-      {loaded && serverReady ? (
+      {loaded && error && count === 0 ? (
+        <LoadError
+          testId="decisions-load-error"
+          title="Couldn't load your decisions."
+          detail="Your answers are safe. Check your connection and try again."
+          onRetry={refresh}
+        />
+      ) : loaded && serverReady ? (
         <DecisionsInbox
           decisions={decisions}
           tasks={tasks}
