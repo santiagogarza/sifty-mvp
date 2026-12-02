@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { authClient, authErrorMessage } from "@/lib/auth/client";
+import { authClient, authErrorMessage, emailError } from "@/lib/auth/client";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 
@@ -14,6 +14,8 @@ export function ForgotPasswordForm() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    const invalidEmail = emailError(email);
+    if (invalidEmail) return setError(invalidEmail.message);
     setError(null);
     setPending(true);
     try {
