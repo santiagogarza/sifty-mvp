@@ -68,7 +68,7 @@ describe("TaskRow complete circle", () => {
     const task = makeTask({ id: "task_1", lifecycle: "active" });
     const { updateTask, onOpen } = renderRow(task);
 
-    await userEvent.click(screen.getByRole("button", { name: 'Mark "task_1" as done' }));
+    await userEvent.click(screen.getByLabelText('Mark "task_1" as done', { selector: "button" }));
 
     expect(updateTask).toHaveBeenCalledTimes(1);
     expect(updateTask).toHaveBeenCalledWith("task_1", { lifecycle: "done" });
@@ -79,7 +79,9 @@ describe("TaskRow complete circle", () => {
     const task = makeTask({ id: "task_2", lifecycle: "done" });
     const { updateTask } = renderRow(task, "waiting");
 
-    await userEvent.click(screen.getByRole("button", { name: 'Mark "task_2" as not done' }));
+    await userEvent.click(
+      screen.getByLabelText('Mark "task_2" as not done', { selector: "button" }),
+    );
 
     expect(updateTask).toHaveBeenCalledWith("task_2", { lifecycle: "waiting" });
   });
@@ -88,7 +90,9 @@ describe("TaskRow complete circle", () => {
     const task = makeTask({ id: "task_3", lifecycle: "done" });
     const { updateTask } = renderRow(task);
 
-    await userEvent.click(screen.getByRole("button", { name: 'Mark "task_3" as not done' }));
+    await userEvent.click(
+      screen.getByLabelText('Mark "task_3" as not done', { selector: "button" }),
+    );
 
     expect(updateTask).toHaveBeenCalledWith("task_3", { lifecycle: "active" });
   });
@@ -114,7 +118,7 @@ describe("TaskRow complete circle", () => {
     });
     render(<TaskRow task={task} onOpen={vi.fn()} labels={[]} />);
     expect(screen.getByTestId("priority-pill")).toHaveTextContent("Important");
-    expect(screen.getByRole("img", { name: "Repeats weekly on Mon, Thu" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Repeats weekly on Mon, Thu")).toBeInTheDocument();
   });
 
   it("keeps the warm pill for open work and desaturates it once done (T13)", () => {
@@ -198,7 +202,7 @@ describe("TaskRow screen reader labels", () => {
     const option = screen.getByRole("option", { name: "Send investor update" });
     expect(option).toHaveAccessibleDescription("Urgent + important. Pull the headline metrics.");
     expect(
-      screen.getByRole("button", { name: 'Mark "Send investor update" as done' }),
+      screen.getByLabelText('Mark "Send investor update" as done', { selector: "button" }),
     ).toBeInTheDocument();
   });
 
@@ -319,5 +323,29 @@ describe("TaskRow screen reader labels", () => {
     expect(screen.getByRole("option")).toHaveAttribute("aria-selected", "false");
     rerender(<TaskRow task={task} onOpen={vi.fn()} labels={[]} active selected />);
     expect(screen.getByRole("option")).toHaveAttribute("aria-selected", "true");
+  });
+});
+
+describe("TaskRow label in name (WCAG 2.5.3)", () => {
+  it("exposes only the title inside the option; the rest is the description", () => {
+    const task = makeTask({
+      id: "task_name",
+      title: "Send investor update",
+      lifecycle: "active",
+      priorityBucket: "do_now",
+      nextAction: "Pull the metrics.",
+    });
+    render(<TaskRow task={task} onOpen={vi.fn()} labels={[]} />);
+    const option = screen.getByRole("option", { name: "Send investor update" });
+    const exposedText = [...option.querySelectorAll("*")]
+      .filter((el) => el.children.length === 0 && !el.closest("[aria-hidden='true']"))
+      .map((el) => el.textContent)
+      .join(" ")
+      .trim();
+    expect(exposedText).toBe("Send investor update");
+    expect(option).toHaveAccessibleDescription(/Urgent \+ important\. Pull the metrics\./);
+    expect(
+      screen.getByLabelText('Mark "Send investor update" as done', { selector: "button" }),
+    ).toHaveAttribute("aria-hidden", "true");
   });
 });

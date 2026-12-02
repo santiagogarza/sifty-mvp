@@ -86,8 +86,9 @@ export const TaskRow = React.forwardRef<
 
   const isDone = task.lifecycle === "done";
   const descriptionId = React.useId();
-  // The option's aria-label replaces its subtree, so everything the row
-  // shows besides the title has to be repeated here.
+  // The option is named by its title alone; everything else the row shows is
+  // aria-hidden below and read from this description instead, so the name
+  // still contains all of the row's visible (exposed) text (WCAG 2.5.3).
   const unsure = confidenceBand(task) === "low";
   const description = [
     ...(isDone
@@ -142,9 +143,13 @@ export const TaskRow = React.forwardRef<
         selected && "bg-[var(--surface-hover)] shadow-[inset_2px_0_0_var(--accent)]",
       )}
     >
+      {/* Hidden from the a11y tree: an option's children are presentational, so the
+          option's own name stays the whole of its exposed text (WCAG 2.5.3). The
+          circle stays clickable, and `x` completes from the keyboard. */}
       <button
         type="button"
         tabIndex={-1}
+        aria-hidden
         onClick={onComplete}
         aria-label={isDone ? `Mark "${task.title}" as not done` : `Mark "${task.title}" as done`}
         className={cn(
@@ -167,7 +172,7 @@ export const TaskRow = React.forwardRef<
         {isDone ? <Check size={12} className="relative text-white" strokeWidth={3} /> : null}
       </button>
       {description ? (
-        <span id={descriptionId} className="sr-only">
+        <span id={descriptionId} aria-hidden className="sr-only">
           {description}
         </span>
       ) : null}
@@ -175,7 +180,11 @@ export const TaskRow = React.forwardRef<
       {/* An unranked task renders no pill; the empty cell keeps the title column aligned.
           On phones the cell fits the widest one-word label ("Important"), so
           every title starts at the same x whatever the word. */}
-      <span data-testid="priority-cell" className="flex min-w-18 items-center sm:min-w-[6px]">
+      <span
+        aria-hidden
+        data-testid="priority-cell"
+        className="flex min-w-18 items-center sm:min-w-[6px]"
+      >
         <PriorityPill
           bucket={task.priorityBucket}
           urgency={task.urgency}
@@ -197,17 +206,22 @@ export const TaskRow = React.forwardRef<
           >
             {task.title}
           </span>
-          <AiStatusInline status={task.aiStatus} stage={task.siftStage} />
-          <ConfidencePill task={task} compact tabIndex={-1} />
+          <span aria-hidden className="contents">
+            <AiStatusInline status={task.aiStatus} stage={task.siftStage} />
+            <ConfidencePill task={task} compact tabIndex={-1} />
+          </span>
         </div>
         {task.nextAction && !isDone ? (
-          <div className="truncate text-[12px] text-[var(--fg-muted)] mt-0.5">
+          <div aria-hidden className="truncate text-[12px] text-[var(--fg-muted)] mt-0.5">
             {task.nextAction}
           </div>
         ) : null}
       </div>
 
-      <div className="hidden sm:flex items-center gap-1.5 max-w-[220px] overflow-hidden">
+      <div
+        aria-hidden
+        className="hidden sm:flex items-center gap-1.5 max-w-[220px] overflow-hidden"
+      >
         {taskLabels.slice(0, 2).map((label) => (
           <Badge key={label.id} tone={label.tone}>
             {label.name}
@@ -218,7 +232,7 @@ export const TaskRow = React.forwardRef<
         ) : null}
       </div>
 
-      <div className="flex items-center gap-2 justify-end">
+      <div aria-hidden className="flex items-center gap-2 justify-end">
         {assignee ? (
           <Badge tone="neutral" variant="outline" className="hidden sm:inline-flex max-w-[120px]">
             <span className="truncate">{assignee}</span>
