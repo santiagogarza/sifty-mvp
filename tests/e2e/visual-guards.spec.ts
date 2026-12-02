@@ -158,6 +158,10 @@ test("the confidence pill draws one focus ring, behind its text", async ({ page 
     .getByTestId("confidence-pill");
   expect(await rowPill.evaluate((el) => getComputedStyle(el, "::before").zIndex)).toBe("-10");
 
+  expect(await rowPill.evaluate((el) => getComputedStyle(el, "::before").boxShadow)).not.toContain(
+    "0px 0px 0px 2px",
+  );
+
   await page.getByRole("option").filter({ hasText: "Guard unsure task" }).click();
   const sheetPill = page.getByRole("dialog").getByTestId("confidence-pill");
   await expect(sheetPill).toBeVisible();
