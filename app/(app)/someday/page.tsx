@@ -15,6 +15,7 @@ export default function SomedayPage() {
         description="A quiet shelf for ideas that aren't urgent. Revisit when the season is right."
         selector={select}
         emptyTitle="Empty shelf."
+        emptyDescription="Park ideas here that can wait."
       />
     </PageShell>
   );
