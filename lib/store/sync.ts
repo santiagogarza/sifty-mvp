@@ -881,38 +881,48 @@ async function pullGet(path: string): Promise<Response> {
 }
 
 async function pullAndReconcile(): Promise<PullResult> {
-  const meRes = await pullGet("/api/auth/me");
-  if (meRes.status === 401) {
-    pushesEnabled = false;
-    return { authenticated: false, error: null };
-  }
-  if (!meRes.ok) return { authenticated: false, error: "Failed to load session" };
-  const me = (await meRes.json()) as { user: { id: string } };
-
-  if (!ledgerExistedAtBoot && !ledger.lastUserId) {
-    // First run of the sync-aware build in this browser. Anything already
-    // in localStorage predates per-user tracking — claim it for the
-    // signed-in account so no local data is silently lost.
-    const store = useStore.getState();
-    for (const t of store.tasks) markDirty("tasks", t.id, ALL);
-    for (const m of store.memories) markDirty("memories", m.id, ALL);
-    for (const l of store.labels) markDirty("labels", l.id, ALL);
-  } else if (ledger.lastUserId && ledger.lastUserId !== me.user.id) {
-    // Different account on a shared browser: never replay the previous
-    // user's workspace into this one.
-    resetLocalWorkspace();
-  }
-  ledger.lastUserId = me.user.id;
-  saveLedger();
-  pushesEnabled = true;
-
+  // Set before the snapshot is requested, not after the session check: a
+  // push settling between the two would otherwise clear its dirty mark
+  // against a snapshot that predates it.
   pullInFlight = true;
   try {
-    const [tasksRes, labelsRes, memsRes] = await Promise.all([
+    // The snapshot GETs go out with the session check instead of after it
+    // (one round trip less on a cold load). They carry the same cookies, so
+    // they describe the same account `/api/auth/me` reports; when that
+    // check fails, they are dropped unread.
+    const snapshot = Promise.all([
       pullGet("/api/tasks"),
       pullGet("/api/labels"),
       pullGet("/api/memories"),
     ]);
+    snapshot.catch(() => {});
+
+    const meRes = await pullGet("/api/auth/me");
+    if (meRes.status === 401) {
+      pushesEnabled = false;
+      return { authenticated: false, error: null };
+    }
+    if (!meRes.ok) return { authenticated: false, error: "Failed to load session" };
+    const me = (await meRes.json()) as { user: { id: string } };
+
+    if (!ledgerExistedAtBoot && !ledger.lastUserId) {
+      // First run of the sync-aware build in this browser. Anything already
+      // in localStorage predates per-user tracking — claim it for the
+      // signed-in account so no local data is silently lost.
+      const store = useStore.getState();
+      for (const t of store.tasks) markDirty("tasks", t.id, ALL);
+      for (const m of store.memories) markDirty("memories", m.id, ALL);
+      for (const l of store.labels) markDirty("labels", l.id, ALL);
+    } else if (ledger.lastUserId && ledger.lastUserId !== me.user.id) {
+      // Different account on a shared browser: never replay the previous
+      // user's workspace into this one.
+      resetLocalWorkspace();
+    }
+    ledger.lastUserId = me.user.id;
+    saveLedger();
+    pushesEnabled = true;
+
+    const [tasksRes, labelsRes, memsRes] = await snapshot;
     if (!tasksRes.ok || !labelsRes.ok || !memsRes.ok) {
       return { authenticated: true, error: "Failed to load workspace" };
     }

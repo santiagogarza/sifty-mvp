@@ -4,6 +4,7 @@ import { type TaskViewMode, useStore } from "@/lib/store/store";
 import { cn } from "@/lib/utils/cn";
 import { Columns3, Rows3 } from "lucide-react";
 import * as React from "react";
+import { loadTaskBoard, prefetchTaskBoard, useBoardChunk } from "./board-loader";
 
 /**
  * Subtle list ⇄ board switch, shown in the page header of every task view.
@@ -12,6 +13,18 @@ import * as React from "react";
 export function ViewModeToggle() {
   const viewMode = useStore((s) => s.viewMode);
   const setViewMode = useStore((s) => s.setViewMode);
+  const chunk = useBoardChunk();
+  // While the board can't load, the view shows the list; say so, and let a
+  // click on Board try again.
+  const shown: TaskViewMode =
+    viewMode === "board" && chunk.failed && !chunk.Board ? "list" : viewMode;
+  const select = React.useCallback(
+    (mode: TaskViewMode) => {
+      setViewMode(mode);
+      if (mode === "board") loadTaskBoard().catch(() => {});
+    },
+    [setViewMode],
+  );
 
   return (
     <div
@@ -21,16 +34,17 @@ export function ViewModeToggle() {
     >
       <ModeButton
         mode="list"
-        current={viewMode}
+        current={shown}
         label="List view"
-        onSelect={setViewMode}
+        onSelect={select}
         icon={<Rows3 size={13} />}
       />
       <ModeButton
         mode="board"
-        current={viewMode}
+        current={shown}
         label="Board view"
-        onSelect={setViewMode}
+        onSelect={select}
+        onIntent={prefetchTaskBoard}
         icon={<Columns3 size={13} />}
       />
     </div>
@@ -43,12 +57,15 @@ function ModeButton({
   label,
   icon,
   onSelect,
+  onIntent,
 }: {
   mode: TaskViewMode;
   current: TaskViewMode;
   label: string;
   icon: React.ReactNode;
   onSelect: (mode: TaskViewMode) => void;
+  /** Hover or focus: the user is likely to pick this mode next. */
+  onIntent?: () => void;
 }) {
   const active = current === mode;
   return (
@@ -58,6 +75,8 @@ function ModeButton({
       aria-label={label}
       aria-pressed={active}
       onClick={() => onSelect(mode)}
+      onPointerEnter={onIntent}
+      onFocus={onIntent}
       className={cn(
         "flex size-6 items-center justify-center rounded-[5px]",
         "transition-colors duration-150 ease-[var(--ease-product)]",
