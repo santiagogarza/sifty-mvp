@@ -25,7 +25,7 @@ export function DecisionsEmptyState() {
       </p>
       <ul className="mx-auto mt-5 flex max-w-[440px] flex-col gap-2.5 text-left text-[13px] text-[var(--fg-muted)]">
         <li className="flex items-start gap-2.5">
-          <Sparkles size={13} className="mt-[3px] shrink-0 text-[var(--accent)]" />
+          <Sparkles size={13} className="mt-[3px] shrink-0 text-[var(--ai)]" />
           <span>
             <span className="text-[var(--fg)]">Clarifying questions</span> — when a sift is unsure
             what you meant, one short question shows up here instead of a wrong guess.

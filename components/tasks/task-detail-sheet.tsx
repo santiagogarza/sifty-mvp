@@ -106,6 +106,9 @@ export function TaskDetailSheet({
       <SheetContent
         aria-describedby={undefined}
         tabIndex={-1}
+        // The panel only takes focus so screen readers land inside it; the
+        // global :focus-visible ring on it read as a warm "urgent" edge.
+        style={{ outline: "none" }}
         onOpenAutoFocus={(e) => {
           e.preventDefault();
           const active = document.activeElement;
@@ -839,12 +842,12 @@ function ClarifyingQuestion({ task }: { task: Task }) {
   return (
     <div
       data-testid="clarifying-question"
-      className="mt-4 rounded-[var(--radius-md)] border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-3.5 py-3"
+      className="mt-4 rounded-[var(--radius-md)] border border-[var(--ai)]/30 bg-[var(--ai-soft)] px-3.5 py-3"
     >
       <div className="flex items-start gap-2">
-        <Sparkles size={13} className="text-[var(--accent)] mt-0.5" />
+        <Sparkles size={13} className="text-[var(--ai)] mt-0.5" />
         <div className="flex-1 min-w-0">
-          <div className="text-eyebrow mb-1 !text-[var(--accent-text)]">Sifty asks</div>
+          <div className="text-eyebrow mb-1 !text-[var(--ai-text)]">Sifty asks</div>
           <p className="text-[13.5px] leading-[1.5] text-[var(--fg)]">{task.clarifyingQuestion}</p>
           {answeredElsewhere ? (
             <p role="status" className="mt-2 text-[12.5px] leading-[1.5] text-[var(--fg-muted)]">
@@ -1233,7 +1236,11 @@ function Slider({
         max={100}
         value={Math.round(value * 100)}
         onChange={(e) => onChange(Number(e.target.value) / 100)}
-        className="w-full accent-[var(--accent)]"
+        // Warm only when the value itself says urgent/important.
+        className={cn(
+          "w-full",
+          value >= 0.7 ? "accent-[var(--accent)]" : "accent-[var(--fg-muted)]",
+        )}
       />
     </label>
   );

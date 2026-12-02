@@ -254,6 +254,9 @@ const DecisionCard = React.forwardRef<
       aria-labelledby={`${titleId} ${labelId}`}
       tabIndex={active ? 0 : -1}
       data-testid="decision-card"
+      // The neutral active border is the focus indicator; the global
+      // :focus-visible ring would double it in ember.
+      style={{ outline: "none" }}
       data-decision-id={decision.id}
       // Any focus inside the card makes it the active one, so `d` and `1`–`4`
       // act on the card the user is in.
@@ -262,9 +265,8 @@ const DecisionCard = React.forwardRef<
       className={cn(
         "group rounded-[var(--radius-lg)] border bg-[var(--surface)] px-4 py-3.5 sm:px-5 sm:py-4",
         "transition-[border-color,box-shadow] duration-150 ease-[var(--ease-product)]",
-        "focus:outline-none",
         active
-          ? "border-[var(--border-focus)] shadow-[0_0_0_1px_var(--border-focus)]"
+          ? "border-[var(--fg-muted)] shadow-[0_0_0_1px_var(--fg-muted)]"
           : "border-[var(--border)]",
         busy && "opacity-60 pointer-events-none",
       )}
@@ -292,7 +294,7 @@ const DecisionCard = React.forwardRef<
       {proposal ? (
         <>
           <div className="mt-2 flex items-start gap-2">
-            <Sparkles size={14} className="mt-[3px] shrink-0 text-[var(--accent)]" />
+            <Sparkles size={14} className="mt-[3px] shrink-0 text-[var(--ai)]" />
             <div className="min-w-0">
               <p className="text-eyebrow !text-[var(--ai)]">Remember this?</p>
               <p
@@ -341,7 +343,7 @@ const DecisionCard = React.forwardRef<
 
       {!proposal ? (
         <div className="mt-2 flex items-start gap-2">
-          <Sparkles size={14} className="mt-[3px] shrink-0 text-[var(--accent)]" />
+          <Sparkles size={14} className="mt-[3px] shrink-0 text-[var(--ai)]" />
           <p
             id={labelId}
             className="text-[15px] leading-[1.45] text-[var(--fg)] tracking-[-0.005em]"
