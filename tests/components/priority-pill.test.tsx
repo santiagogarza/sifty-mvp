@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { PriorityPill } from "@/components/tasks/priority-pill";
-import { priorityPillLabel } from "@/lib/domain/priority";
+import { priorityPillLabel, priorityShortLabel } from "@/lib/domain/priority";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -24,6 +24,14 @@ describe("priorityPillLabel", () => {
   });
 });
 
+describe("priorityShortLabel", () => {
+  it("gives each ranked bucket a distinct single word", () => {
+    const words = (["do_now", "schedule", "delegate", "drop"] as const).map(priorityShortLabel);
+    expect(words).toEqual(["Top", "Important", "Urgent", "Low"]);
+    for (const w of words) expect(w).toMatch(/^\S+$/);
+  });
+});
+
 describe("PriorityPill", () => {
   it("renders label, bucket, and an accessible name", () => {
     render(<PriorityPill bucket="do_now" urgency={0.72} importance={0.8} />);
@@ -33,12 +41,39 @@ describe("PriorityPill", () => {
     expect(pill).toHaveAttribute("aria-label", "Priority: Urgent + important");
   });
 
+  it("pill text uses the AA text tokens, not the raw fills (T4)", () => {
+    const cases = [
+      ["do_now", "--accent-text", "--accent"],
+      ["schedule", "--ai-text", "--ai"],
+      ["delegate", "--done-text", "--done"],
+    ] as const;
+    for (const [bucket, token, raw] of cases) {
+      const { unmount } = render(<PriorityPill bucket={bucket} />);
+      const pill = screen.getByTestId("priority-pill");
+      expect(pill.className).toContain(`text-[var(${token})]`);
+      expect(pill.className).not.toContain(`text-[var(${raw})]`);
+      unmount();
+    }
+  });
+
   it("compact form hides nothing but the unranked bucket", () => {
     const { unmount } = render(<PriorityPill bucket="unset" compact />);
     expect(screen.queryByTestId("priority-pill")).toBeNull();
     unmount();
     render(<PriorityPill bucket="drop" compact />);
     expect(screen.getByTestId("priority-pill")).toHaveTextContent("Low priority");
+  });
+
+  it("compact form carries a word for phones, not just a colored dot", () => {
+    render(<PriorityPill bucket="do_now" compact />);
+    const pill = screen.getByTestId("priority-pill");
+    expect(pill).toHaveTextContent("Top");
+    expect(pill).toHaveAttribute("aria-label", "Priority: Urgent + important");
+  });
+
+  it("the full form has no phone word", () => {
+    render(<PriorityPill bucket="do_now" />);
+    expect(screen.getByTestId("priority-pill").textContent).toBe("Urgent + important");
   });
 
   it("the full form shows an unranked task as such", () => {
