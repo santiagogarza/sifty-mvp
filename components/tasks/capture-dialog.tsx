@@ -35,6 +35,9 @@ import * as React from "react";
  *      visible before Capture). Accepted, the date is stored as a user-set
  *      due the sift will not overwrite, and the phrase leaves the title.
  *      Removed, the text is captured exactly as typed.
+ *   7. A draft keeps the target it was typed for: reopened from anywhere
+ *      (even `c`, which targets the Inbox), "Capture to Waiting on" text
+ *      stays a Waiting on capture, and the title says so.
  */
 
 export function CaptureDialog({
@@ -44,7 +47,7 @@ export function CaptureDialog({
 }: {
   open: boolean;
   onOpenChange: (v: boolean) => void;
-  /** Where the task lands. Anything but the Inbox is named in the title. */
+  /** Where a new draft lands. Anything but the Inbox is named in the title. */
   lifecycle?: Lifecycle;
 }) {
   const { openDetail } = useFrame();
@@ -60,6 +63,12 @@ export function CaptureDialog({
   const textRef = React.useRef<HTMLTextAreaElement>(null);
 
   const hasDraft = text.length > 0 || context.length > 0;
+  const [draftTarget, setDraftTarget] = React.useState<Lifecycle>(lifecycle);
+  const target = hasDraft ? draftTarget : lifecycle;
+  // The first keystroke of a draft pins it to the target it was typed for.
+  const startDraft = () => {
+    if (!hasDraft) setDraftTarget(lifecycle);
+  };
 
   // Re-parsed on every open as well as every keystroke: a draft kept
   // across midnight must not carry yesterday's "tomorrow".
@@ -79,6 +88,7 @@ export function CaptureDialog({
       : null;
 
   const onTextChange = (next: string) => {
+    startDraft();
     setText(next);
     // A removed chip stays removed while its phrase is still in the text;
     // once the phrase is gone (deleted, or the field retyped) a fresh
@@ -115,7 +125,7 @@ export function CaptureDialog({
       sourceContext: context.trim() || null,
       due: accepted?.due ?? null,
       title: accepted ? stripMatch(text, accepted) : null,
-      lifecycle,
+      lifecycle: target,
     });
     clearDraft();
     onOpenChange(false);
@@ -140,7 +150,7 @@ export function CaptureDialog({
           <div className="flex items-center gap-2">
             <Sparkles size={14} className="text-[var(--ai)]" />
             <DialogTitle>
-              {lifecycle === "inbox" ? "Capture" : `Capture to ${statusLabel(lifecycle)}`}
+              {target === "inbox" ? "Capture" : `Capture to ${statusLabel(target)}`}
             </DialogTitle>
           </div>
           <DialogDescription className="hidden sm:block text-[12px]">
@@ -199,7 +209,10 @@ export function CaptureDialog({
                 placeholder="Anything Sifty should know — links, deadlines, who's involved."
                 value={context}
                 maxLength={TASK_LIMITS.sourceContext}
-                onChange={(e) => setContext(e.target.value)}
+                onChange={(e) => {
+                  startDraft();
+                  setContext(e.target.value);
+                }}
                 onKeyDown={submitOnModEnter}
                 rows={3}
                 className="text-[14px] leading-[1.55] border-transparent bg-[var(--surface-muted)]"

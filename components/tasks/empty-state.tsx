@@ -4,8 +4,10 @@ import { useFrame } from "@/components/app-shell/app-frame";
 import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
 import type { Lifecycle } from "@/lib/domain/types";
+import { useStore } from "@/lib/store/store";
 import { Sparkles } from "lucide-react";
 import * as React from "react";
+import { shouldShowWelcome } from "./welcome-card";
 
 /**
  * Calm empty state.
@@ -18,7 +20,9 @@ import * as React from "react";
  * `capture` is where the button files the new task (the view's own status),
  * or `false` for views where capturing makes no sense (Done). The `C` hint
  * stays honest: the shortcut always captures to the Inbox, so it is only
- * shown next to an Inbox button.
+ * shown next to an Inbox button. While the welcome card is up, its
+ * "Capture your first task" is the page's one primary action, so this
+ * button steps down to secondary.
  */
 export function TaskEmptyState({
   title,
@@ -30,6 +34,14 @@ export function TaskEmptyState({
   capture?: Lifecycle | false;
 }) {
   const { openCapture } = useFrame();
+  const welcomeVisible = useStore((s) =>
+    shouldShowWelcome({
+      hydrated: s.hydrated,
+      dismissed: s.welcomeDismissed,
+      tasks: s.tasks,
+      labels: s.labels,
+    }),
+  );
   return (
     <div className="rounded-[var(--radius-xl)] border border-dashed border-[var(--border-strong)] bg-[var(--surface-muted)]/40 px-6 py-10 text-center">
       <div className="mx-auto inline-flex size-9 items-center justify-center rounded-full bg-[var(--ai-soft)] text-[var(--ai)]">
@@ -43,7 +55,11 @@ export function TaskEmptyState({
       ) : null}
       {capture ? (
         <div className="mt-4 inline-flex items-center gap-2">
-          <Button variant="primary" size="sm" onClick={() => openCapture({ lifecycle: capture })}>
+          <Button
+            variant={welcomeVisible ? "secondary" : "primary"}
+            size="sm"
+            onClick={() => openCapture({ lifecycle: capture })}
+          >
             Capture a task
           </Button>
           {capture === "inbox" ? (
