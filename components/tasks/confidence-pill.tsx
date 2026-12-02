@@ -90,7 +90,7 @@ export function ConfidencePill({
               "relative isolate -my-0.5 inline-flex h-6 shrink-0 items-center gap-1 px-[7px] text-[11px] leading-[18px]",
               "before:absolute before:inset-x-0 before:inset-y-0.5 before:-z-10 before:rounded-full before:border before:border-[var(--border)] before:content-['']",
               "transition-colors duration-150 ease-[var(--ease-product)] before:transition-colors before:duration-150 before:ease-[var(--ease-product)]",
-              "focus-visible:outline-none focus-visible:before:ring-2 focus-visible:before:ring-[var(--border-focus)]",
+              "focus-visible:outline-none! focus-visible:before:ring-2 focus-visible:before:ring-[var(--border-focus)]",
               // The AI hue (same as "Sifty asks"), not ember or rose: low
               // confidence is a nudge to look, not something urgent.
               low
