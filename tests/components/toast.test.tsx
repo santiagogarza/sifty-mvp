@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { Toaster, dismissToast, toast, useToastStore } from "@/components/ui/toast";
-import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -159,5 +159,88 @@ describe("toast focus return", () => {
     await user.keyboard("{Enter}");
     await new Promise((r) => setTimeout(r, 10));
     expect(screen.getByRole("textbox", { name: "Title" })).toHaveFocus();
+  });
+
+  it("returns focus when the focused toast is removed some other way", async () => {
+    const user = userEvent.setup();
+    render(<Page />);
+    const row = screen.getByRole("option", { name: "Alpha" });
+    row.focus();
+    let id = "";
+    act(() => {
+      id = toast('Completed "Alpha"', { action: { label: "Undo", run: vi.fn() } });
+    });
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Undo" })).toHaveFocus();
+    act(() => {
+      useToastStore.getState().dismiss(id);
+    });
+    await waitFor(() => expect(row).toHaveFocus());
+  });
+
+  it("forgets the saved element once focus leaves the toasts", async () => {
+    const user = userEvent.setup();
+    render(<Page />);
+    screen.getByRole("option", { name: "Alpha" }).focus();
+    act(() => {
+      toast('Completed "Alpha"', { action: { label: "Undo", run: vi.fn() } });
+    });
+    await user.tab();
+    const undo = screen.getByRole("button", { name: "Undo" });
+    act(() => undo.blur());
+    // Back in from <body>: there is no element to return to any more.
+    act(() => undo.focus());
+    await user.keyboard("{Enter}");
+    await waitFor(() => expect(screen.getByRole("listbox", { name: "Tasks" })).toHaveFocus());
+  });
+});
+
+/** WCAG 2.2.1: a toast never times out while someone is on it. */
+describe("toast timer pauses", () => {
+  it("does not auto-dismiss while focused, then resumes with the time it had left", () => {
+    render(
+      <>
+        <button type="button">Row</button>
+        <Toaster />
+      </>,
+    );
+    act(() => {
+      toast('Completed "Alpha"', { action: { label: "Undo", run: vi.fn() } });
+    });
+    act(() => {
+      vi.advanceTimersByTime(2_000);
+    });
+    act(() => screen.getByRole("button", { name: "Undo" }).focus());
+    act(() => {
+      vi.advanceTimersByTime(30_000);
+    });
+    expect(screen.getByTestId("toast")).toBeInTheDocument();
+
+    act(() => screen.getByRole("button", { name: "Row" }).focus());
+    act(() => {
+      vi.advanceTimersByTime(3_900);
+    });
+    expect(screen.getByTestId("toast")).toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
+    expect(screen.queryByTestId("toast")).toBeNull();
+  });
+
+  it("does not auto-dismiss while the pointer is over it", () => {
+    render(<Toaster />);
+    act(() => {
+      toast("Moved 1 to Someday");
+    });
+    fireEvent.pointerEnter(screen.getByTestId("toast"));
+    act(() => {
+      vi.advanceTimersByTime(30_000);
+    });
+    expect(screen.getByTestId("toast")).toBeInTheDocument();
+    fireEvent.pointerLeave(screen.getByTestId("toast"));
+    act(() => {
+      vi.advanceTimersByTime(6_100);
+    });
+    expect(screen.queryByTestId("toast")).toBeNull();
   });
 });

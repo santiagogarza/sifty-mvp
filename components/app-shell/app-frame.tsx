@@ -4,7 +4,9 @@ import { DecisionsSync } from "@/components/decisions/decisions-sync";
 import { CaptureDialog } from "@/components/tasks/capture-dialog";
 import { TaskDetailSheet } from "@/components/tasks/task-detail-sheet";
 import { Toaster } from "@/components/ui/toast";
+import { STATUS_VIEWS } from "@/lib/domain/status";
 import type { Lifecycle } from "@/lib/domain/types";
+import { useStore } from "@/lib/store/store";
 import { useServerSync } from "@/lib/store/sync";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import * as React from "react";
@@ -185,6 +187,7 @@ function AppFrameInner({
 }
 
 const MAIN_ID = "main-content";
+const TASK_VIEW_HREFS = ["/today", ...STATUS_VIEWS.map((v) => v.href)];
 
 function isTaskView(pathname: string | null): boolean {
   return TASK_VIEW_HREFS.some((href) => pathname === href);
