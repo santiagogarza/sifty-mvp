@@ -72,14 +72,17 @@ export function dismissToast(id: string): void {
  * keep working), else the task list, never <body>.
  */
 function restoreFocus(previous: HTMLElement | null) {
-  const list = () => document.querySelector<HTMLElement>('[role="listbox"]');
-  const target = previous?.isConnected && previous !== document.body ? previous : list();
-  target?.focus({ preventScroll: true });
-  // The action may remove that element when React commits it, which
-  // happens after this handler; catch focus falling to <body> then.
+  // Wait for React to commit the action and the dismissal: a row focused
+  // before the undone task is re-inserted would sync the list's highlight
+  // to a stale index. Leave focus alone if the action moved it somewhere.
   setTimeout(() => {
     const active = document.activeElement;
-    if (!active || active === document.body) list()?.focus({ preventScroll: true });
+    if (active && active !== document.body) return;
+    const target =
+      previous?.isConnected && previous !== document.body
+        ? previous
+        : document.querySelector<HTMLElement>('[role="listbox"]');
+    target?.focus({ preventScroll: true });
   }, 0);
 }
 

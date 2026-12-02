@@ -105,7 +105,7 @@ describe("toast focus return", () => {
 
     expect(run).toHaveBeenCalledTimes(1);
     expect(screen.queryByTestId("toast")).toBeNull();
-    expect(row).toHaveFocus();
+    await waitFor(() => expect(row).toHaveFocus());
   });
 
   it("Dismiss by keyboard also returns focus", async () => {
@@ -120,7 +120,7 @@ describe("toast focus return", () => {
     await user.tab();
     expect(screen.getByRole("button", { name: "Dismiss" })).toHaveFocus();
     await user.keyboard("{Enter}");
-    expect(row).toHaveFocus();
+    await waitFor(() => expect(row).toHaveFocus());
   });
 
   it("falls back to the task list when the previous element is gone", async () => {
@@ -136,5 +136,28 @@ describe("toast focus return", () => {
     await user.keyboard("{Enter}");
     expect(screen.queryByRole("option")).toBeNull();
     await waitFor(() => expect(screen.getByRole("listbox", { name: "Tasks" })).toHaveFocus());
+  });
+
+  it("leaves focus alone when the action moves it somewhere real", async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <Page />
+        <input aria-label="Title" />
+      </>,
+    );
+    screen.getByRole("option", { name: "Alpha" }).focus();
+    act(() => {
+      toast("Moved 1 to Someday", {
+        action: {
+          label: "Open",
+          run: () => screen.getByRole("textbox", { name: "Title" }).focus(),
+        },
+      });
+    });
+    await user.tab();
+    await user.keyboard("{Enter}");
+    await new Promise((r) => setTimeout(r, 10));
+    expect(screen.getByRole("textbox", { name: "Title" })).toHaveFocus();
   });
 });
