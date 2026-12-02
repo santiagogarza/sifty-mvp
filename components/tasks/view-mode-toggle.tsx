@@ -1,29 +1,29 @@
 "use client";
 
-import { type TaskViewMode, useStore } from "@/lib/store/store";
+import type { TaskViewMode } from "@/lib/store/store";
 import { cn } from "@/lib/utils/cn";
 import { Columns3, Rows3 } from "lucide-react";
 import * as React from "react";
 import { loadTaskBoard, prefetchTaskBoard, useBoardChunk } from "./board-loader";
+import { useViewMode } from "./use-view-mode";
 
 /**
  * Subtle list ⇄ board switch, shown in the page header of every task view.
  * Icon-only on purpose — it's a preference, not a call to action.
  */
 export function ViewModeToggle() {
-  const viewMode = useStore((s) => s.viewMode);
-  const setViewMode = useStore((s) => s.setViewMode);
+  const { mode, select: selectMode } = useViewMode();
   const chunk = useBoardChunk();
   // While the board can't load, the view shows the list; say so, and let a
   // click on Board try again.
-  const shown: TaskViewMode =
-    viewMode === "board" && chunk.failed && !chunk.Board ? "list" : viewMode;
+  const shown: TaskViewMode | null =
+    mode === "board" && chunk.failed && !chunk.Board ? "list" : mode;
   const select = React.useCallback(
-    (mode: TaskViewMode) => {
-      setViewMode(mode);
-      if (mode === "board") loadTaskBoard().catch(() => {});
+    (next: TaskViewMode) => {
+      selectMode(next);
+      if (next === "board") loadTaskBoard().catch(() => {});
     },
-    [setViewMode],
+    [selectMode],
   );
 
   return (
@@ -51,6 +51,12 @@ export function ViewModeToggle() {
   );
 }
 
+const PRE_PAINT_LOOK: Record<TaskViewMode, string> = {
+  list: "text-[var(--fg-subtle)] view-list:bg-[var(--surface-muted)] view-list:text-[var(--fg)] view-list:shadow-[inset_0_0_0_1px_var(--border-strong)]",
+  board:
+    "text-[var(--fg-subtle)] view-board:bg-[var(--surface-muted)] view-board:text-[var(--fg)] view-board:shadow-[inset_0_0_0_1px_var(--border-strong)]",
+};
+
 function ModeButton({
   mode,
   current,
@@ -60,7 +66,8 @@ function ModeButton({
   onIntent,
 }: {
   mode: TaskViewMode;
-  current: TaskViewMode;
+  /** Null before the store rehydrates; the pre-paint `html[data-view]` picks the pressed look. */
+  current: TaskViewMode | null;
   label: string;
   icon: React.ReactNode;
   onSelect: (mode: TaskViewMode) => void;
@@ -80,9 +87,11 @@ function ModeButton({
       className={cn(
         "flex size-6 items-center justify-center rounded-[5px]",
         "transition-colors duration-150 ease-[var(--ease-product)]",
-        active
-          ? "bg-[var(--surface-muted)] text-[var(--fg)] shadow-[inset_0_0_0_1px_var(--border-strong)]"
-          : "text-[var(--fg-subtle)] hover:text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]",
+        current === null
+          ? PRE_PAINT_LOOK[mode]
+          : active
+            ? "bg-[var(--surface-muted)] text-[var(--fg)] shadow-[inset_0_0_0_1px_var(--border-strong)]"
+            : "text-[var(--fg-subtle)] hover:text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]",
       )}
     >
       {icon}

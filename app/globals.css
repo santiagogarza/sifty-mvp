@@ -12,6 +12,12 @@
   }
 }
 
+/* Task views before the store rehydrates: the pre-paint script in
+   app/layout.tsx sets html[data-view] from the saved mode, so the server
+   HTML can carry both layouts and the first paint shows the right one. */
+@custom-variant view-board (&:where(html[data-view="board"] *));
+@custom-variant view-list (&:where(html:not([data-view="board"]) *));
+
 /* -----------------------------------------------------------------
  * Sifty Design Tokens
  *

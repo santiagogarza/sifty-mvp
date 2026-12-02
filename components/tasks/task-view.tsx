@@ -14,6 +14,7 @@ import { BOARD_BREAKOUT_CLASS, BOARD_GUTTER_CLASS } from "./board-layout";
 import { loadTaskBoard, prefetchTaskBoard, useBoardChunk } from "./board-loader";
 import { TaskEmptyState } from "./empty-state";
 import { TaskList } from "./task-list";
+import { useViewMode } from "./use-view-mode";
 import { ViewModeToggle } from "./view-mode-toggle";
 import { WelcomeCard } from "./welcome-card";
 
@@ -26,6 +27,7 @@ import { WelcomeCard } from "./welcome-card";
  * same board renders on every task page (the tabs already are the statuses).
  * The header swaps to a generic "Board" title (no page eyebrow) to keep
  * that honest, and the page's own column is brought into view.
+ * `?view=list|board` overrides the saved mode for one visit.
  */
 export function TaskView({
   eyebrow,
@@ -56,7 +58,7 @@ export function TaskView({
   const { openDetail, serverReady, syncError, workspaceUnknown, retrySync } = useFrame();
   const tasks = useStore((s) => s.tasks);
   const hydrated = useStore((s) => s.hydrated);
-  const viewMode = useStore((s) => s.viewMode);
+  const { mode } = useViewMode();
 
   const visible = React.useMemo(() => selector(tasks), [tasks, selector]);
 
@@ -65,7 +67,7 @@ export function TaskView({
   // the view keeps its skeleton: nothing suspends, so the rest of the app
   // stays on screen.
   const chunk = useBoardChunk();
-  const wantsBoard = hydrated && viewMode === "board";
+  const wantsBoard = mode === "board";
   React.useEffect(() => {
     if (wantsBoard) loadTaskBoard().catch(() => {});
   }, [wantsBoard]);
@@ -74,11 +76,14 @@ export function TaskView({
   // account never flashes "Inbox zero" before its starter tasks arrive.
   const ready = hydrated && (tasks.length > 0 || serverReady);
   useIdlePrefetch(ready);
-  const inBoardMode = ready && viewMode === "board";
+  // The header and skeleton follow the mode while the board chunk loads.
+  const boardMode = mode === "board";
+  const inBoardMode = ready && boardMode;
   const BoardView = inBoardMode ? chunk.Board : null;
   // The chunk couldn't load: keep the list, with a retry, instead of the board.
   const boardFailed = inBoardMode && !BoardView && chunk.failed;
   const board = inBoardMode && !boardFailed;
+  const boardFrame = boardMode && !boardFailed;
   const boardRef = useFocusBoardAfterRetry(inBoardMode, BoardView !== null);
   // A cached workspace still renders (the sync pill explains). Without one,
   // the error stays up even after a local capture, above whatever exists
@@ -93,21 +98,28 @@ export function TaskView({
     return retrySync();
   }, [retrySync, boardFailed]);
 
-  const header = (
-    <PageHeader
-      eyebrow={board ? undefined : eyebrow}
-      title={board ? "Board" : title}
-      description={
-        board ? "Everything on the board, by status. Drag a card to move it." : description
-      }
-      actions={
-        <div className="flex items-center gap-2">
-          {rightSlot}
-          <ViewModeToggle />
-        </div>
-      }
-    />
+  const actions = (
+    <div className="flex items-center gap-2">
+      {rightSlot}
+      <ViewModeToggle />
+    </div>
   );
+  // In board mode the header shares the board's breakout width so its text
+  // left-aligns with the first column instead of the centered reading column.
+  const boardHeader = (
+    <div className={cn(BOARD_BREAKOUT_CLASS, BOARD_GUTTER_CLASS)}>
+      <PageHeader
+        title="Board"
+        description="Everything on the board, by status. Drag a card to move it."
+        actions={actions}
+      />
+    </div>
+  );
+  const listHeader = (
+    <PageHeader eyebrow={eyebrow} title={title} description={description} actions={actions} />
+  );
+  // On the board the error sits in the board's frame, under its header.
+  const loadErrorFrame = cn(boardFrame && [BOARD_BREAKOUT_CLASS, BOARD_GUTTER_CLASS]);
 
   const loadError = (
     <LoadError
@@ -120,13 +132,12 @@ export function TaskView({
 
   return (
     <>
-      {/* In board mode the header shares the board's breakout width so its
-          text left-aligns with the first column instead of the centered
-          reading column. */}
-      {board ? (
-        <div className={cn(BOARD_BREAKOUT_CLASS, BOARD_GUTTER_CLASS)}>{header}</div>
+      {mode === null ? (
+        <PrePaintSwitch list={listHeader} board={boardHeader} />
+      ) : boardFrame ? (
+        boardHeader
       ) : (
-        header
+        listHeader
       )}
       {ready ? <WelcomeCard here={board ? undefined : visible} /> : null}
       {showBoardFailed ? (
@@ -134,14 +145,20 @@ export function TaskView({
       ) : null}
       {ready && !board && !loadFailed ? aboveList : null}
       {!ready ? (
-        <TaskListSkeleton />
+        mode === null ? (
+          <PrePaintSwitch list={<TaskListSkeleton />} board={<BoardSkeleton />} />
+        ) : boardMode ? (
+          <BoardSkeleton />
+        ) : (
+          <TaskListSkeleton />
+        )
       ) : loadFailed && tasks.length === 0 ? (
-        loadError
+        <div className={loadErrorFrame}>{loadError}</div>
       ) : (
         <>
-          {loadFailed ? <div className="mb-4">{loadError}</div> : null}
+          {loadFailed ? <div className={cn("mb-4", loadErrorFrame)}>{loadError}</div> : null}
           {board && !BoardView ? (
-            <TaskListSkeleton />
+            <BoardSkeleton />
           ) : BoardView ? (
             <div
               ref={boardRef.ref}
@@ -252,6 +269,23 @@ function BoardLoadFailed({ retrying, onRetry }: { retrying: boolean; onRetry: ()
   );
 }
 
+/**
+ * Before the store rehydrates the saved mode is unknown, so the server HTML
+ * carries both layouts and `html[data-view]` (set pre-paint) shows one.
+ */
+function PrePaintSwitch({ list, board }: { list: React.ReactNode; board: React.ReactNode }) {
+  return (
+    <>
+      <div data-view-only="list" className="view-board:hidden">
+        {list}
+      </div>
+      <div data-view-only="board" className="view-list:hidden">
+        {board}
+      </div>
+    </>
+  );
+}
+
 function TaskListSkeleton() {
   return (
     <div className="flex flex-col" role="status" aria-busy="true" data-testid="task-skeleton">
@@ -267,6 +301,40 @@ function TaskListSkeleton() {
           <Skeleton className="h-5 w-16 rounded-full" />
         </div>
       ))}
+    </div>
+  );
+}
+
+const BOARD_SKELETON_CARDS = [3, 2, 2, 1, 2];
+
+function BoardSkeleton() {
+  return (
+    <div className={BOARD_BREAKOUT_CLASS} role="status" aria-busy="true">
+      <span className="sr-only">Loading board…</span>
+      <div
+        aria-hidden="true"
+        className={cn("flex gap-3 overflow-hidden pb-10", BOARD_GUTTER_CLASS)}
+      >
+        {BOARD_SKELETON_CARDS.map((cards, column) => (
+          <div
+            key={`column-${column.toString()}`}
+            data-skeleton="column"
+            className="flex w-[248px] min-w-[248px] flex-1 flex-col gap-1.5 self-start rounded-[var(--radius-lg)] bg-[var(--bg-sunken)]/60 p-1.5"
+          >
+            <div className="flex items-center gap-2 px-2 pt-1.5 pb-2">
+              <Skeleton className="size-[6px] rounded-full" />
+              <Skeleton className="h-3 w-16" />
+            </div>
+            {Array.from({ length: cards }, (_, i) => i).map((card) => (
+              <Skeleton
+                key={card}
+                data-skeleton="card"
+                className="h-[64px] rounded-[var(--radius-md)]"
+              />
+            ))}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
