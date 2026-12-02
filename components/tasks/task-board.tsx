@@ -290,6 +290,7 @@ function BoardCardContent({
               bucket={task.priorityBucket}
               urgency={task.urgency}
               importance={task.importance}
+              className={isDone ? "grayscale" : undefined}
             />
           ) : null}
           {dueLabel ? (

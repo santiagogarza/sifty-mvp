@@ -143,7 +143,10 @@ export function TaskList({
   React.useEffect(() => {
     if (!autoFocus || tasks.length === 0 || didInitialFocus.current) return;
     didInitialFocus.current = true;
-    listRef.current?.focus({ preventScroll: true });
+    // A fresh document counts programmatic focus as :focus-visible, which
+    // would ring the whole list in the accent on every page load. The ring
+    // still shows once the user actually navigates with the keyboard.
+    listRef.current?.focus({ preventScroll: true, focusVisible: false } as FocusOptions);
   }, [tasks.length, autoFocus]);
 
   React.useEffect(() => {

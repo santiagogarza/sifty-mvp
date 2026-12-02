@@ -117,6 +117,16 @@ describe("TaskRow complete circle", () => {
     expect(screen.getByRole("img", { name: "Repeats weekly on Mon, Thu" })).toBeInTheDocument();
   });
 
+  it("keeps the warm pill for open work and desaturates it once done (T13)", () => {
+    const open = makeTask({ id: "task_open", lifecycle: "active", priorityBucket: "do_now" });
+    const { unmount } = render(<TaskRow task={open} onOpen={vi.fn()} labels={[]} />);
+    expect(screen.getByTestId("priority-pill")).not.toHaveClass("grayscale");
+    unmount();
+    const done = makeTask({ id: "task_done", lifecycle: "done", priorityBucket: "do_now" });
+    render(<TaskRow task={done} onOpen={vi.fn()} labels={[]} />);
+    expect(screen.getByTestId("priority-pill")).toHaveClass("grayscale");
+  });
+
   it("renders no pill or repeat mark for an unranked one-off", () => {
     const task = makeTask({ id: "task_plain", lifecycle: "inbox" });
     render(<TaskRow task={task} onOpen={vi.fn()} labels={[]} />);

@@ -139,6 +139,7 @@ export const TaskRow = React.forwardRef<
           urgency={task.urgency}
           importance={task.importance}
           compact
+          className={isDone ? "grayscale" : undefined}
         />
       </span>
 
