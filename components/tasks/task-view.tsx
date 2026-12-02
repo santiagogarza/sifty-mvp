@@ -80,7 +80,7 @@ export function TaskView({
       ) : (
         header
       )}
-      {ready ? <WelcomeCard /> : null}
+      {ready ? <WelcomeCard here={board ? undefined : visible} /> : null}
       {ready && !board ? aboveList : null}
       {!ready ? (
         <TaskListSkeleton />
