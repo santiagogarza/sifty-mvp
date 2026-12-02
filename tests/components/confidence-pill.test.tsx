@@ -100,6 +100,22 @@ describe("ConfidencePill", () => {
     expect(document.querySelector("[data-radix-popper-content-wrapper] p")).toBeNull();
   });
 
+  it("the plain-text pill (rows, cards) still opens its tooltip on hover", async () => {
+    const user = userEvent.setup();
+    render(
+      <ConfidencePill
+        compact
+        interactive={false}
+        task={{ aiStatus: "ready", confidence: 0.38, rationale: "Personal or work?" }}
+      />,
+    );
+    const pill = screen.getByTestId("confidence-pill");
+    expect(pill.tagName).toBe("SPAN");
+    await user.hover(pill);
+    expect((await screen.findAllByText("Confidence: 38%")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("Personal or work?")).length).toBeGreaterThan(0);
+  });
+
   it("clamps out-of-range confidences", () => {
     expect(confidencePercent(1.4)).toBe(100);
     expect(confidencePercent(-0.2)).toBe(0);

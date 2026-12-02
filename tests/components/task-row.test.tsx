@@ -101,6 +101,12 @@ describe("TaskRow complete circle", () => {
     const low = makeTask({ id: "task_low", lifecycle: "inbox", confidence: 0.38 });
     const { unmount } = render(<TaskRow task={low} onOpen={vi.fn()} labels={[]} />);
     expect(screen.getByTestId("confidence-pill")).toHaveTextContent("Unsure");
+
+    // Plain text inside the option, like on board cards: the complete circle is the row's only control.
+    const pill = screen.getByTestId("confidence-pill");
+    expect(pill.tagName).toBe("SPAN");
+    expect(pill).not.toHaveAttribute("tabindex");
+    expect(screen.getAllByRole("button")).toHaveLength(1);
     unmount();
 
     const high = makeTask({ id: "task_high", lifecycle: "inbox", confidence: 0.9 });

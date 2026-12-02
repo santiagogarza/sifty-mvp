@@ -628,7 +628,7 @@ describe("TaskList keyboard completion and tab order", () => {
     );
     const pills = screen.getAllByTestId("confidence-pill");
     expect(pills).toHaveLength(2);
-    expect(pills.every((p) => p.tabIndex === -1)).toBe(true);
+    expect(pills.every((p) => p.tagName === "SPAN" && !p.hasAttribute("tabindex"))).toBe(true);
 
     expect(screen.getByRole("listbox")).toHaveFocus();
     await user.tab();
