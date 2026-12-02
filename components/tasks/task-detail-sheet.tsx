@@ -265,6 +265,7 @@ function DetailBody({
               isDone && "line-through text-[var(--fg-subtle)]",
             )}
             placeholder="Task title"
+            aria-label="Task title"
           />
         </div>
 
@@ -280,9 +281,12 @@ function DetailBody({
         ) : null}
 
         <section {...fillProps(0, "mt-5")}>
-          <div className="text-eyebrow mb-1.5">Next action</div>
+          <label htmlFor={`next-action-${task.id}`} className="text-eyebrow mb-1.5 block">
+            Next action
+          </label>
           <div className="group relative">
             <Textarea
+              id={`next-action-${task.id}`}
               value={task.nextAction ?? ""}
               maxLength={TASK_LIMITS.nextAction}
               placeholder={nextActionPending ? "" : "What's the very next concrete step?"}
@@ -847,6 +851,7 @@ function ClarifyingQuestion({ task }: { task: Task }) {
             <Input
               value={answer}
               placeholder={options.length ? "Or answer in your own words…" : "Answer briefly…"}
+              aria-label="Your answer"
               onChange={(e) => setAnswer(e.target.value)}
               className="h-8 text-[13px] bg-[var(--bg)]"
             />
@@ -1286,6 +1291,7 @@ function LabelEditor({
             else setAdding(false);
           }}
           placeholder="Label name"
+          aria-label="New label name"
           className="h-6 w-[140px] text-[12px]"
         />
       ) : atCap ? null : (
@@ -1431,6 +1437,7 @@ function SubtaskList({
               }
             }}
             placeholder="Add a subtask"
+            aria-label="New subtask"
             className="flex-1 bg-transparent text-[13px] text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:outline-none"
           />
         </div>

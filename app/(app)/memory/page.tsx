@@ -56,6 +56,7 @@ function MemoryList({ memories }: { memories: Memory[] }) {
           maxLength={MEMORY_LIMITS.text}
           onChange={(e) => setDraft(e.target.value)}
           placeholder="A preference, a fact, or a piece of context Sifty should remember…"
+          aria-label="New memory"
           className="bg-transparent border-transparent text-[14px]"
           rows={2}
         />
@@ -84,6 +85,7 @@ function MemoryList({ memories }: { memories: Memory[] }) {
             <div className="flex flex-1 min-w-0 items-start gap-3">
               <Brain size={14} className="text-[var(--ai)] mt-[3px] shrink-0" />
               <AutoGrowTextarea
+                aria-label="Memory"
                 value={m.text}
                 maxLength={MEMORY_LIMITS.text}
                 onChange={(e) => update(m.id, { text: e.target.value })}
