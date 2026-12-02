@@ -1,6 +1,7 @@
 import { getSession } from "@/lib/auth/session";
 import { getRepos } from "@/lib/db/repos";
 import { listOpen } from "@/lib/decisions/service";
+import { errorText } from "@/lib/i18n/server";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -15,7 +16,7 @@ const OPEN_LIMIT = 50;
  */
 export async function GET(req: Request) {
   const session = await getSession(req);
-  if (!session) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  if (!session) return NextResponse.json({ error: errorText(req, "notSignedIn") }, { status: 401 });
   const userId = session.user.id;
   const repos = getRepos();
 

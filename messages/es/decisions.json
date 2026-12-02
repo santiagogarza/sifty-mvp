@@ -37,7 +37,9 @@
       "resifting": "Respondida — Sifty está volviendo a clasificar “{title}”",
       "answered": "Respondida",
       "noted": "Entendido — Sifty no volverá a sugerirlo.",
-      "keptRead": "Sifty mantuvo su propia interpretación de “{title}”. Vuelve a clasificar la tarea cuando quieras."
+      "keptRead": "Sifty mantuvo su propia interpretación de “{title}”. Vuelve a clasificar la tarea cuando quieras.",
+      "answerFailed": "No se pudo enviar esa respuesta. Inténtalo de nuevo.",
+      "dismissFailed": "No se pudo omitir esa pregunta. Inténtalo de nuevo."
     },
     "keys": {
       "move": "mover",
@@ -52,5 +54,13 @@
     "questions": "<hl>Preguntas aclaratorias</hl> — cuando una clasificación no está segura de lo que quisiste decir, aparece aquí una pregunta corta en lugar de una suposición equivocada.",
     "memory": "<hl>Sugerencias de memoria</hl> — preferencias que Sifty nota en tus ediciones, para que las conserves o las descartes.",
     "approvals": "<hl>Aprobaciones</hl> — borradores y acciones que preparó un agente, esperando tu visto bueno."
+  },
+  "linkPage": {
+    "title": "{label} — Sifty",
+    "answerLabel": "Responder «{option}»",
+    "dismissLabel": "Que Sifty decida",
+    "answerQuestion": "¿Enviar esta respuesta a Sifty?",
+    "dismissQuestion": "¿Omitir esta pregunta y quedarte con la interpretación de Sifty?",
+    "openInstead": "Abrir en Sifty"
   }
 }

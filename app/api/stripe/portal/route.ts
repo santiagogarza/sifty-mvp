@@ -1,6 +1,7 @@
 import { getSession } from "@/lib/auth/session";
 import { StripeNotConfiguredError, getStripe } from "@/lib/billing/stripe";
 import { getRepos } from "@/lib/db/repos";
+import { errorText } from "@/lib/i18n/server";
 import { enforceRateLimit } from "@/lib/ratelimit/guard";
 import { STRIPE_IP_POLICY, STRIPE_USER_POLICY } from "@/lib/ratelimit/policies";
 import { NextResponse } from "next/server";
@@ -13,27 +14,24 @@ export async function POST(req: Request) {
   const ipLimit = await enforceRateLimit(req, {
     route: "stripe-user",
     ip: STRIPE_IP_POLICY,
-    message: "Too many portal requests. Try again in a moment.",
+    message: errorText(req, "rateLimited.portal"),
   });
   if (!ipLimit.ok) return ipLimit.response;
 
   const session = await getSession(req);
-  if (!session) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  if (!session) return NextResponse.json({ error: errorText(req, "notSignedIn") }, { status: 401 });
 
   const limit = await enforceRateLimit(req, {
     route: "stripe-user",
     subject: { id: session.user.id, policy: STRIPE_USER_POLICY },
-    message: "Too many portal requests. Try again in a moment.",
+    message: errorText(req, "rateLimited.portal"),
   });
   if (!limit.ok) return limit.response;
 
   const repos = getRepos();
   const ent = await repos.entitlements.get(session.user.id);
   if (!ent?.stripeCustomerId) {
-    return NextResponse.json(
-      { error: "No Stripe customer for this account. Start a checkout first." },
-      { status: 400 },
-    );
+    return NextResponse.json({ error: errorText(req, "billing.noCustomer") }, { status: 400 });
   }
 
   try {

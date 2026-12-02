@@ -84,6 +84,14 @@ export function physicalClasses(value: string): string[] {
     .filter((cls) => !DIRECTION_NEUTRAL.test(cls));
 }
 
+/** Key names on `<Kbd>` stay as printed on the keyboard. */
+function insideKbd(node: ts.Node): boolean {
+  const parent = node.parent;
+  if (!parent || !ts.isJsxElement(parent)) return false;
+  const tag = parent.openingElement.tagName.getText();
+  return tag === "Kbd" || tag === "kbd";
+}
+
 function ignored(source: ts.SourceFile, node: ts.Node): boolean {
   const lines = source.text.split("\n");
   const line = source.getLineAndCharacterOfPosition(node.getStart(source)).line;
@@ -158,7 +166,7 @@ export function scanSource(file: string, text: string, terms: readonly string[] 
 
   const visit = (node: ts.Node) => {
     if (ts.isJsxText(node)) {
-      if (isCopy(node.text, terms)) report(node, "hardcoded-text", node.text);
+      if (isCopy(node.text, terms) && !insideKbd(node)) report(node, "hardcoded-text", node.text);
     } else if (ts.isJsxAttribute(node) && node.initializer) {
       const name = node.name.getText();
       const init = node.initializer;

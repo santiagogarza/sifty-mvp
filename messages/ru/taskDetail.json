@@ -72,7 +72,9 @@
     "placeholder": "Answer briefly…",
     "reply": "Reply",
     "letSiftyDecide": "Let Sifty decide",
-    "assumptions": "Sifted on Sifty's own assumptions — you skipped its question. <resift>Re-sift</resift> if it got something wrong."
+    "assumptions": "Sifted on Sifty's own assumptions — you skipped its question. <resift>Re-sift</resift> if it got something wrong.",
+    "answerFailed": "Couldn’t send that answer. Try again.",
+    "dismissFailed": "Couldn’t skip that question. Try again."
   },
   "due": {
     "inThreeDays": "In 3 days",

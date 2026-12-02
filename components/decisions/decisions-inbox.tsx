@@ -198,7 +198,7 @@ const DecisionCard = React.forwardRef<
       });
       setBusy(null);
       if (!result.ok) {
-        toast(result.error);
+        toast(result.error ?? t("toast.answerFailed"));
         return;
       }
       toast(
@@ -218,7 +218,7 @@ const DecisionCard = React.forwardRef<
     const result = await dismiss(decision.id);
     setBusy(null);
     if (!result.ok) {
-      toast(result.error);
+      toast(result.error ?? t("toast.dismissFailed"));
       return;
     }
     toast(proposal ? t("toast.noted") : t("toast.keptRead", { title }));

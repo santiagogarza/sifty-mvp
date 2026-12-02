@@ -1,7 +1,12 @@
-import { SITE_DESCRIPTION } from "@/lib/site/config";
+import { DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { translatorFor } from "@/lib/i18n/server";
 import { ImageResponse } from "next/og";
 
-export const alt = "Sifty — write it down, Sifty does the rest";
+// One static share image for every language: crawlers fetch it without a
+// locale, and English is the source copy.
+const t = translatorFor(DEFAULT_LOCALE, "marketing");
+
+export const alt = t("site.title");
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -56,8 +61,8 @@ export default function OpenGraphImage() {
             letterSpacing: -2,
           }}
         >
-          <span>Write it down.</span>
-          <span>Sifty does the rest.</span>
+          <span>{t("og.line1")}</span>
+          <span>{t("og.line2")}</span>
         </div>
         <div
           style={{
@@ -68,7 +73,7 @@ export default function OpenGraphImage() {
             maxWidth: 980,
           }}
         >
-          {SITE_DESCRIPTION}
+          {t("site.description")}
         </div>
       </div>
     </div>,

@@ -4,6 +4,7 @@ import * as schema from "@/lib/db/schema";
 import { isDemoSeedEnabled, seedDemoWorkspaceIfEmpty } from "@/lib/demo/seed-demo";
 import { sendTemplate } from "@/lib/email/templates";
 import { TRIAL_DAYS, creatorSnapshot, withResolvedTier } from "@/lib/entitlements/entitlements";
+import { recipientLocale } from "@/lib/i18n/server";
 import { reportError } from "@/lib/observability/report-error";
 import { seedStarterWorkspaceIfEmpty } from "@/lib/onboarding/seed";
 import { id as makeId } from "@/lib/utils/ids";
@@ -156,10 +157,11 @@ function createAuth(repos: Repos) {
       resetPasswordTokenExpiresIn: 60 * 60,
       revokeSessionsOnPasswordReset: true,
       password: { verify: verifyPasswordHash },
-      sendResetPassword: async ({ user, url }) => {
+      sendResetPassword: async ({ user, url }, request) => {
+        const locale = await recipientLocale({ userId: user.id, request });
         await sendTemplate("password-reset", {
           to: user.email,
-          props: { name: user.name, resetUrl: url },
+          props: { name: user.name, resetUrl: url, locale },
         });
       },
     },
@@ -170,10 +172,11 @@ function createAuth(repos: Repos) {
       sendOnSignIn: true,
       autoSignInAfterVerification: true,
       expiresIn: 60 * 60,
-      sendVerificationEmail: async ({ user, url }) => {
+      sendVerificationEmail: async ({ user, url }, request) => {
+        const locale = await recipientLocale({ userId: user.id, request });
         await sendTemplate("verify-email", {
           to: user.email,
-          props: { name: user.name, verifyUrl: url },
+          props: { name: user.name, verifyUrl: url, locale },
         });
       },
       // First mailbox proof. Unless the link is opened from the browser
@@ -251,8 +254,9 @@ function createAuth(repos: Repos) {
         // strips any password or session set before it (GHSA-qq9h-g4jm-xgf3).
         // Rerouting to a verification email would let whoever registered the
         // address first keep their password on the owner's account.
-        sendMagicLink: async ({ email, url }) => {
-          await sendTemplate("magic-link", { to: email, props: { magicLinkUrl: url } });
+        sendMagicLink: async ({ email, url }, ctx) => {
+          const locale = await recipientLocale({ email, request: ctx?.request });
+          await sendTemplate("magic-link", { to: email, props: { magicLinkUrl: url, locale } });
         },
       }),
       nextCookies(),
@@ -449,9 +453,15 @@ export async function sessionCookieNames(): Promise<
 async function sendWelcome(user: { id: string; email: string; name: string }): Promise<void> {
   const appUrl = getAuthBaseUrl();
   try {
+    const locale = await recipientLocale({ userId: user.id });
     await sendTemplate("welcome", {
       to: user.email,
-      props: { name: user.name, appUrl, unsubscribeUrl: `${appUrl}/settings/notifications` },
+      props: {
+        name: user.name,
+        appUrl,
+        unsubscribeUrl: `${appUrl}/settings/notifications`,
+        locale,
+      },
       idempotencyKey: `welcome:${user.id}`,
     });
   } catch (err) {

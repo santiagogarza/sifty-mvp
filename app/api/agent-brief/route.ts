@@ -4,6 +4,7 @@ import { recordAiRun } from "@/lib/ai/ai-runs";
 import { AiConfigError } from "@/lib/ai/provider";
 import { getSession } from "@/lib/auth/session";
 import { getRepos } from "@/lib/db/repos";
+import { errorText } from "@/lib/i18n/server";
 import { reportError } from "@/lib/observability/report-error";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -26,11 +27,11 @@ export async function POST(req: Request) {
   const json = await req.json().catch(() => null);
   const parsed = Body.safeParse(json);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Invalid body" }, { status: 400 });
+    return NextResponse.json({ error: errorText(req, "invalidBody") }, { status: 400 });
   }
 
   const session = await getSession(req);
-  if (!session) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  if (!session) return NextResponse.json({ error: errorText(req, "notSignedIn") }, { status: 401 });
 
   const gate = await gateAiRequest({ req, session, bucket: "brief" });
   if (!gate.ok) return gate.response;
@@ -38,10 +39,7 @@ export async function POST(req: Request) {
   const repos = getRepos();
   const task = await repos.tasks.get(session.user.id, parsed.data.taskId);
   if (!task) {
-    return NextResponse.json(
-      { error: "Task not found on the server yet. Try again in a moment." },
-      { status: 404 },
-    );
+    return NextResponse.json({ error: errorText(req, "taskNotSynced") }, { status: 404 });
   }
 
   const offline = resolveOfflineMode(req);
@@ -78,7 +76,7 @@ export async function POST(req: Request) {
       reportError(err, { area: "agent-brief.config", userId: session.user.id });
       return NextResponse.json(
         {
-          error: "AI is not configured on this server. Check the AI_TRANSPORT settings.",
+          error: errorText(req, "aiNotConfigured"),
           code: err.code,
         },
         { status: 503 },
@@ -109,6 +107,6 @@ export async function POST(req: Request) {
       status: "failed",
       error: message,
     });
-    return NextResponse.json({ error: "Brief generation failed — try again." }, { status: 500 });
+    return NextResponse.json({ error: errorText(req, "briefFailed") }, { status: 500 });
   }
 }

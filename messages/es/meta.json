@@ -1,4 +1,9 @@
 {
   "status": "complete",
-  "identical": []
+  "identical": [
+    "account.notifications.recent.channel.push",
+    "auth.form.displayNamePlaceholder",
+    "taskDetail.effort.hint.quick",
+    "taskDetail.effort.hint.small"
+  ]
 }

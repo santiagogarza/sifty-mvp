@@ -40,6 +40,8 @@ export const NAMESPACES = [
   "auth",
   "common",
   "decisions",
+  "emails",
+  "errors",
   "marketing",
   "memory",
   "settings",

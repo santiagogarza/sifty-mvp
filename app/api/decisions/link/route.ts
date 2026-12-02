@@ -3,6 +3,8 @@ import { type Session, getSession } from "@/lib/auth/session";
 import { getRepos } from "@/lib/db/repos";
 import { answerDecision, dismissDecision } from "@/lib/decisions/actions";
 import { type DecisionLinkClaims, verifyDecisionLinkToken } from "@/lib/decisions/links";
+import { type Locale, localeDirection } from "@/lib/i18n/config";
+import { errorText, requestLocale, translatorFor } from "@/lib/i18n/server";
 import { getSiteUrl } from "@/lib/site/config";
 import { NextResponse } from "next/server";
 
@@ -36,7 +38,8 @@ export async function GET(req: Request) {
   if (refused) return refused;
 
   if (claims.link.action === "open") return redirect(openPath(claims));
-  return confirmPage(token ?? "", claims);
+  const owner = await getRepos().users.getById(claims.userId);
+  return confirmPage(token ?? "", claims, requestLocale(req, owner));
 }
 
 export async function POST(req: Request) {
@@ -87,7 +90,7 @@ async function refuseForeignSession(
 ): Promise<NextResponse | null> {
   const current = session === undefined ? await getSession(req) : session;
   if (current && current.user.id !== claims.userId) {
-    return NextResponse.json({ error: "This link belongs to another account" }, { status: 403 });
+    return NextResponse.json({ error: errorText(req, "decision.otherAccount") }, { status: 403 });
   }
   return null;
 }
@@ -112,20 +115,22 @@ function redirect(path: string): NextResponse {
  * script, styled inline so it renders in any webview. The token travels in
  * the form body, never in a URL a scanner could follow.
  */
-function confirmPage(token: string, claims: DecisionLinkClaims): NextResponse {
+function confirmPage(token: string, claims: DecisionLinkClaims, locale: Locale): NextResponse {
+  const t = translatorFor(locale, "decisions");
   const link = claims.link;
-  const label = link.action === "answer" ? `Answer “${link.option}”` : "Let Sifty decide";
-  const question =
+  const label =
     link.action === "answer"
-      ? "Send this answer to Sifty?"
-      : "Skip this question and keep Sifty’s own read of the task?";
+      ? t("linkPage.answerLabel", { option: link.option })
+      : t("linkPage.dismissLabel");
+  const question =
+    link.action === "answer" ? t("linkPage.answerQuestion") : t("linkPage.dismissQuestion");
   const html = `<!doctype html>
-<html lang="en">
+<html lang="${locale}" dir="${localeDirection(locale)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>${escapeHtml(label)} — Sifty</title>
+<title>${escapeHtml(t("linkPage.title", { label }))}</title>
 <style>
   body { margin: 0; min-height: 100dvh; display: grid; place-items: center; font: 16px/1.5 system-ui, sans-serif; background: #f7f7f4; color: #26251e; }
   main { max-width: 420px; padding: 32px 24px; text-align: center; }
@@ -143,7 +148,7 @@ function confirmPage(token: string, claims: DecisionLinkClaims): NextResponse {
     <input type="hidden" name="token" value="${escapeHtml(token)}">
     <button type="submit">${escapeHtml(label)}</button>
   </form>
-  <a href="${escapeHtml(openPath(claims))}">Open in Sifty instead</a>
+  <a href="${escapeHtml(openPath(claims))}">${escapeHtml(t("linkPage.openInstead"))}</a>
 </main>
 </body>
 </html>`;

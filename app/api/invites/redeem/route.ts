@@ -1,8 +1,9 @@
 import { botDeniedResponse, verifyNotBot } from "@/lib/abuse/botid";
 import { getSession } from "@/lib/auth/session";
 import { getRepos } from "@/lib/db/repos";
+import { errorText } from "@/lib/i18n/server";
 import { InviteNotConfiguredError } from "@/lib/invites/codes";
-import { REDEEM_MESSAGES, type RedeemFailure, redeemInviteCode } from "@/lib/invites/service";
+import { type RedeemFailure, redeemInviteCode } from "@/lib/invites/service";
 import { reportError } from "@/lib/observability/report-error";
 import { enforceRateLimit } from "@/lib/ratelimit/guard";
 import { REDEEM_IP_POLICY, REDEEM_POLICY } from "@/lib/ratelimit/policies";
@@ -36,27 +37,27 @@ export async function POST(req: Request) {
   const ipLimit = await enforceRateLimit(req, {
     route: "redeem",
     ip: REDEEM_IP_POLICY,
-    message: "Too many attempts. Try again in a minute.",
+    message: errorText(req, "rateLimited.attempts"),
   });
   if (!ipLimit.ok) return ipLimit.response;
 
   const session = await getSession(req);
-  if (!session) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  if (!session) return NextResponse.json({ error: errorText(req, "notSignedIn") }, { status: 401 });
 
   const limit = await enforceRateLimit(req, {
     route: "redeem",
     subject: { id: session.user.id, policy: REDEEM_POLICY },
-    message: "Too many attempts. Try again in a minute.",
+    message: errorText(req, "rateLimited.attempts"),
   });
   if (!limit.ok) return limit.response;
 
   const bot = await verifyNotBot("invites.redeem");
-  if (bot.isBot) return botDeniedResponse();
+  if (bot.isBot) return botDeniedResponse(req);
 
   const json = await req.json().catch(() => null);
   const parsed = Body.safeParse(json);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Enter an invite code." }, { status: 400 });
+    return NextResponse.json({ error: errorText(req, "invite.required") }, { status: 400 });
   }
 
   try {
@@ -67,7 +68,7 @@ export async function POST(req: Request) {
     });
     if (!result.ok) {
       return NextResponse.json(
-        { error: REDEEM_MESSAGES[result.reason], code: result.reason },
+        { error: errorText(req, `invite.${result.reason}`), code: result.reason },
         { status: STATUS_BY_REASON[result.reason] },
       );
     }
@@ -77,6 +78,6 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: err.message }, { status: 503 });
     }
     reportError(err, { area: "invites.redeem", userId: session.user.id });
-    return NextResponse.json({ error: "Could not redeem the code right now." }, { status: 500 });
+    return NextResponse.json({ error: errorText(req, "invite.failed") }, { status: 500 });
   }
 }

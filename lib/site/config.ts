@@ -7,13 +7,6 @@ import { CREATOR_EMAIL } from "@/lib/auth/session-shared";
 
 export const SITE_NAME = "Sifty";
 export const LEGAL_ENTITY = "Waimaka, Inc";
-/**
- * English only: the static share image renders it. Page metadata reads the
- * localized `marketing.site.description` instead.
- */
-export const SITE_DESCRIPTION =
-  "Capture a task in a second. Sifty fills in the details, prioritizes it, breaks it down, and gets most of it done before you come back.";
-
 const DEFAULT_SITE_URL = "http://localhost:3000";
 
 /**

@@ -1,7 +1,7 @@
 import type { WeeklyReview } from "@/lib/notifications/digest";
 import { Heading, Section, Text } from "react-email";
-import { OpenAppButton, TaskRows, digestStyles } from "./digest-shared";
-import { EmailLayout, styles } from "./layout";
+import { OpenAppButton, TaskRows, digestStyles, eyebrowStyle } from "./digest-shared";
+import { EmailLayout, emailCopy, styles } from "./layout";
 
 export interface DigestWeeklyReviewProps {
   review: WeeklyReview;
@@ -10,46 +10,65 @@ export interface DigestWeeklyReviewProps {
 }
 
 export const digestWeeklyReviewSubject = ({ review }: DigestWeeklyReviewProps) =>
-  `Your week in review — ${review.completedCount} done, ${review.upcoming.length} coming up`;
-
-function finishedLine(count: number): string {
-  if (count === 0) return "Nothing finished";
-  return `${count} ${count === 1 ? "task" : "tasks"} finished`;
-}
+  emailCopy(review.locale)("weeklyReview.subject", {
+    done: review.completedCount,
+    upcoming: review.upcoming.length,
+  });
 
 export function DigestWeeklyReview({
   review,
   unsubscribeUrl,
   settingsUrl,
 }: DigestWeeklyReviewProps) {
+  const { locale } = review;
+  const t = emailCopy(locale);
+  const counts = {
+    range: review.rangeLabel,
+    done: review.completedCount,
+    slipped: review.overdue.length,
+  };
   return (
     <EmailLayout
-      preview={`${review.rangeLabel}: ${review.completedCount} done, ${review.overdue.length} overdue, ${review.upcoming.length} due this week.`}
+      preview={t("weeklyReview.preview", {
+        range: review.rangeLabel,
+        done: review.completedCount,
+        overdue: review.overdue.length,
+        upcoming: review.upcoming.length,
+      })}
       category="notification"
-      reason={`You receive a weekly review because it is turned on in your Sifty notification settings (${settingsUrl}).`}
+      reason={t("weeklyReview.reason", { url: settingsUrl })}
       unsubscribeUrl={unsubscribeUrl}
+      locale={locale}
     >
-      <Heading style={styles.heading}>Your week, {review.name}</Heading>
+      <Heading style={styles.heading}>{t("weeklyReview.heading", { name: review.name })}</Heading>
       <Text style={styles.text}>
-        {review.rangeLabel}. {finishedLine(review.completedCount)}
-        {review.overdue.length ? `, ${review.overdue.length} slipped` : ""}.
+        {review.overdue.length
+          ? t("weeklyReview.summarySlipped", counts)
+          : t("weeklyReview.summary", counts)}
       </Text>
 
       <Section style={digestStyles.section}>
-        <Text style={digestStyles.eyebrow}>Where things stand</Text>
+        <Text style={eyebrowStyle(locale)}>{t("weeklyReview.standing")}</Text>
         <Text style={digestStyles.stat}>
-          Inbox {review.inboxCount} · Focus {review.focusCount} · Waiting on {review.waitingCount}
+          {t("weeklyReview.counts", {
+            inbox: review.inboxCount,
+            focus: review.focusCount,
+            waiting: review.waitingCount,
+          })}
         </Text>
       </Section>
 
-      <TaskRows title="Finished" tasks={review.completed} showDue={false} />
-      <TaskRows title="Slipped" tasks={review.overdue} />
-      <TaskRows title="Coming up this week" tasks={review.upcoming} />
+      <TaskRows
+        title={t("digest.sections.finished")}
+        tasks={review.completed}
+        showDue={false}
+        locale={locale}
+      />
+      <TaskRows title={t("digest.sections.slipped")} tasks={review.overdue} locale={locale} />
+      <TaskRows title={t("digest.sections.upcoming")} tasks={review.upcoming} locale={locale} />
 
-      <Text style={{ ...styles.muted, marginTop: 18 }}>
-        A ten-minute review is enough: clear Inbox, re-date what slipped, pick three for Focus.
-      </Text>
-      <OpenAppButton href={`${review.appUrl}/inbox`} label="Review in Sifty" />
+      <Text style={{ ...styles.muted, marginTop: 18 }}>{t("weeklyReview.tip")}</Text>
+      <OpenAppButton href={`${review.appUrl}/inbox`} label={t("weeklyReview.action")} />
     </EmailLayout>
   );
 }

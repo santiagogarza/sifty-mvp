@@ -2,6 +2,7 @@ import { gateAiRequestByIp, resolveOfflineMode } from "@/lib/ai/ai-gate";
 import { enqueueSift } from "@/lib/ai/sift/enqueue";
 import { getSession } from "@/lib/auth/session";
 import { getRepos } from "@/lib/db/repos";
+import { errorText } from "@/lib/i18n/server";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -35,18 +36,18 @@ export async function POST(req: Request) {
   const parsed = Body.safeParse(json);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: "Invalid body", issues: parsed.error.flatten() },
+      { error: errorText(req, "invalidBody"), issues: parsed.error.flatten() },
       { status: 400 },
     );
   }
 
   const session = await getSession(req);
   if (!session) {
-    return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+    return NextResponse.json({ error: errorText(req, "notSignedIn") }, { status: 401 });
   }
 
   const task = await getRepos().tasks.get(session.user.id, parsed.data.taskId);
-  if (!task) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  if (!task) return NextResponse.json({ error: errorText(req, "notFound") }, { status: 404 });
 
   const result = await enqueueSift({
     req,
@@ -76,7 +77,7 @@ export async function POST(req: Request) {
     );
   }
   return NextResponse.json(
-    { error: "Sifting could not start — try again.", task: result.task },
+    { error: errorText(req, "siftCouldNotStart"), task: result.task },
     { status: 503 },
   );
 }

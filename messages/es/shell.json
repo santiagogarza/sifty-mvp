@@ -16,7 +16,7 @@
     "searchAndJump": "Buscar e ir",
     "capture": "Capturar",
     "captureTask": "Capturar tarea",
-    "decisionsWaiting": "{count, plural, =0 {Decisiones} other {Decisiones, # pendientes}}"
+    "decisionsWaiting": "{count, plural, =0 {Decisiones} one {Decisiones, # pendiente} other {Decisiones, # pendientes}}"
   },
   "sync": {
     "offline": "No se puede conectar con Sifty — los cambios se guardan en este dispositivo y se sincronizarán.",

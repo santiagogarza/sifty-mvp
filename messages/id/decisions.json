@@ -37,7 +37,9 @@
       "resifting": "Answered — Sifty is re-sifting “{title}”",
       "answered": "Answered",
       "noted": "Noted — Sifty won't suggest that again.",
-      "keptRead": "Sifty kept its own read of “{title}”. Re-sift the task anytime."
+      "keptRead": "Sifty kept its own read of “{title}”. Re-sift the task anytime.",
+      "answerFailed": "Couldn’t send that answer. Try again.",
+      "dismissFailed": "Couldn’t skip that question. Try again."
     },
     "keys": {
       "move": "move",
@@ -52,5 +54,13 @@
     "questions": "<hl>Clarifying questions</hl> — when a sift is unsure what you meant, one short question shows up here instead of a wrong guess.",
     "memory": "<hl>Memory suggestions</hl> — preferences Sifty notices in your edits, for you to keep or drop.",
     "approvals": "<hl>Approvals</hl> — drafts and actions an agent prepared, waiting for your go-ahead."
+  },
+  "linkPage": {
+    "title": "{label} — Sifty",
+    "answerLabel": "Answer “{option}”",
+    "dismissLabel": "Let Sifty decide",
+    "answerQuestion": "Send this answer to Sifty?",
+    "dismissQuestion": "Skip this question and keep Sifty’s own read of the task?",
+    "openInstead": "Open in Sifty instead"
   }
 }

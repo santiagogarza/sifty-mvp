@@ -32,6 +32,14 @@ const SCAN_GLOBS = [
   "lib/email/templates/*.tsx",
 ];
 
+/** Called by schedulers and webhooks, never shown to a person. */
+const MACHINE_ROUTES = [
+  "app/.well-known/",
+  "app/api/cron/",
+  "app/api/stripe/webhook/",
+  "app/api/health/",
+];
+
 export function scanCode(): Finding[] {
   const files = execFileSync(
     "git",
@@ -43,7 +51,7 @@ export function scanCode(): Finding[] {
   )
     .split("\n")
     .filter(Boolean)
-    .filter((f) => !f.startsWith("app/.well-known/"));
+    .filter((f) => !MACHINE_ROUTES.some((prefix) => f.startsWith(prefix)));
   return files.flatMap((file) =>
     scanSource(file, readFileSync(path.join(ROOT, file), "utf8"), terms.terms),
   );

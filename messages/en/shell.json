@@ -16,7 +16,7 @@
     "searchAndJump": "Search & jump",
     "capture": "Capture",
     "captureTask": "Capture task",
-    "decisionsWaiting": "{count, plural, =0 {Decisions} other {Decisions, # waiting}}"
+    "decisionsWaiting": "{count, plural, =0 {Decisions} one {Decisions, # waiting} other {Decisions, # waiting}}"
   },
   "sync": {
     "offline": "Can't reach Sifty — changes are saved locally and will sync.",

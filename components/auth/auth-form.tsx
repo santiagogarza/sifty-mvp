@@ -137,7 +137,7 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
               className="mt-1.5"
-              placeholder="Santi"
+              placeholder={t("form.displayNamePlaceholder")}
             />
           </div>
         ) : null}

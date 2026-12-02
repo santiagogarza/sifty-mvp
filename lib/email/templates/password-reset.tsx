@@ -1,26 +1,27 @@
 import { Heading, Text } from "react-email";
-import { ActionButton, EmailLayout, styles } from "./layout";
+import { ActionButton, EmailLayout, type Localized, emailCopy, styles } from "./layout";
 
-export interface PasswordResetProps {
+export interface PasswordResetProps extends Localized {
   name: string;
   resetUrl: string;
 }
 
-export const passwordResetSubject = () => "Reset your Sifty password";
+export const passwordResetSubject = ({ locale }: Localized = {}) =>
+  emailCopy(locale)("passwordReset.subject");
 
-export function PasswordReset({ name, resetUrl }: PasswordResetProps) {
+export function PasswordReset({ name, resetUrl, locale }: PasswordResetProps) {
+  const t = emailCopy(locale);
   return (
     <EmailLayout
-      preview="Use this link to choose a new password."
+      preview={t("passwordReset.preview")}
       category="transactional"
-      reason="You received this because a password reset was requested for your Sifty account. If you didn't ask for it, you can ignore this email; your password stays the same."
+      reason={t("passwordReset.reason")}
+      locale={locale}
     >
-      <Heading style={styles.heading}>Reset your password</Heading>
-      <Text style={styles.text}>Hi {name},</Text>
-      <Text style={styles.text}>
-        Choose a new password with the link below. It expires in one hour and only works once.
-      </Text>
-      <ActionButton href={resetUrl} label="Choose a new password" />
+      <Heading style={styles.heading}>{t("passwordReset.heading")}</Heading>
+      <Text style={styles.text}>{t("passwordReset.greeting", { name })}</Text>
+      <Text style={styles.text}>{t("passwordReset.body")}</Text>
+      <ActionButton href={resetUrl} label={t("passwordReset.action")} locale={locale} />
     </EmailLayout>
   );
 }

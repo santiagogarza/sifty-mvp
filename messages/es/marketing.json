@@ -141,7 +141,7 @@
     }
   },
   "legal": {
-    "eyebrow": "Legal",
+    "eyebrow": "Aviso legal",
     "updated": "Última actualización: <time>{date}</time>",
     "draft": "<strong>Borrador.</strong> Este documento es un punto de partida en lenguaje sencillo, pendiente de revisión por parte de {entity}. Describe cómo funciona Sifty hoy en día, pero aún no lo ha revisado un abogado y puede cambiar antes del lanzamiento.",
     "translation": "Esta traducción se ofrece por conveniencia. Si difiere de la versión en inglés, prevalece la versión en inglés."
@@ -271,5 +271,9 @@
       "title": "Cambios en estos términos",
       "body": "Podemos actualizar estos términos. La fecha que aparece arriba indica la versión vigente. Si hay cambios sustanciales, te avisaremos por correo o en la app antes de que entren en vigor; si sigues usando Sifty después, significa que los aceptas."
     }
+  },
+  "og": {
+    "line1": "Anótalo.",
+    "line2": "Sifty se encarga del resto."
   }
 }

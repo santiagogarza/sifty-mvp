@@ -6,6 +6,7 @@ import { IdConflictError } from "@/lib/db/repos/types";
 import { TASK_LIMITS } from "@/lib/domain/limits";
 import { ClientId, TaskPatchSchema } from "@/lib/domain/task-patch-schema";
 import { TASK_EDITABLE_FIELDS, type Task } from "@/lib/domain/types";
+import { errorText } from "@/lib/i18n/server";
 import { type SiftSummary, completeRecurring, summarizeEnqueue } from "@/lib/recurrence/complete";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -14,7 +15,7 @@ export const runtime = "nodejs";
 
 export async function GET(req: Request) {
   const session = await getSession(req);
-  if (!session) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  if (!session) return NextResponse.json({ error: errorText(req, "notSignedIn") }, { status: 401 });
   const tasks = await getRepos().tasks.list(session.user.id);
   return NextResponse.json({ tasks });
 }
@@ -60,12 +61,12 @@ const SIFT_OWNED_FIELDS = [
 
 export async function POST(req: Request) {
   const session = await getSession(req);
-  if (!session) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  if (!session) return NextResponse.json({ error: errorText(req, "notSignedIn") }, { status: 401 });
 
   const json = await req.json().catch(() => null);
   const parsed = CreateBody.safeParse(json);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Invalid input" }, { status: 400 });
+    return NextResponse.json({ error: errorText(req, "invalidInput") }, { status: 400 });
   }
 
   const {
@@ -154,7 +155,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ task, sift, spawned }, { status: 201 });
   } catch (err) {
     if (err instanceof IdConflictError) {
-      return NextResponse.json({ error: "Task id is not available" }, { status: 409 });
+      return NextResponse.json({ error: errorText(req, "taskIdTaken") }, { status: 409 });
     }
     throw err;
   }

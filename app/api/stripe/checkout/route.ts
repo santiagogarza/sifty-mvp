@@ -2,6 +2,7 @@ import { getSession } from "@/lib/auth/session";
 import { StripeNotConfiguredError, getPriceIds, getStripe } from "@/lib/billing/stripe";
 import { getRepos } from "@/lib/db/repos";
 import { emptySnapshot } from "@/lib/entitlements/entitlements";
+import { errorText } from "@/lib/i18n/server";
 import { enforceRateLimit } from "@/lib/ratelimit/guard";
 import { STRIPE_IP_POLICY, STRIPE_USER_POLICY } from "@/lib/ratelimit/policies";
 import { NextResponse } from "next/server";
@@ -19,24 +20,24 @@ export async function POST(req: Request) {
   const ipLimit = await enforceRateLimit(req, {
     route: "stripe-user",
     ip: STRIPE_IP_POLICY,
-    message: "Too many checkout requests. Try again in a moment.",
+    message: errorText(req, "rateLimited.checkout"),
   });
   if (!ipLimit.ok) return ipLimit.response;
 
   const session = await getSession(req);
-  if (!session) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  if (!session) return NextResponse.json({ error: errorText(req, "notSignedIn") }, { status: 401 });
 
   const limit = await enforceRateLimit(req, {
     route: "stripe-user",
     subject: { id: session.user.id, policy: STRIPE_USER_POLICY },
-    message: "Too many checkout requests. Try again in a moment.",
+    message: errorText(req, "rateLimited.checkout"),
   });
   if (!limit.ok) return limit.response;
 
   const json = await req.json().catch(() => ({}));
   const parsed = Body.safeParse(json);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Invalid input" }, { status: 400 });
+    return NextResponse.json({ error: errorText(req, "invalidInput") }, { status: 400 });
   }
 
   const { monthly, yearly } = getPriceIds();
@@ -44,6 +45,7 @@ export async function POST(req: Request) {
   if (!priceId) {
     return NextResponse.json(
       {
+        // i18n-ignore: deployment misconfiguration, read by operators
         error: `Stripe price for ${parsed.data.cadence} is not configured. Set STRIPE_PRICE_${parsed.data.cadence.toUpperCase()}.`,
       },
       { status: 503 },
@@ -56,7 +58,7 @@ export async function POST(req: Request) {
   // billed by Stripe, and a second Checkout would open a second subscription.
   if (ent?.subscriptionActive) {
     return NextResponse.json(
-      { error: "You already have an active subscription. Manage it from the billing portal." },
+      { error: errorText(req, "billing.alreadySubscribed") },
       { status: 409 },
     );
   }

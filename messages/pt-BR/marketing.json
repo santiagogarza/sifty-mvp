@@ -271,5 +271,9 @@
       "title": "Changes to these terms",
       "body": "We may update these terms. The date at the top shows the current version. For material changes we will notify you by email or in the app before they take effect; continuing to use Sifty after that means you accept them."
     }
+  },
+  "og": {
+    "line1": "Write it down.",
+    "line2": "Sifty does the rest."
   }
 }

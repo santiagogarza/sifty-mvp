@@ -100,3 +100,39 @@ export async function syncAccountLocale(user: UserProfile): Promise<void> {
     // Best effort: the cookie still drives this device.
   }
 }
+
+/**
+ * The language to write to someone in when they are not looking at a page
+ * (email, push): their account's saved language, else the language of the
+ * request that triggered the send (sign-up, password reset), else English.
+ */
+export async function recipientLocale(who: {
+  userId?: string | null;
+  email?: string | null;
+  request?: Request | null;
+}): Promise<Locale> {
+  let saved: string | null | undefined;
+  try {
+    const { getRepos } = await import("@/lib/db/repos");
+    const users = getRepos().users;
+    const user = who.userId
+      ? await users.getById(who.userId)
+      : who.email
+        ? await users.getByEmail(who.email)
+        : null;
+    saved = user?.locale;
+  } catch {
+    saved = null;
+  }
+  if (isLocale(saved)) return saved;
+  let request = who.request ?? null;
+  if (!request) {
+    try {
+      const { headers } = await import("next/headers");
+      request = new Request("http://localhost/", { headers: await headers() });
+    } catch {
+      request = null;
+    }
+  }
+  return requestLocale(request);
+}

@@ -146,6 +146,7 @@ export function RedeemInviteForm({
           id="invite-code"
           value={code}
           onChange={(e) => setCode(e.target.value)}
+          // i18n-ignore: the invite code format, not copy
           placeholder="sifty-…"
           autoComplete="off"
           autoCapitalize="off"

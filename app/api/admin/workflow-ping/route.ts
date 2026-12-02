@@ -1,4 +1,5 @@
 import { requireCreator } from "@/lib/auth/require-creator";
+import { errorText } from "@/lib/i18n/server";
 import { reportError } from "@/lib/observability/report-error";
 import { startWorkflow, waitForRun } from "@/lib/workflows/dispatch";
 import { pingWorkflow } from "@/lib/workflows/ping";
@@ -40,7 +41,7 @@ export async function POST(req: Request) {
     reportError(err, { area: "workflow.ping", userId: gate.session.user.id });
     return NextResponse.json(
       {
-        error: "Workflow could not be started on this deployment.",
+        error: errorText(req, "workflowStartFailed"),
         detail: err instanceof Error ? err.message : String(err),
       },
       { status: 503 },

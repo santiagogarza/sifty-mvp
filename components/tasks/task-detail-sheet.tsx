@@ -798,7 +798,7 @@ function ClarifyingQuestion({ task }: { task: Task }) {
       setBusy(true);
       const result = await answerDecision(decision.id, { text, option: input.option ?? null });
       setBusy(false);
-      if (!result.ok) toast(result.error);
+      if (!result.ok) toast(result.error ?? t("answerFailed"));
       setAnswer("");
       return;
     }
@@ -823,7 +823,7 @@ function ClarifyingQuestion({ task }: { task: Task }) {
       setBusy(true);
       const result = await dismissDecision(decision.id);
       setBusy(false);
-      if (!result.ok) toast(result.error);
+      if (!result.ok) toast(result.error ?? t("dismissFailed"));
       return;
     }
     updateTask(task.id, { clarifyingQuestion: null }, { editedFields: [] });

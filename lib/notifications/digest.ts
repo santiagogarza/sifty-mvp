@@ -1,4 +1,6 @@
 import type { Effort, Lifecycle, PriorityBucket, Task } from "@/lib/domain/types";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { formatterFor, translatorFor } from "@/lib/i18n/server";
 import { addDays, localTime } from "./schedule";
 
 /**
@@ -48,10 +50,13 @@ export interface DigestInput {
   timeZone: string;
   name: string;
   appUrl: string;
+  /** The recipient's language; English when unknown. */
+  locale?: Locale;
 }
 
 export interface MorningPlan {
   kind: "morning_plan";
+  locale?: Locale;
   name: string;
   /** Local date key the plan is for. */
   dateKey: string;
@@ -70,6 +75,7 @@ export interface MorningPlan {
 
 export interface DueReminder {
   kind: "due_reminder";
+  locale?: Locale;
   name: string;
   dateKey: string;
   overdue: DigestTask[];
@@ -79,6 +85,7 @@ export interface DueReminder {
 
 export interface WeeklyReview {
   kind: "weekly_review";
+  locale?: Locale;
   name: string;
   weekKey: string;
   /** Local date range label, e.g. "Oct 5 – Oct 11". */
@@ -189,9 +196,14 @@ export function composeMorningPlan(input: DigestInput): MorningPlan | null {
 
   return {
     kind: "morning_plan",
+    locale: input.locale,
     name: input.name,
     dateKey,
-    dateLabel: formatDateKey(dateKey, { weekday: "long", month: "long", day: "numeric" }),
+    dateLabel: formatDateKey(
+      dateKey,
+      { weekday: "long", month: "long", day: "numeric" },
+      input.locale,
+    ),
     overdue: overdue.map(convert),
     dueToday: dueToday.map(convert),
     today: today.map(convert),
@@ -212,6 +224,7 @@ export function composeDueReminder(input: DigestInput): DueReminder | null {
   const convert = (t: Task) => toDigestTask(t, dateKey, input.appUrl);
   return {
     kind: "due_reminder",
+    locale: input.locale,
     name: input.name,
     dateKey,
     overdue: overdue.map(convert),
@@ -251,12 +264,10 @@ export function composeWeeklyReview(input: DigestInput): WeeklyReview | null {
 
   return {
     kind: "weekly_review",
+    locale: input.locale,
     name: input.name,
     weekKey: local.weekKey,
-    rangeLabel: `${formatDateKey(weekAgoKey, { month: "short", day: "numeric" })} – ${formatDateKey(
-      addDays(dateKey, -1),
-      { month: "short", day: "numeric" },
-    )}`,
+    rangeLabel: formatDateKeyRange(weekAgoKey, addDays(dateKey, -1), input.locale),
     completed: completed.map(convert),
     completedCount: completed.length,
     overdue: overdue.map(convert),
@@ -270,41 +281,48 @@ export function composeWeeklyReview(input: DigestInput): WeeklyReview | null {
 
 /** Short form for a notification banner; the email carries the detail. */
 export function pushPayloadFor(digest: Digest): PushPayload {
+  const locale = digest.locale ?? DEFAULT_LOCALE;
+  const t = translatorFor(locale, "emails");
+  const list = (parts: string[]) =>
+    formatterFor(locale).list(parts, { type: "unit", style: "short" });
   switch (digest.kind) {
     case "morning_plan": {
       const due = digest.overdue.length + digest.dueToday.length;
       const total = due + digest.today.length + digest.focus.length;
       const lead = digest.overdue[0] ?? digest.dueToday[0] ?? digest.today[0] ?? digest.focus[0];
       const parts: string[] = [];
-      if (digest.overdue.length) parts.push(plural(digest.overdue.length, "overdue"));
-      if (digest.dueToday.length) parts.push(`${digest.dueToday.length} due today`);
-      const summary = parts.length ? parts.join(", ") : `${plural(total, "task")} on your plate`;
+      if (digest.overdue.length) parts.push(t("push.overdue", { count: digest.overdue.length }));
+      if (digest.dueToday.length) parts.push(t("push.dueToday", { count: digest.dueToday.length }));
+      const summary = parts.length ? list(parts) : t("push.onYourPlate", { count: total });
       return {
-        title: "Your plan for today",
-        body: lead ? `${summary}. First up: ${lead.title}` : summary,
+        title: t("push.morningTitle"),
+        body: lead ? t("push.firstUp", { summary, task: lead.title }) : summary,
         url: `${digest.appUrl}/today`,
         tag: `morning-plan-${digest.dateKey}`,
       };
     }
     case "due_reminder": {
       const parts: string[] = [];
-      if (digest.overdue.length) parts.push(plural(digest.overdue.length, "overdue"));
-      if (digest.dueToday.length) parts.push(`${digest.dueToday.length} still due today`);
+      if (digest.overdue.length) parts.push(t("push.overdue", { count: digest.overdue.length }));
+      if (digest.dueToday.length)
+        parts.push(t("push.stillDueToday", { count: digest.dueToday.length }));
       const lead = digest.dueToday[0] ?? digest.overdue[0];
+      const summary = list(parts);
       return {
-        title: digest.dueToday.length ? "Still due today" : "Overdue",
-        body: lead ? `${parts.join(", ")}. ${lead.title}` : parts.join(", "),
+        title: digest.dueToday.length ? t("push.dueTitle") : t("push.overdueTitle"),
+        body: lead ? t("push.lead", { summary, task: lead.title }) : summary,
         url: `${digest.appUrl}/today`,
         tag: `due-reminder-${digest.dateKey}`,
       };
     }
     case "weekly_review": {
-      const bits = [`${plural(digest.completedCount, "task")} done`];
-      if (digest.overdue.length) bits.push(plural(digest.overdue.length, "overdue"));
-      if (digest.upcoming.length) bits.push(`${digest.upcoming.length} due this week`);
+      const bits = [t("push.weeklyDone", { count: digest.completedCount })];
+      if (digest.overdue.length) bits.push(t("push.overdue", { count: digest.overdue.length }));
+      if (digest.upcoming.length)
+        bits.push(t("push.dueThisWeek", { count: digest.upcoming.length }));
       return {
-        title: "Your week in review",
-        body: bits.join(" · "),
+        title: t("push.weeklyTitle"),
+        body: list(bits),
         url: `${digest.appUrl}/today`,
         tag: `weekly-review-${digest.weekKey}`,
       };
@@ -312,13 +330,31 @@ export function pushPayloadFor(digest: Digest): PushPayload {
   }
 }
 
-function plural(n: number, noun: string): string {
-  if (noun === "overdue") return `${n} overdue`;
-  return `${n} ${noun}${n === 1 ? "" : "s"}`;
+/** Render a `YYYY-MM-DD` key as a date label without any zone conversion. */
+export function formatDateKey(
+  dateKey: string,
+  opts: Intl.DateTimeFormatOptions,
+  locale: Locale = DEFAULT_LOCALE,
+): string {
+  return new Intl.DateTimeFormat(locale, { ...opts, timeZone: "UTC" }).format(
+    dateKeyToDate(dateKey),
+  );
 }
 
-/** Render a `YYYY-MM-DD` key as a date label without any zone conversion. */
-export function formatDateKey(dateKey: string, opts: Intl.DateTimeFormatOptions): string {
+/** "Oct 5 – 11", "5–11 oct", "٥–١١ أكتوبر": the locale decides what to repeat. */
+export function formatDateKeyRange(
+  fromKey: string,
+  toKey: string,
+  locale: Locale = DEFAULT_LOCALE,
+): string {
+  return new Intl.DateTimeFormat(locale, {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  }).formatRange(dateKeyToDate(fromKey), dateKeyToDate(toKey));
+}
+
+function dateKeyToDate(dateKey: string): Date {
   const [y, m, d] = dateKey.split("-").map(Number) as [number, number, number];
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { ...opts, timeZone: "UTC" });
+  return new Date(Date.UTC(y, m - 1, d));
 }

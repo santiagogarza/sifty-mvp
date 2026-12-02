@@ -72,7 +72,9 @@
     "placeholder": "Responde brevemente…",
     "reply": "Responder",
     "letSiftyDecide": "Dejar que Sifty decida",
-    "assumptions": "Sifty la clasificó con sus propias suposiciones — omitiste su pregunta. <resift>Vuelve a clasificarla</resift> si se equivocó en algo."
+    "assumptions": "Sifty la clasificó con sus propias suposiciones — omitiste su pregunta. <resift>Vuelve a clasificarla</resift> si se equivocó en algo.",
+    "answerFailed": "No se pudo enviar esa respuesta. Inténtalo de nuevo.",
+    "dismissFailed": "No se pudo omitir esa pregunta. Inténtalo de nuevo."
   },
   "due": {
     "inThreeDays": "En 3 días",

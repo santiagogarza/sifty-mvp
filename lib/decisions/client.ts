@@ -46,8 +46,9 @@ interface DecisionsState {
   answer: (
     id: string,
     answer: Pick<DecisionAnswer, "text" | "option">,
-  ) => Promise<{ ok: true; mode: string } | { ok: false; error: string }>;
-  dismiss: (id: string) => Promise<{ ok: true } | { ok: false; error: string }>;
+  ) => Promise<{ ok: true; mode: string } | { ok: false; error: string | null }>;
+  /** `error` is the server's localized message, or null when it sent none. */
+  dismiss: (id: string) => Promise<{ ok: true } | { ok: false; error: string | null }>;
 }
 
 let inFlight: Promise<{ ok: boolean }> | null = null;
@@ -95,7 +96,7 @@ export const useDecisionsStore = create<DecisionsState>()((set, get) => ({
         });
         return { ok: true };
       } catch (err) {
-        set({ loaded: true, error: err instanceof Error ? err.message : "Could not load" });
+        set({ loaded: true, error: err instanceof Error ? err.message : String(err) });
         return { ok: false };
       } finally {
         inFlight = null;
@@ -125,7 +126,7 @@ export const useDecisionsStore = create<DecisionsState>()((set, get) => ({
     if (!res.ok) {
       // 409: someone (another tab, a link) got there first — drop it locally.
       if (res.status === 409 || res.status === 404) removeLocally(set, get, id);
-      return { ok: false, error: body?.error ?? `Could not answer (${res.status})` };
+      return { ok: false, error: body?.error ?? null };
     }
     removeLocally(set, get, id);
     adoptTask(body?.task ?? null);
@@ -144,7 +145,7 @@ export const useDecisionsStore = create<DecisionsState>()((set, get) => ({
     } | null;
     if (!res.ok) {
       if (res.status === 409 || res.status === 404) removeLocally(set, get, id);
-      return { ok: false, error: body?.error ?? `Could not dismiss (${res.status})` };
+      return { ok: false, error: body?.error ?? null };
     }
     removeLocally(set, get, id);
     adoptTask(body?.task ?? null);
