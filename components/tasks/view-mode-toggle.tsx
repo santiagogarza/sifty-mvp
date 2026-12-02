@@ -9,7 +9,9 @@ import { useViewMode } from "./use-view-mode";
 
 /**
  * Subtle list ⇄ board switch, shown in the page header of every task view.
- * Icon-only on purpose — it's a preference, not a call to action.
+ * Icon-only on purpose — it's a preference, not a call to action. Touch
+ * screens get 36px buttons so the switch is tappable, keyed to the same
+ * `pointer: coarse` signal as the row's complete circle.
  */
 export function ViewModeToggle() {
   const { mode, select: selectMode } = useViewMode();
@@ -85,7 +87,7 @@ function ModeButton({
       onPointerEnter={onIntent}
       onFocus={onIntent}
       className={cn(
-        "flex size-6 items-center justify-center rounded-[5px]",
+        "flex size-6 items-center justify-center rounded-[5px] pointer-coarse:size-9",
         "transition-colors duration-150 ease-[var(--ease-product)]",
         current === null
           ? PRE_PAINT_LOOK[mode]

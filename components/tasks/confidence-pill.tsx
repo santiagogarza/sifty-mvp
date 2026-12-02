@@ -82,14 +82,20 @@ export function ConfidencePill({
                 : `${label} confidence${low ? ", low" : ""}`
             }
             className={cn(
-              "inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 text-[11px] leading-[18px]",
-              "transition-colors duration-150 ease-[var(--ease-product)]",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
+              // A 24px-tall box (the WCAG 2.2 target-size minimum, which
+              // ignores pseudo elements) with the visible 20px pill drawn by
+              // ::before; the negative margin keeps the surrounding line height.
+              // The global `* { border-color }` rule skips pseudo elements, so
+              // ::before names --border itself.
+              "relative isolate -my-0.5 inline-flex h-6 shrink-0 items-center gap-1 px-[7px] text-[11px] leading-[18px]",
+              "before:absolute before:inset-x-0 before:inset-y-0.5 before:-z-10 before:rounded-full before:border before:border-[var(--border)] before:content-['']",
+              "transition-colors duration-150 ease-[var(--ease-product)] before:transition-colors before:duration-150 before:ease-[var(--ease-product)]",
+              "focus-visible:outline-none! focus-visible:before:ring-2 focus-visible:before:ring-[var(--border-focus)]",
               // The AI hue (same as "Sifty asks"), not ember or rose: low
               // confidence is a nudge to look, not something urgent.
               low
-                ? "border-[var(--ai)]/50 bg-[var(--ai-soft)]/60 text-[var(--ai-text)] hover:bg-[var(--ai-soft)]"
-                : "border-transparent text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg-muted)]",
+                ? "text-[var(--ai-text)] before:bg-[var(--ai-soft)]/60 hover:before:bg-[var(--ai-soft)]"
+                : "text-[var(--fg-subtle)] hover:text-[var(--fg-muted)] hover:before:bg-[var(--surface-hover)]",
               className,
             )}
           >

@@ -24,9 +24,9 @@ import { RepeatGlyph } from "./repeat-glyph";
  *    phones) so scanning a list feels like reading column-aligned text;
  *    the due date and repeat mark sit on the right.
  *  - Labels collapse to a single line and truncate gracefully.
- *  - The complete-button is a real <button> with a 32px hit target. It is
- *    out of the Tab order so a list is one stop; `x` completes from the
- *    keyboard instead.
+ *  - The complete-button is a real <button> with a 24px box and a 32px hit
+ *    target (44px wide on touch). It is out of the Tab order so a list is
+ *    one stop; `x` completes from the keyboard instead.
  *  - Screen readers hear the title first (the option's name); the rest of
  *    the row (priority, due date, next action, sift status, labels, who
  *    it's waiting on, repeat) follows as its description, so rows don't
@@ -148,17 +148,23 @@ export const TaskRow = React.forwardRef<
         onClick={onComplete}
         aria-label={isDone ? `Mark "${task.title}" as not done` : `Mark "${task.title}" as done`}
         className={cn(
-          // The visible circle is 20px; the ::after pseudo pads the hit
-          // target to ~32px (Fitts) without changing the layout.
-          "relative size-5 rounded-full border flex items-center justify-center",
-          "after:absolute after:-inset-1.5 after:content-['']",
-          "transition-all duration-150 ease-[var(--ease-product)]",
-          !isDone &&
-            "bg-[var(--surface-muted)] border-[var(--fg-muted)]/40 hover:bg-[var(--surface-hover)] hover:border-[var(--accent)]",
-          isDone && "bg-[var(--done)] border-[var(--done)]",
+          // The button fills the 24px column (the WCAG 2.2 target-size box,
+          // which ignores pseudo elements); ::before draws the 20px circle at
+          // its left edge and ::after pads the hit area to 32px; on touch it
+          // is 44px wide but only 40px tall, the height of a one-line row, so
+          // it never reaches into the row above or below.
+          // The negative margin keeps the row height.
+          "relative -my-0.5 flex size-6 items-center rounded-full pl-1",
+          // The global `* { border-color }` rule skips pseudo elements, so
+          // ::before names --border itself.
+          "before:absolute before:left-0 before:top-0.5 before:size-5 before:rounded-full before:border before:border-[var(--border)] before:content-['']",
+          "before:transition-all before:duration-150 before:ease-[var(--ease-product)]",
+          "after:absolute after:-inset-1 after:content-[''] pointer-coarse:after:-inset-x-2.5 pointer-coarse:after:-inset-y-2",
+          !isDone && "before:bg-[var(--surface-muted)] hover:before:bg-[var(--surface-hover)]",
+          isDone && "before:bg-[var(--done)]",
         )}
       >
-        {isDone ? <Check size={12} className="text-white" strokeWidth={3} /> : null}
+        {isDone ? <Check size={12} className="relative text-white" strokeWidth={3} /> : null}
       </button>
       {description ? (
         <span id={descriptionId} className="sr-only">
