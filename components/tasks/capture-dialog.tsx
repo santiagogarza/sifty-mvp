@@ -137,6 +137,7 @@ export function CaptureDialog({
           <Textarea
             ref={textRef}
             placeholder="What do you need to do?"
+            aria-label="Task"
             value={text}
             maxLength={TASK_LIMITS.sourceText}
             onChange={(e) => onTextChange(e.target.value)}
@@ -180,8 +181,11 @@ export function CaptureDialog({
           ) : null}
           {showContext ? (
             <div className="mt-2">
-              <div className="text-eyebrow mb-1.5">Context</div>
+              <label htmlFor="capture-context" className="text-eyebrow mb-1.5 block">
+                Context
+              </label>
               <Textarea
+                id="capture-context"
                 placeholder="Anything Sifty should know — links, deadlines, who's involved."
                 value={context}
                 maxLength={TASK_LIMITS.sourceContext}

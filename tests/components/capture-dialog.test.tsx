@@ -275,3 +275,13 @@ describe("CaptureDialog natural-language due date", () => {
     expect(screen.queryByTestId("capture-due-chip")).toBeNull();
   });
 });
+
+describe("CaptureDialog labels", () => {
+  it("names both fields for screen readers, not only by placeholder", async () => {
+    const user = userEvent.setup();
+    renderCapture();
+    expect(screen.getByRole("textbox", { name: "Task" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Add context" }));
+    expect(screen.getByRole("textbox", { name: "Context" })).toBeInTheDocument();
+  });
+});
