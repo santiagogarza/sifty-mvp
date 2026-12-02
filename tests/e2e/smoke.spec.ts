@@ -184,6 +184,40 @@ test("a date typed at capture becomes a due chip and a protected due date", asyn
     .toMatchObject({ due: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), protectedDue: true });
 });
 
+// T13: the list takes focus on load so j/k work at once, but that
+// programmatic focus must not draw the accent ring around the whole list.
+test("the auto-focused Today list shows no focus ring until the keyboard is used", async ({
+  page,
+  request,
+}) => {
+  const created = await request.post("/api/tasks?offline=1", {
+    data: { sourceText: `Focus ring smoke ${Date.now().toString(36)}` },
+  });
+  expect(created.status()).toBe(201);
+  const { task } = (await created.json()) as { task: { id: string } };
+  await expect
+    .poll(async () => (await (await request.get(`/api/tasks/${task.id}`)).json()).task.aiStatus, {
+      timeout: 90_000,
+    })
+    .toBe("ready");
+  const d = new Date();
+  const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const patched = await request.patch(`/api/tasks/${task.id}`, {
+    data: { lifecycle: "active", due: today, editedFields: ["due"] },
+  });
+  expect(patched.ok()).toBe(true);
+
+  await gotoApp(page, "/today");
+  const list = page.getByRole("listbox", { name: "Tasks" });
+  await expect(list).toBeFocused();
+  expect(await list.evaluate((el) => el.matches(":focus-visible"))).toBe(false);
+
+  await page.keyboard.press("j");
+  const row = page.getByRole("option").first();
+  await expect(row).toBeFocused();
+  expect(await row.evaluate((el) => el.matches(":focus-visible"))).toBe(true);
+});
+
 test.describe("mobile detail sheet", () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 

@@ -127,6 +127,31 @@ describe("TaskRow complete circle", () => {
     expect(screen.getByTestId("priority-pill")).toHaveClass("grayscale");
   });
 
+  it("done tasks drop the rose and ember due tones (T13)", () => {
+    const day = (offset: number) => {
+      const d = new Date();
+      d.setDate(d.getDate() + offset);
+      const pad = (n: number) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    };
+    const chip = (text: string) => screen.getByText(text).className;
+
+    const late = makeTask({ id: "late", lifecycle: "active", due: day(-1) });
+    const { unmount } = render(<TaskRow task={late} onOpen={vi.fn()} labels={[]} />);
+    expect(chip("Yesterday")).toContain("--warn");
+    unmount();
+
+    const lateDone = makeTask({ id: "late_done", lifecycle: "done", due: day(-1) });
+    const r2 = render(<TaskRow task={lateDone} onOpen={vi.fn()} labels={[]} />);
+    expect(chip("Yesterday")).not.toContain("--warn");
+    expect(chip("Yesterday")).toContain("--fg-muted");
+    r2.unmount();
+
+    const todayDone = makeTask({ id: "today_done", lifecycle: "done", due: day(0) });
+    render(<TaskRow task={todayDone} onOpen={vi.fn()} labels={[]} />);
+    expect(chip("Today")).not.toContain("--accent");
+  });
+
   it("renders no pill or repeat mark for an unranked one-off", () => {
     const task = makeTask({ id: "task_plain", lifecycle: "inbox" });
     render(<TaskRow task={task} onOpen={vi.fn()} labels={[]} />);
