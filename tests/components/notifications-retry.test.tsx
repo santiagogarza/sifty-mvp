@@ -86,6 +86,48 @@ describe("NotificationsPanel", () => {
     await waitFor(() => expect(morning.getAttribute("aria-checked")).toBe("true"));
   });
 
+  it("keeps focus on Try again while a retry fails", async () => {
+    let failRetry: (r: Response) => void = () => undefined;
+    fetchMock.mockResolvedValueOnce(json(500, { error: "down" })).mockReturnValueOnce(
+      new Promise<Response>((resolve) => {
+        failRetry = resolve;
+      }),
+    );
+    renderPanel();
+
+    const retry = await screen.findByRole("button", { name: "Try again" });
+    await userEvent.click(retry);
+    const pending = screen.getByRole("button", { name: "Trying…" });
+    expect(pending).toBe(retry);
+    expect(document.activeElement).toBe(retry);
+
+    failRetry(json(500, { error: "down" }));
+    await screen.findByRole("button", { name: "Try again" });
+    expect(document.activeElement).toBe(retry);
+  });
+
+  it("clears a schedule save error after the next save succeeds, and repeats it by the footer", async () => {
+    fetchMock
+      .mockResolvedValueOnce(json(200, prefsResponse(true)))
+      .mockResolvedValueOnce(json(500, { error: "Database unavailable" }))
+      .mockImplementationOnce(async (_url: string, init: RequestInit) =>
+        json(200, {
+          preferences: { ...JSON.parse(String(init.body)), saved: true, updatedAt: null },
+        }),
+      );
+    renderPanel();
+
+    const morning = await screen.findByRole("switch", { name: "Morning plan" });
+    await userEvent.click(morning);
+    await screen.findByRole("alert", {}, { timeout: 2000 });
+    expect(screen.getByText("Couldn't save. Try again.")).not.toBeNull();
+
+    await waitFor(() => expect(morning.getAttribute("aria-checked")).toBe("true"));
+    await userEvent.click(morning);
+    await waitFor(() => expect(screen.queryByRole("alert")).toBeNull(), { timeout: 2000 });
+    expect(screen.queryByText("Couldn't save. Try again.")).toBeNull();
+  });
+
   it("reports a failed first save beside Channels, even when the network is down", async () => {
     fetchMock
       .mockResolvedValueOnce(json(200, prefsResponse(false)))

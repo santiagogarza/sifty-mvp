@@ -71,6 +71,7 @@ export function NotificationsPanel({
   const [saved, setSaved] = React.useState(false);
   const [saveState, setSaveState] = React.useState<SaveState>("idle");
   const [loadError, setLoadError] = React.useState(false);
+  const [retrying, setRetrying] = React.useState(false);
   /** Which section's heading carries the save-failure message. */
   const [saveError, setSaveError] = React.useState<SaveSection | null>(null);
   const [pushBusy, setPushBusy] = React.useState(false);
@@ -100,12 +101,16 @@ export function NotificationsPanel({
     setPrefs(wasSaved ? rest : { ...rest, timezone: detectedZone });
   }, [detectedZone]);
 
+  // The error notice stays mounted while retrying so keyboard focus stays on Try again.
   const tryLoad = React.useCallback(() => {
-    setLoadError(false);
-    load().catch((err) => {
-      console.error("Loading notification preferences failed:", err);
-      setLoadError(true);
-    });
+    setRetrying(true);
+    load()
+      .then(() => setLoadError(false))
+      .catch((err) => {
+        console.error("Loading notification preferences failed:", err);
+        setLoadError(true);
+      })
+      .finally(() => setRetrying(false));
   }, [load]);
 
   React.useEffect(() => {
@@ -252,8 +257,15 @@ export function NotificationsPanel({
           <Notice tone="warn">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span>Couldn&apos;t load notification settings.</span>
-              <Button variant="secondary" size="sm" onClick={tryLoad}>
-                Try again
+              <Button
+                variant="secondary"
+                size="sm"
+                aria-disabled={retrying || undefined}
+                onClick={() => {
+                  if (!retrying) tryLoad();
+                }}
+              >
+                {retrying ? "Trying…" : "Try again"}
               </Button>
             </div>
           </Notice>
@@ -273,6 +285,14 @@ export function NotificationsPanel({
     ) : null;
 
   const showIosHint = isIOS() && !isStandalone();
+  const statusText =
+    saveState === "saving"
+      ? "Saving…"
+      : saveState === "saved"
+        ? "Saved"
+        : saved && saveState !== "error"
+          ? "Changes save automatically."
+          : "";
 
   return (
     <div className="max-w-2xl" data-testid="notifications-panel">
@@ -498,13 +518,14 @@ export function NotificationsPanel({
         </div>
         <div className="mt-2 flex items-center justify-between text-[12px] text-[var(--fg-subtle)]">
           <span role="status">
-            {saveState === "saving"
-              ? "Saving…"
-              : saveState === "saved"
-                ? "Saved"
-                : saved && saveState !== "error"
-                  ? "Changes save automatically."
-                  : ""}
+            {saveError === "schedule" ? (
+              // The heading alert already announces it; this repeats it beside the control for short screens.
+              <span aria-hidden className="text-[var(--warn)]">
+                Couldn&apos;t save. Try again.
+              </span>
+            ) : (
+              statusText
+            )}
           </span>
           {saved ? (
             <Button
