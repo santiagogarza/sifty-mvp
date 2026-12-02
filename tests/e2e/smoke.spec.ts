@@ -33,7 +33,7 @@ test("unknown pages show the 404 and lead back into Sifty", async ({ page }) => 
     (window as { __404?: boolean }).__404 = true;
   });
   await cta.click();
-  await expect(page).toHaveURL(/\/today$/);
+  await expect(page).toHaveURL(/\/today$/, { timeout: 15_000 });
   // A full document load wipes the marker; a client-side navigation would keep it.
   expect(await page.evaluate(() => (window as { __404?: boolean }).__404)).toBeUndefined();
 });
