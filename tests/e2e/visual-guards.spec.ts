@@ -1,4 +1,4 @@
-import { type Page, expect, test } from "@playwright/test";
+import { type Locator, type Page, expect, test } from "@playwright/test";
 import { type Workspace, demoWorkspace } from "./a11y/workspace";
 import { gotoApp } from "./helpers";
 
@@ -31,6 +31,7 @@ async function guardWorkspace(): Promise<Workspace> {
       confidence: 0.4,
       rationale: "Not sure whether this is personal or work.",
       recurrence: null,
+      labelIds: ws.labels.slice(0, 1).map((l) => l.id),
     },
   ];
   return { ...ws, tasks: [...ws.tasks, ...extra] };
@@ -52,8 +53,35 @@ async function serveWorkspace(page: Page) {
 
 function saveMode(page: Page, viewMode: "list" | "board") {
   return page.addInitScript((mode) => {
-    localStorage.setItem("sifty-store-v1", JSON.stringify({ state: { viewMode: mode }, version: 5 }));
+    localStorage.setItem(
+      "sifty-store-v1",
+      JSON.stringify({ state: { viewMode: mode }, version: 5 }),
+    );
   }, viewMode);
+}
+
+/**
+ * The name Chrome itself computes. Playwright's own name computation keeps
+ * display:none text under an aria-labelledby target, which Chrome drops.
+ */
+async function chromeAccessibleName(page: Page, el: Locator): Promise<string> {
+  await el.evaluate((node) => node.setAttribute("data-name-probe", ""));
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    const { root } = await cdp.send("DOM.getDocument");
+    const { nodeId } = await cdp.send("DOM.querySelector", {
+      nodeId: root.nodeId,
+      selector: "[data-name-probe]",
+    });
+    const { nodes } = await cdp.send("Accessibility.getPartialAXTree", {
+      nodeId,
+      fetchRelatives: false,
+    });
+    return String(nodes[0]?.name?.value ?? "");
+  } finally {
+    await el.evaluate((node) => node.removeAttribute("data-name-probe"));
+    await cdp.detach();
+  }
 }
 
 test.use({ viewport: { width: 1280, height: 800 } });
@@ -141,4 +169,27 @@ test("the confidence pill draws one focus ring, behind its text", async ({ page 
   }));
   expect(outline).toBe("none");
   expect(ring).toContain("0px 0px 0px 2px");
+});
+
+test.describe("a row's name holds what it shows at each width", () => {
+  for (const { width, height, phone } of [
+    { width: 1280, height: 800, phone: false },
+    { width: 390, height: 844, phone: true },
+  ]) {
+    test(`${phone ? "phone" : "desktop"}: labels are in the name only where they are on screen`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await saveMode(page, "list");
+      await serveWorkspace(page);
+      await gotoApp(page, "/inbox");
+      const label = (await guardWorkspace()).labels[0]!.name;
+      const row = page.getByRole("option").filter({ hasText: "Guard unsure task" });
+      await expect(row).toBeVisible();
+      const name = await chromeAccessibleName(page, row);
+      expect(name).toMatch(/^Priority: \S+.* Guard unsure task Unsure/);
+      if (phone) expect(name).not.toMatch(new RegExp(`\\b${label}\\b`));
+      else expect(name).toMatch(new RegExp(`Unsure.* ${label}`));
+    });
+  }
 });
