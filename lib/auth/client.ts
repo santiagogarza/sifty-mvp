@@ -49,9 +49,13 @@ export function credentialsError(
  * password, resend) must not mention a password they never asked for.
  */
 function validatorMessage(message: string | undefined): string {
+  return validatorField(message) === "email" ? BAD_EMAIL : CHECK_CREDENTIALS;
+}
+
+/** Which inputs a validator message is about, so forms only mark those. */
+export function validatorField(message: string | undefined): "email" | "both" {
   const fields = [...(message ?? "").matchAll(/\[body\.(\w+)\]/g)].map((m) => m[1]);
-  if (fields.length > 0 && fields.every((f) => f === "email")) return BAD_EMAIL;
-  return CHECK_CREDENTIALS;
+  return fields.length > 0 && fields.every((f) => f === "email") ? "email" : "both";
 }
 
 /** Human copy for the error codes the auth forms surface. */
