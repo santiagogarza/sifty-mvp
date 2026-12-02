@@ -11,6 +11,7 @@ export default function SomedayPage() {
   return (
     <PageShell title="Someday">
       <TaskView
+        boardColumn="someday"
         title="Someday"
         description="A quiet shelf for ideas that aren't urgent. Revisit when the season is right."
         selector={select}

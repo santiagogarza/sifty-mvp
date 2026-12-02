@@ -29,7 +29,12 @@ vi.mock("@/components/app-shell/app-frame", () => ({
   }),
 }));
 vi.mock("@/components/app-shell/page-header", () => ({
-  PageHeader: ({ title }: { title: string }) => <h1>{title}</h1>,
+  PageHeader: ({ title, eyebrow }: { title: string; eyebrow?: string }) => (
+    <>
+      {eyebrow ? <p>{eyebrow}</p> : null}
+      <h1>{title}</h1>
+    </>
+  ),
 }));
 vi.mock("@/components/tasks/view-mode-toggle", () => ({ ViewModeToggle: () => null }));
 
@@ -231,5 +236,41 @@ describe("TaskView empty-state capture", () => {
     );
     expect(screen.getByText("Nothing finished yet.")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Capture a task" })).toBeNull();
+  });
+});
+
+describe("TaskView board mode", () => {
+  it("titles the page Board and drops the page eyebrow", () => {
+    serverReady = true;
+    const props = {
+      eyebrow: "Good morning",
+      title: "What matters today",
+      selector: (tasks: Task[]) => tasks,
+      emptyTitle: "Nothing pressing today.",
+    };
+    const view = render(<TaskView {...props} />);
+    expect(screen.getByText("Good morning")).toBeInTheDocument();
+
+    useStore.setState({ viewMode: "board" });
+    view.rerender(<TaskView {...props} />);
+    expect(screen.getByRole("heading", { name: "Board" })).toBeInTheDocument();
+    expect(screen.queryByText("Good morning")).toBeNull();
+  });
+
+  it("hands the page's column to the board, which outlines it", () => {
+    serverReady = true;
+    useStore.setState({ viewMode: "board", tasks: [cachedTask] });
+    render(
+      <TaskView
+        title="Done"
+        selector={(tasks: Task[]) => tasks}
+        emptyTitle="Nothing finished yet."
+        boardColumn="done"
+      />,
+    );
+    expect(screen.getByRole("region", { name: "Done column" })).toHaveAttribute("data-outlined");
+    expect(screen.getByRole("region", { name: "Inbox column" })).not.toHaveAttribute(
+      "data-outlined",
+    );
   });
 });

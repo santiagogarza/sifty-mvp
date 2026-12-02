@@ -15,6 +15,7 @@ export default function DonePage() {
   return (
     <PageShell title={statusLabel("done")}>
       <TaskView
+        boardColumn="done"
         title="Done"
         description="Finished work, newest first. Uncheck anything to send it back to Focus."
         selector={selectDoneTasks}
