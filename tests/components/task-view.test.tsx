@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { setBoardImportForTesting } from "@/components/tasks/board-loader";
 import { TaskView } from "@/components/tasks/task-view";
 import type { Task } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
@@ -39,6 +40,7 @@ vi.mock("@/components/app-shell/page-header", () => ({
 vi.mock("@/components/tasks/view-mode-toggle", () => ({ ViewModeToggle: () => null }));
 
 beforeEach(() => {
+  setBoardImportForTesting(null);
   serverReady = false;
   workspaceUnknown = false;
   retrySync.mockClear();
@@ -181,6 +183,28 @@ describe("TaskView failed first load", () => {
     expect(retrySync).toHaveBeenCalledTimes(1);
   });
 
+  it("keeps Try again busy until the pull settles", async () => {
+    serverReady = true;
+    workspaceUnknown = true;
+    let settle = () => {};
+    retrySync.mockImplementationOnce(
+      () =>
+        new Promise<void>((resolve) => {
+          settle = resolve;
+        }),
+    );
+    renderInbox();
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    });
+    expect(screen.getByRole("button", { name: "Trying again…" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
+    await act(async () => settle());
+    expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
+  });
+
   it("keeps showing cached tasks when the pull failed over a cache", () => {
     serverReady = true;
     useStore.setState({ tasks: [cachedTask] });
@@ -257,7 +281,7 @@ describe("TaskView board mode", () => {
     expect(screen.queryByText("Good morning")).toBeNull();
   });
 
-  it("hands the page's column to the board, which outlines it", () => {
+  it("hands the page's column to the board, which outlines it", async () => {
     serverReady = true;
     useStore.setState({ viewMode: "board", tasks: [cachedTask] });
     render(
@@ -268,9 +292,25 @@ describe("TaskView board mode", () => {
         boardColumn="done"
       />,
     );
-    expect(screen.getByRole("region", { name: "Done column" })).toHaveAttribute("data-outlined");
+    expect(await screen.findByRole("region", { name: "Done column" })).toHaveAttribute(
+      "data-outlined",
+    );
     expect(screen.getByRole("region", { name: "Inbox column" })).not.toHaveAttribute(
       "data-outlined",
     );
+  });
+
+  it("keeps the skeleton while the board chunk loads, then renders the board", async () => {
+    serverReady = true;
+    useStore.setState({ viewMode: "board", tasks: [cachedTask] });
+    renderInbox();
+    expect(screen.getByRole("heading", { name: "Board" })).toBeInTheDocument();
+    expect(screen.getByTestId("task-skeleton")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Inbox column")).toBeNull();
+    expect(screen.queryByText("Cached task")).toBeNull();
+
+    expect(await screen.findByLabelText("Inbox column")).toBeInTheDocument();
+    expect(screen.queryByTestId("task-skeleton")).toBeNull();
+    expect(screen.getByText("Cached task")).toBeInTheDocument();
   });
 });

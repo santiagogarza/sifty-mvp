@@ -336,6 +336,74 @@ describe("reconcile", () => {
   });
 });
 
+describe("parallel pull", () => {
+  /** Holds `/api/auth/me` until `release()`; records the order requests went out. */
+  function holdSessionCheck(client: ClientHandle) {
+    const sent: string[] = [];
+    let release!: () => void;
+    const gate = new Promise<void>((r) => {
+      release = r;
+    });
+    const restore = client.intercept(async (method, path, proceed) => {
+      if (method === "GET") sent.push(path);
+      if (method !== "GET" || path !== "/api/auth/me") return null;
+      await gate;
+      return proceed();
+    });
+    return { sent, release, restore };
+  }
+
+  it("requests the snapshot without waiting for the session check", async () => {
+    const client = await bootClient();
+    const held = holdSessionCheck(client);
+    const pull = client.sync.syncFromServer();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(held.sent).toEqual(
+      expect.arrayContaining(["/api/auth/me", "/api/tasks", "/api/labels", "/api/memories"]),
+    );
+    held.release();
+    await expect(pull).resolves.toEqual({ authenticated: true, error: null });
+  });
+
+  it("drops the snapshot unread when the session check is refused", async () => {
+    const client = await bootAndPull();
+    await captureSynced(client, "Keep me local");
+    const before = client.store.getState().tasks.map((t) => t.id);
+    client.intercept((method, path) =>
+      method === "GET" && path === "/api/tasks"
+        ? new Response(JSON.stringify({ tasks: [] }), { status: 200 })
+        : method === "GET" && path === "/api/auth/me"
+          ? new Response(JSON.stringify({ error: "unauthorized" }), { status: 401 })
+          : null,
+    );
+    await expect(client.sync.syncFromServer()).resolves.toEqual({
+      authenticated: false,
+      error: null,
+    });
+    expect(client.store.getState().tasks.map((t) => t.id)).toEqual(before);
+  });
+
+  it("does not let a push that settles during the session check clear its dirty mark", async () => {
+    const client = await bootAndPull();
+    const id = await captureSynced(client, "Ship it");
+
+    const held = holdSessionCheck(client);
+    const pull = client.sync.syncFromServer();
+    await vi.advanceTimersByTimeAsync(0); // snapshot taken, session check held
+    client.store.getState().updateTask(id, { title: "Shipped" }, { editedFields: ["title"] });
+    await vi.advanceTimersByTimeAsync(500); // PATCH lands before the snapshot is reconciled
+    expect((await client.repos.tasks.get(client.userId, id))?.title).toBe("Shipped");
+    expect(ledger().dirty.tasks[id]).toBeDefined();
+
+    held.release();
+    await pull;
+    held.restore();
+    await settle(client);
+    expect(client.store.getState().tasks.find((t) => t.id === id)?.title).toBe("Shipped");
+    expect(ledger().dirty.tasks[id]).toBeUndefined();
+  });
+});
+
 describe("rejections", () => {
   it("treats a 4xx as terminal: no replay, surfaced as not syncing, retried only on the next edit", async () => {
     const client = await bootAndPull();
