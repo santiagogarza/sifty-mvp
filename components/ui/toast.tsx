@@ -66,6 +66,12 @@ export function toast(
 ): string {
   const item: ToastItem = { id: makeId("toast"), message, action: opts.action };
   useToastStore.getState().push(item);
+  const visible = new Set(useToastStore.getState().toasts.map((t) => t.id));
+  for (const [id, timer] of timers) {
+    if (visible.has(id)) continue;
+    if (timer.handle) clearTimeout(timer.handle);
+    timers.delete(id);
+  }
   startTimer(item.id, opts.durationMs ?? DEFAULT_DURATION_MS);
   return item.id;
 }
@@ -155,12 +161,7 @@ export function Toaster() {
       onBlur={(e) => {
         const to = e.relatedTarget;
         if (to instanceof Node && e.currentTarget.contains(to)) return;
-        const id = focusedToastRef.current;
-        const previous = release();
-        // No new target and the toast is gone: it was removed under focus.
-        if (!to && id && !useToastStore.getState().toasts.some((t) => t.id === id)) {
-          restoreFocus(previous);
-        }
+        release();
       }}
       className={cn(
         "pointer-events-none fixed z-40 flex flex-col items-center gap-2",
