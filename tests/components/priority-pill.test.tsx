@@ -33,6 +33,13 @@ describe("PriorityPill", () => {
     expect(pill).toHaveAttribute("aria-label", "Priority: Urgent + important");
   });
 
+  it("ember text uses the AA token, not the raw accent (T4)", () => {
+    render(<PriorityPill bucket="do_now" />);
+    const pill = screen.getByTestId("priority-pill");
+    expect(pill.className).toContain("text-[var(--accent-text)]");
+    expect(pill.className).not.toContain("text-[var(--accent)]");
+  });
+
   it("compact form hides nothing but the unranked bucket", () => {
     const { unmount } = render(<PriorityPill bucket="unset" compact />);
     expect(screen.queryByTestId("priority-pill")).toBeNull();
