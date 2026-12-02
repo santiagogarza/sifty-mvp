@@ -27,8 +27,15 @@ test("unknown pages show the 404 and lead back into Sifty", async ({ page }) => 
   expect(response?.status()).toBe(404);
   await expect(page).toHaveTitle(/Page not found/);
   await expect(page.getByRole("main")).toHaveCount(1);
-  await page.getByRole("link", { name: "Go to Sifty" }).click();
+  const cta = page.getByRole("link", { name: "Go to Sifty" });
+  await expect(cta).toHaveAttribute("href", "/");
+  await page.evaluate(() => {
+    (window as { __404?: boolean }).__404 = true;
+  });
+  await cta.click();
   await expect(page).toHaveURL(/\/today$/);
+  // A full document load wipes the marker; a client-side navigation would keep it.
+  expect(await page.evaluate(() => (window as { __404?: boolean }).__404)).toBeUndefined();
 });
 
 for (const width of [280, 320]) {
