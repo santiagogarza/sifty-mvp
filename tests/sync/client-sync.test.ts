@@ -482,3 +482,40 @@ describe("replay ordering", () => {
     expect((await healed.repos.tasks.get(healed.userId, id))?.labelIds).toEqual([labelId]);
   });
 });
+
+describe("unsent tasks", () => {
+  it("a create that fails transiently is reported unsent until a later push lands", async () => {
+    const client = await bootAndPull();
+    const off = client.intercept((method, path) =>
+      method === "POST" && path === "/api/tasks"
+        ? new Response(JSON.stringify({ error: "boom" }), { status: 500 })
+        : null,
+    );
+    const task = client.store
+      .getState()
+      .createTask({ sourceText: "Email landlord about the lease" });
+    await settle(client);
+    expect(client.sync.getSyncStatus().unsentTasks).toEqual([task.id]);
+
+    off();
+    // The next edit replays the create (still dirty) and lands it.
+    client.store.getState().updateTask(task.id, { title: "Email the landlord" });
+    await settle(client);
+    await client.sync.syncFromServer();
+    await settle(client);
+    expect(await client.repos.tasks.get(client.userId, task.id)).not.toBeNull();
+    expect(client.sync.getSyncStatus().unsentTasks).toEqual([]);
+  });
+
+  it("a terminal rejection is counted as rejected, not unsent", async () => {
+    const client = await bootAndPull();
+    client.intercept((method, path) =>
+      method === "POST" && path === "/api/tasks"
+        ? new Response(JSON.stringify({ error: "Invalid input" }), { status: 400 })
+        : null,
+    );
+    client.store.getState().createTask({ sourceText: "Bad payload" });
+    await settle(client);
+    expect(client.sync.getSyncStatus()).toMatchObject({ rejected: 1, unsentTasks: [] });
+  });
+});

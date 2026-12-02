@@ -147,6 +147,11 @@ function saveLedger(): void {
 export interface SyncStatus {
   /** Entities whose changes the server refused; kept locally, not retried. */
   rejected: number;
+  /**
+   * Tasks whose latest push failed for a reason that may pass (network,
+   * 5xx). Still dirty, so they replay; until then they exist only here.
+   */
+  unsentTasks: readonly string[];
 }
 
 const statusListeners = new Set<() => void>();
@@ -157,13 +162,24 @@ function rejectedCount(): number {
   );
 }
 
-let statusSnapshot: SyncStatus = { rejected: rejectedCount() };
+const unsentTasks = new Set<string>();
+
+let statusSnapshot: SyncStatus = { rejected: rejectedCount(), unsentTasks: [] };
 
 function publishStatus(): void {
   const rejected = rejectedCount();
-  if (rejected === statusSnapshot.rejected) return;
-  statusSnapshot = { rejected };
+  const unsentChanged =
+    unsentTasks.size !== statusSnapshot.unsentTasks.length ||
+    statusSnapshot.unsentTasks.some((id) => !unsentTasks.has(id));
+  if (rejected === statusSnapshot.rejected && !unsentChanged) return;
+  statusSnapshot = { rejected, unsentTasks: Array.from(unsentTasks) };
   for (const listener of statusListeners) listener();
+}
+
+function noteTaskPush(id: string, ok: boolean): void {
+  if (ok || ledger.rejected.tasks.includes(id)) unsentTasks.delete(id);
+  else unsentTasks.add(id);
+  publishStatus();
 }
 
 export function getSyncStatus(): SyncStatus {
@@ -292,6 +308,8 @@ function enqueue(kind: EntityKind, id: string, job: () => Promise<boolean>): Pro
     } catch (err) {
       console.warn(`[sifty-sync] push failed for ${key}:`, err);
     }
+    // Signed out (pushes off) is not "unsent": nothing is trying to send.
+    if (kind === "tasks" && pushesEnabled) noteTaskPush(id, ok);
     const remaining = (pendingOps.get(key) ?? 1) - 1;
     if (remaining <= 0) pendingOps.delete(key);
     else pendingOps.set(key, remaining);
@@ -740,6 +758,8 @@ export function resetLocalWorkspace(): void {
   useStore.setState({ tasks: [], labels: [], memories: [], welcomeDismissed: false });
   ledger = emptyLedger();
   saveLedger();
+  unsentTasks.clear();
+  publishStatus();
   publishStatus();
 }
 
@@ -786,7 +806,12 @@ export function syncFromServer(): Promise<PullResult> {
   return pullPromise;
 }
 
-const SERVER_STATUS: SyncStatus = { rejected: 0 };
+const SERVER_STATUS: SyncStatus = { rejected: 0, unsentTasks: [] };
+
+/** Live sync status for components outside `AppFrame`'s pull state. */
+export function useSyncStatus(): SyncStatus {
+  return React.useSyncExternalStore(subscribeStatus, getSyncStatus, () => SERVER_STATUS);
+}
 
 export function useServerSync(): ServerSyncState {
   const [state, setState] = React.useState<PullResult & { hydrated: boolean }>({

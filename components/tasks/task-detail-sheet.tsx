@@ -32,6 +32,7 @@ import {
 } from "@/lib/domain/types";
 import { isSiftCapMessage } from "@/lib/entitlements/entitlements";
 import { getSyncHooks, useStore } from "@/lib/store/store";
+import { useSyncStatus } from "@/lib/store/sync";
 import { cn } from "@/lib/utils/cn";
 import { formatExactTime, formatRelativeDay, isOverdue } from "@/lib/utils/dates";
 import { NETWORK_ERROR, friendlyError } from "@/lib/utils/friendly-error";
@@ -43,6 +44,7 @@ import {
   Check,
   ChevronRight,
   Clock,
+  CloudOff,
   Copy,
   Plus,
   RotateCw,
@@ -166,6 +168,7 @@ function DetailBody({
   const removeSubtask = useStore((s) => s.removeSubtask);
 
   const isDone = task.lifecycle === "done";
+  const unsent = useSyncStatus().unsentTasks.includes(task.id);
   const overdue = isOverdue(task.due);
 
   const [showRationale, setShowRationale] = React.useState(false);
@@ -196,7 +199,15 @@ function DetailBody({
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur px-4 sm:px-5 py-3">
         <div className="flex items-center gap-2 text-[12px] text-[var(--fg-subtle)]">
-          {organizing && task.priorityBucket === "unset" ? (
+          {unsent && task.priorityBucket === "unset" ? (
+            <span
+              data-testid="waiting-to-sync"
+              className="inline-flex h-6 items-center gap-1.5 rounded-full border border-[var(--border)] px-2 text-[12px] text-[var(--fg-muted)]"
+            >
+              <CloudOff size={12} aria-hidden />
+              Waiting to sync
+            </span>
+          ) : organizing && task.priorityBucket === "unset" ? (
             <AiThinking stage={task.siftStage} />
           ) : (
             <>
