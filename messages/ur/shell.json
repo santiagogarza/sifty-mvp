@@ -1,81 +1,81 @@
 {
   "nav": {
-    "today": "Today",
-    "decisions": "Decisions",
-    "memory": "Memory",
-    "settings": "Settings",
-    "billing": "Billing",
-    "waitingOnYou": "Waiting on you",
-    "more": "More",
-    "tipLabel": "Tip",
-    "tipTooltip": "Pro tip: press / to open the command palette and c to capture.",
-    "tipBody": "Press <key>c</key> anywhere to capture. Press <key>/</key> to search and navigate."
+    "today": "آج",
+    "decisions": "فیصلے",
+    "memory": "یادداشت",
+    "settings": "ترتیبات",
+    "billing": "بلنگ",
+    "waitingOnYou": "آپ کے منتظر",
+    "more": "مزید",
+    "tipLabel": "مشورہ",
+    "tipTooltip": "کام کی بات: کمانڈ پیلیٹ کھولنے کے لیے / اور درج کرنے کے لیے c دبائیں۔",
+    "tipBody": "کہیں بھی <key>c</key> دبا کر کام درج کریں۔ تلاش اور نیویگیشن کے لیے <key>/</key> دبائیں۔"
   },
   "topBar": {
-    "openCommandPalette": "Open command palette",
-    "searchAndJump": "Search & jump",
-    "capture": "Capture",
-    "captureTask": "Capture task",
-    "decisionsWaiting": "{count, plural, =0 {Decisions} other {Decisions, # waiting}}"
+    "openCommandPalette": "کمانڈ پیلیٹ کھولیں",
+    "searchAndJump": "تلاش کریں اور جائیں",
+    "capture": "درج کریں",
+    "captureTask": "کام درج کریں",
+    "decisionsWaiting": "{count, plural, =0 {فیصلے} one {فیصلے، # منتظر} other {فیصلے، # منتظر}}"
   },
   "sync": {
-    "offline": "Can't reach Sifty — changes are saved locally and will sync.",
-    "rejected": "{count, plural, one {One change} other {# changes}} couldn't sync to your account — kept on this device."
+    "offline": "Sifty سے رابطہ نہیں ہو پا رہا — تبدیلیاں اسی ڈیوائس پر محفوظ ہیں اور بعد میں سنک ہو جائیں گی۔",
+    "rejected": "{count, plural, one {ایک تبدیلی} other {# تبدیلیاں}} آپ کے اکاؤنٹ میں سنک نہیں ہو سکیں — اس ڈیوائس پر محفوظ ہیں۔"
   },
   "palette": {
-    "title": "Command palette",
-    "description": "Search the app, jump to a task, or run a command.",
-    "placeholder": "Search or run a command…",
-    "empty": "Nothing matches “{query}”.",
+    "title": "کمانڈ پیلیٹ",
+    "description": "ایپ میں تلاش کریں، کسی کام پر جائیں، یا کوئی کمانڈ چلائیں۔",
+    "placeholder": "تلاش کریں یا کمانڈ چلائیں…",
+    "empty": "“{query}” سے کچھ نہیں ملا۔",
     "groups": {
-      "task": "Tasks",
-      "navigate": "Navigate",
-      "system": "System"
+      "task": "کام",
+      "navigate": "نیویگیشن",
+      "system": "سسٹم"
     },
-    "goTo": "Go to {view}",
-    "captureNew": "Capture new task",
-    "switchToList": "Switch to list view",
-    "switchToBoard": "Switch to board view",
-    "toggleTheme": "Toggle theme",
-    "shortcuts": "Keyboard shortcuts"
+    "goTo": "{view} پر جائیں",
+    "captureNew": "نیا کام درج کریں",
+    "switchToList": "فہرست منظر پر جائیں",
+    "switchToBoard": "بورڈ منظر پر جائیں",
+    "toggleTheme": "تھیم تبدیل کریں",
+    "shortcuts": "کی بورڈ شارٹ کٹس"
   },
   "shortcuts": {
-    "title": "Shortcuts",
-    "description": "Work the list without touching the mouse.",
-    "then": "then",
-    "or": "or",
+    "title": "شارٹ کٹس",
+    "description": "ماؤس کو ہاتھ لگائے بغیر فہرست پر کام کریں۔",
+    "then": "پھر",
+    "or": "یا",
     "keys": {
       "click": "کلک"
     },
     "groups": {
-      "capture": "Capture",
-      "navigate": "Navigate",
-      "tasks": "Tasks",
-      "decisions": "Decisions",
-      "help": "Help"
+      "capture": "اندراج",
+      "navigate": "نیویگیشن",
+      "tasks": "کام",
+      "decisions": "فیصلے",
+      "help": "مدد"
     },
     "items": {
-      "capture": "Capture a task",
-      "submitCapture": "Submit the capture",
-      "closeCapture": "Close capture (your draft is kept)",
-      "commandPalette": "Command palette",
-      "moveDown": "Move down the list",
-      "moveUp": "Move up the list",
-      "openTask": "Open the highlighted task",
-      "closeOverlay": "Close the open overlay or clear a selection",
-      "snoozeTomorrow": "Snooze until tomorrow",
-      "snoozeNextWeek": "Snooze until next week",
-      "selectRange": "Select a range of tasks",
-      "duplicate": "Duplicate the open task",
-      "answerQuestion": "Type an answer to the highlighted question",
-      "pickAnswer": "Pick a suggested answer",
-      "letSiftyDecide": "Let Sifty decide",
-      "toggleSheet": "Show or hide this sheet"
+      "capture": "کام درج کریں",
+      "submitCapture": "اندراج بھیجیں",
+      "closeCapture": "اندراج بند کریں (آپ کا مسودہ محفوظ رہتا ہے)",
+      "commandPalette": "کمانڈ پیلیٹ",
+      "moveDown": "فہرست میں نیچے جائیں",
+      "moveUp": "فہرست میں اوپر جائیں",
+      "openTask": "نمایاں کام کھولیں",
+      "closeOverlay": "کھلا ہوا پینل بند کریں یا انتخاب ختم کریں",
+      "snoozeTomorrow": "کل تک مؤخر کریں",
+      "snoozeNextWeek": "اگلے ہفتے تک مؤخر کریں",
+      "selectRange": "کئی کام ایک ساتھ منتخب کریں",
+      "duplicate": "کھلے کام کی نقل بنائیں",
+      "answerQuestion": "نمایاں سوال کا جواب لکھیں",
+      "pickAnswer": "تجویز کردہ جواب چنیں",
+      "letSiftyDecide": "Sifty کو فیصلہ کرنے دیں",
+      "toggleSheet": "یہ فہرست دکھائیں یا چھپائیں"
     }
   },
   "notFound": {
-    "title": "This corner is empty.",
-    "body": "Maybe the link is old, or the task moved on. Either way, your inbox is over here.",
-    "back": "Back to Today"
+    "title": "یہ کونا خالی ہے۔",
+    "body": "شاید لنک پرانا ہے، یا کام کہیں اور چلا گیا۔ بہرحال، آپ کا ان باکس یہاں ہے۔",
+    "back": "آج پر واپس جائیں"
   }
 }

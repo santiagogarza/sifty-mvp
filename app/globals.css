@@ -79,9 +79,24 @@
     "Kohinoor Devanagari", var(--font-noto-devanagari), "Kohinoor Bangla", "Bangla Sangam MN",
     var(--font-noto-bengali), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
     "Noto Sans CJK SC", var(--font-noto-sc);
-  /* Urdu reads in Nastaliq, not the Naskh style Arabic fonts draw. */
-  --font-urdu: var(--font-noto-nastaliq), "Jameel Noori Nastaleeq", "Urdu Typesetting",
-    var(--font-sans);
+  /* Urdu reads in Nastaliq, not the Naskh style Arabic fonts draw. Latin
+   * runs (Sifty, Pro, emails, digits) go to the UI sans first, because
+   * Nastaliq faces carry their own mismatched Latin glyphs. */
+  --font-urdu: "Sifty Urdu Latin", var(--font-noto-nastaliq), "Jameel Noori Nastaleeq",
+    "Urdu Typesetting", var(--font-sans);
+}
+
+/* Latin-only alias for the Urdu stack: the unicode-range sends Arabic-script
+ * characters on to Nastaliq. The space stays here because Nastaliq's is
+ * ~0.12em, which runs Latin words together ("Claude Sonnet4.5"). */
+@font-face {
+  font-family: "Sifty Urdu Latin";
+  src: local("InterVariable"), local("Inter"), local("SF Pro Text"), local("Segoe UI"),
+    local("Helvetica Neue"), local("Roboto"), local("Arial"), local("Liberation Sans");
+  font-weight: 100 900;
+  unicode-range:
+    U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014,
+    U+2018-201E, U+2022, U+2026, U+20AC, U+2122, U+2190-2193, U+2212;
 }
 
 /* -----------------------------------------------------------------
@@ -286,8 +301,29 @@ button,
   font-family: var(--font-urdu);
 }
 
+/* Other-language islands (e.g. "العربية" in the language picker) would
+ * otherwise inherit the Nastaliq stack. */
+:lang(ur) :not(:lang(ur)) {
+  font-family: var(--font-sans);
+}
+
 html:lang(ur) body {
   line-height: 2;
+}
+
+/* Nastaliq glyphs rise and fall far outside a Latin line box: single-line
+ * inputs clip word-initial letters, and truncated labels lose their dots and
+ * descenders. Keep horizontal truncation, let ink overflow vertically. */
+:lang(ur) :is(input, textarea) {
+  line-height: 2;
+}
+
+:lang(ur) :is(p, dd, li) {
+  line-height: 1.9;
+}
+
+:lang(ur) .truncate {
+  overflow: clip visible;
 }
 
 :is(:lang(ar), :lang(ur), :lang(hi), :lang(bn)),
@@ -297,6 +333,10 @@ html:lang(ur) body {
 
 :is(:lang(ar), :lang(ur), :lang(hi), :lang(bn), :lang(zh-CN)) .text-display {
   line-height: 1.35;
+}
+
+:lang(ur) .text-display {
+  line-height: 2;
 }
 
 :is(:lang(ar), :lang(ur), :lang(hi), :lang(bn), :lang(zh-CN)) .text-eyebrow {
