@@ -321,10 +321,12 @@ export function TaskBoard({
             />
           ))}
         </div>
+        {/* As wide as the gutter, so it never washes over a column that is fully in view. */}
         <div
           aria-hidden
+          data-testid="board-fade"
           className={cn(
-            "pointer-events-none absolute inset-y-0 right-0 w-12",
+            "pointer-events-none absolute inset-y-0 right-0 w-4 sm:w-6 md:w-8",
             "bg-linear-to-l from-[var(--bg)] to-transparent",
             "transition-opacity duration-200 ease-[var(--ease-product)]",
             moreRight ? "opacity-100" : "opacity-0",

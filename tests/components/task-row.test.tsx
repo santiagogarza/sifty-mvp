@@ -382,5 +382,10 @@ describe("TaskRow label in name (WCAG 2.5.3)", () => {
     const complete = screen.getByRole("button", { name: 'Mark "Send investor update" as done' });
     expect(complete).not.toHaveAttribute("aria-hidden");
     expect(option).toHaveAccessibleDescription(/Repeats weekly/);
+    // Read through aria-describedby only, so browse mode doesn't hear it twice as row content.
+    expect(document.getElementById(option.getAttribute("aria-describedby")!)).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
   });
 });

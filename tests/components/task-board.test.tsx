@@ -353,3 +353,43 @@ describe("TaskBoard Done overflow", () => {
     expect(useStore.getState().viewMode).toBe("board");
   });
 });
+
+describe("TaskBoard scroll cue", () => {
+  /** jsdom has no layout: give the scroller the sizes a browser would. */
+  function sizeScroller(el: HTMLElement, sizes: { scrollWidth: number; clientWidth: number }) {
+    Object.defineProperty(el, "scrollWidth", { configurable: true, value: sizes.scrollWidth });
+    Object.defineProperty(el, "clientWidth", { configurable: true, value: sizes.clientWidth });
+  }
+
+  it("fades the right edge while columns sit past it, and clears at the end of the scroll", () => {
+    render(<TaskBoard onOpen={vi.fn()} />);
+    const fade = screen.getByTestId("board-fade");
+    const scroller = screen.getByRole("region", { name: "Inbox column" }).parentElement!;
+    sizeScroller(scroller, { scrollWidth: 1300, clientWidth: 1000 });
+
+    scroller.scrollLeft = 0;
+    fireEvent.scroll(scroller);
+    expect(fade).toHaveClass("opacity-100");
+
+    scroller.scrollLeft = 300;
+    fireEvent.scroll(scroller);
+    expect(fade).toHaveClass("opacity-0");
+
+    scroller.scrollLeft = 120;
+    fireEvent.scroll(scroller);
+    expect(fade).toHaveClass("opacity-100");
+  });
+
+  it("shows no cue when every column fits", () => {
+    render(<TaskBoard onOpen={vi.fn()} />);
+    const scroller = screen.getByRole("region", { name: "Inbox column" }).parentElement!;
+    sizeScroller(scroller, { scrollWidth: 1000, clientWidth: 1000 });
+    fireEvent.scroll(scroller);
+    expect(screen.getByTestId("board-fade")).toHaveClass("opacity-0");
+  });
+
+  it("is as wide as the gutter at each breakpoint", () => {
+    render(<TaskBoard onOpen={vi.fn()} />);
+    expect(screen.getByTestId("board-fade")).toHaveClass("w-4", "sm:w-6", "md:w-8");
+  });
+});
