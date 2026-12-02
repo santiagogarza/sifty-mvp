@@ -1,5 +1,6 @@
 import { buttonVariants } from "@/components/ui/button-variants";
 import {
+  FREE_PRICE,
   FREE_SIFTS_PER_DAY,
   PLANS,
   PRO_PRICES,
@@ -7,9 +8,10 @@ import {
   formatPrice,
   yearlySavingsPercent,
 } from "@/lib/billing/plans";
+import type { Locale } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils/cn";
 import { Check } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 
 export function PricingCards() {
@@ -17,13 +19,14 @@ export function PricingCards() {
   const tier = useTranslations("common.tiers.label");
   const marketing = useTranslations("marketing");
   const rollingOut = marketing("rollingOut");
+  const locale = useLocale() as Locale;
   return (
     <div className="grid gap-4 md:grid-cols-2 md:items-stretch">
       <PlanCard
         id="free"
         name={tier("free")}
         tagline={t("free.tagline")}
-        price={<Price amount="$0" period={t("forever")} />}
+        price={<Price amount={formatPrice(FREE_PRICE, locale)} period={t("forever")} />}
         features={PLANS.free.features.map((f) => ({
           key: f.id,
           label: t(`free.features.${f.id}`, { count: FREE_SIFTS_PER_DAY }),
@@ -47,10 +50,10 @@ export function PricingCards() {
         tagline={t("pro.tagline")}
         price={
           <Price
-            amount={formatPrice(PRO_PRICES.monthly)}
+            amount={formatPrice(PRO_PRICES.monthly, locale)}
             period={t("perMonth")}
             secondary={t("yearly", {
-              price: formatPrice(PRO_PRICES.yearly),
+              price: formatPrice(PRO_PRICES.yearly, locale),
               percent: String(yearlySavingsPercent()),
             })}
           />
@@ -144,7 +147,7 @@ function Price({
   return (
     <div>
       <div className="flex items-baseline gap-2">
-        <span className="text-display text-num text-[40px] text-[var(--fg)]">{amount}</span>
+        <bdi className="text-display text-num text-[40px] text-[var(--fg)]">{amount}</bdi>
         <span className="text-[14px] text-[var(--fg-muted)]">{period}</span>
       </div>
       {secondary ? (

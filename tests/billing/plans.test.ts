@@ -1,4 +1,5 @@
 import {
+  FREE_PRICE,
   FREE_SIFTS_PER_DAY,
   PLANS,
   PRO_PRICES,
@@ -20,6 +21,18 @@ describe("plan catalog", () => {
 
   it("formats non-whole amounts with cents", () => {
     expect(formatPrice({ cadence: "monthly", amountCents: 1_250, currency: "usd" })).toBe("$12.50");
+  });
+
+  it("writes the price the way each locale writes money", () => {
+    const plain = (s: string) => s.replace(/[\u00a0\u202f]/g, " ");
+    expect(formatPrice(FREE_PRICE)).toBe("$0");
+    expect(plain(formatPrice(PRO_PRICES.monthly, "es"))).toBe("10 US$");
+    expect(plain(formatPrice(PRO_PRICES.monthly, "pt-BR"))).toBe("US$ 10");
+    expect(formatPrice(PRO_PRICES.monthly, "zh-CN")).toBe("US$10");
+    expect(plain(formatPrice(PRO_PRICES.monthly, "bn"))).toBe("১০ US$");
+    // Arabic: the amount carries a right-to-left mark, so the symbol stays
+    // attached on the reading side instead of drifting in an RTL line.
+    expect(plain(formatPrice(PRO_PRICES.yearly, "ar"))).toBe("\u200f96 US$");
   });
 
   it("derives the yearly saving from the two prices", () => {

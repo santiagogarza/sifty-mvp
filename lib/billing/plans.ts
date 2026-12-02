@@ -1,4 +1,6 @@
 import { FREE_SIFTS_PER_DAY, TRIAL_DAYS } from "@/lib/entitlements/entitlements";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { formatterFor } from "@/lib/i18n/translate";
 
 /**
  * Plan catalog — the one place prices and plan features live. Their copy
@@ -60,10 +62,22 @@ export const PLANS = {
   },
 } as const satisfies Record<PlanId, { id: PlanId; features: readonly PlanFeature[] }>;
 
-export function formatPrice(price: Price): string {
-  const dollars = price.amountCents / 100;
-  const formatted = Number.isInteger(dollars) ? `${dollars}` : dollars.toFixed(2);
-  return `$${formatted}`;
+export const FREE_PRICE: Price = { cadence: "monthly", amountCents: 0, currency: "usd" };
+
+/**
+ * The price as the locale writes money: symbol, its side, spacing, and
+ * digits all come from Intl ("$10", "10 US$", "US$10", "১০ US$"). Whole
+ * amounts drop the cents.
+ */
+export function formatPrice(price: Price, locale: Locale = DEFAULT_LOCALE): string {
+  const amount = price.amountCents / 100;
+  const digits = Number.isInteger(amount) ? 0 : 2;
+  return formatterFor(locale).number(amount, {
+    style: "currency",
+    currency: price.currency.toUpperCase(),
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
 }
 
 /** Whole-percent saving of paying yearly versus twelve monthly payments. */

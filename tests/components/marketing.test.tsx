@@ -28,7 +28,9 @@ describe("pricing cards", () => {
     renderWithIntl(<PricingCards />, { locale: "es" });
     expect(screen.getByRole("heading", { name: "Gratis" })).toBeTruthy();
     expect(screen.getByText("5 clasificaciones al día")).toBeTruthy();
-    expect(screen.getByText("o $96 al año (ahorra 20%)")).toBeTruthy();
+    // Prices follow the locale: "10 US$", not a hardcoded "$10".
+    expect(screen.getByText(/^10\sUS\$$/)).toBeTruthy();
+    expect(screen.getByText(/^o 96\sUS\$ al año \(ahorra 20\s?%\)$/)).toBeTruthy();
     expect(screen.getByRole("link", { name: /Empezar prueba de Pro de \d+ días/ })).toBeTruthy();
     expect(screen.getAllByText("en camino").length).toBeGreaterThan(0);
   });
