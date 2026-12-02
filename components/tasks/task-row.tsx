@@ -2,6 +2,7 @@
 
 import { Badge } from "@/components/ui/badge";
 import { assigneeDisplayValue } from "@/lib/domain/assignee";
+import { priorityPillLabel } from "@/lib/domain/priority";
 import type { Label, Lifecycle, Task } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
 import { cn } from "@/lib/utils/cn";
@@ -25,6 +26,9 @@ import { RepeatGlyph } from "./repeat-glyph";
  *  - The complete-button is a real <button> with a 32px hit target. It is
  *    out of the Tab order so a list is one stop; `x` completes from the
  *    keyboard instead.
+ *  - Screen readers hear the title first (the option's name); priority, due
+ *    date, and next action follow as its description, so rows don't all
+ *    start alike.
  */
 export const TaskRow = React.forwardRef<
   HTMLDivElement,
@@ -79,12 +83,24 @@ export const TaskRow = React.forwardRef<
   };
 
   const isDone = task.lifecycle === "done";
+  const descriptionId = React.useId();
+  const description = isDone
+    ? "Done"
+    : [
+        task.priorityBucket !== "unset" ? priorityPillLabel(task.priorityBucket) : null,
+        dueLabel ? (overdue ? `Overdue, ${dueLabel}` : `Due ${dueLabel}`) : null,
+        task.nextAction,
+      ]
+        .filter(Boolean)
+        .join(". ");
 
   return (
     <div
       ref={ref}
       role="option"
-      aria-selected={active || selected}
+      aria-label={task.title}
+      aria-describedby={description ? descriptionId : undefined}
+      aria-selected={selected}
       data-selected={selected || undefined}
       tabIndex={tabIndex}
       onClick={(e) => {
@@ -118,7 +134,7 @@ export const TaskRow = React.forwardRef<
         type="button"
         tabIndex={-1}
         onClick={onComplete}
-        aria-label={isDone ? "Mark as not done" : "Mark as done"}
+        aria-label={isDone ? `Mark "${task.title}" as not done` : `Mark "${task.title}" as done`}
         className={cn(
           // The visible circle is 20px; the ::after pseudo pads the hit
           // target to ~32px (Fitts) without changing the layout.
@@ -132,6 +148,11 @@ export const TaskRow = React.forwardRef<
       >
         {isDone ? <Check size={12} className="text-white" strokeWidth={3} /> : null}
       </button>
+      {description ? (
+        <span id={descriptionId} className="sr-only">
+          {description}
+        </span>
+      ) : null}
 
       {/* An unranked task renders no pill; the empty cell keeps the title column aligned. */}
       <span className="flex min-w-[6px] items-center">
