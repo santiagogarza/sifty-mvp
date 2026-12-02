@@ -90,10 +90,12 @@ export function adjacentBoardColumn(
 }
 
 const CARD_INSET = 6;
+/** Column header height: the overlay sits below it so the name stays readable. */
+const COLUMN_HEADER = 40;
 
-// Left/Right place the card just inside the neighbouring column so the
-// rect-intersection fallback lands on it; Up/Down do nothing because
-// in-column order is derived, not manual.
+// Left/Right place the card just inside the neighbouring column, below its
+// header, so the rect-intersection fallback lands on it; Up/Down do nothing
+// because in-column order is derived, not manual.
 const columnCoordinates: KeyboardCoordinateGetter = (event, { context }) => {
   const direction =
     event.code === KeyboardCode.Right ? "right" : event.code === KeyboardCode.Left ? "left" : null;
@@ -106,11 +108,20 @@ const columnCoordinates: KeyboardCoordinateGetter = (event, { context }) => {
   const to = adjacentBoardColumn(from, direction);
   const rect = to ? context.droppableRects.get(to) : undefined;
   if (!rect) return undefined;
-  return { x: rect.left + CARD_INSET, y: rect.top + CARD_INSET };
+  return { x: rect.left + CARD_INSET, y: rect.top + COLUMN_HEADER };
 };
 
 export const BOARD_KEYBOARD_INSTRUCTIONS =
   "Press Enter to open this task. To move it to another column, press Space, use the left and right arrow keys, then press Space again to drop it. Press Escape to cancel.";
+
+/**
+ * dnd-kit has no public cancel; its KeyboardSensor cancels on a window
+ * `visibilitychange`, which nothing else listens for on window (the real
+ * event fires on document).
+ */
+function cancelKeyboardDrag() {
+  window.dispatchEvent(new Event("visibilitychange"));
+}
 
 function columnName(id: unknown): string {
   return BOARD_LIFECYCLES.includes(id as BoardLifecycle)
@@ -162,17 +173,49 @@ export function TaskBoard({
       lastOver.current = over.id;
       return `${titleOf(active.id)} is over ${columnName(over.id)}.`;
     },
-    onDragEnd: ({ active, over }) =>
-      over
-        ? `${titleOf(active.id)} moved to ${columnName(over.id)}.`
-        : `${titleOf(active.id)} was not moved.`,
+    onDragEnd: ({ active, over }) => {
+      const from = active.data.current?.lifecycle;
+      if (!over || over.id === from) {
+        return `${titleOf(active.id)} stays in ${columnName(from)}.`;
+      }
+      return `${titleOf(active.id)} moved to ${columnName(over.id)}.`;
+    },
     onDragCancel: ({ active }) =>
       `Move cancelled. ${titleOf(active.id)} stays in ${columnName(active.data.current?.lifecycle)}.`,
   };
 
-  const onDragStart = (e: DragStartEvent) => setActiveId(String(e.active.id));
+  // A keyboard drag must not outlive the card's focus: the sensor reads keys
+  // from the whole document, so a dialog opened by a click would otherwise
+  // drive the hidden drag with its typing.
+  const keyboardDrag = React.useRef<string | null>(null);
+  React.useEffect(() => {
+    if (!activeId || keyboardDrag.current !== activeId) return;
+    const card = document.querySelector<HTMLElement>(`[data-board-card="${CSS.escape(activeId)}"]`);
+    if (!card) return;
+    const leave = (target: EventTarget | null) => {
+      if (keyboardDrag.current && !(target instanceof Node && card.contains(target))) {
+        keyboardDrag.current = null;
+        cancelKeyboardDrag();
+      }
+    };
+    const onFocusOut = (e: FocusEvent) => leave(e.relatedTarget);
+    const onPointerDown = (e: PointerEvent) => leave(e.target);
+    card.addEventListener("focusout", onFocusOut);
+    document.addEventListener("pointerdown", onPointerDown, true);
+    return () => {
+      card.removeEventListener("focusout", onFocusOut);
+      document.removeEventListener("pointerdown", onPointerDown, true);
+    };
+  }, [activeId]);
+
+  const onDragStart = (e: DragStartEvent) => {
+    const id = String(e.active.id);
+    keyboardDrag.current = e.activatorEvent instanceof KeyboardEvent ? id : null;
+    setActiveId(id);
+  };
 
   const onDragEnd = (e: DragEndEvent) => {
+    keyboardDrag.current = null;
     setActiveId(null);
     const target = e.over?.id as BoardLifecycle | undefined;
     if (!target) return;
@@ -195,7 +238,10 @@ export function TaskBoard({
       }}
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
-      onDragCancel={() => setActiveId(null)}
+      onDragCancel={() => {
+        keyboardDrag.current = null;
+        setActiveId(null);
+      }}
     >
       {/* select-none: a drag that starts a few px off a card must not start
           highlighting text; card text is readable in the detail sheet. */}
@@ -322,7 +368,9 @@ function BoardCard({
         }
         listeners?.onKeyDown?.(e);
       }}
-      className={cn("animate-fade-in [touch-action:manipulation]", isDragging && "opacity-35")}
+      data-board-card={task.id}
+      // Important: the fade-in animation's fill mode otherwise pins opacity at 1.
+      className={cn("animate-fade-in [touch-action:manipulation]", isDragging && "opacity-35!")}
     >
       <BoardCardContent task={task} labelMap={labelMap} />
     </div>

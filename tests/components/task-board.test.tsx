@@ -6,7 +6,7 @@ import {
 } from "@/components/tasks/task-board";
 import type { Task } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /** Board cards mirror the list: a low-confidence task is flagged even with no other meta. */
@@ -171,5 +171,129 @@ describe("TaskBoard keyboard", () => {
     fireEvent.keyDown(card, { key: " ", code: "Space" });
     expect(onOpen).not.toHaveBeenCalled();
     expect(screen.getByRole("status", { hidden: true })).toHaveTextContent("Picked up Card low");
+  });
+});
+
+/**
+ * jsdom has no layout, so give the board one: five 248px columns 260px
+ * apart, and every card inside a column at the top of it. dnd-kit measures
+ * droppables and the active card through getBoundingClientRect.
+ */
+function layOutBoard() {
+  const rectFor = (left: number, top: number, width: number, height: number) =>
+    ({
+      left,
+      top,
+      width,
+      height,
+      right: left + width,
+      bottom: top + height,
+      x: left,
+      y: top,
+    }) as DOMRect;
+  return vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (
+    this: Element,
+  ) {
+    const column = this.closest("section[aria-label$=' column']");
+    const sections = Array.from(document.querySelectorAll("section[aria-label$=' column']"));
+    const left = Math.max(0, sections.indexOf(column as Element)) * 260;
+    if (this === column) return rectFor(left, 0, 248, 400);
+    return rectFor(left + 6, 40, 236, 60);
+  });
+}
+
+describe("TaskBoard keyboard move", () => {
+  let restoreLayout: () => void;
+  let setLifecycle: ReturnType<typeof vi.fn<(id: string, lifecycle: Task["lifecycle"]) => void>>;
+  const original = useStore.getState().setLifecycle;
+
+  beforeEach(() => {
+    restoreLayout = layOutBoard().mockRestore;
+    setLifecycle = vi.fn<(id: string, lifecycle: Task["lifecycle"]) => void>();
+    useStore.setState({ setLifecycle });
+  });
+
+  afterEach(() => {
+    restoreLayout();
+    useStore.setState({ setLifecycle: original });
+  });
+
+  const status = () => screen.getByRole("status", { hidden: true });
+  // The sensor attaches its document keydown listener on the next tick.
+  const tick = () => act(() => new Promise((r) => setTimeout(r, 0)));
+  const press = (code: string, key = code) =>
+    act(() => {
+      fireEvent.keyDown(document, { code, key });
+    });
+
+  async function pickUp(onOpen = vi.fn()) {
+    render(<TaskBoard onOpen={onOpen} />);
+    const card = screen.getByText("Card low").closest<HTMLElement>("[aria-roledescription]")!;
+    card.focus();
+    fireEvent.keyDown(card, { key: " ", code: "Space" });
+    await tick();
+    expect(card).toHaveAttribute("aria-pressed", "true");
+    return { card, onOpen };
+  }
+
+  it("Right moves the card over the next column and Space drops it there", async () => {
+    await pickUp();
+    await press("ArrowRight");
+    expect(status()).toHaveTextContent("Card low is over Focus.");
+    await press("Space", " ");
+    expect(setLifecycle).toHaveBeenCalledWith("low", "active");
+    expect(status()).toHaveTextContent("Card low moved to Focus.");
+  });
+
+  it("Enter mid-drag drops without opening the task", async () => {
+    const { onOpen } = await pickUp();
+    await press("ArrowRight");
+    await press("Enter");
+    expect(setLifecycle).toHaveBeenCalledWith("low", "active");
+    expect(onOpen).not.toHaveBeenCalled();
+  });
+
+  it("a drop back in its own column says the card stays", async () => {
+    await pickUp();
+    await press("ArrowRight");
+    await press("ArrowLeft");
+    await press("Space", " ");
+    expect(setLifecycle).not.toHaveBeenCalled();
+    expect(status()).toHaveTextContent("Card low stays in Inbox.");
+  });
+
+  it("Escape cancels and announces it", async () => {
+    const { card } = await pickUp();
+    await press("ArrowRight");
+    await press("Escape");
+    expect(setLifecycle).not.toHaveBeenCalled();
+    expect(card).not.toHaveAttribute("aria-pressed", "true");
+    expect(status()).toHaveTextContent("Move cancelled. Card low stays in Inbox.");
+  });
+
+  it("losing focus cancels, so later keys can't drive a hidden drag", async () => {
+    const { card } = await pickUp();
+    await press("ArrowRight");
+    const elsewhere = document.createElement("input");
+    document.body.append(elsewhere);
+    act(() => elsewhere.focus());
+    expect(status()).toHaveTextContent("Move cancelled. Card low stays in Inbox.");
+    await press("Space", " ");
+    await press("Enter");
+    expect(setLifecycle).not.toHaveBeenCalled();
+    expect(card).not.toHaveAttribute("aria-pressed", "true");
+    elsewhere.remove();
+  });
+
+  it("a pointer press outside the card cancels", async () => {
+    const { card } = await pickUp();
+    await press("ArrowRight");
+    act(() => {
+      fireEvent.pointerDown(document.body);
+    });
+    expect(status()).toHaveTextContent("Move cancelled. Card low stays in Inbox.");
+    await press("Space", " ");
+    expect(setLifecycle).not.toHaveBeenCalled();
+    expect(card).not.toHaveAttribute("aria-pressed", "true");
   });
 });
