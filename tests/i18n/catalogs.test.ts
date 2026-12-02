@@ -1,45 +1,18 @@
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 import { CATALOGS } from "@/messages";
-import { type MessageFormatElement, TYPE, parse } from "@formatjs/icu-messageformat-parser";
+import { parse } from "@formatjs/icu-messageformat-parser";
 import { describe, expect, it } from "vitest";
+import { type Tree, flatten, missingPluralCategories } from "../../scripts/i18n/catalogs";
+import { checkCatalogs, readMeta, scanCode } from "../../scripts/i18n/check";
 
 /**
- * Every locale must carry exactly the English keys, with the same ICU
- * arguments and rich-text tags, so a screen is never half-translated and a
- * Spanish string can never drop a `{count}` the code passes in.
+ * The repo's own catalogs and code, run through the same checks as
+ * `pnpm i18n:check`: structure for every locale, every rule for locales
+ * whose `meta.json` says `complete`, and no hardcoded copy in components.
  */
 
-type Tree = { [key: string]: string | Tree };
-
-function flatten(tree: Tree, prefix = ""): Map<string, string> {
-  const out = new Map<string, string>();
-  for (const [key, value] of Object.entries(tree)) {
-    const path = prefix ? `${prefix}.${key}` : key;
-    if (typeof value === "string") out.set(path, value);
-    else for (const [k, v] of flatten(value, path)) out.set(k, v);
-  }
-  return out;
-}
-
-/** Argument names and tag names a message uses, e.g. `{count}` and `<hl>`. */
-function placeholders(message: string): string[] {
-  const names = new Set<string>();
-  const walk = (elements: MessageFormatElement[]) => {
-    for (const el of elements) {
-      if (el.type === TYPE.literal || el.type === TYPE.pound) continue;
-      names.add(el.type === TYPE.tag ? `<${el.value}>` : `{${el.value}}`);
-      if (el.type === TYPE.tag) walk(el.children);
-      if (el.type === TYPE.plural || el.type === TYPE.select) {
-        for (const option of Object.values(el.options)) walk(option.value);
-      }
-    }
-  };
-  walk(parse(message));
-  return [...names].sort();
-}
-
-const english = CATALOGS[DEFAULT_LOCALE];
+const english = CATALOGS[DEFAULT_LOCALE] as unknown as Record<string, Tree>;
 const others = LOCALES.filter((l) => l !== DEFAULT_LOCALE);
 
 describe("message catalogs", () => {
@@ -49,39 +22,39 @@ describe("message catalogs", () => {
     }
   });
 
-  for (const locale of others) {
-    describe(locale, () => {
-      for (const namespace of Object.keys(english) as Array<keyof typeof english>) {
-        const base = flatten(english[namespace] as Tree);
-        const translated = flatten(CATALOGS[locale][namespace] as Tree);
-
-        it(`${namespace}: has exactly the English keys`, () => {
-          expect([...translated.keys()].sort()).toEqual([...base.keys()].sort());
-        });
-
-        it(`${namespace}: no empty strings, same placeholders and tags`, () => {
-          for (const [key, message] of translated) {
-            expect(message.trim(), `${namespace}.${key} is empty`).not.toBe("");
-            const source = base.get(key);
-            if (source === undefined) continue;
-            expect(placeholders(message), `${namespace}.${key}`).toEqual(placeholders(source));
-          }
-        });
-      }
-    });
-  }
-
-  it("English messages are valid ICU", () => {
-    for (const namespace of Object.keys(english) as Array<keyof typeof english>) {
-      for (const [key, message] of flatten(english[namespace] as Tree)) {
+  it("English messages are valid ICU with the plural categories English needs", () => {
+    for (const [namespace, tree] of Object.entries(english)) {
+      for (const [key, message] of flatten(tree)) {
         expect(() => parse(message), `${namespace}.${key}`).not.toThrow();
+        expect(missingPluralCategories(message, "en"), `${namespace}.${key}`).toEqual([]);
       }
     }
   });
 
-  it("falls back to English for a key a locale lacks", () => {
-    const es = getMessages("es");
-    expect(es.shell.nav.settings).toBe("Configuración");
-    expect(Object.keys(es)).toEqual(Object.keys(english));
+  for (const locale of others) {
+    const meta = readMeta(locale);
+    it(`${locale} (${meta.status}) passes the catalog check`, () => {
+      const issues = checkCatalogs([locale], false);
+      expect(issues.map((i) => `${i.rule} ${i.key}`)).toEqual([]);
+    });
+  }
+
+  it("Spanish is complete, so it is held to every rule", () => {
+    expect(readMeta("es").status).toBe("complete");
+  });
+
+  it("missing translations fall back to English at runtime", () => {
+    const ru = getMessages("ru") as unknown as Record<string, Tree>;
+    expect(flatten(ru.common ?? {}).size).toBe(flatten(english.common ?? {}).size);
+    expect((getMessages("ru").common as { language: { label: string } }).language.label).toBe(
+      "Language",
+    );
+  });
+});
+
+describe("code scan", () => {
+  it("finds no hardcoded copy or physical CSS in app, components, or email templates", () => {
+    const findings = scanCode();
+    expect(findings.map((f) => `${f.file}:${f.line} ${f.rule} ${f.text}`)).toEqual([]);
   });
 });
