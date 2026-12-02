@@ -32,17 +32,19 @@ export const DialogContent = React.forwardRef<
     placement?: "center" | "top";
   }
 >(function DialogContent({ className, children, placement = "top", ...props }, ref) {
+  // A landscape phone is ~390px tall: drop the top offset there and cap the
+  // height so the footer actions stay on screen (content opts into scrolling).
   const placementClass =
     placement === "top"
-      ? "top-[14vh] left-1/2 -translate-x-1/2"
-      : "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2";
+      ? "top-[14vh] max-h-[calc(86dvh-16px)] [@media(max-height:500px)]:top-3 [@media(max-height:500px)]:max-h-[calc(100dvh-24px)] left-1/2 -translate-x-1/2"
+      : "top-1/2 max-h-[calc(100dvh-24px)] left-1/2 -translate-x-1/2 -translate-y-1/2";
   return (
     <DialogPortal>
       <DialogOverlay />
       <DialogPrimitive.Content
         ref={ref}
         className={cn(
-          "fixed z-50 w-[min(640px,calc(100vw-32px))]",
+          "fixed z-50 w-[min(640px,calc(100vw-32px))] overflow-y-auto",
           placementClass,
           "rounded-[var(--radius-xl)] border border-[var(--border-strong)] bg-[var(--bg-elevated)]",
           "shadow-[0_30px_60px_-15px_oklch(0%_0_0/0.5),0_0_0_1px_oklch(100%_0_0/0.02)_inset]",

@@ -212,6 +212,15 @@ body {
   height: 100%;
 }
 
+/* viewport-fit=cover lets a landscape phone's notch and rounded corners
+   overlap both sides; keep every in-flow page clear of them. On html, not
+   body: the dialog scroll lock rewrites body padding while a sheet is open.
+   Fixed overlays pad themselves. */
+html {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
 body {
   background: var(--bg);
   color: var(--fg);

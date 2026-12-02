@@ -45,6 +45,7 @@ export const SheetContent = React.forwardRef<
           "left-0 right-0 bottom-0 max-h-[88dvh] rounded-t-[var(--radius-xl)]",
           "sm:left-auto sm:bottom-0 sm:top-0 sm:right-0 sm:max-h-none sm:rounded-t-none sm:rounded-l-[var(--radius-xl)]",
           "sm:w-[min(560px,90vw)]",
+          "pr-[env(safe-area-inset-right)] max-sm:pl-[env(safe-area-inset-left)]",
           "border-t sm:border-t-0 sm:border-l border-[var(--border-strong)]",
           "bg-[var(--bg-elevated)]",
           "shadow-[-40px_0_80px_-30px_oklch(0%_0_0/0.4)]",
