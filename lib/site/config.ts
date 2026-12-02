@@ -8,7 +8,7 @@ import { CREATOR_EMAIL } from "@/lib/auth/session-shared";
 export const SITE_NAME = "Sifty";
 export const LEGAL_ENTITY = "Waimaka, Inc";
 export const SITE_DESCRIPTION =
-  "Capture a task in a second. Sifty fills in the details, prioritizes it, breaks it down, and gets most of it done before you come back.";
+  "Capture a task in a second. Sifty fills in the details, prioritizes it, and breaks it down. Doing the work for you is next.";
 
 const DEFAULT_SITE_URL = "http://localhost:3000";
 

@@ -65,10 +65,9 @@ export default async function LandingPage() {
             <br />
             Sifty does the rest.
           </h1>
-          <p className="mt-5 text-[17px] sm:text-[19px] leading-[1.5] text-[var(--fg-muted)] max-w-xl">
-            Capture a task in a second. Sifty fills in the details, decides what matters, breaks the
-            work down, and gets most of it done or drafted before you come back. Nothing forgotten,
-            and less of it left for you to do.
+          <p className="mt-5 text-[17px] sm:text-[19px] leading-[1.5] text-[var(--fg-muted)] max-w-xl text-pretty">
+            Capture a task in a second. Sifty fills in the details, decides what matters, and breaks
+            the work down. Doing the work for you is next.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3">
             <Link
@@ -96,8 +95,11 @@ export default async function LandingPage() {
         className="mx-auto w-full max-w-5xl px-5 py-12 sm:px-6 sm:py-16"
       >
         <div className="hairline mb-12" />
-        <h2 id="how-heading" className="text-display text-[28px] sm:text-[34px] text-[var(--fg)]">
-          Three steps, two of them not yours.
+        <h2
+          id="how-heading"
+          className="text-display text-[28px] sm:text-[34px] text-[var(--fg)] text-balance"
+        >
+          You capture, Sifty sifts. Doing is next.
         </h2>
         <ol className="mt-8 grid gap-6 md:grid-cols-3">
           {STEPS.map((step, i) => {

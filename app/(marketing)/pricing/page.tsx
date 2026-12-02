@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = pageMetadata({
   title: "Pricing",
-  description: `Sifty is free to capture, organize, and sync, with ${FREE_SIFTS_PER_DAY} AI sifts a day. Pro removes the cap and adds autonomous execution.`,
+  description: `Sifty is free to capture, organize, and sync, with ${FREE_SIFTS_PER_DAY} AI sifts a day. Pro removes the cap and adds autonomous execution as it ships.`,
   path: "/pricing",
 });
 
@@ -34,8 +34,8 @@ export default function PricingPage() {
     <div className="mx-auto w-full max-w-5xl px-5 py-10 sm:px-6 sm:py-16">
       <div className="max-w-2xl">
         <div className="text-eyebrow mb-4">Pricing</div>
-        <h1 className="text-display text-[36px] sm:text-[48px] text-[var(--fg)]">
-          Free to capture. Pay when Sifty does the work.
+        <h1 className="text-display text-[36px] sm:text-[48px] text-[var(--fg)] text-balance">
+          Free to capture. Pro for unlimited sifting.
         </h1>
         <p className="mt-4 text-[16px] sm:text-[17px] leading-[1.5] text-[var(--fg-muted)]">
           Every new account starts with {PRO_TRIAL_DAYS} days of Pro, no card. Prices are in USD and
