@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/* `dark:` follows the same rule as the theme tokens below, not just the OS. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
 /* -----------------------------------------------------------------
  * Sifty Design Tokens
  *
