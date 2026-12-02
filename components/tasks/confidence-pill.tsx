@@ -44,19 +44,16 @@ export function ConfidencePill({
   compact = false,
   interactive = true,
   className,
-  tabIndex,
 }: {
   task: Pick<Task, "aiStatus" | "confidence" | "rationale">;
   compact?: boolean;
   /**
-   * False inside a control that is itself a button (board cards): the pill
-   * becomes plain text with a hover tooltip, since a focusable button there
-   * is a nested interactive control. The card's sheet shows the same detail.
+   * False inside a control (board cards, list rows): the pill becomes plain
+   * text with a hover tooltip, since a focusable button there is a nested
+   * interactive control. The task's sheet shows the same detail.
    */
   interactive?: boolean;
   className?: string;
-  /** -1 inside list rows, so a list stays one Tab stop. */
-  tabIndex?: number;
 }) {
   const band = confidenceBand(task);
   if (!band) return null;
@@ -73,7 +70,6 @@ export function ConfidencePill({
         <TooltipTrigger asChild>
           <Trigger
             type={interactive ? "button" : undefined}
-            tabIndex={tabIndex}
             data-testid="confidence-pill"
             data-band={band}
             // Compact sits inside a list row or board card, whose name is built
