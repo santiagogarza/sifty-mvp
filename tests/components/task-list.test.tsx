@@ -552,7 +552,7 @@ describe("TaskList keyboard completion and tab order", () => {
         <button type="button">After</button>
       </>,
     );
-    const circles = screen.getAllByRole("button", { name: "Mark as done" });
+    const circles = screen.getAllByRole("button", { name: /^Mark ".*" as done$/ });
     expect(circles.every((c) => c.tabIndex === -1)).toBe(true);
 
     expect(screen.getByRole("listbox")).toHaveFocus();
