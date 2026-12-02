@@ -1,4 +1,16 @@
 {
-  "status": "in-progress",
-  "identical": []
+  "status": "complete",
+  "identical": [
+    "account.notifications.channels.pushUnavailable",
+    "account.notifications.recent.channel.push",
+    "account.notifications.title",
+    "auth.form.displayNamePlaceholder",
+    "marketing.illustration.urgent",
+    "settings.account.notifications",
+    "settings.sessions.title",
+    "taskDetail.priority.label.delegate",
+    "taskDetail.priority.label.schedule",
+    "taskDetail.sheet.fields.effort",
+    "taskDetail.sheet.fields.importance"
+  ]
 }
