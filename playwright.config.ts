@@ -19,6 +19,13 @@ function systemChrome(): string | undefined {
 
 const executablePath = systemChrome();
 
+// CI runs `pnpm build` first and serves that build: under `next dev` every
+// route compiles on its first hit, which parallel workers race against 10 s
+// expects. Both servers share the one build because the auth bypass is read
+// at runtime. Locally, `next dev` keeps hot reload; the signed-out server then
+// builds into its own dir so the two don't both write `.next`.
+const serve = process.env.CI ? "start" : "dev";
+
 export default defineConfig({
   testDir: "./tests/e2e",
   timeout: 60_000,
@@ -68,7 +75,7 @@ export default defineConfig({
     ? undefined
     : [
         {
-          command: "pnpm dev",
+          command: `pnpm ${serve} --port ${new URL(BASE_URL).port || 3000}`,
           url: BASE_URL,
           reuseExistingServer: !process.env.CI,
           timeout: 120_000,
@@ -83,13 +90,13 @@ export default defineConfig({
           },
         },
         {
-          command: `pnpm dev --port ${new URL(SIGNED_OUT_URL).port}`,
+          command: `pnpm ${serve} --port ${new URL(SIGNED_OUT_URL).port}`,
           url: SIGNED_OUT_URL,
           reuseExistingServer: !process.env.CI,
           timeout: 120_000,
           env: {
             ...process.env,
-            NEXT_DIST_DIR: ".next-signed-out",
+            ...(serve === "dev" ? { NEXT_DIST_DIR: ".next-signed-out" } : {}),
             SIFTY_DISABLE_AUTH: "",
             BETTER_AUTH_URL: SIGNED_OUT_URL,
             BETTER_AUTH_SECRET:
