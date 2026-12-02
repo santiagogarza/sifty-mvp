@@ -1,5 +1,5 @@
 {
-  "id": "625fd3e9-614f-4b8f-9eda-fb464f1065b0",
+  "id": "58e8549c-d06d-4800-aaa5-807324661481",
   "prevId": "9537e2b1-6423-4c8f-9ef6-22c697a7c4fa",
   "version": "7",
   "dialect": "postgresql",
@@ -2134,6 +2134,13 @@
           "type": "text",
           "primaryKey": false,
           "notNull": false
+        },
+        "locale_picked": {
+          "name": "locale_picked",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
         },
         "created_at": {
           "name": "created_at",

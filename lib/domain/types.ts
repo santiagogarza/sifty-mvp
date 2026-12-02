@@ -383,7 +383,9 @@ export interface UserProfile {
   email: string;
   displayName: string;
   isCreator: boolean;
-  /** Chosen UI / email language (a `Locale`); null or absent follows the browser. */
+  /** UI / email language (a `Locale`); null or absent follows the browser. */
   locale?: string | null;
+  /** `locale` was picked in the switcher, not inferred from a browser. */
+  localePicked?: boolean;
   createdAt: ISODate;
 }

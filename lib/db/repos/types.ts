@@ -145,7 +145,8 @@ export interface UserRepo {
    */
   setCreator(userId: string, isCreator: boolean): Promise<void>;
   /** The account's language (a `Locale`), or null to follow the browser. */
-  setLocale(userId: string, locale: string | null): Promise<void>;
+  /** `picked`: chosen in the switcher (other devices adopt it), else inferred. */
+  setLocale(userId: string, locale: string | null, picked: boolean): Promise<void>;
   setStripeCustomerId(userId: string, customerId: string): Promise<void>;
   findByStripeCustomerId(customerId: string): Promise<UserProfile | null>;
   /** Every account in `id` order, `limit` at a time, starting after `afterId`. */

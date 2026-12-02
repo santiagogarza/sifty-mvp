@@ -43,8 +43,8 @@ describe("app layout keeps the account's language in sync", () => {
   });
 
   it("clears this device's pick once the account has it", async () => {
-    const tree = await render({ clearPick: true });
-    expect(find(tree, ClearLocalePick)).toHaveLength(1);
+    const tree = await render({ clearPick: "es" });
+    expect(find(tree, ClearLocalePick).map((el) => el.key)).toEqual(["es"]);
     expect(find(tree, AdoptAccountLocale)).toHaveLength(0);
   });
 

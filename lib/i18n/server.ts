@@ -77,7 +77,7 @@ export function errorText(
 /** What the app layout's client has to do after `syncAccountLocale`. */
 export type AccountLocaleSync =
   | { adopt: Locale; clearPick?: never }
-  | { adopt?: never; clearPick: true }
+  | { adopt?: never; clearPick: Locale }
   | null;
 
 /**
@@ -90,8 +90,10 @@ export type AccountLocaleSync =
  *   other devices and server-sent mail. The caller then clears the pick, so
  *   two devices with different picks don't keep overwriting each other.
  * - A language that only came from a `?lang=` link stays on this device.
- * - A device with no language yet takes the account's (`adopt`); an account
- *   with none yet takes the browser's, so mail matches the pages.
+ * - A device with no language yet takes the account's picked one (`adopt`).
+ * - An account with no language takes this browser's, for mail only: an
+ *   inferred language is never pushed to other devices, which follow their
+ *   own browsers.
  */
 export async function syncAccountLocale(user: UserProfile): Promise<AccountLocaleSync> {
   try {
@@ -99,24 +101,26 @@ export async function syncAccountLocale(user: UserProfile): Promise<AccountLocal
     const store = await cookies();
     const current = store.get(LOCALE_COOKIE)?.value;
     if (!isLocale(current)) {
-      if (isLocale(user.locale)) return { adopt: user.locale };
+      if (isLocale(user.locale)) return user.localePicked ? { adopt: user.locale } : null;
       const browser = negotiateLocale((await headers()).get("accept-language"));
-      if (browser) await saveAccountLocale(user.id, browser);
+      if (browser) await saveAccountLocale(user.id, browser, false);
       return null;
     }
     const picked = store.get(LOCALE_PICKED_COOKIE)?.value;
     if (picked === undefined) return null;
-    if (picked === current && current !== user.locale) await saveAccountLocale(user.id, current);
-    return { clearPick: true };
+    if (picked === current && (current !== user.locale || !user.localePicked)) {
+      await saveAccountLocale(user.id, current, true);
+    }
+    return { clearPick: current };
   } catch {
     // Best effort: the cookie still drives this device.
     return null;
   }
 }
 
-async function saveAccountLocale(userId: string, locale: Locale): Promise<void> {
+async function saveAccountLocale(userId: string, locale: Locale, picked: boolean): Promise<void> {
   const { getRepos } = await import("@/lib/db/repos");
-  await getRepos().users.setLocale(userId, locale);
+  await getRepos().users.setLocale(userId, locale, picked);
 }
 
 /**

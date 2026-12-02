@@ -1,1 +1,2 @@
-ALTER TABLE "users" ADD COLUMN "locale" text;
+ALTER TABLE "users" ADD COLUMN "locale" text;--> statement-breakpoint
+ALTER TABLE "users" ADD COLUMN "locale_picked" boolean DEFAULT false NOT NULL;

@@ -31,7 +31,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       {children}
       <ServiceWorkerRegistrar />
       {localeSync?.adopt ? <AdoptAccountLocale locale={localeSync.adopt} /> : null}
-      {localeSync?.clearPick ? <ClearLocalePick /> : null}
+      {localeSync?.clearPick ? <ClearLocalePick key={localeSync.clearPick} /> : null}
     </AppFrame>
   );
 }

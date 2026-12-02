@@ -60,8 +60,11 @@ describe("setLocale (the switcher's server action)", () => {
     sessionUser = await makeUser("persist@example.com");
     await setLocale("ru");
     expect(jar.get("NEXT_LOCALE")?.value).toBe("ru");
-    expect(await syncAccountLocale(sessionUser)).toEqual({ clearPick: true });
-    expect((await getTestRepos().users.getById(sessionUser.id))?.locale).toBe("ru");
+    expect(await syncAccountLocale(sessionUser)).toEqual({ clearPick: "ru" });
+    expect(await getTestRepos().users.getById(sessionUser.id)).toMatchObject({
+      locale: "ru",
+      localePicked: true,
+    });
   });
 
   it("rejects unsupported locales without touching the cookie", async () => {
@@ -81,12 +84,12 @@ describe("syncAccountLocale", () => {
 
   it("keeps a language from a ?lang= link on this device only", async () => {
     const user = await makeUser("link@example.com");
-    await getTestRepos().users.setLocale(user.id, "ru");
+    await getTestRepos().users.setLocale(user.id, "ru", true);
     const saved = (await getTestRepos().users.getById(user.id))!;
     jar.set("NEXT_LOCALE", { value: "ar" });
     expect(await syncAccountLocale(saved)).toBeNull();
     jar.set("sifty-locale-picked", { value: "ru" });
-    expect(await syncAccountLocale(saved)).toEqual({ clearPick: true });
+    expect(await syncAccountLocale(saved)).toEqual({ clearPick: "ar" });
     expect((await getTestRepos().users.getById(user.id))?.locale).toBe("ru");
   });
 
@@ -99,7 +102,7 @@ describe("syncAccountLocale", () => {
 
   it("hands a new device the account's language to adopt", async () => {
     const user = await makeUser("adopt@example.com");
-    await getTestRepos().users.setLocale(user.id, "ar");
+    await getTestRepos().users.setLocale(user.id, "ar", true);
     const saved = await getTestRepos().users.getById(user.id);
     expect(await syncAccountLocale(saved!)).toEqual({ adopt: "ar" });
     await setLocale("ar", false);
@@ -133,10 +136,33 @@ describe("syncAccountLocale", () => {
     expect(laptop.get("NEXT_LOCALE")?.value).toBe("es");
   });
 
-  it("gives an account with no language the browser's, when it is released", async () => {
+  it("saves each pick on one page, even when it changes twice", async () => {
+    const user = await makeUser("repeat@example.com");
+    const keys: string[] = [];
+    for (const locale of ["es", "en", "es"]) {
+      await setLocale(locale);
+      const sync = await syncAccountLocale((await getTestRepos().users.getById(user.id))!);
+      if (sync?.clearPick) {
+        keys.push(sync.clearPick);
+        await clearLocalePick();
+      }
+    }
+    expect(keys).toEqual(["es", "en", "es"]);
+    expect(jar.has("sifty-locale-picked")).toBe(false);
+    expect((await getTestRepos().users.getById(user.id))?.locale).toBe("es");
+  });
+
+  it("gives an account with no language the browser's, for mail only", async () => {
     const user = await makeUser("browser@example.com");
     requestHeaders = new Headers({ "accept-language": "es-MX,es;q=0.9" });
     expect(await syncAccountLocale(user)).toBeNull();
+    const saved = (await getTestRepos().users.getById(user.id))!;
+    expect(saved).toMatchObject({ locale: "es", localePicked: false });
+    expect(await recipientLocale({ userId: user.id })).toBe("es");
+
+    jar = new Map();
+    requestHeaders = new Headers({ "accept-language": "en-US" });
+    expect(await syncAccountLocale(saved)).toBeNull();
     expect((await getTestRepos().users.getById(user.id))?.locale).toBe("es");
 
     const other = await makeUser("browser-de@example.com");
@@ -149,7 +175,7 @@ describe("syncAccountLocale", () => {
 describe("recipientLocale (email and push)", () => {
   it("uses the account's saved language first", async () => {
     const user = await makeUser("mail@example.com");
-    await getTestRepos().users.setLocale(user.id, "pt-BR");
+    await getTestRepos().users.setLocale(user.id, "pt-BR", false);
     expect(await recipientLocale({ userId: user.id })).toBe("pt-BR");
     expect(await recipientLocale({ email: "mail@example.com" })).toBe("pt-BR");
   });

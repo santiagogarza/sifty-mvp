@@ -100,6 +100,7 @@ export function createPostgresRepos(): Repos {
         displayName: row!.displayName,
         isCreator: row!.isCreator,
         locale: row!.locale ?? null,
+        localePicked: row!.localePicked,
         createdAt: row!.createdAt.toISOString(),
       };
     },
@@ -113,6 +114,7 @@ export function createPostgresRepos(): Repos {
         displayName: row.displayName,
         isCreator: row.isCreator,
         locale: row.locale ?? null,
+        localePicked: row.localePicked,
         createdAt: row.createdAt.toISOString(),
       };
     },
@@ -129,6 +131,7 @@ export function createPostgresRepos(): Repos {
         displayName: row.displayName,
         isCreator: row.isCreator,
         locale: row.locale ?? null,
+        localePicked: row.localePicked,
         createdAt: row.createdAt.toISOString(),
       };
     },
@@ -139,11 +142,11 @@ export function createPostgresRepos(): Repos {
         .set({ isCreator, updatedAt: new Date() })
         .where(eq(schema.users.id, userId));
     },
-    async setLocale(userId, locale) {
+    async setLocale(userId, locale, picked) {
       const db = getDb();
       await db
         .update(schema.users)
-        .set({ locale, updatedAt: new Date() })
+        .set({ locale, localePicked: picked, updatedAt: new Date() })
         .where(eq(schema.users.id, userId));
     },
     async setStripeCustomerId(userId, customerId) {
@@ -167,6 +170,7 @@ export function createPostgresRepos(): Repos {
         displayName: row.displayName,
         isCreator: row.isCreator,
         locale: row.locale ?? null,
+        localePicked: row.localePicked,
         createdAt: row.createdAt.toISOString(),
       }));
     },
@@ -183,6 +187,7 @@ export function createPostgresRepos(): Repos {
         displayName: row.displayName,
         isCreator: row.isCreator,
         locale: row.locale ?? null,
+        localePicked: row.localePicked,
         createdAt: row.createdAt.toISOString(),
       };
     },
