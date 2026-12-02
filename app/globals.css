@@ -91,7 +91,7 @@
 
   --fg: var(--color-paper-950);
   --fg-muted: var(--color-paper-600);
-  --fg-subtle: var(--color-paper-500);
+  --fg-subtle: oklch(52% 0.012 75);
   --fg-on-accent: var(--color-paper-50);
 
   --border: var(--color-paper-200);
@@ -101,9 +101,11 @@
   --accent: var(--color-ember-600);
   --accent-fg: white;
   --accent-soft: var(--color-ember-100);
+  --accent-text: var(--color-ember-700);
 
   --ai: var(--color-mist-600);
   --ai-soft: var(--color-mist-100);
+  --ai-text: var(--color-mist-700);
 
   --done: var(--color-sage-500);
   --warn: var(--color-rose-500);
@@ -125,7 +127,7 @@
 
   --fg: var(--color-paper-100);
   --fg-muted: var(--color-paper-400);
-  --fg-subtle: var(--color-paper-500);
+  --fg-subtle: oklch(62% 0.012 75);
   --fg-on-accent: var(--color-paper-1000);
 
   --border: oklch(22% 0.01 75);
@@ -135,9 +137,11 @@
   --accent: var(--color-ember-500);
   --accent-fg: var(--color-paper-1000);
   --accent-soft: oklch(28% 0.06 40);
+  --accent-text: var(--color-ember-400);
 
   --ai: var(--color-mist-400);
   --ai-soft: oklch(22% 0.025 215);
+  --ai-text: var(--color-mist-400);
 
   --done: var(--color-sage-500);
   --warn: var(--color-rose-500);
@@ -159,7 +163,7 @@
 
     --fg: var(--color-paper-100);
     --fg-muted: var(--color-paper-400);
-    --fg-subtle: var(--color-paper-500);
+    --fg-subtle: oklch(62% 0.012 75);
     --fg-on-accent: var(--color-paper-1000);
 
     --border: oklch(22% 0.01 75);
@@ -168,9 +172,11 @@
     --accent: var(--color-ember-500);
     --accent-fg: var(--color-paper-1000);
     --accent-soft: oklch(28% 0.06 40);
+    --accent-text: var(--color-ember-400);
 
     --ai: var(--color-mist-400);
     --ai-soft: oklch(22% 0.025 215);
+    --ai-text: var(--color-mist-400);
 
     --page-light: radial-gradient(120% 60% at 50% -20%, oklch(35% 0.025 70 / 0.45), transparent 65%);
   }
@@ -193,8 +199,10 @@
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
   --color-ai: var(--ai);
   --color-ai-soft: var(--ai-soft);
+  --color-ai-text: var(--ai-text);
   --color-done: var(--done);
   --color-warn: var(--warn);
 }

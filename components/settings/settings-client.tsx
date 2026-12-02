@@ -210,7 +210,12 @@ export function SettingsClient({ account }: { account: SettingsAccount }) {
                 <div className="text-[12px] text-[var(--fg-muted)] mt-1.5 leading-[1.5]">
                   {p.description}
                 </div>
-                <div className="text-[11px] text-[var(--fg-subtle)] mt-1">
+                <div
+                  className={cn(
+                    "text-[11px] mt-1",
+                    active ? "text-[var(--fg-muted)]" : "text-[var(--fg-subtle)]",
+                  )}
+                >
                   Sift: {routeLine(p.routes.fast)} · Plan: {routeLine(p.routes.deep)}
                 </div>
               </button>

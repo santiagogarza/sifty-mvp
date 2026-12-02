@@ -820,7 +820,7 @@ function ClarifyingQuestion({ task }: { task: Task }) {
       <div className="flex items-start gap-2">
         <Sparkles size={13} className="text-[var(--accent)] mt-0.5" />
         <div className="flex-1 min-w-0">
-          <div className="text-eyebrow mb-1 !text-[var(--accent)]">Sifty asks</div>
+          <div className="text-eyebrow mb-1 !text-[var(--accent-text)]">Sifty asks</div>
           <p className="text-[13.5px] leading-[1.5] text-[var(--fg)]">{task.clarifyingQuestion}</p>
           {options.length ? (
             <div className="mt-2 flex flex-wrap gap-1.5">
