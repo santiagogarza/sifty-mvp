@@ -112,14 +112,104 @@ test("a later return lands where the board was left, not where the link was clic
     .getByRole("link", { name: /^Today/ })
     .click();
   await expect(page).toHaveURL(/\/today$/);
+  console.log(
+    "DBG state",
+    await page.evaluate(() => JSON.stringify(history.state?.siftyBoardScrollLeft)),
+  );
   await page.goBack();
   await expect(page).toHaveURL(/\/inbox$/);
+  console.log(
+    "DBG back",
+    await page.evaluate(() => JSON.stringify(history.state?.siftyBoardScrollLeft)),
+  );
   await page.waitForTimeout(AFTER_SPOTLIGHT_MS);
   expect(await scrollLeft(page)).toBe(0);
   await expect(page.getByRole("region", { name: "Inbox column" })).toBeInViewport();
 
   await page.reload();
   await expect(page.getByRole("region", { name: "Inbox column" })).toBeVisible();
+  await page.waitForTimeout(AFTER_SPOTLIGHT_MS);
+  expect(await scrollLeft(page)).toBe(0);
+});
+
+/** Leave through the sidebar to Today, then come back with Back. */
+async function sidebarTodayAndBack(page: Page) {
+  await page
+    .getByRole("navigation")
+    .getByRole("link", { name: /^Today/ })
+    .click();
+  await expect(page).toHaveURL(/\/today$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/inbox$/);
+  await page.waitForTimeout(AFTER_SPOTLIGHT_MS);
+}
+
+test("opening and closing a card's sheet keeps the saved position", async ({ page }) => {
+  await openBoardWithLongDone(page);
+  const left = await followDoneLink(page, "/inbox");
+  await page.goBack();
+  await expect.poll(() => scrollLeft(page)).toBe(left);
+
+  await page
+    .getByRole("button", { name: /Finished thing 10\b/ })
+    .first()
+    .click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page).toHaveURL(/\/inbox$/);
+
+  await sidebarTodayAndBack(page);
+  expect(await scrollLeft(page)).toBe(left);
+});
+
+test("after a deep link to a task, the board still saves where it is scrolled", async ({
+  page,
+}) => {
+  await openBoardWithLongDone(page);
+  await gotoApp(page, "/inbox?task=task_backdone0");
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await page
+    .locator("[data-board-scroller]")
+    .evaluate((el) => el.scrollTo({ left: el.scrollWidth }));
+  await page.waitForTimeout(400);
+  const left = await scrollLeft(page);
+  expect(left).toBeGreaterThan(0);
+
+  await sidebarTodayAndBack(page);
+  expect(await scrollLeft(page)).toBe(left);
+});
+
+test("leaving right after scrolling still saves the new position", async ({ page }) => {
+  await openBoardWithLongDone(page);
+  await followDoneLink(page, "/inbox");
+  await page.goBack();
+  await expect(page).toHaveURL(/\/inbox$/);
+  await expect.poll(() => scrollLeft(page)).toBeGreaterThan(0);
+
+  // Scroll, let the scroll event schedule its debounced save, then press the
+  // sidebar link before that save runs: the press itself must write the entry.
+  const savedAtPress = await page.evaluate(async () => {
+    const frame = () => new Promise((r) => requestAnimationFrame(r));
+    document.querySelector("[data-board-scroller]")!.scrollTo({ left: 0 });
+    await frame();
+    await frame();
+    const today = [...document.querySelectorAll<HTMLAnchorElement>("nav a")].find((a) =>
+      a.textContent?.trim().startsWith("Today"),
+    )!;
+    today.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    const saved = (history.state as Record<string, unknown> | null)?.siftyBoardScrollLeft;
+    today.click();
+    return saved;
+  });
+  expect(savedAtPress).toBe(0);
+
+  await expect(page).toHaveURL(/\/today$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/inbox$/);
   await page.waitForTimeout(AFTER_SPOTLIGHT_MS);
   expect(await scrollLeft(page)).toBe(0);
 });
