@@ -766,6 +766,8 @@ function ClarifyingQuestion({ task }: { task: Task }) {
   const refresh = useDecisionsStore((s) => s.refresh);
   const [answer, setAnswer] = React.useState("");
   const [busy, setBusy] = React.useState(false);
+  // Inline, not a toast: the sheet covers the toast region.
+  const [replyError, setReplyError] = React.useState<string | null>(null);
   // A missing decision means "legacy task" only once a fetch made for this
   // question — started after it was shown, and successful — says so. A
   // fetch that failed, or that was already in flight, proves nothing, and
@@ -792,10 +794,11 @@ function ClarifyingQuestion({ task }: { task: Task }) {
     if (!text && !input.option) return;
     if (decision) {
       setBusy(true);
+      setReplyError(null);
       const result = await answerDecision(decision.id, { text, option: input.option ?? null });
       setBusy(false);
       if (!result.ok) {
-        toast(result.error);
+        setReplyError(result.error);
         return;
       }
       setAnswer("");
@@ -820,9 +823,10 @@ function ClarifyingQuestion({ task }: { task: Task }) {
     if (busy || !checked) return;
     if (decision) {
       setBusy(true);
+      setReplyError(null);
       const result = await dismissDecision(decision.id);
       setBusy(false);
-      if (!result.ok) toast(result.error);
+      if (!result.ok) setReplyError(result.error);
       return;
     }
     updateTask(task.id, { clarifyingQuestion: null }, { editedFields: [] });
@@ -876,6 +880,11 @@ function ClarifyingQuestion({ task }: { task: Task }) {
               Reply
             </Button>
           </form>
+          {replyError ? (
+            <p role="alert" className="mt-2 text-[12.5px] leading-[1.5] text-[var(--warn)]">
+              {replyError}
+            </p>
+          ) : null}
           <button
             type="button"
             onClick={() => void letSiftyDecide()}
