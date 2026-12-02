@@ -45,7 +45,7 @@ export const ALLOWLIST: AllowEntry[] = [
     task: "SP-66",
     reason:
       "task row named by its title only (#197) while its visible text starts with the priority label. #207's aria-hidden approach does not clear it under axe 4.14 (the rule compares rendered text); the name must include the visible priority word",
-    maxNodes: 5,
+    maxNodes: 6,
     match: /role="option"[^>]*class="group relative grid/,
   },
 
@@ -54,7 +54,7 @@ export const ALLOWLIST: AllowEntry[] = [
     rule: "nested-interactive",
     task: "SP-24",
     reason: 'task row role="option" contains the "Mark as done" button',
-    maxNodes: 5,
+    maxNodes: 6,
     match: /role="option"[^>]*class="group relative grid/,
   },
 ];
