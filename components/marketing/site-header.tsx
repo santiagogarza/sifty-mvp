@@ -22,7 +22,7 @@ export function SiteHeader() {
       >
         <SiftyWordmark />
         <div className="flex items-center gap-1 sm:gap-2">
-          <Link href="/pricing" className={GHOST}>
+          <Link href="/pricing" className={cn(GHOST, "max-[319px]:hidden")}>
             Pricing
           </Link>
           <Link href="/sign-in" className={GHOST}>

@@ -31,6 +31,18 @@ test("unknown pages show the 404 and lead back into Sifty", async ({ page }) => 
   await expect(page).toHaveURL(/\/today$/);
 });
 
+test.describe("marketing header on phones", () => {
+  test.use({ viewport: { width: 320, height: 700 } });
+
+  test("shows Pricing with 44px targets and no sideways scroll", async ({ page }) => {
+    await page.goto("/pricing", { waitUntil: "networkidle" });
+    const pricing = page.locator("header").getByRole("link", { name: "Pricing", exact: true });
+    await expect(pricing).toBeVisible();
+    expect((await pricing.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+  });
+});
+
 test("public pages render for anyone", async ({ page, request }) => {
   await page.goto("/pricing", { waitUntil: "networkidle" });
   await expect(page).toHaveTitle("Pricing — Sifty");
