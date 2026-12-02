@@ -152,6 +152,7 @@ export function SettingsClient({ account }: { account: SettingsAccount }) {
                 key={opt.key}
                 type="button"
                 onClick={() => setTheme(opt.key)}
+                aria-pressed={active}
                 className={cn(
                   "rounded-[var(--radius-md)] border px-3 py-3",
                   "flex flex-col items-start gap-2 text-left transition-colors",
