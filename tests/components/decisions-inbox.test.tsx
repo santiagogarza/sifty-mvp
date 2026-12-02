@@ -76,6 +76,9 @@ describe("DecisionsInbox", () => {
     expect(cards[0]).toHaveAttribute("aria-current", "true");
     expect(cards[0]).toHaveAttribute("tabindex", "0");
     expect(cards[1]).toHaveAttribute("tabindex", "-1");
+    // The active card's indicator is a neutral ring, never the urgent accent.
+    expect(cards[0]!.className).toContain("shadow-[0_0_0_2px_var(--fg-muted)]");
+    expect(cards[0]!.className).not.toContain("border-focus");
   });
 
   it("keys act on the card that holds focus, even from a chip or button inside it", async () => {

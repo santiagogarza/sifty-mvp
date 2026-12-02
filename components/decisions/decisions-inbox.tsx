@@ -266,7 +266,9 @@ const DecisionCard = React.forwardRef<
         "group rounded-[var(--radius-lg)] border bg-[var(--surface)] px-4 py-3.5 sm:px-5 sm:py-4",
         "transition-[border-color,box-shadow] duration-150 ease-[var(--ease-product)]",
         active
-          ? "border-[var(--fg-muted)] shadow-[0_0_0_1px_var(--fg-muted)]"
+          ? // Box-shadow, not border color: the global `* { border-color }` rule
+            // overrides border utilities, and this ring is the focus indicator.
+            "shadow-[0_0_0_2px_var(--fg-muted)]"
           : "border-[var(--border)]",
         busy && "opacity-60 pointer-events-none",
       )}
