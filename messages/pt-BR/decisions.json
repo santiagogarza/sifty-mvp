@@ -1,66 +1,66 @@
 {
-  "title": "Decisions",
-  "eyebrow": "Waiting on you",
-  "description": "Questions Sifty could not answer on its own, and things it noticed, in one place.",
+  "title": "Decisões",
+  "eyebrow": "Aguardando você",
+  "description": "Perguntas que o Sifty não conseguiu responder sozinho e coisas que ele percebeu, tudo em um só lugar.",
   "waiting": {
-    "both": "{questions, plural, one {One question} other {# questions}} Sifty could not answer on its own, and {proposals, plural, one {one thing Sifty noticed about you} other {# things Sifty noticed about you}}. One tap each.",
-    "questions": "{questions, plural, one {One question} other {# questions}} Sifty could not answer on its own. One tap each, or let it decide.",
-    "proposals": "{proposals, plural, one {One thing Sifty noticed about you} other {# things Sifty noticed about you}}. Remember it, or not."
+    "both": "{questions, plural, =1 {Uma pergunta} one {# pergunta} many {# perguntas} other {# perguntas}} que o Sifty não conseguiu responder sozinho e {proposals, plural, =1 {uma coisa que ele percebeu sobre você} one {# coisa que ele percebeu sobre você} many {# coisas que ele percebeu sobre você} other {# coisas que ele percebeu sobre você}}. Um toque para cada.",
+    "questions": "{questions, plural, =1 {Uma pergunta} one {# pergunta} many {# perguntas} other {# perguntas}} que o Sifty não conseguiu responder sozinho. Um toque para cada, ou deixe que ele decida.",
+    "proposals": "{proposals, plural, =1 {Uma coisa que o Sifty percebeu sobre você} one {# coisa que o Sifty percebeu sobre você} many {# coisas que o Sifty percebeu sobre você} other {# coisas que o Sifty percebeu sobre você}}. Guarde na memória, ou não."
   },
-  "loadError": "Could not load decisions — {error}",
+  "loadError": "Não foi possível carregar as decisões — {error}",
   "link": {
-    "answered": "Answered — Sifty is re-sifting with your reply.",
-    "dismissed": "Dismissed — Sifty kept its own read.",
-    "used": "That question was already answered.",
-    "gone": "That question is no longer open.",
-    "busy": "Too many taps in a minute — the question is still open below.",
-    "expired": "That link expired. Anything still open is listed here.",
-    "invalid": "That link is not valid. Anything still open is listed here."
+    "answered": "Respondida — o Sifty está reanalisando com a sua resposta.",
+    "dismissed": "Dispensada — o Sifty manteve a própria leitura.",
+    "used": "Essa pergunta já foi respondida.",
+    "gone": "Essa pergunta não está mais aberta.",
+    "busy": "Toques demais em um minuto — a pergunta continua aberta abaixo.",
+    "expired": "Esse link expirou. O que ainda está aberto aparece aqui.",
+    "invalid": "Esse link não é válido. O que ainda está aberto aparece aqui."
   },
   "inbox": {
-    "listLabel": "Decisions",
-    "noticedTitle": "Something Sifty noticed",
-    "untitledTask": "A task",
-    "rememberThis": "Remember this?",
-    "rationale": "From: “{rationale}”",
-    "remember": "Remember",
-    "notThis": "Not this",
-    "fallbackQuestion": "Sifty needs your input.",
-    "suggestedAnswers": "Suggested answers",
-    "placeholderOr": "Or type an answer…",
-    "placeholder": "Type an answer…",
-    "answerLabel": "Your answer",
-    "answer": "Answer",
-    "letSiftyDecide": "Let Sifty decide",
+    "listLabel": "Decisões",
+    "noticedTitle": "Algo que o Sifty percebeu",
+    "untitledTask": "Uma tarefa",
+    "rememberThis": "Guardar isto?",
+    "rationale": "De: “{rationale}”",
+    "remember": "Guardar",
+    "notThis": "Isso não",
+    "fallbackQuestion": "O Sifty precisa da sua opinião.",
+    "suggestedAnswers": "Respostas sugeridas",
+    "placeholderOr": "Ou digite uma resposta…",
+    "placeholder": "Digite uma resposta…",
+    "answerLabel": "Sua resposta",
+    "answer": "Responder",
+    "letSiftyDecide": "Deixar o Sifty decidir",
     "toast": {
-      "remembered": "Remembered — Sifty will use it from the next sift on.",
-      "resifting": "Answered — Sifty is re-sifting “{title}”",
-      "answered": "Answered",
-      "noted": "Noted — Sifty won't suggest that again.",
-      "keptRead": "Sifty kept its own read of “{title}”. Re-sift the task anytime.",
-      "answerFailed": "Couldn’t send that answer. Try again.",
-      "dismissFailed": "Couldn’t skip that question. Try again."
+      "remembered": "Guardado — o Sifty vai usar isso a partir da próxima análise.",
+      "resifting": "Respondida — o Sifty está reanalisando “{title}”",
+      "answered": "Respondida",
+      "noted": "Anotado — o Sifty não vai sugerir isso de novo.",
+      "keptRead": "O Sifty manteve a própria leitura de “{title}”. Reanalise a tarefa quando quiser.",
+      "answerFailed": "Não foi possível enviar essa resposta. Tente de novo.",
+      "dismissFailed": "Não foi possível pular essa pergunta. Tente de novo."
     },
     "keys": {
-      "move": "move",
-      "answer": "type an answer",
-      "pick": "pick an option",
-      "decide": "let Sifty decide"
+      "move": "navegar",
+      "answer": "digitar uma resposta",
+      "pick": "escolher uma opção",
+      "decide": "deixar o Sifty decidir"
     }
   },
   "empty": {
-    "title": "Nothing waiting on you.",
-    "subtitle": "Sifty only interrupts when a guess would be worse than a question.",
-    "questions": "<hl>Clarifying questions</hl> — when a sift is unsure what you meant, one short question shows up here instead of a wrong guess.",
-    "memory": "<hl>Memory suggestions</hl> — preferences Sifty notices in your edits, for you to keep or drop.",
-    "approvals": "<hl>Approvals</hl> — drafts and actions an agent prepared, waiting for your go-ahead."
+    "title": "Nada aguardando você.",
+    "subtitle": "O Sifty só interrompe quando um palpite seria pior do que uma pergunta.",
+    "questions": "<hl>Perguntas de esclarecimento</hl> — quando uma análise não tem certeza do que você quis dizer, aparece aqui uma pergunta curta em vez de um palpite errado.",
+    "memory": "<hl>Sugestões de memória</hl> — preferências que o Sifty percebe nas suas edições, para você guardar ou descartar.",
+    "approvals": "<hl>Aprovações</hl> — rascunhos e ações que um agente preparou, esperando o seu sinal verde."
   },
   "linkPage": {
     "title": "{label} — Sifty",
-    "answerLabel": "Answer “{option}”",
-    "dismissLabel": "Let Sifty decide",
-    "answerQuestion": "Send this answer to Sifty?",
-    "dismissQuestion": "Skip this question and keep Sifty’s own read of the task?",
-    "openInstead": "Open in Sifty instead"
+    "answerLabel": "Responder “{option}”",
+    "dismissLabel": "Deixar o Sifty decidir",
+    "answerQuestion": "Enviar esta resposta para o Sifty?",
+    "dismissQuestion": "Pular esta pergunta e manter a leitura do próprio Sifty sobre a tarefa?",
+    "openInstead": "Abrir no Sifty"
   }
 }

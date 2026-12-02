@@ -1,81 +1,81 @@
 {
   "nav": {
-    "today": "Today",
-    "decisions": "Decisions",
-    "memory": "Memory",
-    "settings": "Settings",
-    "billing": "Billing",
-    "waitingOnYou": "Waiting on you",
-    "more": "More",
-    "tipLabel": "Tip",
-    "tipTooltip": "Pro tip: press / to open the command palette and c to capture.",
-    "tipBody": "Press <key>c</key> anywhere to capture. Press <key>/</key> to search and navigate."
+    "today": "Hoje",
+    "decisions": "Decisões",
+    "memory": "Memória",
+    "settings": "Configurações",
+    "billing": "Cobrança",
+    "waitingOnYou": "Aguardando você",
+    "more": "Mais",
+    "tipLabel": "Dica",
+    "tipTooltip": "Dica: pressione / para abrir a paleta de comandos e c para capturar.",
+    "tipBody": "Pressione <key>c</key> em qualquer lugar para capturar. Pressione <key>/</key> para buscar e navegar."
   },
   "topBar": {
-    "openCommandPalette": "Open command palette",
-    "searchAndJump": "Search & jump",
-    "capture": "Capture",
-    "captureTask": "Capture task",
-    "decisionsWaiting": "{count, plural, =0 {Decisions} other {Decisions, # waiting}}"
+    "openCommandPalette": "Abrir paleta de comandos",
+    "searchAndJump": "Buscar e ir",
+    "capture": "Capturar",
+    "captureTask": "Capturar tarefa",
+    "decisionsWaiting": "{count, plural, =0 {Decisões} one {Decisões, # aguardando} many {Decisões, # aguardando} other {Decisões, # aguardando}}"
   },
   "sync": {
-    "offline": "Can't reach Sifty — changes are saved locally and will sync.",
-    "rejected": "{count, plural, one {One change} other {# changes}} couldn't sync to your account — kept on this device."
+    "offline": "Sem conexão com o Sifty — as alterações ficam salvas neste dispositivo e serão sincronizadas.",
+    "rejected": "{count, plural, =1 {Uma alteração não pôde ser sincronizada} one {# alteração não pôde ser sincronizada} many {# alterações não puderam ser sincronizadas} other {# alterações não puderam ser sincronizadas}} com sua conta — mantidas neste dispositivo."
   },
   "palette": {
-    "title": "Command palette",
-    "description": "Search the app, jump to a task, or run a command.",
-    "placeholder": "Search or run a command…",
-    "empty": "Nothing matches “{query}”.",
+    "title": "Paleta de comandos",
+    "description": "Busque no app, vá direto para uma tarefa ou execute um comando.",
+    "placeholder": "Busque ou execute um comando…",
+    "empty": "Nada corresponde a “{query}”.",
     "groups": {
-      "task": "Tasks",
-      "navigate": "Navigate",
-      "system": "System"
+      "task": "Tarefas",
+      "navigate": "Navegar",
+      "system": "Sistema"
     },
-    "goTo": "Go to {view}",
-    "captureNew": "Capture new task",
-    "switchToList": "Switch to list view",
-    "switchToBoard": "Switch to board view",
-    "toggleTheme": "Toggle theme",
-    "shortcuts": "Keyboard shortcuts"
+    "goTo": "Ir para {view}",
+    "captureNew": "Capturar nova tarefa",
+    "switchToList": "Mudar para visualização em lista",
+    "switchToBoard": "Mudar para visualização em quadro",
+    "toggleTheme": "Alternar tema",
+    "shortcuts": "Atalhos de teclado"
   },
   "shortcuts": {
-    "title": "Shortcuts",
-    "description": "Work the list without touching the mouse.",
-    "then": "then",
-    "or": "or",
+    "title": "Atalhos",
+    "description": "Use a lista sem tocar no mouse.",
+    "then": "depois",
+    "or": "ou",
     "keys": {
       "click": "clique"
     },
     "groups": {
-      "capture": "Capture",
-      "navigate": "Navigate",
-      "tasks": "Tasks",
-      "decisions": "Decisions",
-      "help": "Help"
+      "capture": "Captura",
+      "navigate": "Navegar",
+      "tasks": "Tarefas",
+      "decisions": "Decisões",
+      "help": "Ajuda"
     },
     "items": {
-      "capture": "Capture a task",
-      "submitCapture": "Submit the capture",
-      "closeCapture": "Close capture (your draft is kept)",
-      "commandPalette": "Command palette",
-      "moveDown": "Move down the list",
-      "moveUp": "Move up the list",
-      "openTask": "Open the highlighted task",
-      "closeOverlay": "Close the open overlay or clear a selection",
-      "snoozeTomorrow": "Snooze until tomorrow",
-      "snoozeNextWeek": "Snooze until next week",
-      "selectRange": "Select a range of tasks",
-      "duplicate": "Duplicate the open task",
-      "answerQuestion": "Type an answer to the highlighted question",
-      "pickAnswer": "Pick a suggested answer",
-      "letSiftyDecide": "Let Sifty decide",
-      "toggleSheet": "Show or hide this sheet"
+      "capture": "Capturar uma tarefa",
+      "submitCapture": "Enviar a captura",
+      "closeCapture": "Fechar a captura (o rascunho fica salvo)",
+      "commandPalette": "Paleta de comandos",
+      "moveDown": "Descer na lista",
+      "moveUp": "Subir na lista",
+      "openTask": "Abrir a tarefa destacada",
+      "closeOverlay": "Fechar o painel aberto ou limpar a seleção",
+      "snoozeTomorrow": "Adiar até amanhã",
+      "snoozeNextWeek": "Adiar até a próxima semana",
+      "selectRange": "Selecionar um intervalo de tarefas",
+      "duplicate": "Duplicar a tarefa aberta",
+      "answerQuestion": "Responder à pergunta destacada",
+      "pickAnswer": "Escolher uma sugestão",
+      "letSiftyDecide": "Deixar o Sifty decidir",
+      "toggleSheet": "Mostrar ou ocultar este painel"
     }
   },
   "notFound": {
-    "title": "This corner is empty.",
-    "body": "Maybe the link is old, or the task moved on. Either way, your inbox is over here.",
-    "back": "Back to Today"
+    "title": "Não tem nada aqui.",
+    "body": "Talvez o link seja antigo, ou a tarefa tenha mudado de lugar. De qualquer forma, sua caixa de entrada está por aqui.",
+    "back": "Voltar para Hoje"
   }
 }

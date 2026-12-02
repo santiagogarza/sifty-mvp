@@ -1,66 +1,66 @@
 {
-  "notSignedIn": "Not signed in",
-  "notFound": "Not found",
-  "invalidInput": "Invalid input",
-  "invalidBody": "Invalid body",
-  "taskIdTaken": "Task id is not available",
-  "memoryIdTaken": "Memory id is not available",
-  "taskNotSynced": "Task not found on the server yet. Try again in a moment.",
-  "aiNotConfigured": "AI is not configured on this server. Check the AI_TRANSPORT settings.",
-  "briefFailed": "Brief generation failed — try again.",
-  "siftCouldNotStart": "Sifting could not start — try again.",
+  "notSignedIn": "Você não está conectado",
+  "notFound": "Não encontrado",
+  "invalidInput": "Dados inválidos",
+  "invalidBody": "Corpo da solicitação inválido",
+  "taskIdTaken": "O ID da tarefa não está disponível",
+  "memoryIdTaken": "O ID da memória não está disponível",
+  "taskNotSynced": "A tarefa ainda não está no servidor. Tente de novo daqui a pouco.",
+  "aiNotConfigured": "A IA não está configurada neste servidor. Verifique as configurações de AI_TRANSPORT.",
+  "briefFailed": "Não foi possível gerar o briefing — tente de novo.",
+  "siftCouldNotStart": "Não foi possível iniciar a análise — tente de novo.",
   "rateLimited": {
-    "attempts": "Too many attempts. Try again in a minute.",
-    "checkout": "Too many checkout requests. Try again in a moment.",
-    "portal": "Too many portal requests. Try again in a moment.",
-    "export": "Too many export requests. Try again in a minute.",
-    "ai": "Too many AI requests. Slow down a bit."
+    "attempts": "Tentativas demais. Tente de novo em um minuto.",
+    "checkout": "Solicitações de checkout demais. Tente de novo daqui a pouco.",
+    "portal": "Solicitações ao portal demais. Tente de novo daqui a pouco.",
+    "export": "Solicitações de exportação demais. Tente de novo em um minuto.",
+    "ai": "Solicitações de IA demais. Vá com um pouco mais de calma."
   },
   "invite": {
-    "required": "Enter an invite code.",
-    "failed": "Could not redeem the code right now.",
-    "malformed": "That doesn't look like a Sifty invite code. Codes start with sifty- and have 20 characters.",
-    "unknown": "We don't recognize that invite code. Check it for typos.",
-    "revoked": "That invite code has been revoked.",
-    "expired": "That invite code has expired.",
-    "exhausted": "That invite code has already been used the maximum number of times.",
-    "already_redeemed": "You've already redeemed this code."
+    "required": "Digite um código de convite.",
+    "failed": "Não foi possível resgatar o código agora.",
+    "malformed": "Isso não parece um código de convite do Sifty. Os códigos começam com sifty- e têm 20 caracteres.",
+    "unknown": "Não reconhecemos esse código de convite. Confira se não há erro de digitação.",
+    "revoked": "Esse código de convite foi revogado.",
+    "expired": "Esse código de convite expirou.",
+    "exhausted": "Esse código de convite já atingiu o número máximo de usos.",
+    "already_redeemed": "Você já resgatou este código."
   },
   "decision": {
-    "alreadyResolved": "Already resolved",
-    "answerEmpty": "Answer is empty",
-    "memoryProposal": "A memory proposal is confirmed with Remember or dismissed.",
-    "otherAccount": "This link belongs to another account"
+    "alreadyResolved": "Já resolvida",
+    "answerEmpty": "A resposta está vazia",
+    "memoryProposal": "Uma sugestão de memória é confirmada com Guardar ou dispensada.",
+    "otherAccount": "Este link pertence a outra conta"
   },
-  "invalidLink": "Invalid or expired link",
+  "invalidLink": "Link inválido ou expirado",
   "push": {
-    "notConfigured": "Push notifications are not configured on this server.",
-    "invalidSubscription": "Invalid subscription",
-    "httpsOnly": "Push endpoints must be https",
-    "tooManyDevices": "Too many devices. Turn notifications off on one you no longer use.",
-    "noSubscriptions": "This account has no push subscriptions.",
-    "unavailable": "Push is not configured."
+    "notConfigured": "As notificações push não estão configuradas neste servidor.",
+    "invalidSubscription": "Inscrição inválida",
+    "httpsOnly": "Os endpoints de push precisam usar https",
+    "tooManyDevices": "Dispositivos demais. Desative as notificações em um que você não usa mais.",
+    "noSubscriptions": "Esta conta não tem inscrições de push.",
+    "unavailable": "O push não está configurado."
   },
   "billing": {
-    "alreadySubscribed": "You already have an active subscription. Manage it from the billing portal.",
-    "noCustomer": "No Stripe customer for this account. Start a checkout first."
+    "alreadySubscribed": "Você já tem uma assinatura ativa. Gerencie pelo portal de cobrança.",
+    "noCustomer": "Não há cliente no Stripe para esta conta. Comece um checkout primeiro."
   },
   "account": {
-    "deleteBypass": "Account deletion is not available with SIFTY_DISABLE_AUTH.",
-    "emailMismatch": "The email you typed does not match this account.",
-    "billingCancelFailed": "Couldn't cancel billing for this account. Nothing was deleted; try again."
+    "deleteBypass": "A exclusão de conta não está disponível com SIFTY_DISABLE_AUTH.",
+    "emailMismatch": "O e-mail digitado não corresponde a esta conta.",
+    "billingCancelFailed": "Não foi possível cancelar a cobrança desta conta. Nada foi excluído; tente de novo."
   },
   "plan": {
-    "proOnly": "Daily planning is part of Sifty Pro. Upgrade to have Sifty plan your day.",
-    "running": "A plan is already running.",
-    "alreadyToday": "Already planned today.",
-    "couldNotStart": "Planning could not start — try again."
+    "proOnly": "O plano do dia faz parte do Sifty Pro. Faça upgrade para o Sifty planejar seu dia.",
+    "running": "Já há um plano em andamento.",
+    "alreadyToday": "O dia de hoje já foi planejado.",
+    "couldNotStart": "Não foi possível iniciar o planejamento — tente de novo."
   },
-  "workflowStartFailed": "Workflow could not be started on this deployment.",
-  "botDetected": "Automated requests are not allowed here.",
+  "workflowStartFailed": "Não foi possível iniciar o workflow nesta implantação.",
+  "botDetected": "Solicitações automatizadas não são permitidas aqui.",
   "preferences": {
-    "unknownTimeZone": "Unknown time zone",
-    "quietHoursIncomplete": "Quiet hours need both a start and an end",
-    "quietHoursSame": "Quiet hours cannot start and end at the same hour"
+    "unknownTimeZone": "Fuso horário desconhecido",
+    "quietHoursIncomplete": "O horário de silêncio precisa de início e fim",
+    "quietHoursSame": "O horário de silêncio não pode começar e terminar na mesma hora"
   }
 }

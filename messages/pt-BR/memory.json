@@ -1,17 +1,17 @@
 {
-  "title": "Memory",
-  "eyebrow": "Sifty's memory of you",
-  "heading": "What Sifty assumes",
-  "description": "Pinned notes are included in AI context when triaging. Anything here is editable. Sifty never saves a memory on its own — you write it, or confirm what it noticed in Decisions.",
-  "placeholder": "A preference, a fact, or a piece of context Sifty should remember…",
-  "add": "Add memory",
-  "empty": "No memories yet.",
+  "title": "Memória",
+  "eyebrow": "O que o Sifty sabe sobre você",
+  "heading": "O que o Sifty presume",
+  "description": "As notas fixadas entram no contexto da IA durante a triagem. Tudo aqui é editável. O Sifty nunca salva uma memória por conta própria — você escreve, ou confirma o que ele percebeu em Decisões.",
+  "placeholder": "Uma preferência, um fato ou um contexto que o Sifty deve lembrar…",
+  "add": "Adicionar memória",
+  "empty": "Nenhuma memória ainda.",
   "kind": {
-    "preference": "preference",
-    "fact": "fact",
-    "context": "context"
+    "preference": "preferência",
+    "fact": "fato",
+    "context": "contexto"
   },
-  "pin": "Pin",
-  "unpin": "Unpin",
-  "delete": "Delete memory"
+  "pin": "Fixar",
+  "unpin": "Desafixar",
+  "delete": "Excluir memória"
 }
