@@ -41,6 +41,7 @@ Add rows for any other term you find yourself translating twice. See
 | Free (tier) | ফ্রি | |
 | Creator (tier) | ক্রিয়েটর | |
 | label | লেবেল | |
+| starter labels: Example / Personal / Work / Writing / Admin / Errand | উদাহরণ / ব্যক্তিগত / অফিস / লেখা / প্রশাসনিক / বাইরের কাজ | "Work" is অফিস, not কাজ, which already means task. |
 | board / list view | বোর্ড / তালিকা | |
 | command palette | কমান্ড প্যালেট | |
 | shortcut | শর্টকাট | |
