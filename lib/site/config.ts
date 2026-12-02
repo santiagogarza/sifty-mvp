@@ -44,7 +44,11 @@ export interface Processor {
 }
 
 export const PROCESSORS: Processor[] = [
-  { name: "Vercel", purpose: "Hosting, serverless compute, and request logs", region: "US" },
+  {
+    name: "Vercel",
+    purpose: "Hosting, serverless compute, request logs, and cookieless page analytics",
+    region: "US",
+  },
   { name: "Neon", purpose: "Postgres database storing your account and tasks", region: "US" },
   { name: "Stripe", purpose: "Payments and subscription billing", region: "US" },
   { name: "Resend", purpose: "Transactional email (verification, receipts)", region: "US" },

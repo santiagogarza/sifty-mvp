@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/privacy",
 });
 
-const UPDATED = "2026-10-12";
+const UPDATED = "2026-12-01";
 
 export default function PrivacyPage() {
   const support = getSupportEmail();
@@ -52,6 +52,12 @@ export default function PrivacyPage() {
           <li>
             <strong className="text-[var(--fg)] font-medium">Technical data:</strong> request logs
             (IP address, browser, timestamps) and error reports needed to keep the service running.
+          </li>
+          <li>
+            <strong className="text-[var(--fg)] font-medium">Page analytics:</strong> Vercel Web
+            Analytics counts page visits using the page address (with any query string removed), the
+            referring site, and your browser, device type, and country. It sets no cookies and does
+            not build a profile of you.
           </li>
         </ul>
         <p>We do not buy data about you, and we do not run advertising or third-party trackers.</p>
@@ -122,10 +128,21 @@ export default function PrivacyPage() {
 
       <Section id="cookies" title="Cookies and local storage">
         <p>
-          Sifty sets one cookie, <code className="font-mono text-[13px]">sifty_session</code>, to
-          keep you signed in. It is strictly necessary, so no consent banner is shown. We use your
-          browser&rsquo;s local storage to remember your theme and to keep a copy of your tasks so
-          the app works offline. There are no analytics or advertising cookies.
+          Sifty only sets cookies that are strictly necessary to sign you in, so no consent banner
+          is shown. <code className="font-mono text-[13px]">sifty.session_token</code> keeps you
+          signed in for up to 30 days. Two short-lived cookies protect sign-in itself:{" "}
+          <code className="font-mono text-[13px]">sifty.signup_binding</code> for up to an hour
+          after you sign up with a password, and{" "}
+          <code className="font-mono text-[13px]">sifty.state</code> for a few minutes while you
+          sign in with Google. Our sign-in library also defines{" "}
+          <code className="font-mono text-[13px]">sifty.session_data</code> and{" "}
+          <code className="font-mono text-[13px]">sifty.dont_remember</code>; Sifty does not use the
+          features that set them today, and clears them when you sign out. On secure connections
+          each name starts with <code className="font-mono text-[13px]">__Secure-</code>.
+        </p>
+        <p>
+          We use your browser&rsquo;s local storage to remember your theme and to keep a copy of
+          your tasks so the app works offline. There are no analytics or advertising cookies.
         </p>
       </Section>
 
@@ -140,22 +157,24 @@ export default function PrivacyPage() {
 
       <Section id="rights" title="Your choices and rights">
         <p>
-          You can edit or delete any task or memory from inside Sifty. To export your data or delete
-          your account, email{" "}
+          You can edit or delete any task or memory from inside Sifty. To get a copy of your data,
+          use Export your data in Settings: it downloads a JSON file with your tasks, labels,
+          memories, and AI runs. To delete your account and everything in it, use Delete account in
+          Settings; it also cancels any subscription. Depending on where you live you may also have
+          rights to access, correct, port, or object to processing of your data. Email{" "}
           <a href={`mailto:${support}`} className="underline underline-offset-2">
             {support}
           </a>{" "}
-          from your account address and we will do it within 30 days; in-app export and deletion are
-          on the way. Depending on where you live you may also have rights to access, correct, port,
-          or object to processing of your data. Email us and we will help.
+          and we will help.
         </p>
       </Section>
 
       <Section id="security" title="Security">
         <p>
           Data is encrypted in transit and at rest by our hosting and database providers. Passwords
-          are hashed with bcrypt. Access to production systems is limited to the people who operate
-          Sifty. If you find a vulnerability, see our{" "}
+          are hashed with scrypt. Older accounts that still carry a bcrypt hash move to scrypt the
+          next time the password is changed or reset. Access to production systems is limited to the
+          people who operate Sifty. If you find a vulnerability, see our{" "}
           <Link href="/.well-known/security.txt" className="underline underline-offset-2">
             security.txt
           </Link>{" "}
