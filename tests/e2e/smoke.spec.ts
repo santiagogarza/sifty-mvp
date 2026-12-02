@@ -40,6 +40,7 @@ test("public pages render for anyone", async ({ page, request }) => {
     await page.goto(path, { waitUntil: "networkidle" });
     await expect(page.getByText("Waimaka, Inc").first()).toBeVisible();
     await expect(page.getByRole("note")).toContainText("Draft");
+    await expect(page.getByText(/review note/i)).toHaveCount(0);
   }
 
   const security = await request.get("/.well-known/security.txt");
