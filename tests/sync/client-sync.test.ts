@@ -638,3 +638,44 @@ describe("undoable delete and a sift that finishes meanwhile", () => {
     expect(server?.urgency).toBe(0.2);
   });
 });
+
+describe("undoable delete and a pull inside the window", () => {
+  it("a pull keeps the hidden task hidden, and Undo leaves exactly one copy", async () => {
+    const client = await bootAndPull();
+    const id = await captureSynced(client, "Team offsite");
+    const { deleteTaskWithUndo } = await import("@/lib/store/undoable-delete");
+    const { useToastStore } = await import("@/components/ui/toast");
+
+    deleteTaskWithUndo(id);
+    await client.sync.syncFromServer();
+    await settle(client);
+    expect(client.store.getState().tasks.some((t) => t.id === id)).toBe(false);
+
+    useToastStore.getState().toasts.at(-1)!.action!.run();
+    await settle(client);
+    expect(client.store.getState().tasks.filter((t) => t.id === id)).toHaveLength(1);
+  });
+
+  it("an unsent capture deleted and restored around a pull still reaches the server", async () => {
+    const client = await bootAndPull();
+    const off = client.intercept((method, path) =>
+      method === "POST" && path === "/api/tasks"
+        ? new Response(JSON.stringify({ error: "offline" }), { status: 503 })
+        : null,
+    );
+    const task = client.store.getState().createTask({ sourceText: "Call the plumber" });
+    client.store.getState().setAiStatus(task.id, "ready");
+    await settle(client);
+    const { deleteTaskWithUndo } = await import("@/lib/store/undoable-delete");
+    const { useToastStore } = await import("@/components/ui/toast");
+
+    deleteTaskWithUndo(task.id);
+    off();
+    await client.sync.syncFromServer();
+    await settle(client);
+    useToastStore.getState().toasts.at(-1)!.action!.run();
+    await settle(client);
+
+    expect(await client.repos.tasks.get(client.userId, task.id)).not.toBeNull();
+  });
+});

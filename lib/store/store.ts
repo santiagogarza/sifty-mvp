@@ -69,6 +69,16 @@ export interface SyncHooks {
 /** How task pages render: linear list, or the kanban board. */
 export type TaskViewMode = "list" | "board";
 
+/**
+ * Rows deleted with an Undo window still open: hidden locally, not yet
+ * deleted on the server. A pull must neither put them back nor drop their
+ * pending changes.
+ */
+export const pendingDeletes = {
+  tasks: new Set<string>(),
+  memories: new Set<string>(),
+};
+
 let syncHooks: SyncHooks | null = null;
 
 export function registerSyncHooks(hooks: SyncHooks | null): void {
