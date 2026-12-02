@@ -96,6 +96,21 @@ describe("CaptureDialog draft", () => {
     expect(screen.getByRole("button", { name: "Hide context" })).toBeInTheDocument();
   });
 
+  it("Cmd/Ctrl+Enter captures from the Context field too, keeping the context", async () => {
+    const user = userEvent.setup();
+    renderCapture();
+
+    await user.type(screen.getByPlaceholderText(PLACEHOLDER), "Book flights");
+    await user.click(screen.getByRole("button", { name: "Add context" }));
+    await user.type(screen.getByPlaceholderText(/Anything Sifty should know/), "Trip in March");
+    await user.keyboard("{Control>}{Enter}{/Control}");
+
+    const tasks = useStore.getState().tasks;
+    expect(tasks).toHaveLength(1);
+    expect(tasks[0]?.sourceText).toBe("Book flights");
+    expect(tasks[0]?.sourceContext).toBe("Trip in March");
+  });
+
   it("clears the draft after a successful capture and creates exactly one task", async () => {
     const user = userEvent.setup();
     const { reopen } = renderCapture();
@@ -273,5 +288,15 @@ describe("CaptureDialog natural-language due date", () => {
     renderCapture();
     await user.type(screen.getByPlaceholderText(PLACEHOLDER), "Buy flowers for mom");
     expect(screen.queryByTestId("capture-due-chip")).toBeNull();
+  });
+});
+
+describe("CaptureDialog labels", () => {
+  it("names both fields for screen readers, not only by placeholder", async () => {
+    const user = userEvent.setup();
+    renderCapture();
+    expect(screen.getByRole("textbox", { name: "Task" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Add context" }));
+    expect(screen.getByRole("textbox", { name: "Context" })).toBeInTheDocument();
   });
 });

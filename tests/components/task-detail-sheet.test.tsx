@@ -220,3 +220,48 @@ describe("TaskDetailSheet repeat", () => {
     expect(screen.getByTestId("recurrence-row")).toHaveTextContent("Monthly on the 28th");
   });
 });
+
+describe("TaskDetailSheet subtasks", () => {
+  const two = {
+    ...task,
+    subtasks: [
+      { id: "st_1", title: "Review calendar", done: true, order: 0 },
+      { id: "st_2", title: "Plan the week", done: false, order: 1 },
+    ],
+  };
+
+  it("removes a subtask by its named button", async () => {
+    const user = userEvent.setup();
+    useStore.setState({ tasks: [two] });
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    await user.click(screen.getByRole("button", { name: "Remove subtask: Review calendar" }));
+    expect(useStore.getState().tasks[0]!.subtasks.map((s) => s.title)).toEqual(["Plan the week"]);
+  });
+
+  it("after a keyboard removal, focus moves to the next remove button, then to Add a subtask", async () => {
+    const user = userEvent.setup();
+    useStore.setState({ tasks: [two] });
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+
+    screen.getByRole("button", { name: "Remove subtask: Review calendar" }).focus();
+    await user.keyboard("{Enter}");
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "Remove subtask: Plan the week" })).toHaveFocus(),
+    );
+
+    await user.keyboard("{Enter}");
+    await waitFor(() => expect(screen.getByPlaceholderText("Add a subtask")).toHaveFocus());
+    expect(useStore.getState().tasks[0]!.subtasks).toHaveLength(0);
+  });
+});
+
+describe("TaskDetailSheet labels", () => {
+  it("names the title, next action, and new-subtask fields", () => {
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    expect(screen.getByRole("textbox", { name: "Task title" })).toHaveValue("Weekly review");
+    expect(screen.getByRole("textbox", { name: "Next action" })).toHaveValue(
+      "Open last week's notes",
+    );
+    expect(screen.getByRole("textbox", { name: "New subtask" })).toBeInTheDocument();
+  });
+});

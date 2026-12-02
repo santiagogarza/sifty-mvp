@@ -1,0 +1,110 @@
+// @vitest-environment jsdom
+import { NotificationsPanel, saveSection } from "@/components/settings/notifications-panel";
+import { DEFAULT_PREFERENCES } from "@/lib/notifications/preferences";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+/** Settings → Notifications: load retry and save-failure feedback. */
+
+vi.mock("@/lib/notifications/push-client", () => ({
+  PushPermissionDeniedError: class extends Error {},
+  getCurrentSubscription: () => Promise.resolve(null),
+  isIOS: () => false,
+  isStandalone: () => false,
+  pushSupport: () => ({ ok: false, reason: "unsupported" }),
+  subscribeToPush: vi.fn(),
+  unsubscribeFromPush: vi.fn(),
+}));
+
+const SAVE_ERROR = "Couldn't save that change. Try again.";
+
+function prefsResponse(saved: boolean) {
+  return {
+    preferences: { ...DEFAULT_PREFERENCES, timezone: "UTC", saved, updatedAt: null },
+    pushConfigured: false,
+    pushSubscriptions: [],
+    recentSends: [],
+  };
+}
+
+const json = (status: number, body: unknown) =>
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+
+let fetchMock: ReturnType<typeof vi.fn>;
+let consoleError: ReturnType<typeof vi.spyOn>;
+
+beforeEach(() => {
+  fetchMock = vi.fn();
+  vi.stubGlobal("fetch", fetchMock);
+  consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
+});
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  consoleError.mockRestore();
+});
+
+const renderPanel = () =>
+  render(<NotificationsPanel email="me@example.com" vapidPublicKey={null} unsubscribed={null} />);
+
+describe("NotificationsPanel", () => {
+  it("shows a load error as an alert with a retry that reloads", async () => {
+    fetchMock
+      .mockResolvedValueOnce(json(500, { error: "Database unavailable" }))
+      .mockResolvedValueOnce(json(200, prefsResponse(true)));
+    renderPanel();
+
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent).toContain("Couldn't load notification settings.");
+    expect(alert.textContent).not.toContain("Database unavailable");
+
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    await screen.findByTestId("notifications-panel");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("puts a failed autosave beside the section heading and rolls the switch back", async () => {
+    fetchMock
+      .mockResolvedValueOnce(json(200, prefsResponse(true)))
+      .mockResolvedValueOnce(json(500, { error: "Database unavailable" }));
+    renderPanel();
+
+    const morning = await screen.findByRole("switch", { name: "Morning plan" });
+    expect(morning.getAttribute("aria-checked")).toBe("true");
+    await userEvent.click(morning);
+
+    const alert = await screen.findByRole("alert", {}, { timeout: 2000 });
+    expect(alert.textContent).toBe(SAVE_ERROR);
+    expect(alert.parentElement?.textContent).toContain("Schedule");
+    expect(screen.queryByText("Database unavailable")).toBeNull();
+    expect(consoleError).toHaveBeenCalledWith(
+      "Saving notification preferences failed:",
+      "Database unavailable",
+    );
+    await waitFor(() => expect(morning.getAttribute("aria-checked")).toBe("true"));
+  });
+
+  it("reports a failed first save beside Channels, even when the network is down", async () => {
+    fetchMock
+      .mockResolvedValueOnce(json(200, prefsResponse(false)))
+      .mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    renderPanel();
+
+    await userEvent.click(await screen.findByTestId("turn-on-reminders"));
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent).toBe(SAVE_ERROR);
+    expect(alert.parentElement?.textContent).toContain("Channels");
+    expect(screen.getByTestId("turn-on-reminders")).not.toBeNull();
+  });
+});
+
+describe("saveSection", () => {
+  const base = { ...DEFAULT_PREFERENCES, timezone: "UTC" };
+  it("maps a change to the section that holds it", () => {
+    expect(saveSection(null, base)).toBe("channels");
+    expect(saveSection(base, { ...base, emailEnabled: !base.emailEnabled })).toBe("channels");
+    expect(saveSection(base, { ...base, morningPlanHour: 9 })).toBe("schedule");
+  });
+});

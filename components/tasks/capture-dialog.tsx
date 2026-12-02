@@ -120,6 +120,13 @@ export function CaptureDialog({
     queueMicrotask(() => watchSift(task.id));
   };
 
+  const submitOnModEnter = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      submit();
+    }
+  };
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent placement="top" className="overflow-hidden">
@@ -137,15 +144,11 @@ export function CaptureDialog({
           <Textarea
             ref={textRef}
             placeholder="What do you need to do?"
+            aria-label="Task"
             value={text}
             maxLength={TASK_LIMITS.sourceText}
             onChange={(e) => onTextChange(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-                e.preventDefault();
-                submit();
-              }
-            }}
+            onKeyDown={submitOnModEnter}
             rows={3}
             className="text-[15px] leading-[1.55] border-transparent bg-[var(--surface-muted)] px-3.5 py-3 focus:border-transparent"
           />
@@ -180,12 +183,16 @@ export function CaptureDialog({
           ) : null}
           {showContext ? (
             <div className="mt-2">
-              <div className="text-eyebrow mb-1.5">Context</div>
+              <label htmlFor="capture-context" className="text-eyebrow mb-1.5 block">
+                Context
+              </label>
               <Textarea
+                id="capture-context"
                 placeholder="Anything Sifty should know — links, deadlines, who's involved."
                 value={context}
                 maxLength={TASK_LIMITS.sourceContext}
                 onChange={(e) => setContext(e.target.value)}
+                onKeyDown={submitOnModEnter}
                 rows={3}
                 className="text-[14px] leading-[1.55] border-transparent bg-[var(--surface-muted)]"
               />

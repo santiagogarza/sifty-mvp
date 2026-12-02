@@ -22,6 +22,15 @@ test("root sends a signed-in visitor straight into the app", async ({ page }) =>
   await expect(page).toHaveURL(/\/today$/);
 });
 
+test("unknown pages show the 404 and lead back into Sifty", async ({ page }) => {
+  const response = await page.goto("/pricing/old-plan", { waitUntil: "networkidle" });
+  expect(response?.status()).toBe(404);
+  await expect(page).toHaveTitle(/Page not found/);
+  await expect(page.getByRole("main")).toHaveCount(1);
+  await page.getByRole("link", { name: "Go to Sifty" }).click();
+  await expect(page).toHaveURL(/\/today$/);
+});
+
 test("public pages render for anyone", async ({ page, request }) => {
   await page.goto("/pricing", { waitUntil: "networkidle" });
   await expect(page).toHaveTitle("Pricing — Sifty");
@@ -40,6 +49,7 @@ test("public pages render for anyone", async ({ page, request }) => {
     await page.goto(path, { waitUntil: "networkidle" });
     await expect(page.getByText("Waimaka, Inc").first()).toBeVisible();
     await expect(page.getByRole("note")).toContainText("Draft");
+    await expect(page.getByText(/review note/i)).toHaveCount(0);
   }
 
   const security = await request.get("/.well-known/security.txt");
@@ -203,6 +213,33 @@ test.describe("mobile detail sheet", () => {
     await expect(page.getByText("Original capture")).toBeInViewport();
     await expect(deleteButton).toBeInViewport();
     expect((await deleteButton.boundingBox())!.y).toBe(footerTopBefore);
+  });
+});
+
+test.describe("mobile More menu", () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  // T2: views without a bar slot are one tap away behind More, and More
+  // stays marked as the current place while you're on one of them.
+  test("More -> Someday lands on Someday with More marked current", async ({ page }) => {
+    await gotoApp(page, "/today");
+    const more = page.getByTestId("nav-more");
+    await expect(more).not.toHaveAttribute("aria-current");
+
+    await more.tap();
+    const sheet = page.getByRole("dialog", { name: "More" });
+    await expect(sheet).toBeVisible();
+    await sheet.getByRole("link", { name: /Someday/ }).tap();
+
+    await expect(page).toHaveURL(/\/someday$/);
+    await expect(sheet).toBeHidden();
+    await expect(more).toHaveAttribute("aria-current", "true");
+
+    await more.tap();
+    await expect(sheet.getByRole("link", { name: /Someday/ })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
   });
 });
 

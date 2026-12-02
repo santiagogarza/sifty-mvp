@@ -56,7 +56,7 @@ export const PLANS: Record<PlanId, Plan> = {
   pro: {
     id: "pro",
     name: "Pro",
-    tagline: "Everything in Free, plus Sifty does the work.",
+    tagline: "Everything in Free, unlimited sifting, and execution as it ships.",
     features: [
       { label: "Unlimited sifting", status: "live" },
       { label: "Higher-quality models", status: "live" },
@@ -77,4 +77,12 @@ export function yearlySavingsPercent(): number {
   const monthlyTotal = PRO_PRICES.monthly.amountCents * 12;
   const saved = monthlyTotal - PRO_PRICES.yearly.amountCents;
   return Math.round((saved / monthlyTotal) * 100);
+}
+
+/** "$10/month", or "$96/year (save 20%)" for yearly. */
+export function proPriceLabel(cadence: Cadence): string {
+  const price = PRO_PRICES[cadence];
+  if (cadence === "monthly") return `${formatPrice(price)}/month`;
+  const saving = yearlySavingsPercent();
+  return saving > 0 ? `${formatPrice(price)}/year (save ${saving}%)` : `${formatPrice(price)}/year`;
 }
