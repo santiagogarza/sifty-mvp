@@ -1,131 +1,131 @@
 {
   "greeting": {
-    "late": "Late one",
-    "morning": "Good morning",
-    "afternoon": "Good afternoon",
-    "evening": "Good evening"
+    "late": "夜深了",
+    "morning": "早上好",
+    "afternoon": "下午好",
+    "evening": "晚上好"
   },
   "views": {
     "today": {
-      "pageTitle": "Today",
-      "title": "What matters today",
-      "description": "Overdue, due today, and anything Sifty believes belongs in your top of mind.",
-      "emptyTitle": "Nothing pressing today.",
-      "emptyDescription": "When something needs your attention, it'll show up here. Until then, enjoy the quiet."
+      "pageTitle": "今天",
+      "title": "今天的要事",
+      "description": "已逾期、今天截止，以及 Sifty 认为你应该放在心上的任务。",
+      "emptyTitle": "今天没有急事。",
+      "emptyDescription": "有需要你关注的事情时，会出现在这里。在那之前，享受片刻清静吧。"
     },
     "focus": {
-      "description": "Work you've committed to, sorted by Sifty's read on what to do next. Sliding the priority moves things; letting AI re-triage rebalances.",
-      "emptyTitle": "Nothing in Focus.",
-      "emptyDescription": "Move tasks here from Inbox when you're ready to commit to them."
+      "description": "你已承诺要做的事，按 Sifty 对下一步的判断排序。拖动优先级会调整顺序；让 AI 重新分类则会整体重排。",
+      "emptyTitle": "专注列表是空的。",
+      "emptyDescription": "准备好投入时，把任务从收件箱移到这里。"
     },
     "inbox": {
-      "description": "Newly captured tasks. Review, then move them into Focus, Waiting on, or Someday — or just leave them; Today will pull what matters.",
-      "emptyTitle": "Inbox zero.",
-      "emptyDescription": "Capture anything on your mind. Sifty will organize it before you next check."
+      "description": "刚记录的任务。看一遍，再移到专注、等待中或以后再说——也可以先放着，“今天”会自动挑出要紧的事。",
+      "emptyTitle": "收件箱已清零。",
+      "emptyDescription": "想到什么就记下来。下次查看前，Sifty 会帮你整理好。"
     },
     "waiting": {
-      "description": "Things you've handed off — to a person, an agent, or a process. Move them back to Focus when the ball returns; Today will nudge you when a deadline arrives.",
-      "emptyTitle": "Nothing in flight."
+      "description": "你已经交出去的事——交给某个人、某个智能体或某个流程。球回到你手里时，把它移回专注；截止日期临近时，“今天”会提醒你。",
+      "emptyTitle": "没有进行中的交接。"
     },
     "someday": {
-      "description": "A quiet shelf for ideas that aren't urgent. Revisit when the season is right.",
-      "emptyTitle": "Empty shelf."
+      "description": "安放不急的想法的地方。时机合适时再回来看看。",
+      "emptyTitle": "这里还空着。"
     },
     "done": {
-      "description": "Finished work, newest first. Uncheck anything to send it back to Focus.",
-      "emptyTitle": "Nothing finished yet.",
-      "emptyDescription": "Completed tasks land here, so checking one off never loses it."
+      "description": "已完成的事，最新的在前。取消勾选即可移回专注。",
+      "emptyTitle": "还没有完成的任务。",
+      "emptyDescription": "完成的任务都会放在这里，勾掉后也不会丢。"
     }
   },
   "board": {
-    "title": "Board",
-    "description": "Everything on the board, by status. Drag a card to move it.",
-    "emptyTitle": "Nothing on the board yet.",
-    "emptyDescription": "Capture a task and it will land in the Inbox column.",
-    "column": "{status} column",
-    "dropHere": "Drop here",
-    "moreCompleted": "+{count} more completed"
+    "title": "看板",
+    "description": "看板上的所有任务，按状态分列。拖动卡片即可移动。",
+    "emptyTitle": "看板上还没有任务。",
+    "emptyDescription": "记录一个任务，它会出现在“收件箱”列。",
+    "column": "{status}列",
+    "dropHere": "拖放到这里",
+    "moreCompleted": "还有 {count} 个已完成"
   },
   "viewMode": {
-    "group": "View mode",
-    "list": "List view",
-    "board": "Board view"
+    "group": "视图模式",
+    "list": "列表视图",
+    "board": "看板视图"
   },
   "empty": {
-    "capture": "Capture a task",
-    "orPress": "or press <key>C</key>"
+    "capture": "记录任务",
+    "orPress": "或按 <key>C</key>"
   },
   "welcome": {
-    "dismiss": "Dismiss welcome",
-    "eyebrow": "Welcome",
-    "title": "Three example tasks, already sifted.",
-    "body": "Capture anything in your own words — press <key>C</key>. Sifty sifts it into a clear title, the next step, priority, effort, labels, and subtasks. Every field stays editable, and the sheet shows why it decided what it did.",
-    "limits": "Capture is unlimited. Free accounts get {sifts, plural, one {# sift} other {# sifts}} a day; your first {days} days include unlimited sifting.",
-    "captureFirst": "Capture your first task",
-    "removeExamples": "Remove the examples"
+    "dismiss": "关闭欢迎卡片",
+    "eyebrow": "欢迎",
+    "title": "三个示例任务，已经梳理好了。",
+    "body": "用你自己的话记下任何事——按 <key>C</key> 即可。Sifty 会把它梳理成清晰的标题、下一步、优先级、工作量、标签和子任务。每个字段都可以编辑，详情面板还会说明它为什么这样判断。",
+    "limits": "记录不限次数。免费账号每天可梳理 {sifts, plural, other {# 次}}；前 {days} 天梳理不限次数。",
+    "captureFirst": "记录你的第一个任务",
+    "removeExamples": "移除示例"
   },
   "list": {
-    "label": "Tasks",
+    "label": "任务",
     "bulk": {
-      "label": "Bulk actions",
-      "selected": "<n>{count}</n> selected",
-      "moveTo": "Move to {status}",
-      "moved": "Moved {count} to {status}",
-      "clear": "Clear"
+      "label": "批量操作",
+      "selected": "已选 <n>{count}</n> 项",
+      "moveTo": "移到{status}",
+      "moved": "已将 {count} 项移到{status}",
+      "clear": "清除"
     },
     "snooze": {
-      "hint": "Snooze until",
-      "cancel": "· Esc to cancel",
-      "done": "Snoozed until {date}"
+      "hint": "推迟到",
+      "cancel": "· 按 Esc 取消",
+      "done": "已推迟到 {date}"
     }
   },
   "row": {
-    "markDone": "Mark as done",
-    "markNotDone": "Mark as not done"
+    "markDone": "标记为已完成",
+    "markNotDone": "标记为未完成"
   },
   "plan": {
-    "eyebrow": "Daily plan",
-    "running": "Sifty is planning your day…",
-    "stale": "The last plan did not finish. Re-plan to try again.",
-    "failed": "Planning failed — try again.",
-    "idle": "Sifty can re-rank Today against everything on your list.",
-    "replan": "Re-plan today",
-    "planning": "Planning…",
-    "more": "and {count} more",
+    "eyebrow": "每日计划",
+    "running": "Sifty 正在规划你的一天…",
+    "stale": "上次规划没有完成，请重新规划。",
+    "failed": "规划失败，请重试。",
+    "idle": "Sifty 可以结合你列表中的所有任务，重新排列“今天”。",
+    "replan": "重新规划今天",
+    "planning": "规划中…",
+    "more": "还有 {count} 项",
     "move": {
-      "moved_in": "Moved into Today",
-      "moved_out": "Moved out of Today",
-      "rescored": "Re-ranked",
-      "withReason": "{move}: {reason}"
+      "moved_in": "已移入今天",
+      "moved_out": "已移出今天",
+      "rescored": "已重新排序",
+      "withReason": "{move}：{reason}"
     },
-    "planned": "Planned {time} · {moves, plural, =0 {nothing moved} one {# move} other {# moves}} · {considered, plural, one {# open task} other {# open tasks}} considered",
-    "attempted": "Attempted {time}",
+    "planned": "{time} 已规划 · {moves, plural, =0 {无调整} other {调整 # 项}} · 共考虑 {considered, plural, other {# 个未完成任务}}",
+    "attempted": "{time} 尝试规划",
     "errors": {
-      "couldNotStart": "Planning could not start — try again.",
-      "offline": "Can't reach Sifty — try again in a moment.",
-      "proFeature": "Daily planning is part of Sifty Pro. Upgrade to have Sifty plan your day.",
-      "fairUseCap": "You've hit today's fair-use limit for sifting. It resets tomorrow."
+      "couldNotStart": "无法开始规划，请重试。",
+      "offline": "无法连接 Sifty，请稍后再试。",
+      "proFeature": "每日计划是 Sifty Pro 的功能。升级后即可让 Sifty 为你规划一天。",
+      "fairUseCap": "今天的梳理已达合理使用上限，明天会重置。"
     }
   },
   "ai": {
-    "organizing": "Organizing",
-    "failed": "Couldn't organize",
-    "thinking": "Sifty is organizing this…",
+    "organizing": "整理中",
+    "failed": "整理失败",
+    "thinking": "Sifty 正在整理…",
     "stageRunning": "{stage}…",
-    "stageStep": "{stage} (step {step} of {total})",
+    "stageStep": "{stage}（第 {step} 步，共 {total} 步）",
     "stages": {
-      "enrich": "Enriching",
-      "prioritize": "Prioritizing",
-      "triage": "Triaging",
-      "subtasks": "Breaking down",
-      "plan": "Planning"
+      "enrich": "补充细节",
+      "prioritize": "评估优先级",
+      "triage": "分类",
+      "subtasks": "拆分步骤",
+      "plan": "规划"
     }
   },
   "confidence": {
-    "unsure": "Unsure",
-    "sifted": "Sifted · {pct}%",
-    "aria": "Sifty confidence {pct}%",
-    "ariaLow": "Sifty confidence {pct}%, low",
-    "tooltip": "Confidence: {pct}%"
+    "unsure": "不确定",
+    "sifted": "已梳理 · {pct}%",
+    "aria": "Sifty 置信度 {pct}%",
+    "ariaLow": "Sifty 置信度 {pct}%，偏低",
+    "tooltip": "置信度：{pct}%"
   }
 }

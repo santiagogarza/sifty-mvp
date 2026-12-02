@@ -1,66 +1,66 @@
 {
-  "title": "Decisions",
-  "eyebrow": "Waiting on you",
-  "description": "Questions Sifty could not answer on its own, and things it noticed, in one place.",
+  "title": "待决策",
+  "eyebrow": "等你处理",
+  "description": "Sifty 无法自行回答的问题，以及它注意到的事情，都集中在这里。",
   "waiting": {
-    "both": "{questions, plural, one {One question} other {# questions}} Sifty could not answer on its own, and {proposals, plural, one {one thing Sifty noticed about you} other {# things Sifty noticed about you}}. One tap each.",
-    "questions": "{questions, plural, one {One question} other {# questions}} Sifty could not answer on its own. One tap each, or let it decide.",
-    "proposals": "{proposals, plural, one {One thing Sifty noticed about you} other {# things Sifty noticed about you}}. Remember it, or not."
+    "both": "Sifty 有 {questions, plural, other {# 个问题}}无法自行回答，还注意到了{proposals, plural, other {关于你的 # 件事}}。每项点一下即可。",
+    "questions": "Sifty 有 {questions, plural, other {# 个问题}}无法自行回答。每项点一下即可，也可以交给它决定。",
+    "proposals": "Sifty 注意到了{proposals, plural, other {关于你的 # 件事}}。记住，还是忽略，由你决定。"
   },
-  "loadError": "Could not load decisions — {error}",
+  "loadError": "无法加载待决策 — {error}",
   "link": {
-    "answered": "Answered — Sifty is re-sifting with your reply.",
-    "dismissed": "Dismissed — Sifty kept its own read.",
-    "used": "That question was already answered.",
-    "gone": "That question is no longer open.",
-    "busy": "Too many taps in a minute — the question is still open below.",
-    "expired": "That link expired. Anything still open is listed here.",
-    "invalid": "That link is not valid. Anything still open is listed here."
+    "answered": "已回答 — Sifty 正在根据你的回复重新梳理。",
+    "dismissed": "已忽略 — Sifty 保留了自己的判断。",
+    "used": "这个问题已经回答过了。",
+    "gone": "这个问题已不再需要回答。",
+    "busy": "一分钟内点击次数过多 — 问题仍在下方等你回答。",
+    "expired": "链接已过期。所有待处理的问题都列在这里。",
+    "invalid": "链接无效。所有待处理的问题都列在这里。"
   },
   "inbox": {
-    "listLabel": "Decisions",
-    "noticedTitle": "Something Sifty noticed",
-    "untitledTask": "A task",
-    "rememberThis": "Remember this?",
-    "rationale": "From: “{rationale}”",
-    "remember": "Remember",
-    "notThis": "Not this",
-    "fallbackQuestion": "Sifty needs your input.",
-    "suggestedAnswers": "Suggested answers",
-    "placeholderOr": "Or type an answer…",
-    "placeholder": "Type an answer…",
-    "answerLabel": "Your answer",
-    "answer": "Answer",
-    "letSiftyDecide": "Let Sifty decide",
+    "listLabel": "待决策",
+    "noticedTitle": "Sifty 注意到的事",
+    "untitledTask": "一个任务",
+    "rememberThis": "记住这一点？",
+    "rationale": "来源：“{rationale}”",
+    "remember": "记住",
+    "notThis": "不用",
+    "fallbackQuestion": "Sifty 需要你的意见。",
+    "suggestedAnswers": "建议的回答",
+    "placeholderOr": "或者输入回答…",
+    "placeholder": "输入回答…",
+    "answerLabel": "你的回答",
+    "answer": "回答",
+    "letSiftyDecide": "交给 Sifty 决定",
     "toast": {
-      "remembered": "Remembered — Sifty will use it from the next sift on.",
-      "resifting": "Answered — Sifty is re-sifting “{title}”",
-      "answered": "Answered",
-      "noted": "Noted — Sifty won't suggest that again.",
-      "keptRead": "Sifty kept its own read of “{title}”. Re-sift the task anytime.",
-      "answerFailed": "Couldn’t send that answer. Try again.",
-      "dismissFailed": "Couldn’t skip that question. Try again."
+      "remembered": "已记住 — Sifty 会从下次梳理开始使用。",
+      "resifting": "已回答 — Sifty 正在重新梳理“{title}”",
+      "answered": "已回答",
+      "noted": "知道了 — Sifty 不会再提这个建议。",
+      "keptRead": "Sifty 保留了对“{title}”的判断。你随时可以重新梳理这个任务。",
+      "answerFailed": "回答发送失败，请重试。",
+      "dismissFailed": "无法跳过这个问题，请重试。"
     },
     "keys": {
-      "move": "move",
-      "answer": "type an answer",
-      "pick": "pick an option",
-      "decide": "let Sifty decide"
+      "move": "移动",
+      "answer": "输入回答",
+      "pick": "选择选项",
+      "decide": "交给 Sifty 决定"
     }
   },
   "empty": {
-    "title": "Nothing waiting on you.",
-    "subtitle": "Sifty only interrupts when a guess would be worse than a question.",
-    "questions": "<hl>Clarifying questions</hl> — when a sift is unsure what you meant, one short question shows up here instead of a wrong guess.",
-    "memory": "<hl>Memory suggestions</hl> — preferences Sifty notices in your edits, for you to keep or drop.",
-    "approvals": "<hl>Approvals</hl> — drafts and actions an agent prepared, waiting for your go-ahead."
+    "title": "没有等你处理的事。",
+    "subtitle": "只有当猜测比提问更糟时，Sifty 才会打扰你。",
+    "questions": "<hl>澄清问题</hl> — 当梳理时不确定你的意思，Sifty 会在这里提一个简短的问题，而不是瞎猜。",
+    "memory": "<hl>记忆建议</hl> — Sifty 从你的编辑中发现的偏好，由你决定保留还是丢弃。",
+    "approvals": "<hl>审批</hl> — 智能体准备好的草稿和操作，等你点头。"
   },
   "linkPage": {
     "title": "{label} — Sifty",
-    "answerLabel": "Answer “{option}”",
-    "dismissLabel": "Let Sifty decide",
-    "answerQuestion": "Send this answer to Sifty?",
-    "dismissQuestion": "Skip this question and keep Sifty’s own read of the task?",
-    "openInstead": "Open in Sifty instead"
+    "answerLabel": "回答“{option}”",
+    "dismissLabel": "交给 Sifty 决定",
+    "answerQuestion": "把这个回答发送给 Sifty？",
+    "dismissQuestion": "跳过这个问题，保留 Sifty 自己对任务的判断？",
+    "openInstead": "改为在 Sifty 中打开"
   }
 }

@@ -1,29 +1,29 @@
 {
   "starterTasks": {
     "venue": {
-      "sourceText": "reply to dana about the venue deposit before friday, she needs a yes/no",
-      "title": "Reply to Dana about the venue deposit",
-      "description": "She needs a yes/no before Friday.",
-      "nextAction": "Check the budget line, then send Dana a one-line answer.",
-      "rationale": "Explicit deadline (Friday) and someone is blocked on the answer, so it is urgent and important. Quick: one decision and one short reply."
+      "sourceText": "周五前回复 dana 场地定金的事，她要一个明确的答复",
+      "title": "回复 Dana 关于场地定金的事",
+      "description": "她需要在周五前得到明确答复。",
+      "nextAction": "先核对预算，再给 Dana 回一句话。",
+      "rationale": "有明确截止时间（周五），而且有人在等你的答复，所以既紧急又重要。很快就能完成：做一个决定，回一条短消息。"
     },
     "reading": {
-      "sourceText": "plan the q4 reading list — three books, one per month, mix fiction and work",
-      "title": "Plan the Q4 reading list",
-      "description": "Three books, one per month; mix fiction and work.",
-      "nextAction": "Write down six candidates, then pick three.",
-      "rationale": "Important to you but not time-bound — a schedule-it task, not a today task. Broken into the three steps the capture already implies.",
+      "sourceText": "规划第四季度书单——三本书，每月一本，小说和工作类搭配着读",
+      "title": "规划第四季度书单",
+      "description": "三本书，每月一本；小说和工作类搭配。",
+      "nextAction": "先列出六本候选，再从中挑三本。",
+      "rationale": "对你很重要，但没有时间压力——适合排进日程，而不是今天就做。已按你记录时隐含的三个步骤拆分。",
       "subtasks": {
-        "list": "List six candidates",
-        "pick": "Pick one per month",
-        "order": "Order or reserve the first one"
+        "list": "列出六本候选书",
+        "pick": "每月挑一本",
+        "order": "购买或预约第一本"
       }
     },
     "dentist": {
-      "sourceText": "dentist",
-      "title": "Dentist",
-      "clarifyingQuestion": "Book an appointment, or prepare for one that's already booked?",
-      "rationale": "One word, no verb. Rather than guess, Sifty asks one question — answer it and the task gets sifted again."
+      "sourceText": "牙医",
+      "title": "牙医",
+      "clarifyingQuestion": "是要预约看牙，还是为已经约好的就诊做准备？",
+      "rationale": "只有一个词，没有动词。与其瞎猜，Sifty 选择问你一个问题——回答后任务会重新梳理。"
     }
   },
   "labels": {
