@@ -44,6 +44,9 @@
     "description": "Use a lista sem tocar no mouse.",
     "then": "depois",
     "or": "ou",
+    "keys": {
+      "click": "clique"
+    },
     "groups": {
       "capture": "Captura",
       "navigate": "Navegar",
