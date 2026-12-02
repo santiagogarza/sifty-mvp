@@ -59,7 +59,7 @@ export const ALLOWLIST: AllowEntry[] = [
   },
   {
     rule: "link-in-text-block",
-    task: "SP-10",
+    task: "SP-59",
     reason: '"Sign in" link on /sign-up distinguished by color only',
     match: /href="\/sign-in"/,
     targets: ["sign-up"],
