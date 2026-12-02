@@ -1,66 +1,66 @@
 {
-  "title": "Decisions",
-  "eyebrow": "Waiting on you",
-  "description": "Questions Sifty could not answer on its own, and things it noticed, in one place.",
+  "title": "Keputusan",
+  "eyebrow": "Menunggu kamu",
+  "description": "Pertanyaan yang tidak bisa Sifty jawab sendiri, dan hal-hal yang Sifty perhatikan, di satu tempat.",
   "waiting": {
-    "both": "{questions, plural, one {One question} other {# questions}} Sifty could not answer on its own, and {proposals, plural, one {one thing Sifty noticed about you} other {# things Sifty noticed about you}}. One tap each.",
-    "questions": "{questions, plural, one {One question} other {# questions}} Sifty could not answer on its own. One tap each, or let it decide.",
-    "proposals": "{proposals, plural, one {One thing Sifty noticed about you} other {# things Sifty noticed about you}}. Remember it, or not."
+    "both": "{questions, plural, other {# pertanyaan}} yang tidak bisa Sifty jawab sendiri, dan {proposals, plural, other {# hal yang Sifty perhatikan tentangmu}}. Cukup satu ketukan masing-masing.",
+    "questions": "{questions, plural, other {# pertanyaan}} yang tidak bisa Sifty jawab sendiri. Cukup satu ketukan masing-masing, atau biar Sifty yang memutuskan.",
+    "proposals": "{proposals, plural, other {# hal yang Sifty perhatikan tentangmu}}. Ingat atau abaikan."
   },
-  "loadError": "Could not load decisions — {error}",
+  "loadError": "Gagal memuat keputusan — {error}",
   "link": {
-    "answered": "Answered — Sifty is re-sifting with your reply.",
-    "dismissed": "Dismissed — Sifty kept its own read.",
-    "used": "That question was already answered.",
-    "gone": "That question is no longer open.",
-    "busy": "Too many taps in a minute — the question is still open below.",
-    "expired": "That link expired. Anything still open is listed here.",
-    "invalid": "That link is not valid. Anything still open is listed here."
+    "answered": "Terjawab — Sifty sedang memilah ulang dengan jawabanmu.",
+    "dismissed": "Diabaikan — Sifty tetap memakai penilaiannya sendiri.",
+    "used": "Pertanyaan itu sudah dijawab.",
+    "gone": "Pertanyaan itu sudah tidak terbuka.",
+    "busy": "Terlalu banyak ketukan dalam semenit — pertanyaannya masih terbuka di bawah.",
+    "expired": "Tautan itu sudah kedaluwarsa. Yang masih terbuka tercantum di sini.",
+    "invalid": "Tautan itu tidak valid. Yang masih terbuka tercantum di sini."
   },
   "inbox": {
-    "listLabel": "Decisions",
-    "noticedTitle": "Something Sifty noticed",
-    "untitledTask": "A task",
-    "rememberThis": "Remember this?",
-    "rationale": "From: “{rationale}”",
-    "remember": "Remember",
-    "notThis": "Not this",
-    "fallbackQuestion": "Sifty needs your input.",
-    "suggestedAnswers": "Suggested answers",
-    "placeholderOr": "Or type an answer…",
-    "placeholder": "Type an answer…",
-    "answerLabel": "Your answer",
-    "answer": "Answer",
-    "letSiftyDecide": "Let Sifty decide",
+    "listLabel": "Keputusan",
+    "noticedTitle": "Sesuatu yang Sifty perhatikan",
+    "untitledTask": "Sebuah tugas",
+    "rememberThis": "Ingat ini?",
+    "rationale": "Dari: “{rationale}”",
+    "remember": "Ingat",
+    "notThis": "Bukan ini",
+    "fallbackQuestion": "Sifty butuh masukanmu.",
+    "suggestedAnswers": "Jawaban yang disarankan",
+    "placeholderOr": "Atau ketik jawaban…",
+    "placeholder": "Ketik jawaban…",
+    "answerLabel": "Jawabanmu",
+    "answer": "Jawab",
+    "letSiftyDecide": "Biar Sifty yang memutuskan",
     "toast": {
-      "remembered": "Remembered — Sifty will use it from the next sift on.",
-      "resifting": "Answered — Sifty is re-sifting “{title}”",
-      "answered": "Answered",
-      "noted": "Noted — Sifty won't suggest that again.",
-      "keptRead": "Sifty kept its own read of “{title}”. Re-sift the task anytime.",
-      "answerFailed": "Couldn’t send that answer. Try again.",
-      "dismissFailed": "Couldn’t skip that question. Try again."
+      "remembered": "Diingat — Sifty akan memakainya mulai pemilahan berikutnya.",
+      "resifting": "Terjawab — Sifty sedang memilah ulang “{title}”",
+      "answered": "Terjawab",
+      "noted": "Dicatat — Sifty tidak akan menyarankannya lagi.",
+      "keptRead": "Sifty tetap memakai penilaiannya sendiri untuk “{title}”. Pilah ulang tugasnya kapan saja.",
+      "answerFailed": "Jawaban tidak terkirim. Coba lagi.",
+      "dismissFailed": "Pertanyaan tidak bisa dilewati. Coba lagi."
     },
     "keys": {
-      "move": "move",
-      "answer": "type an answer",
-      "pick": "pick an option",
-      "decide": "let Sifty decide"
+      "move": "pindah",
+      "answer": "ketik jawaban",
+      "pick": "pilih opsi",
+      "decide": "biar Sifty yang memutuskan"
     }
   },
   "empty": {
-    "title": "Nothing waiting on you.",
-    "subtitle": "Sifty only interrupts when a guess would be worse than a question.",
-    "questions": "<hl>Clarifying questions</hl> — when a sift is unsure what you meant, one short question shows up here instead of a wrong guess.",
-    "memory": "<hl>Memory suggestions</hl> — preferences Sifty notices in your edits, for you to keep or drop.",
-    "approvals": "<hl>Approvals</hl> — drafts and actions an agent prepared, waiting for your go-ahead."
+    "title": "Tidak ada yang menunggu kamu.",
+    "subtitle": "Sifty hanya menyela kalau menebak lebih buruk daripada bertanya.",
+    "questions": "<hl>Pertanyaan klarifikasi</hl> — saat pemilahan ragu dengan maksudmu, satu pertanyaan singkat muncul di sini, bukan tebakan yang keliru.",
+    "memory": "<hl>Saran memori</hl> — preferensi yang Sifty perhatikan dari editanmu, untuk kamu simpan atau buang.",
+    "approvals": "<hl>Persetujuan</hl> — draf dan tindakan yang disiapkan agen, menunggu lampu hijau darimu."
   },
   "linkPage": {
     "title": "{label} — Sifty",
-    "answerLabel": "Answer “{option}”",
-    "dismissLabel": "Let Sifty decide",
-    "answerQuestion": "Send this answer to Sifty?",
-    "dismissQuestion": "Skip this question and keep Sifty’s own read of the task?",
-    "openInstead": "Open in Sifty instead"
+    "answerLabel": "Jawab “{option}”",
+    "dismissLabel": "Biar Sifty yang memutuskan",
+    "answerQuestion": "Kirim jawaban ini ke Sifty?",
+    "dismissQuestion": "Lewati pertanyaan ini dan biarkan Sifty memakai penilaiannya sendiri untuk tugas ini?",
+    "openInstead": "Buka di Sifty saja"
   }
 }

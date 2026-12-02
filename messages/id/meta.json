@@ -1,4 +1,16 @@
 {
-  "status": "in-progress",
-  "identical": []
+  "status": "complete",
+  "identical": [
+    "account.admin.columns.model",
+    "account.admin.eyebrow",
+    "account.notifications.channels.email",
+    "account.notifications.recent.channel.email",
+    "account.notifications.recent.channel.push",
+    "auth.form.displayNamePlaceholder",
+    "auth.form.email",
+    "marketing.legal.eyebrow",
+    "settings.data.title",
+    "settings.sessions.browser",
+    "taskDetail.sheet.fields.status"
+  ]
 }

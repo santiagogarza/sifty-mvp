@@ -1,279 +1,279 @@
 {
   "site": {
-    "title": "Sifty — write it down, Sifty does the rest",
-    "description": "Capture a task in a second. Sifty fills in the details, prioritizes it, breaks it down, and gets most of it done before you come back."
+    "title": "Sifty — tulis saja, Sifty yang mengurus sisanya",
+    "description": "Catat tugas dalam sedetik. Sifty melengkapi detailnya, menentukan prioritas, memecahnya, dan menyelesaikan sebagian besarnya sebelum kamu kembali."
   },
-  "rollingOut": "rolling out",
+  "rollingOut": "segera hadir",
   "header": {
-    "skipToContent": "Skip to content",
-    "navLabel": "Site",
-    "pricing": "Pricing",
-    "signIn": "Sign in",
-    "startFree": "Start free"
+    "skipToContent": "Langsung ke konten",
+    "navLabel": "Situs",
+    "pricing": "Harga",
+    "signIn": "Masuk",
+    "startFree": "Mulai gratis"
   },
   "footer": {
-    "navLabel": "Footer",
-    "pricing": "Pricing",
-    "privacy": "Privacy",
-    "terms": "Terms",
-    "signIn": "Sign in",
-    "support": "Support",
-    "copyright": "© {year} {entity}. Sifty is in early access.",
-    "contact": "Questions or a problem? Email <email>{address}</email>. A person reads every message."
+    "navLabel": "Kaki halaman",
+    "pricing": "Harga",
+    "privacy": "Privasi",
+    "terms": "Ketentuan",
+    "signIn": "Masuk",
+    "support": "Dukungan",
+    "copyright": "© {year} {entity}. Sifty dalam tahap akses awal.",
+    "contact": "Ada pertanyaan atau masalah? Kirim email ke <email>{address}</email>. Setiap pesan dibaca oleh manusia."
   },
   "landing": {
-    "eyebrow": "Early access",
-    "headline": "Write it down.<br></br>Sifty does the rest.",
-    "lede": "Capture a task in a second. Sifty fills in the details, decides what matters, breaks the work down, and gets most of it done or drafted before you come back. Nothing forgotten, and less of it left for you to do.",
-    "startFree": "Start free",
-    "seePricing": "See pricing",
-    "trialNote": "{days}-day Pro trial, no card. The free plan stays free.",
+    "eyebrow": "Akses awal",
+    "headline": "Tulis saja.<br></br>Sifty yang mengurus sisanya.",
+    "lede": "Catat tugas dalam sedetik. Sifty melengkapi detailnya, menentukan mana yang penting, memecah pekerjaannya, dan menyelesaikan atau menyiapkan draf sebagian besarnya sebelum kamu kembali. Tidak ada yang terlupa, dan makin sedikit yang tersisa untuk kamu kerjakan.",
+    "startFree": "Mulai gratis",
+    "seePricing": "Lihat harga",
+    "trialNote": "Uji coba Pro {days} hari, tanpa kartu. Paket gratis tetap gratis.",
     "how": {
-      "heading": "Three steps, two of them not yours.",
+      "heading": "Tiga langkah, dua di antaranya bukan urusanmu.",
       "capture": {
-        "title": "Capture",
-        "body": "One keystroke, type the thought, move on. No fields, no folders, no decisions at capture time."
+        "title": "Catat",
+        "body": "Satu tombol, ketik yang terlintas, lanjutkan aktivitas. Tanpa kolom, tanpa folder, tanpa keputusan saat mencatat."
       },
       "sift": {
-        "title": "Sift",
-        "body": "Sifty fills in the details, sets a priority, picks labels and a due date, and breaks the work into steps. Every field is editable, and it explains its reasoning."
+        "title": "Pilah",
+        "body": "Sifty melengkapi detail, menetapkan prioritas, memilih label dan tenggat, serta memecah pekerjaan menjadi langkah-langkah. Semua kolom bisa diedit, dan Sifty menjelaskan alasannya."
       },
       "do": {
-        "title": "Do",
-        "body": "Next: Sifty does the work it can — research, drafts, bookings — and leaves you a decision instead of a chore. Nothing is sent without your approval."
+        "title": "Kerjakan",
+        "body": "Berikutnya: Sifty mengerjakan apa yang bisa dikerjakannya — riset, draf, pemesanan — dan menyisakan keputusan untukmu, bukan pekerjaan. Tidak ada yang dikirim tanpa persetujuanmu."
       }
     },
     "honest": {
-      "heading": "Where Sifty is today",
-      "body": "Sifty is new and built by a tiny team. Here is exactly what works now and what is being built next, so you can decide with your eyes open.",
-      "worksToday": "Works today",
-      "comingNext": "Coming next",
+      "heading": "Posisi Sifty saat ini",
+      "body": "Sifty masih baru dan dibangun oleh tim kecil. Inilah yang sudah berfungsi sekarang dan yang sedang dibangun berikutnya, supaya kamu bisa memutuskan dengan jelas.",
+      "worksToday": "Sudah berfungsi",
+      "comingNext": "Segera hadir",
       "today": {
-        "capture": "Capture from anywhere with a keystroke, on phone or laptop",
-        "sifting": "AI sifting: details, priority, labels, due dates, subtasks, and the reasoning behind them",
-        "views": "Today, Inbox, Focus, Waiting on, Someday, and Done views",
-        "memory": "A memory of your preferences that sifting learns from",
-        "sync": "Sync across devices; edits made offline replay when you are back",
-        "brief": "A ready-to-paste brief when you want to hand a task to an AI agent"
+        "capture": "Mencatat dari mana saja dengan satu tombol, di ponsel atau laptop",
+        "sifting": "Pemilahan AI: detail, prioritas, label, tenggat, subtugas, beserta alasannya",
+        "views": "Tampilan Hari Ini, Kotak Masuk, Fokus, Menunggu, Suatu Saat, dan Selesai",
+        "memory": "Memori preferensimu yang dipelajari oleh pemilahan",
+        "sync": "Sinkronisasi antarperangkat; editan saat offline diterapkan begitu kamu kembali online",
+        "brief": "Arahan siap tempel saat kamu ingin menyerahkan tugas ke agen AI"
       },
       "next": {
-        "reminders": "Reminders by push and email",
-        "execution": "Autonomous execution: drafts, research, and bookings done for you, waiting for approval",
-        "connectors": "Connectors to your email, calendar, and tools"
+        "reminders": "Pengingat lewat push dan email",
+        "execution": "Eksekusi otomatis: draf, riset, dan pemesanan dikerjakan untukmu, menunggu persetujuan",
+        "connectors": "Konektor ke email, kalender, dan alat kerjamu"
       },
-      "planNote": "Free includes {count, plural, one {# sift} other {# sifts}} a day forever. Pro removes the cap and, as autonomous execution rolls out, includes a monthly budget for it."
+      "planNote": "Paket Gratis mencakup {count, plural, other {# pemilahan}} per hari selamanya. Pro menghapus batas tersebut dan, seiring eksekusi otomatis diluncurkan, menyertakan anggaran bulanan untuknya."
     },
     "cta": {
-      "heading": "Try it on your real list.",
-      "body": "Paste in the five things rattling around your head. See what Sifty makes of them before you decide anything."
+      "heading": "Coba dengan daftarmu yang sebenarnya.",
+      "body": "Tempelkan lima hal yang sedang berputar di kepalamu. Lihat hasil olahan Sifty sebelum kamu memutuskan apa pun."
     }
   },
   "illustration": {
-    "label": "Example: a rough note on the left becomes a prioritized, broken-down task on the right",
-    "youType": "You type",
-    "toCapture": "<key>c</key> to capture",
-    "moveOn": "and move on",
-    "rawNote": "landlord about the kitchen leak before friday, he never answers email",
-    "siftyFillsIn": "Sifty fills in",
-    "sifted": "sifted",
-    "title": "Call the landlord about the kitchen leak",
-    "urgent": "Urgent",
-    "home": "Home",
-    "due": "Due Fri",
-    "step1": "Find the landlord's phone number in last lease email",
-    "step2": "Draft what to say: leak since Tue, photos attached",
-    "step3": "Call Thu 9am, before he leaves for the day",
-    "why": "Why urgent: active water damage and a hard deadline. Phone over email because you said he never answers."
+    "label": "Contoh: catatan kasar di kiri menjadi tugas yang terprioritaskan dan terpecah di kanan",
+    "youType": "Kamu mengetik",
+    "toCapture": "<key>c</key> untuk mencatat",
+    "moveOn": "lalu lanjutkan aktivitas",
+    "rawNote": "pemilik kos soal dapur bocor sebelum jumat, dia ga pernah balas email",
+    "siftyFillsIn": "Sifty melengkapi",
+    "sifted": "dipilah",
+    "title": "Telepon pemilik kos soal kebocoran dapur",
+    "urgent": "Mendesak",
+    "home": "Rumah",
+    "due": "Tenggat Jum",
+    "step1": "Cari nomor telepon pemilik kos di email kontrak terakhir",
+    "step2": "Siapkan poin pembicaraan: bocor sejak Selasa, foto terlampir",
+    "step3": "Telepon Kamis jam 9 pagi, sebelum dia pergi",
+    "why": "Kenapa mendesak: ada kerusakan air yang sedang terjadi dan tenggat yang pasti. Telepon, bukan email, karena katamu dia tidak pernah membalas email."
   },
   "pricing": {
-    "metaTitle": "Pricing",
-    "metaDescription": "Sifty is free to capture, organize, and sync, with {count, plural, one {# AI sift} other {# AI sifts}} a day. Pro removes the cap and adds autonomous execution.",
-    "eyebrow": "Pricing",
-    "headline": "Free to capture. Pay when Sifty does the work.",
-    "lede": "Every new account starts with {days} days of Pro, no card. Prices are in USD and may change before launch; your current plan is always shown in Settings.",
-    "invite": "Have an invite code? <link>Redeem it here</link>.",
-    "faqHeading": "Questions",
+    "metaTitle": "Harga",
+    "metaDescription": "Sifty gratis untuk mencatat, merapikan, dan sinkronisasi, dengan {count, plural, other {# pemilahan AI}} per hari. Pro menghapus batasnya dan menambahkan eksekusi otomatis.",
+    "eyebrow": "Harga",
+    "headline": "Gratis untuk mencatat. Bayar saat Sifty yang bekerja.",
+    "lede": "Setiap akun baru dimulai dengan {days} hari Pro, tanpa kartu. Harga dalam USD dan bisa berubah sebelum peluncuran; paketmu saat ini selalu tampil di Pengaturan.",
+    "invite": "Punya kode undangan? <link>Tukarkan di sini</link>.",
+    "faqHeading": "Pertanyaan",
     "faq": {
       "sift": {
-        "q": "What is a sift?",
-        "a": "One pass of Sifty's AI over a task: it fills in details, sets priority and labels, picks a due date, breaks the work into steps, and explains why. Re-running on the same task counts as another sift."
+        "q": "Apa itu pemilahan?",
+        "a": "Satu kali proses AI Sifty pada sebuah tugas: melengkapi detail, menetapkan prioritas dan label, memilih tenggat, memecah pekerjaan menjadi langkah-langkah, dan menjelaskan alasannya. Menjalankannya ulang pada tugas yang sama dihitung sebagai pemilahan baru."
       },
       "trialEnds": {
-        "q": "What happens when my trial ends?",
-        "a": "Your account becomes a Free account. Everything you captured stays, sync keeps working, and you get {count, plural, one {# sift} other {# sifts}} a day. Nothing is deleted and you are never charged without choosing a plan."
+        "q": "Apa yang terjadi saat masa uji coba berakhir?",
+        "a": "Akunmu menjadi akun Gratis. Semua yang sudah kamu catat tetap ada, sinkronisasi tetap berjalan, dan kamu mendapat {count, plural, other {# pemilahan}} per hari. Tidak ada yang dihapus dan kamu tidak akan pernah ditagih tanpa memilih paket."
       },
       "cancel": {
-        "q": "Can I cancel?",
-        "a": "Yes, from Settings → Billing at any time. You keep Pro until the end of the period you paid for, then move to Free."
+        "q": "Bisakah saya membatalkan?",
+        "a": "Bisa, kapan saja dari Pengaturan → Tagihan. Kamu tetap Pro sampai akhir periode yang sudah dibayar, lalu pindah ke Gratis."
       },
       "rollingOut": {
-        "q": "What does “rolling out” mean?",
-        "a": "Those features are being built now and will switch on for Pro accounts as they ship. We list them so you know what you are paying toward, not to charge you for them before they exist."
+        "q": "Apa arti “segera hadir”?",
+        "a": "Fitur-fitur itu sedang dibangun dan akan aktif untuk akun Pro begitu dirilis. Kami mencantumkannya agar kamu tahu apa yang kamu dukung dengan pembayaranmu, bukan untuk menagihmu sebelum fiturnya ada."
       }
     }
   },
   "plans": {
-    "forever": "forever",
-    "perMonth": "per month",
-    "yearly": "or {price} a year (save {percent}%)",
-    "startFree": "Start free",
-    "startTrial": "Start {days}-day Pro trial",
+    "forever": "selamanya",
+    "perMonth": "per bulan",
+    "yearly": "atau {price} per tahun (hemat {percent}%)",
+    "startFree": "Mulai gratis",
+    "startTrial": "Mulai uji coba Pro {days} hari",
     "free": {
-      "tagline": "Capture everything. Sift a little every day.",
-      "footnote": "{count, plural, one {# sift} other {# sifts}} a day. Everything you capture is always yours.",
+      "tagline": "Catat semuanya. Pilah sedikit setiap hari.",
+      "footnote": "{count, plural, other {# pemilahan}} per hari. Semua yang kamu catat selalu milikmu.",
       "features": {
-        "unlimitedTasks": "Unlimited tasks, labels, and memories",
-        "capture": "Capture from anywhere with one keystroke",
-        "sync": "Sync across devices, offline edits replay",
-        "dailySifts": "{count, plural, one {# sift} other {# sifts}} a day",
-        "reminders": "Reminders"
+        "unlimitedTasks": "Tugas, label, dan memori tanpa batas",
+        "capture": "Mencatat dari mana saja dengan satu tombol",
+        "sync": "Sinkronisasi antarperangkat, editan offline diterapkan ulang",
+        "dailySifts": "{count, plural, other {# pemilahan}} per hari",
+        "reminders": "Pengingat"
       }
     },
     "pro": {
-      "tagline": "Everything in Free, plus Sifty does the work.",
-      "footnote": "No card for the trial. After it ends you drop to Free unless you choose to pay. Cancel anytime.",
+      "tagline": "Semua fitur Gratis, ditambah Sifty yang bekerja.",
+      "footnote": "Tanpa kartu untuk uji coba. Setelah berakhir, kamu turun ke Gratis kecuali memilih untuk membayar. Batalkan kapan saja.",
       "features": {
-        "unlimitedSifting": "Unlimited sifting",
-        "betterModels": "Higher-quality models",
-        "executionBudget": "Monthly budget for autonomous execution",
-        "connectors": "Connectors to email, calendar, and tools"
+        "unlimitedSifting": "Pemilahan tanpa batas",
+        "betterModels": "Model berkualitas lebih tinggi",
+        "executionBudget": "Anggaran bulanan untuk eksekusi otomatis",
+        "connectors": "Konektor ke email, kalender, dan alat kerja"
       }
     }
   },
   "legal": {
     "eyebrow": "Legal",
-    "updated": "Last updated <time>{date}</time>",
-    "draft": "<strong>Draft.</strong> This document is a plain-language starting point awaiting review by {entity}. It describes how Sifty actually works today, but it has not yet been reviewed by a lawyer and may change before launch.",
-    "translation": "This translation is provided for convenience. If it differs from the English version, the English version prevails."
+    "updated": "Terakhir diperbarui <time>{date}</time>",
+    "draft": "<strong>Draf.</strong> Dokumen ini adalah titik awal berbahasa sederhana yang menunggu tinjauan oleh {entity}. Dokumen ini menjelaskan cara kerja Sifty saat ini, tetapi belum ditinjau oleh pengacara dan dapat berubah sebelum peluncuran.",
+    "translation": "Terjemahan ini disediakan untuk kemudahan. Jika ada perbedaan dengan versi bahasa Inggris, versi bahasa Inggris yang berlaku."
   },
   "privacy": {
-    "title": "Privacy policy",
-    "metaDescription": "How {entity} collects, uses, and protects your data when you use Sifty.",
+    "title": "Kebijakan privasi",
+    "metaDescription": "Cara {entity} mengumpulkan, menggunakan, dan melindungi datamu saat kamu menggunakan Sifty.",
     "who": {
-      "title": "Who we are",
-      "body": "Sifty is operated by {entity} (“we”, “us”). This policy explains what we collect when you use Sifty, why, who processes it on our behalf, and the choices you have. Questions go to <email>{address}</email>."
+      "title": "Siapa kami",
+      "body": "Sifty dioperasikan oleh {entity} (“kami”). Kebijakan ini menjelaskan apa yang kami kumpulkan saat kamu menggunakan Sifty, alasannya, siapa yang memprosesnya atas nama kami, dan pilihan yang kamu miliki. Kirim pertanyaan ke <email>{address}</email>."
     },
     "collect": {
-      "title": "What we collect",
-      "account": "<strong>Account data:</strong> your email address, a display name, and a salted hash of your password. We never store the password itself.",
-      "content": "<strong>Your content:</strong> the tasks you capture, everything Sifty fills in (titles, details, priorities, labels, subtasks, reasoning), your edits, and the memories you ask Sifty to keep.",
-      "usage": "<strong>Usage records:</strong> which AI runs happened, when, with which model, and roughly what they cost, so we can enforce plan limits and understand costs.",
-      "billing": "<strong>Billing data:</strong> if you subscribe, Stripe handles your card. We store only Stripe’s customer and subscription identifiers and the status of your subscription.",
-      "technical": "<strong>Technical data:</strong> request logs (IP address, browser, timestamps) and error reports needed to keep the service running.",
-      "noSelling": "We do not buy data about you, and we do not run advertising or third-party trackers."
+      "title": "Apa yang kami kumpulkan",
+      "account": "<strong>Data akun:</strong> alamat email, nama tampilan, dan hash kata sandi yang diberi salt. Kami tidak pernah menyimpan kata sandinya sendiri.",
+      "content": "<strong>Kontenmu:</strong> tugas yang kamu catat, semua yang dilengkapi Sifty (judul, detail, prioritas, label, subtugas, alasan), editanmu, dan memori yang kamu minta Sifty simpan.",
+      "usage": "<strong>Catatan penggunaan:</strong> proses AI mana yang berjalan, kapan, dengan model apa, dan kira-kira berapa biayanya, agar kami bisa menerapkan batas paket dan memahami biaya.",
+      "billing": "<strong>Data tagihan:</strong> jika kamu berlangganan, Stripe yang menangani kartumu. Kami hanya menyimpan ID pelanggan dan langganan dari Stripe serta status langgananmu.",
+      "technical": "<strong>Data teknis:</strong> log permintaan (alamat IP, browser, waktu) dan laporan error yang diperlukan agar layanan tetap berjalan.",
+      "noSelling": "Kami tidak membeli data tentangmu, dan kami tidak menjalankan iklan atau pelacak pihak ketiga."
     },
     "use": {
-      "title": "How we use it",
-      "provide": "To provide Sifty: store and sync your tasks, sift them with AI, and remind you.",
-      "account": "To run your account: sign you in, bill you if you subscribe, and answer support.",
-      "health": "To keep the service healthy: rate limiting, abuse prevention, and fixing errors.",
-      "noTraining": "We do not use your tasks or memories to train AI models, and our AI providers are contractually prohibited from doing so with the requests we send."
+      "title": "Cara kami menggunakannya",
+      "provide": "Untuk menyediakan Sifty: menyimpan dan menyinkronkan tugasmu, memilahnya dengan AI, dan mengingatkanmu.",
+      "account": "Untuk menjalankan akunmu: memasukkanmu, menagihmu jika kamu berlangganan, dan menjawab permintaan dukungan.",
+      "health": "Untuk menjaga layanan tetap sehat: pembatasan laju permintaan, pencegahan penyalahgunaan, dan perbaikan error.",
+      "noTraining": "Kami tidak menggunakan tugas atau memorimu untuk melatih model AI, dan penyedia AI kami terikat kontrak untuk tidak melakukannya dengan permintaan yang kami kirim."
     },
     "ai": {
-      "title": "AI processing",
-      "sifting": "When Sifty sifts a task, the text of that task, relevant memories, and your settings are sent to an AI model provider through Vercel AI Gateway to produce the result. Only the content needed for that task is sent. Sifted output is stored with the task so you can review, edit, or discard it.",
-      "execution": "Autonomous execution (where Sifty performs work for you through connected tools) is being built. When it launches, it will be off by default, each connection will be opt-in, and this policy will be updated before anything runs on your behalf."
+      "title": "Pemrosesan AI",
+      "sifting": "Saat Sifty memilah tugas, teks tugas tersebut, memori yang relevan, dan pengaturanmu dikirim ke penyedia model AI melalui Vercel AI Gateway untuk menghasilkan hasilnya. Hanya konten yang diperlukan untuk tugas itu yang dikirim. Hasil pemilahan disimpan bersama tugas agar kamu bisa meninjau, mengedit, atau membuangnya.",
+      "execution": "Eksekusi otomatis (saat Sifty mengerjakan sesuatu untukmu melalui alat yang terhubung) sedang dibangun. Saat diluncurkan, fitur ini nonaktif secara default, setiap koneksi harus kamu aktifkan sendiri, dan kebijakan ini akan diperbarui sebelum apa pun dijalankan atas namamu."
     },
     "processors": {
-      "title": "Who processes your data",
-      "intro": "We use a small number of service providers. Each only receives what it needs for its purpose and is bound by a data-processing agreement.",
-      "provider": "Provider",
-      "purpose": "Purpose",
-      "location": "Location",
+      "title": "Siapa yang memproses datamu",
+      "intro": "Kami menggunakan sedikit penyedia layanan. Masing-masing hanya menerima yang dibutuhkan untuk tujuannya dan terikat perjanjian pemrosesan data.",
+      "provider": "Penyedia",
+      "purpose": "Tujuan",
+      "location": "Lokasi",
       "purposes": {
-        "vercel": "Hosting, serverless compute, and request logs",
-        "neon": "Postgres database storing your account and tasks",
-        "stripe": "Payments and subscription billing",
-        "resend": "Transactional email (verification, receipts)",
-        "aiGateway": "Routes task text to AI model providers for sifting",
-        "sentry": "Error monitoring and crash reports"
+        "vercel": "Hosting, komputasi serverless, dan log permintaan",
+        "neon": "Database Postgres yang menyimpan akun dan tugasmu",
+        "stripe": "Pembayaran dan tagihan langganan",
+        "resend": "Email transaksional (verifikasi, tanda terima)",
+        "aiGateway": "Meneruskan teks tugas ke penyedia model AI untuk pemilahan",
+        "sentry": "Pemantauan error dan laporan crash"
       },
       "regions": {
-        "US": "US"
+        "US": "AS"
       },
-      "transfer": "Sifty is hosted in the United States. If you use it from elsewhere, your data is transferred to and processed there."
+      "transfer": "Sifty di-hosting di Amerika Serikat. Jika kamu menggunakannya dari tempat lain, datamu ditransfer ke dan diproses di sana."
     },
     "cookies": {
-      "title": "Cookies and local storage",
-      "body": "Sifty sets one cookie, <code>sifty_session</code>, to keep you signed in. It is strictly necessary, so no consent banner is shown. We use your browser’s local storage to remember your theme and to keep a copy of your tasks so the app works offline. There are no analytics or advertising cookies."
+      "title": "Cookie dan penyimpanan lokal",
+      "body": "Sifty memasang satu cookie, <code>sifty_session</code>, agar kamu tetap masuk. Cookie ini mutlak diperlukan, sehingga tidak ada banner persetujuan. Kami menggunakan penyimpanan lokal browsermu untuk mengingat tema dan menyimpan salinan tugasmu agar aplikasi bisa dipakai offline. Tidak ada cookie analitik atau iklan."
     },
     "retention": {
-      "title": "How long we keep it",
-      "body": "Your content stays as long as your account exists. When you delete a task it is removed from your views and purged from our database. Request logs and error reports are kept for a short period (currently up to 30 days) and then discarded. If you delete your account we remove your data within 30 days, except records we must keep for tax or accounting."
+      "title": "Berapa lama kami menyimpannya",
+      "body": "Kontenmu disimpan selama akunmu ada. Saat kamu menghapus tugas, tugas itu dihapus dari tampilanmu dan dibersihkan dari database kami. Log permintaan dan laporan error disimpan untuk waktu singkat (saat ini hingga 30 hari) lalu dibuang. Jika kamu menghapus akun, kami menghapus datamu dalam 30 hari, kecuali catatan yang wajib kami simpan untuk keperluan pajak atau akuntansi."
     },
     "rights": {
-      "title": "Your choices and rights",
-      "body": "You can edit or delete any task or memory from inside Sifty. To export your data or delete your account, email <email>{address}</email> from your account address and we will do it within 30 days; in-app export and deletion are on the way. Depending on where you live you may also have rights to access, correct, port, or object to processing of your data. Email us and we will help."
+      "title": "Pilihan dan hakmu",
+      "body": "Kamu bisa mengedit atau menghapus tugas atau memori apa pun dari dalam Sifty. Untuk mengekspor data atau menghapus akun, kirim email ke <email>{address}</email> dari alamat akunmu dan kami akan memprosesnya dalam 30 hari; ekspor dan penghapusan di dalam aplikasi sedang disiapkan. Bergantung pada tempat tinggalmu, kamu mungkin juga berhak mengakses, memperbaiki, memindahkan, atau menolak pemrosesan datamu. Kirimi kami email dan kami akan membantu."
     },
     "security": {
-      "title": "Security",
-      "body": "Data is encrypted in transit and at rest by our hosting and database providers. Passwords are hashed with bcrypt. Access to production systems is limited to the people who operate Sifty. If you find a vulnerability, see our <link>security.txt</link> for how to report it."
+      "title": "Keamanan",
+      "body": "Data dienkripsi saat transit dan saat disimpan oleh penyedia hosting dan database kami. Kata sandi di-hash dengan bcrypt. Akses ke sistem produksi dibatasi untuk orang-orang yang mengoperasikan Sifty. Jika kamu menemukan celah keamanan, lihat <link>security.txt</link> kami untuk cara melaporkannya."
     },
     "children": {
-      "title": "Children",
-      "body": "Sifty is not directed to children under 16 and we do not knowingly collect their data."
+      "title": "Anak-anak",
+      "body": "Sifty tidak ditujukan untuk anak di bawah 16 tahun dan kami tidak dengan sengaja mengumpulkan data mereka."
     },
     "changes": {
-      "title": "Changes",
-      "body": "When this policy changes in a way that matters, we will update the date at the top and, for significant changes, tell you by email or in the app before they take effect."
+      "title": "Perubahan",
+      "body": "Jika kebijakan ini berubah secara berarti, kami akan memperbarui tanggal di bagian atas dan, untuk perubahan signifikan, memberitahumu lewat email atau di aplikasi sebelum perubahan berlaku."
     }
   },
   "terms": {
-    "title": "Terms of service",
-    "metaDescription": "The terms under which {entity} provides Sifty.",
+    "title": "Ketentuan layanan",
+    "metaDescription": "Ketentuan yang berlaku saat {entity} menyediakan Sifty.",
     "agreement": {
-      "title": "The agreement",
-      "body": "These terms are a contract between you and {entity} (“we”, “us”) covering your use of Sifty, the website, and the apps. By creating an account you agree to them. If you are using Sifty for an organization, you confirm you can bind that organization."
+      "title": "Perjanjian",
+      "body": "Ketentuan ini adalah kontrak antara kamu dan {entity} (“kami”) yang mencakup penggunaan Sifty, situs web, dan aplikasinya. Dengan membuat akun, kamu menyetujuinya. Jika kamu menggunakan Sifty untuk sebuah organisasi, kamu menyatakan berwenang mengikat organisasi tersebut."
     },
     "service": {
-      "title": "What Sifty is",
-      "body": "Sifty is a task tool that uses AI to organize, prioritize, and break down what you capture, and, as those features ship, to carry out work on your behalf. It is in early access: features change, some are labeled “rolling out” before they exist, and occasional downtime or bugs are likely. We will be straightforward about what works."
+      "title": "Apa itu Sifty",
+      "body": "Sifty adalah alat tugas yang menggunakan AI untuk merapikan, memprioritaskan, dan memecah apa yang kamu catat, dan, seiring fitur-fitur tersebut dirilis, mengerjakan pekerjaan atas namamu. Sifty dalam tahap akses awal: fitur bisa berubah, sebagian diberi label “segera hadir” sebelum tersedia, dan sesekali gangguan atau bug mungkin terjadi. Kami akan terus terang tentang apa yang berfungsi."
     },
     "account": {
-      "title": "Your account",
-      "body": "You need an account to use Sifty. Keep your password private and tell us right away if you think someone else is using your account. You are responsible for activity under it. You must be at least 16 years old."
+      "title": "Akunmu",
+      "body": "Kamu memerlukan akun untuk menggunakan Sifty. Jaga kerahasiaan kata sandimu dan segera beri tahu kami jika kamu menduga ada orang lain yang menggunakan akunmu. Kamu bertanggung jawab atas aktivitas di akun tersebut. Kamu harus berusia minimal 16 tahun."
     },
     "content": {
-      "title": "Your content",
-      "body": "You own what you put into Sifty and what Sifty produces from it. You give us only the permission we need to store, process, sync, and display that content to run the service for you, including sending task text to AI providers as described in the <link>privacy policy</link>. We do not use your content to train AI models."
+      "title": "Kontenmu",
+      "body": "Kamu memiliki apa yang kamu masukkan ke Sifty dan apa yang dihasilkan Sifty darinya. Kamu hanya memberi kami izin yang diperlukan untuk menyimpan, memproses, menyinkronkan, dan menampilkan konten tersebut demi menjalankan layanan untukmu, termasuk mengirim teks tugas ke penyedia AI seperti dijelaskan dalam <link>kebijakan privasi</link>. Kami tidak menggunakan kontenmu untuk melatih model AI."
     },
     "ai": {
-      "title": "AI output and autonomous actions",
-      "body": "AI output can be wrong. Priorities, due dates, summaries, and drafts are suggestions; check anything that matters before you rely on it. When autonomous execution launches, Sifty will only act through tools you explicitly connect and, by default, will prepare work for your approval rather than send or submit anything itself. You remain responsible for what you approve."
+      "title": "Hasil AI dan tindakan otomatis",
+      "body": "Hasil AI bisa keliru. Prioritas, tenggat, ringkasan, dan draf adalah saran; periksa apa pun yang penting sebelum kamu mengandalkannya. Saat eksekusi otomatis diluncurkan, Sifty hanya akan bertindak melalui alat yang kamu hubungkan secara eksplisit dan, secara default, akan menyiapkan pekerjaan untuk kamu setujui alih-alih mengirim atau mengajukan apa pun sendiri. Kamu tetap bertanggung jawab atas apa yang kamu setujui."
     },
     "acceptable": {
-      "title": "Acceptable use",
-      "intro": "You agree not to:",
-      "law": "break the law, or use Sifty to harass, defraud, or harm anyone;",
-      "interfere": "probe, overload, or interfere with the service or other people’s accounts;",
-      "resell": "resell access, scrape the service, or build a competing product from our output;",
-      "rights": "upload content you have no right to share.",
-      "research": "Security research is welcome; see our security.txt for how to report findings."
+      "title": "Penggunaan yang dapat diterima",
+      "intro": "Kamu setuju untuk tidak:",
+      "law": "melanggar hukum, atau menggunakan Sifty untuk melecehkan, menipu, atau merugikan siapa pun;",
+      "interfere": "menyelidiki, membebani, atau mengganggu layanan atau akun orang lain;",
+      "resell": "menjual kembali akses, melakukan scraping terhadap layanan, atau membangun produk pesaing dari hasil kami;",
+      "rights": "mengunggah konten yang tidak berhak kamu bagikan.",
+      "research": "Riset keamanan dipersilakan; lihat security.txt kami untuk cara melaporkan temuan."
     },
     "plans": {
-      "title": "Plans, trials, and payment",
-      "body": "New accounts get a Pro trial with no card required. When it ends you move to the Free plan unless you subscribe. Paid plans are billed in advance through Stripe, monthly or yearly, and renew automatically until you cancel in Settings → Billing. Cancelling keeps Pro until the end of the period you paid for. We do not offer refunds for partial periods except where the law requires it. Prices may change; we will tell you at least 30 days before a change affects a renewal. Invite codes grant the access stated when issued and may be revoked if misused."
+      "title": "Paket, uji coba, dan pembayaran",
+      "body": "Akun baru mendapat uji coba Pro tanpa perlu kartu. Saat berakhir, kamu pindah ke paket Gratis kecuali berlangganan. Paket berbayar ditagih di muka melalui Stripe, bulanan atau tahunan, dan diperpanjang otomatis sampai kamu membatalkannya di Pengaturan → Tagihan. Pembatalan tetap memberimu Pro sampai akhir periode yang sudah dibayar. Kami tidak memberikan pengembalian dana untuk periode sebagian kecuali diwajibkan hukum. Harga bisa berubah; kami akan memberitahumu setidaknya 30 hari sebelum perubahan memengaruhi perpanjangan. Kode undangan memberikan akses sesuai yang dinyatakan saat diterbitkan dan dapat dicabut jika disalahgunakan."
     },
     "termination": {
-      "title": "Ending the relationship",
-      "body": "You can stop using Sifty and ask us to delete your account at any time by emailing <email>{address}</email>. We may suspend or close accounts that break these terms, with notice where practical. If we shut Sifty down, we will give you at least 30 days’ notice and a way to export your data."
+      "title": "Mengakhiri hubungan",
+      "body": "Kamu bisa berhenti menggunakan Sifty dan meminta kami menghapus akunmu kapan saja dengan mengirim email ke <email>{address}</email>. Kami dapat menangguhkan atau menutup akun yang melanggar ketentuan ini, dengan pemberitahuan jika memungkinkan. Jika kami menghentikan Sifty, kami akan memberimu pemberitahuan setidaknya 30 hari sebelumnya dan cara untuk mengekspor datamu."
     },
     "warranty": {
-      "title": "Warranty and liability",
-      "body": "Sifty is provided “as is”. To the extent the law allows, we disclaim implied warranties, and our total liability to you for any claim related to Sifty is limited to the amount you paid us in the twelve months before the claim. We are not liable for indirect or consequential losses, including lost data or missed deadlines. Nothing here limits liability that cannot be limited by law."
+      "title": "Jaminan dan tanggung jawab",
+      "body": "Sifty disediakan “sebagaimana adanya”. Sejauh diizinkan hukum, kami menyangkal jaminan tersirat, dan total tanggung jawab kami kepadamu atas klaim apa pun terkait Sifty terbatas pada jumlah yang kamu bayarkan kepada kami dalam dua belas bulan sebelum klaim. Kami tidak bertanggung jawab atas kerugian tidak langsung atau konsekuensial, termasuk data yang hilang atau tenggat yang terlewat. Tidak ada di sini yang membatasi tanggung jawab yang tidak dapat dibatasi oleh hukum."
     },
     "law": {
-      "title": "Governing law",
-      "body": "These terms are governed by the laws of the State of Delaware, United States, and disputes will be resolved in its courts, unless the law where you live gives you other rights.",
-      "reviewNote": "[Review note: confirm governing law matches {entity}’s state of incorporation.]"
+      "title": "Hukum yang berlaku",
+      "body": "Ketentuan ini diatur oleh hukum Negara Bagian Delaware, Amerika Serikat, dan sengketa akan diselesaikan di pengadilannya, kecuali hukum di tempat tinggalmu memberimu hak lain.",
+      "reviewNote": "[Catatan tinjauan: pastikan hukum yang berlaku sesuai dengan negara bagian tempat {entity} didirikan.]"
     },
     "changes": {
-      "title": "Changes to these terms",
-      "body": "We may update these terms. The date at the top shows the current version. For material changes we will notify you by email or in the app before they take effect; continuing to use Sifty after that means you accept them."
+      "title": "Perubahan ketentuan ini",
+      "body": "Kami dapat memperbarui ketentuan ini. Tanggal di bagian atas menunjukkan versi saat ini. Untuk perubahan material, kami akan memberitahumu lewat email atau di aplikasi sebelum berlaku; terus menggunakan Sifty setelah itu berarti kamu menerimanya."
     }
   },
   "og": {
-    "line1": "Write it down.",
-    "line2": "Sifty does the rest."
+    "line1": "Tulis saja.",
+    "line2": "Sifty yang mengurus sisanya."
   }
 }

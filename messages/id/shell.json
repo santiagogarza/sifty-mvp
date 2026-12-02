@@ -1,81 +1,81 @@
 {
   "nav": {
-    "today": "Today",
-    "decisions": "Decisions",
-    "memory": "Memory",
-    "settings": "Settings",
-    "billing": "Billing",
-    "waitingOnYou": "Waiting on you",
-    "more": "More",
-    "tipLabel": "Tip",
-    "tipTooltip": "Pro tip: press / to open the command palette and c to capture.",
-    "tipBody": "Press <key>c</key> anywhere to capture. Press <key>/</key> to search and navigate."
+    "today": "Hari Ini",
+    "decisions": "Keputusan",
+    "memory": "Memori",
+    "settings": "Pengaturan",
+    "billing": "Tagihan",
+    "waitingOnYou": "Menunggu kamu",
+    "more": "Lainnya",
+    "tipLabel": "Tips",
+    "tipTooltip": "Tips: tekan / untuk membuka palet perintah dan c untuk mencatat.",
+    "tipBody": "Tekan <key>c</key> di mana saja untuk mencatat. Tekan <key>/</key> untuk mencari dan berpindah halaman."
   },
   "topBar": {
-    "openCommandPalette": "Open command palette",
-    "searchAndJump": "Search & jump",
-    "capture": "Capture",
-    "captureTask": "Capture task",
-    "decisionsWaiting": "{count, plural, =0 {Decisions} other {Decisions, # waiting}}"
+    "openCommandPalette": "Buka palet perintah",
+    "searchAndJump": "Cari & buka",
+    "capture": "Catat",
+    "captureTask": "Catat tugas",
+    "decisionsWaiting": "{count, plural, =0 {Keputusan} other {Keputusan, # menunggu}}"
   },
   "sync": {
-    "offline": "Can't reach Sifty — changes are saved locally and will sync.",
-    "rejected": "{count, plural, one {One change} other {# changes}} couldn't sync to your account — kept on this device."
+    "offline": "Tidak bisa terhubung ke Sifty — perubahan disimpan di perangkat dan akan disinkronkan.",
+    "rejected": "{count, plural, other {# perubahan}} tidak bisa disinkronkan ke akunmu — tetap disimpan di perangkat ini."
   },
   "palette": {
-    "title": "Command palette",
-    "description": "Search the app, jump to a task, or run a command.",
-    "placeholder": "Search or run a command…",
-    "empty": "Nothing matches “{query}”.",
+    "title": "Palet perintah",
+    "description": "Cari di aplikasi, buka tugas, atau jalankan perintah.",
+    "placeholder": "Cari atau jalankan perintah…",
+    "empty": "Tidak ada yang cocok dengan “{query}”.",
     "groups": {
-      "task": "Tasks",
-      "navigate": "Navigate",
-      "system": "System"
+      "task": "Tugas",
+      "navigate": "Navigasi",
+      "system": "Sistem"
     },
-    "goTo": "Go to {view}",
-    "captureNew": "Capture new task",
-    "switchToList": "Switch to list view",
-    "switchToBoard": "Switch to board view",
-    "toggleTheme": "Toggle theme",
-    "shortcuts": "Keyboard shortcuts"
+    "goTo": "Buka {view}",
+    "captureNew": "Catat tugas baru",
+    "switchToList": "Beralih ke tampilan daftar",
+    "switchToBoard": "Beralih ke tampilan papan",
+    "toggleTheme": "Ganti tema",
+    "shortcuts": "Pintasan keyboard"
   },
   "shortcuts": {
-    "title": "Shortcuts",
-    "description": "Work the list without touching the mouse.",
-    "then": "then",
-    "or": "or",
+    "title": "Pintasan",
+    "description": "Kelola daftarmu tanpa menyentuh mouse.",
+    "then": "lalu",
+    "or": "atau",
     "keys": {
       "click": "klik"
     },
     "groups": {
-      "capture": "Capture",
-      "navigate": "Navigate",
-      "tasks": "Tasks",
-      "decisions": "Decisions",
-      "help": "Help"
+      "capture": "Catat",
+      "navigate": "Navigasi",
+      "tasks": "Tugas",
+      "decisions": "Keputusan",
+      "help": "Bantuan"
     },
     "items": {
-      "capture": "Capture a task",
-      "submitCapture": "Submit the capture",
-      "closeCapture": "Close capture (your draft is kept)",
-      "commandPalette": "Command palette",
-      "moveDown": "Move down the list",
-      "moveUp": "Move up the list",
-      "openTask": "Open the highlighted task",
-      "closeOverlay": "Close the open overlay or clear a selection",
-      "snoozeTomorrow": "Snooze until tomorrow",
-      "snoozeNextWeek": "Snooze until next week",
-      "selectRange": "Select a range of tasks",
-      "duplicate": "Duplicate the open task",
-      "answerQuestion": "Type an answer to the highlighted question",
-      "pickAnswer": "Pick a suggested answer",
-      "letSiftyDecide": "Let Sifty decide",
-      "toggleSheet": "Show or hide this sheet"
+      "capture": "Catat tugas",
+      "submitCapture": "Kirim catatan",
+      "closeCapture": "Tutup jendela catat (draf tetap tersimpan)",
+      "commandPalette": "Palet perintah",
+      "moveDown": "Turun di daftar",
+      "moveUp": "Naik di daftar",
+      "openTask": "Buka tugas yang disorot",
+      "closeOverlay": "Tutup jendela yang terbuka atau hapus pilihan",
+      "snoozeTomorrow": "Tunda sampai besok",
+      "snoozeNextWeek": "Tunda sampai minggu depan",
+      "selectRange": "Pilih rentang tugas",
+      "duplicate": "Duplikasi tugas yang terbuka",
+      "answerQuestion": "Ketik jawaban untuk pertanyaan yang disorot",
+      "pickAnswer": "Pilih jawaban yang disarankan",
+      "letSiftyDecide": "Biar Sifty yang memutuskan",
+      "toggleSheet": "Tampilkan atau sembunyikan panel ini"
     }
   },
   "notFound": {
-    "title": "This corner is empty.",
-    "body": "Maybe the link is old, or the task moved on. Either way, your inbox is over here.",
-    "back": "Back to Today"
+    "title": "Sudut ini kosong.",
+    "body": "Mungkin tautannya sudah lama, atau tugasnya sudah pindah. Apa pun itu, kotak masukmu ada di sini.",
+    "back": "Kembali ke Hari Ini"
   }
 }

@@ -1,87 +1,87 @@
 {
   "actions": {
-    "back": "Back",
-    "cancel": "Cancel",
-    "close": "Close",
-    "confirm": "Confirm",
-    "continue": "Continue",
-    "delete": "Delete",
-    "dismiss": "Dismiss",
-    "edit": "Edit",
-    "retry": "Try again",
-    "save": "Save",
-    "undo": "Undo"
+    "back": "Kembali",
+    "cancel": "Batal",
+    "close": "Tutup",
+    "confirm": "Konfirmasi",
+    "continue": "Lanjut",
+    "delete": "Hapus",
+    "dismiss": "Abaikan",
+    "edit": "Ubah",
+    "retry": "Coba lagi",
+    "save": "Simpan",
+    "undo": "Urungkan"
   },
   "states": {
-    "loading": "Loading…",
-    "saving": "Saving…",
-    "saved": "Saved"
+    "loading": "Memuat…",
+    "saving": "Menyimpan…",
+    "saved": "Tersimpan"
   },
   "status": {
     "inbox": {
-      "label": "Inbox",
-      "short": "Inbox",
-      "description": "New — not yet sorted"
+      "label": "Kotak Masuk",
+      "short": "Kotak Masuk",
+      "description": "Baru — belum dipilah"
     },
     "active": {
-      "label": "Focus",
-      "short": "Focus",
-      "description": "Committed — working on it"
+      "label": "Fokus",
+      "short": "Fokus",
+      "description": "Sudah berkomitmen — sedang dikerjakan"
     },
     "waiting": {
-      "label": "Waiting on",
-      "short": "Waiting on",
-      "description": "Handed off — the ball is with someone else"
+      "label": "Menunggu",
+      "short": "Menunggu",
+      "description": "Sudah diserahkan — bolanya ada di orang lain"
     },
     "someday": {
-      "label": "Someday",
-      "short": "Someday",
-      "description": "Not now, maybe later"
+      "label": "Suatu Saat",
+      "short": "Suatu Saat",
+      "description": "Bukan sekarang, mungkin nanti"
     },
     "done": {
-      "label": "Done",
-      "short": "Done",
-      "description": "Finished"
+      "label": "Selesai",
+      "short": "Selesai",
+      "description": "Sudah beres"
     },
     "dropped": {
-      "label": "Dropped",
-      "short": "Dropped",
-      "description": "Let go — kept for reference"
+      "label": "Dilepas",
+      "short": "Dilepas",
+      "description": "Dilepaskan — disimpan sebagai arsip"
     }
   },
   "tiers": {
     "label": {
-      "creator": "Creator",
+      "creator": "Kreator",
       "comped": "Pro",
       "pro": "Pro",
-      "trialing": "Pro trial",
-      "free": "Free"
+      "trialing": "Uji coba Pro",
+      "free": "Gratis"
     },
     "summary": {
-      "creator": "Creator — unlimited",
-      "comped": "Pro via invite code",
-      "compedUntil": "Pro via invite code — until {date}",
-      "pro": "Sifty Pro — subscription active",
-      "trialing": "Pro trial",
-      "trialingUntil": "Pro trial — ends {date}",
-      "free": "Free — {count, plural, one {# sift} other {# sifts}} a day"
+      "creator": "Kreator — tanpa batas",
+      "comped": "Pro lewat kode undangan",
+      "compedUntil": "Pro lewat kode undangan — sampai {date}",
+      "pro": "Sifty Pro — langganan aktif",
+      "trialing": "Uji coba Pro",
+      "trialingUntil": "Uji coba Pro — berakhir {date}",
+      "free": "Gratis — {count, plural, other {# pemilahan}} per hari"
     }
   },
   "dates": {
-    "today": "Today",
-    "tomorrow": "Tomorrow",
-    "yesterday": "Yesterday",
-    "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
-    "justNow": "just now",
-    "minutesAgo": "{count}m ago",
-    "hoursAgo": "{count}h ago"
+    "today": "Hari ini",
+    "tomorrow": "Besok",
+    "yesterday": "Kemarin",
+    "daysAgo": "{count, plural, other {# hari lalu}}",
+    "justNow": "baru saja",
+    "minutesAgo": "{count} mnt lalu",
+    "hoursAgo": "{count} jam lalu"
   },
   "snooze": {
-    "tomorrow": "Tomorrow",
-    "next_week": "Next week"
+    "tomorrow": "Besok",
+    "next_week": "Minggu depan"
   },
   "language": {
-    "label": "Language",
-    "change": "Change language (current: {language})"
+    "label": "Bahasa",
+    "change": "Ganti bahasa (saat ini: {language})"
   }
 }

@@ -1,173 +1,173 @@
 {
   "capture": {
-    "title": "Capture",
-    "description": "Type the task as you'd say it. Sifty organizes it.",
-    "placeholder": "What do you need to do?",
-    "dueChip": "Due {day}",
-    "removeDue": "Remove due date",
-    "removeDueHint": "Keep the date in the text instead",
-    "dueSource": "from “{phrase}”",
-    "context": "Context",
-    "contextPlaceholder": "Anything Sifty should know — links, deadlines, who's involved.",
-    "addContext": "Add context",
-    "hideContext": "Hide context",
-    "discard": "Discard",
-    "submitHint": "to capture",
-    "submit": "Capture"
+    "title": "Catat",
+    "description": "Ketik tugasnya seperti kamu mengucapkannya. Sifty yang merapikan.",
+    "placeholder": "Apa yang perlu kamu kerjakan?",
+    "dueChip": "Tenggat {day}",
+    "removeDue": "Hapus tenggat",
+    "removeDueHint": "Biarkan tanggalnya tetap di teks",
+    "dueSource": "dari “{phrase}”",
+    "context": "Konteks",
+    "contextPlaceholder": "Apa pun yang perlu Sifty tahu — tautan, tenggat, siapa saja yang terlibat.",
+    "addContext": "Tambah konteks",
+    "hideContext": "Sembunyikan konteks",
+    "discard": "Buang",
+    "submitHint": "untuk mencatat",
+    "submit": "Catat"
   },
   "sheet": {
-    "fallbackTitle": "Task details",
-    "reorganize": "Reorganize with Sifty",
-    "markDone": "Mark as done",
-    "markNotDone": "Mark as not done",
-    "titlePlaceholder": "Task title",
-    "nextAction": "Next action",
-    "nextActionPlaceholder": "What's the very next concrete step?",
-    "unset": "Unset",
+    "fallbackTitle": "Detail tugas",
+    "reorganize": "Rapikan ulang dengan Sifty",
+    "markDone": "Tandai selesai",
+    "markNotDone": "Tandai belum selesai",
+    "titlePlaceholder": "Judul tugas",
+    "nextAction": "Langkah berikutnya",
+    "nextActionPlaceholder": "Apa langkah konkret paling dekat?",
+    "unset": "Belum diatur",
     "fields": {
-      "due": "Due",
-      "effort": "Effort",
-      "delegate": "Delegate",
+      "due": "Tenggat",
+      "effort": "Upaya",
+      "delegate": "Delegasi",
       "status": "Status",
-      "priority": "Priority",
-      "labels": "Labels",
-      "subtasks": "Subtasks",
-      "urgency": "Urgency",
-      "importance": "Importance"
+      "priority": "Prioritas",
+      "labels": "Label",
+      "subtasks": "Subtugas",
+      "urgency": "Urgensi",
+      "importance": "Kepentingan"
     },
-    "rationale": "AI rationale",
-    "noRationale": "No rationale recorded yet.",
-    "confidence": "Confidence",
-    "originalCapture": "Original capture",
-    "contextDivider": "— Context —",
-    "updated": "Updated {time}",
-    "duplicate": "Duplicate",
-    "duplicateTask": "Duplicate task",
-    "duplicateHint": "Duplicate task (Shift+D)",
-    "deleteTask": "Delete task",
-    "deleteConfirm": "Delete this task?"
+    "rationale": "Alasan AI",
+    "noRationale": "Belum ada alasan yang tercatat.",
+    "confidence": "Keyakinan",
+    "originalCapture": "Catatan asli",
+    "contextDivider": "— Konteks —",
+    "updated": "Diperbarui {time}",
+    "duplicate": "Duplikasi",
+    "duplicateTask": "Duplikasi tugas",
+    "duplicateHint": "Duplikasi tugas (Shift+D)",
+    "deleteTask": "Hapus tugas",
+    "deleteConfirm": "Hapus tugas ini?"
   },
   "organizeFailed": {
-    "message": "Sifty couldn't organize this.",
-    "seePlans": "See plans",
-    "retry": "Retry"
+    "message": "Sifty tidak bisa merapikan ini.",
+    "seePlans": "Lihat paket",
+    "retry": "Coba lagi"
   },
   "filing": {
-    "moveTo": "Move to",
-    "movedTo": "Moved to <hl>{status}</hl>"
+    "moveTo": "Pindahkan ke",
+    "movedTo": "Dipindahkan ke <hl>{status}</hl>"
   },
   "agentBrief": {
-    "title": "Agent brief",
-    "preparing": "Preparing…",
-    "regenerate": "Regenerate",
-    "prepare": "Prepare for agent",
-    "failed": "Brief generation failed",
-    "ready": "Handoff brief — ready to copy",
-    "copy": "Copy brief",
-    "copied": "Copied"
+    "title": "Arahan agen",
+    "preparing": "Menyiapkan…",
+    "regenerate": "Buat ulang",
+    "prepare": "Siapkan untuk agen",
+    "failed": "Gagal membuat arahan",
+    "ready": "Arahan serah terima — siap disalin",
+    "copy": "Salin arahan",
+    "copied": "Tersalin"
   },
   "question": {
-    "eyebrow": "Sifty asks",
-    "placeholderWithOptions": "Or answer in your own words…",
-    "placeholder": "Answer briefly…",
-    "reply": "Reply",
-    "letSiftyDecide": "Let Sifty decide",
-    "assumptions": "Sifted on Sifty's own assumptions — you skipped its question. <resift>Re-sift</resift> if it got something wrong.",
-    "answerFailed": "Couldn’t send that answer. Try again.",
-    "dismissFailed": "Couldn’t skip that question. Try again."
+    "eyebrow": "Sifty bertanya",
+    "placeholderWithOptions": "Atau jawab dengan kata-katamu sendiri…",
+    "placeholder": "Jawab singkat…",
+    "reply": "Balas",
+    "letSiftyDecide": "Biar Sifty yang memutuskan",
+    "assumptions": "Dipilah berdasarkan asumsi Sifty sendiri — kamu melewati pertanyaannya. <resift>Pilah ulang</resift> kalau ada yang keliru.",
+    "answerFailed": "Jawaban tidak terkirim. Coba lagi.",
+    "dismissFailed": "Pertanyaan tidak bisa dilewati. Coba lagi."
   },
   "due": {
-    "inThreeDays": "In 3 days",
-    "clear": "Clear date"
+    "inThreeDays": "3 hari lagi",
+    "clear": "Hapus tanggal"
   },
   "effort": {
     "label": {
-      "quick": "Quick",
-      "small": "Small",
-      "medium": "Medium",
-      "deep": "Deep"
+      "quick": "Kilat",
+      "small": "Ringan",
+      "medium": "Sedang",
+      "deep": "Mendalam"
     },
     "hint": {
-      "quick": "<10 min",
-      "small": "<30 min",
-      "medium": "1–3 hr",
-      "deep": "Multi-session"
+      "quick": "<10 mnt",
+      "small": "<30 mnt",
+      "medium": "1–3 jam",
+      "deep": "Beberapa sesi"
     }
   },
   "delegation": {
     "label": {
-      "self": "Me",
-      "ai": "AI agent",
-      "person": "Person",
-      "unsure": "Unsure"
+      "self": "Saya",
+      "ai": "Agen AI",
+      "person": "Orang lain",
+      "unsure": "Belum yakin"
     },
-    "namePlaceholder": "Type a name",
-    "nameLabel": "Person name",
-    "clearName": "Clear name"
+    "namePlaceholder": "Ketik nama",
+    "nameLabel": "Nama orang",
+    "clearName": "Hapus nama"
   },
   "labels": {
-    "remove": "Remove {name}",
-    "namePlaceholder": "Label name",
-    "add": "Add label",
-    "new": "New label"
+    "remove": "Hapus {name}",
+    "namePlaceholder": "Nama label",
+    "add": "Tambah label",
+    "new": "Label baru"
   },
   "subtasks": {
-    "markComplete": "Mark complete",
-    "markIncomplete": "Mark incomplete",
-    "remove": "Remove subtask",
-    "addPlaceholder": "Add a subtask"
+    "markComplete": "Tandai selesai",
+    "markIncomplete": "Tandai belum selesai",
+    "remove": "Hapus subtugas",
+    "addPlaceholder": "Tambah subtugas"
   },
   "priority": {
-    "aria": "Priority: {label}",
-    "scores": "Urgency {urgency} · Importance {importance}",
+    "aria": "Prioritas: {label}",
+    "scores": "Urgensi {urgency} · Kepentingan {importance}",
     "label": {
-      "do_now": "Urgent + important",
-      "schedule": "Important",
-      "delegate": "Urgent",
-      "drop": "Low priority",
-      "unset": "Not ranked"
+      "do_now": "Mendesak + penting",
+      "schedule": "Penting",
+      "delegate": "Mendesak",
+      "drop": "Prioritas rendah",
+      "unset": "Belum diurutkan"
     },
     "hint": {
-      "do_now": "Urgent and important — your ball, today.",
-      "schedule": "Important but not urgent — worth scheduling before it becomes urgent.",
-      "delegate": "Urgent but not important — do quickly, hand off, or question it.",
-      "drop": "Neither urgent nor important right now.",
-      "unset": "Sifty has not ranked this yet."
+      "do_now": "Mendesak dan penting — tanggung jawabmu, hari ini.",
+      "schedule": "Penting tapi tidak mendesak — layak dijadwalkan sebelum menjadi mendesak.",
+      "delegate": "Mendesak tapi tidak penting — kerjakan cepat, serahkan, atau pertanyakan.",
+      "drop": "Saat ini tidak mendesak dan tidak penting.",
+      "unset": "Sifty belum mengurutkan ini."
     }
   },
   "recurrence": {
     "freq": {
-      "daily": "Daily",
-      "weekdays": "Weekdays",
-      "weekly": "Weekly",
-      "monthly": "Monthly"
+      "daily": "Harian",
+      "weekdays": "Hari kerja",
+      "weekly": "Mingguan",
+      "monthly": "Bulanan"
     },
     "describe": {
-      "daily": "{form, select, title {Repeats daily} other {Daily}}",
-      "weekdays": "{form, select, title {Repeats weekdays} other {Weekdays}}",
-      "weekly": "{form, select, title {Repeats weekly} other {Weekly}}",
-      "monthly": "{form, select, title {Repeats monthly} other {Monthly}}",
-      "weeklyOn": "{form, select, title {Repeats weekly on {days}} other {Weekly on {days}}}",
-      "monthlyOn": "{form, select, title {Repeats monthly on the {day, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}} other {Monthly on the {day, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}}}",
-      "afterCompletion": "{base} · after completion"
+      "daily": "{form, select, title {Berulang setiap hari} other {Harian}}",
+      "weekdays": "{form, select, title {Berulang setiap hari kerja} other {Hari kerja}}",
+      "weekly": "{form, select, title {Berulang setiap minggu} other {Mingguan}}",
+      "monthly": "{form, select, title {Berulang setiap bulan} other {Bulanan}}",
+      "weeklyOn": "{form, select, title {Berulang setiap minggu pada {days}} other {Mingguan pada {days}}}",
+      "monthlyOn": "{form, select, title {Berulang setiap bulan pada tanggal {day}} other {Bulanan, tanggal {day}}}",
+      "afterCompletion": "{base} · setelah selesai"
     },
-    "none": "Doesn't repeat",
-    "editingInstance": "Editing this instance",
-    "hasInstanceEdits": "Has instance edits",
-    "on": "On",
-    "daysOfWeek": "Days of the week",
-    "onDay": "On day",
-    "dayOfMonth": "Day of month",
-    "shorterMonths": "Shorter months use their last day.",
-    "schedule": "Schedule",
-    "fixed": "Fixed schedule",
-    "fixedHint": "The next one keeps the calendar, however early or late this one is done.",
-    "afterCompletion": "After completion",
-    "afterCompletionHint": "The next one is due one period after the day you finish this one.",
-    "editsApplyTo": "Edits apply to",
-    "allFuture": "All future",
-    "thisInstance": "This instance",
-    "instanceScopeHint": "Changes to the title, next action, priority, labels, and subtasks stay on this one; the next instance keeps the series' values.",
-    "seriesScopeHint": "Changes to this task carry over to every future instance."
+    "none": "Tidak berulang",
+    "editingInstance": "Mengedit kejadian ini",
+    "hasInstanceEdits": "Ada perubahan khusus kejadian ini",
+    "on": "Pada",
+    "daysOfWeek": "Hari dalam seminggu",
+    "onDay": "Pada tanggal",
+    "dayOfMonth": "Tanggal dalam bulan",
+    "shorterMonths": "Bulan yang lebih pendek memakai tanggal terakhirnya.",
+    "schedule": "Jadwal",
+    "fixed": "Jadwal tetap",
+    "fixedHint": "Kejadian berikutnya tetap mengikuti kalender, seberapa pun cepat atau lambat yang ini diselesaikan.",
+    "afterCompletion": "Setelah selesai",
+    "afterCompletionHint": "Kejadian berikutnya jatuh tempo satu periode setelah hari kamu menyelesaikan yang ini.",
+    "editsApplyTo": "Perubahan berlaku untuk",
+    "allFuture": "Semua berikutnya",
+    "thisInstance": "Kejadian ini",
+    "instanceScopeHint": "Perubahan pada judul, langkah berikutnya, prioritas, label, dan subtugas hanya berlaku untuk yang ini; kejadian berikutnya tetap memakai nilai seri.",
+    "seriesScopeHint": "Perubahan pada tugas ini berlaku untuk semua kejadian berikutnya."
   }
 }

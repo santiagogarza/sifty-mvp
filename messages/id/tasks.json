@@ -1,131 +1,131 @@
 {
   "greeting": {
-    "late": "Late one",
-    "morning": "Good morning",
-    "afternoon": "Good afternoon",
-    "evening": "Good evening"
+    "late": "Masih begadang",
+    "morning": "Selamat pagi",
+    "afternoon": "Selamat siang",
+    "evening": "Selamat malam"
   },
   "views": {
     "today": {
-      "pageTitle": "Today",
-      "title": "What matters today",
-      "description": "Overdue, due today, and anything Sifty believes belongs in your top of mind.",
-      "emptyTitle": "Nothing pressing today.",
-      "emptyDescription": "When something needs your attention, it'll show up here. Until then, enjoy the quiet."
+      "pageTitle": "Hari Ini",
+      "title": "Yang penting hari ini",
+      "description": "Yang lewat tenggat, yang jatuh tempo hari ini, dan apa pun yang menurut Sifty perlu kamu prioritaskan.",
+      "emptyTitle": "Tidak ada yang mendesak hari ini.",
+      "emptyDescription": "Kalau ada yang butuh perhatianmu, akan muncul di sini. Sampai saat itu, nikmati tenangnya."
     },
     "focus": {
-      "description": "Work you've committed to, sorted by Sifty's read on what to do next. Sliding the priority moves things; letting AI re-triage rebalances.",
-      "emptyTitle": "Nothing in Focus.",
-      "emptyDescription": "Move tasks here from Inbox when you're ready to commit to them."
+      "description": "Pekerjaan yang sudah kamu sanggupi, diurutkan menurut perkiraan Sifty tentang apa yang perlu dikerjakan berikutnya. Menggeser prioritas akan memindahkan urutan; membiarkan AI memilah ulang akan menyeimbangkannya.",
+      "emptyTitle": "Fokus masih kosong.",
+      "emptyDescription": "Pindahkan tugas ke sini dari Kotak Masuk saat kamu siap mengerjakannya."
     },
     "inbox": {
-      "description": "Newly captured tasks. Review, then move them into Focus, Waiting on, or Someday — or just leave them; Today will pull what matters.",
-      "emptyTitle": "Inbox zero.",
-      "emptyDescription": "Capture anything on your mind. Sifty will organize it before you next check."
+      "description": "Tugas yang baru dicatat. Tinjau, lalu pindahkan ke Fokus, Menunggu, atau Suatu Saat — atau biarkan saja; Hari Ini akan menarik yang penting.",
+      "emptyTitle": "Kotak Masuk kosong.",
+      "emptyDescription": "Catat apa pun yang ada di pikiranmu. Sifty akan merapikannya sebelum kamu membukanya lagi."
     },
     "waiting": {
-      "description": "Things you've handed off — to a person, an agent, or a process. Move them back to Focus when the ball returns; Today will nudge you when a deadline arrives.",
-      "emptyTitle": "Nothing in flight."
+      "description": "Hal-hal yang sudah kamu serahkan — ke orang lain, agen, atau suatu proses. Pindahkan kembali ke Fokus saat bolanya kembali; Hari Ini akan mengingatkanmu saat tenggatnya tiba.",
+      "emptyTitle": "Tidak ada yang sedang ditunggu."
     },
     "someday": {
-      "description": "A quiet shelf for ideas that aren't urgent. Revisit when the season is right.",
-      "emptyTitle": "Empty shelf."
+      "description": "Rak tenang untuk ide yang tidak mendesak. Buka lagi saat waktunya tepat.",
+      "emptyTitle": "Raknya kosong."
     },
     "done": {
-      "description": "Finished work, newest first. Uncheck anything to send it back to Focus.",
-      "emptyTitle": "Nothing finished yet.",
-      "emptyDescription": "Completed tasks land here, so checking one off never loses it."
+      "description": "Pekerjaan yang sudah selesai, terbaru di atas. Hapus centang untuk mengembalikannya ke Fokus.",
+      "emptyTitle": "Belum ada yang selesai.",
+      "emptyDescription": "Tugas yang selesai masuk ke sini, jadi mencentangnya tidak akan membuatnya hilang."
     }
   },
   "board": {
-    "title": "Board",
-    "description": "Everything on the board, by status. Drag a card to move it.",
-    "emptyTitle": "Nothing on the board yet.",
-    "emptyDescription": "Capture a task and it will land in the Inbox column.",
-    "column": "{status} column",
-    "dropHere": "Drop here",
-    "moreCompleted": "+{count} more completed"
+    "title": "Papan",
+    "description": "Semua tugas di papan, per status. Seret kartu untuk memindahkannya.",
+    "emptyTitle": "Papan masih kosong.",
+    "emptyDescription": "Catat tugas dan tugas itu akan masuk ke kolom Kotak Masuk.",
+    "column": "Kolom {status}",
+    "dropHere": "Lepas di sini",
+    "moreCompleted": "+{count} lagi yang selesai"
   },
   "viewMode": {
-    "group": "View mode",
-    "list": "List view",
-    "board": "Board view"
+    "group": "Mode tampilan",
+    "list": "Tampilan daftar",
+    "board": "Tampilan papan"
   },
   "empty": {
-    "capture": "Capture a task",
-    "orPress": "or press <key>C</key>"
+    "capture": "Catat tugas",
+    "orPress": "atau tekan <key>C</key>"
   },
   "welcome": {
-    "dismiss": "Dismiss welcome",
-    "eyebrow": "Welcome",
-    "title": "Three example tasks, already sifted.",
-    "body": "Capture anything in your own words — press <key>C</key>. Sifty sifts it into a clear title, the next step, priority, effort, labels, and subtasks. Every field stays editable, and the sheet shows why it decided what it did.",
-    "limits": "Capture is unlimited. Free accounts get {sifts, plural, one {# sift} other {# sifts}} a day; your first {days} days include unlimited sifting.",
-    "captureFirst": "Capture your first task",
-    "removeExamples": "Remove the examples"
+    "dismiss": "Tutup sambutan",
+    "eyebrow": "Selamat datang",
+    "title": "Tiga contoh tugas, sudah dipilah.",
+    "body": "Catat apa saja dengan kata-katamu sendiri — tekan <key>C</key>. Sifty memilahnya menjadi judul yang jelas, langkah berikutnya, prioritas, upaya, label, dan subtugas. Semua kolom tetap bisa diedit, dan panel detail menjelaskan alasan di balik setiap keputusannya.",
+    "limits": "Mencatat tidak dibatasi. Akun Gratis mendapat {sifts, plural, other {# pemilahan}} per hari; {days} hari pertamamu termasuk pemilahan tanpa batas.",
+    "captureFirst": "Catat tugas pertamamu",
+    "removeExamples": "Hapus contoh"
   },
   "list": {
-    "label": "Tasks",
+    "label": "Tugas",
     "bulk": {
-      "label": "Bulk actions",
-      "selected": "<n>{count}</n> selected",
-      "moveTo": "Move to {status}",
-      "moved": "Moved {count} to {status}",
-      "clear": "Clear"
+      "label": "Tindakan massal",
+      "selected": "<n>{count}</n> dipilih",
+      "moveTo": "Pindahkan ke {status}",
+      "moved": "{count} dipindahkan ke {status}",
+      "clear": "Hapus pilihan"
     },
     "snooze": {
-      "hint": "Snooze until",
-      "cancel": "· Esc to cancel",
-      "done": "Snoozed until {date}"
+      "hint": "Tunda sampai",
+      "cancel": "· Esc untuk batal",
+      "done": "Ditunda sampai {date}"
     }
   },
   "row": {
-    "markDone": "Mark as done",
-    "markNotDone": "Mark as not done"
+    "markDone": "Tandai selesai",
+    "markNotDone": "Tandai belum selesai"
   },
   "plan": {
-    "eyebrow": "Daily plan",
-    "running": "Sifty is planning your day…",
-    "stale": "The last plan did not finish. Re-plan to try again.",
-    "failed": "Planning failed — try again.",
-    "idle": "Sifty can re-rank Today against everything on your list.",
-    "replan": "Re-plan today",
-    "planning": "Planning…",
-    "more": "and {count} more",
+    "eyebrow": "Rencana harian",
+    "running": "Sifty sedang merencanakan harimu…",
+    "stale": "Rencana terakhir tidak selesai. Rencanakan ulang untuk mencoba lagi.",
+    "failed": "Gagal membuat rencana — coba lagi.",
+    "idle": "Sifty bisa mengurutkan ulang Hari Ini berdasarkan semua isi daftarmu.",
+    "replan": "Rencanakan ulang hari ini",
+    "planning": "Merencanakan…",
+    "more": "dan {count} lainnya",
     "move": {
-      "moved_in": "Moved into Today",
-      "moved_out": "Moved out of Today",
-      "rescored": "Re-ranked",
+      "moved_in": "Dipindahkan ke Hari Ini",
+      "moved_out": "Dikeluarkan dari Hari Ini",
+      "rescored": "Diurutkan ulang",
       "withReason": "{move}: {reason}"
     },
-    "planned": "Planned {time} · {moves, plural, =0 {nothing moved} one {# move} other {# moves}} · {considered, plural, one {# open task} other {# open tasks}} considered",
-    "attempted": "Attempted {time}",
+    "planned": "Direncanakan {time} · {moves, plural, =0 {tidak ada yang dipindah} other {# perpindahan}} · {considered, plural, other {# tugas terbuka}} dipertimbangkan",
+    "attempted": "Dicoba {time}",
     "errors": {
-      "couldNotStart": "Planning could not start — try again.",
-      "offline": "Can't reach Sifty — try again in a moment.",
-      "proFeature": "Daily planning is part of Sifty Pro. Upgrade to have Sifty plan your day.",
-      "fairUseCap": "You've hit today's fair-use limit for sifting. It resets tomorrow."
+      "couldNotStart": "Perencanaan tidak bisa dimulai — coba lagi.",
+      "offline": "Tidak bisa terhubung ke Sifty — coba lagi sebentar lagi.",
+      "proFeature": "Rencana harian adalah bagian dari Sifty Pro. Upgrade agar Sifty merencanakan harimu.",
+      "fairUseCap": "Kamu sudah mencapai batas pemakaian wajar untuk pemilahan hari ini. Batasnya direset besok."
     }
   },
   "ai": {
-    "organizing": "Organizing",
-    "failed": "Couldn't organize",
-    "thinking": "Sifty is organizing this…",
+    "organizing": "Merapikan",
+    "failed": "Gagal merapikan",
+    "thinking": "Sifty sedang merapikan ini…",
     "stageRunning": "{stage}…",
-    "stageStep": "{stage} (step {step} of {total})",
+    "stageStep": "{stage} (langkah {step} dari {total})",
     "stages": {
-      "enrich": "Enriching",
-      "prioritize": "Prioritizing",
-      "triage": "Triaging",
-      "subtasks": "Breaking down",
-      "plan": "Planning"
+      "enrich": "Melengkapi",
+      "prioritize": "Memprioritaskan",
+      "triage": "Memilah",
+      "subtasks": "Memecah tugas",
+      "plan": "Merencanakan"
     }
   },
   "confidence": {
-    "unsure": "Unsure",
-    "sifted": "Sifted · {pct}%",
-    "aria": "Sifty confidence {pct}%",
-    "ariaLow": "Sifty confidence {pct}%, low",
-    "tooltip": "Confidence: {pct}%"
+    "unsure": "Belum yakin",
+    "sifted": "Dipilah · {pct}%",
+    "aria": "Keyakinan Sifty {pct}%",
+    "ariaLow": "Keyakinan Sifty {pct}%, rendah",
+    "tooltip": "Keyakinan: {pct}%"
   }
 }
