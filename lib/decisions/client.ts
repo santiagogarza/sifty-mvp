@@ -3,6 +3,7 @@
 import { watchSift } from "@/lib/ai/run-triage";
 import type { Decision, DecisionAnswer, Memory, Task } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
+import { NETWORK_ERROR, friendlyError } from "@/lib/utils/friendly-error";
 import { create } from "zustand";
 
 /**
@@ -110,18 +111,24 @@ export const useDecisionsStore = create<DecisionsState>()((set, get) => ({
   },
 
   async answer(id, answer) {
-    const res = await fetch(`/api/decisions/${encodeURIComponent(id)}/answer`, {
-      method: "POST",
-      credentials: "include",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        text: answer.text ?? undefined,
-        option: answer.option ?? undefined,
-        modelPreference: useStore.getState().modelPreference,
-      }),
-    });
+    let res: Response;
+    try {
+      res = await fetch(`/api/decisions/${encodeURIComponent(id)}/answer`, {
+        method: "POST",
+        credentials: "include",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          text: answer.text ?? undefined,
+          option: answer.option ?? undefined,
+          modelPreference: useStore.getState().modelPreference,
+        }),
+      });
+    } catch {
+      return { ok: false, error: NETWORK_ERROR };
+    }
     const body = (await res.json().catch(() => null)) as {
       error?: string;
+      code?: string;
       mode?: string;
       task?: Task | null;
       memory?: Memory | null;
@@ -129,7 +136,10 @@ export const useDecisionsStore = create<DecisionsState>()((set, get) => ({
     if (!res.ok) {
       // 409: someone (another tab, a link) got there first — drop it locally.
       if (res.status === 409 || res.status === 404) removeLocally(set, get, id);
-      return { ok: false, error: body?.error ?? `Could not answer (${res.status})` };
+      return {
+        ok: false,
+        error: friendlyError(body, "Couldn't send that answer. It's still here, so try again."),
+      };
     }
     removeLocally(set, get, id);
     adoptTask(body?.task ?? null);
@@ -138,17 +148,26 @@ export const useDecisionsStore = create<DecisionsState>()((set, get) => ({
   },
 
   async dismiss(id) {
-    const res = await fetch(`/api/decisions/${encodeURIComponent(id)}/dismiss`, {
-      method: "POST",
-      credentials: "include",
-    });
+    let res: Response;
+    try {
+      res = await fetch(`/api/decisions/${encodeURIComponent(id)}/dismiss`, {
+        method: "POST",
+        credentials: "include",
+      });
+    } catch {
+      return { ok: false, error: NETWORK_ERROR };
+    }
     const body = (await res.json().catch(() => null)) as {
       error?: string;
+      code?: string;
       task?: Task | null;
     } | null;
     if (!res.ok) {
       if (res.status === 409 || res.status === 404) removeLocally(set, get, id);
-      return { ok: false, error: body?.error ?? `Could not dismiss (${res.status})` };
+      return {
+        ok: false,
+        error: friendlyError(body, "Couldn't hand that one to Sifty. Try again."),
+      };
     }
     removeLocally(set, get, id);
     adoptTask(body?.task ?? null);

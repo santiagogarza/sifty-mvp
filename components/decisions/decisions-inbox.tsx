@@ -189,8 +189,8 @@ const DecisionCard = React.forwardRef<
   const title = task?.title ?? (proposal ? "Something Sifty noticed" : "A task");
 
   const submit = React.useCallback(
-    async (input: { text?: string; option?: string }) => {
-      if (busy) return;
+    async (input: { text?: string; option?: string }): Promise<boolean> => {
+      if (busy) return false;
       setBusy("answer");
       const result = await answer(decision.id, {
         text: input.text?.trim() || null,
@@ -199,7 +199,7 @@ const DecisionCard = React.forwardRef<
       setBusy(null);
       if (!result.ok) {
         toast(result.error);
-        return;
+        return false;
       }
       toast(
         result.mode === "remembered"
@@ -208,6 +208,7 @@ const DecisionCard = React.forwardRef<
             ? `Answered — Sifty is re-sifting “${title}”`
             : "Answered",
       );
+      return true;
     },
     [answer, busy, decision.id, title],
   );
@@ -380,8 +381,10 @@ const DecisionCard = React.forwardRef<
           onSubmit={(e) => {
             e.preventDefault();
             if (!text.trim()) return;
-            void submit({ text });
-            setText("");
+            // Keep the typed answer if sending fails, so a retry is one tap.
+            void submit({ text }).then((sent) => {
+              if (sent) setText("");
+            });
           }}
         >
           <Input

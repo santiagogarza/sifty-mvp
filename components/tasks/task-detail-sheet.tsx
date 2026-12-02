@@ -33,6 +33,7 @@ import { isSiftCapMessage } from "@/lib/entitlements/entitlements";
 import { getSyncHooks, useStore } from "@/lib/store/store";
 import { cn } from "@/lib/utils/cn";
 import { formatExactTime, formatRelativeDay, isOverdue } from "@/lib/utils/dates";
+import { NETWORK_ERROR, friendlyError } from "@/lib/utils/friendly-error";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import {
   ArrowRight,
@@ -619,6 +620,8 @@ function FilingStrip({ task }: { task: Task }) {
  * task. The MVP never auto-launches an agent; the brief is copied out to
  * wherever the work will happen (an AI agent, a teammate, a doc).
  */
+const BRIEF_FAILED = "Couldn't prepare the brief. Try again.";
+
 function AgentBriefSection({ task }: { task: Task }) {
   const [generating, setGenerating] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -642,9 +645,13 @@ function AgentBriefSection({ task }: { task: Task }) {
       });
       const data = (await res.json().catch(() => ({}))) as {
         error?: string;
+        code?: string;
         task?: Task | null;
       };
-      if (!res.ok) throw new Error(data.error || `Brief failed (${res.status})`);
+      if (!res.ok) {
+        setError(friendlyError(data, BRIEF_FAILED));
+        return;
+      }
       if (data.task) {
         const store = useStore.getState();
         if (getSyncHooks()?.isTaskDirty(task.id)) {
@@ -658,7 +665,7 @@ function AgentBriefSection({ task }: { task: Task }) {
       }
       setExpanded(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Brief generation failed");
+      setError(err instanceof TypeError ? NETWORK_ERROR : BRIEF_FAILED);
     } finally {
       setGenerating(false);
     }
@@ -696,7 +703,9 @@ function AgentBriefSection({ task }: { task: Task }) {
         </Button>
       </div>
       {error ? (
-        <p className="text-[12.5px] text-[var(--warn)] leading-[1.5] mb-2">{error}</p>
+        <p role="alert" className="text-[12.5px] text-[var(--warn)] leading-[1.5] mb-2">
+          {error}
+        </p>
       ) : null}
       {task.agentBrief ? (
         <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-muted)]">
@@ -785,7 +794,10 @@ function ClarifyingQuestion({ task }: { task: Task }) {
       setBusy(true);
       const result = await answerDecision(decision.id, { text, option: input.option ?? null });
       setBusy(false);
-      if (!result.ok) toast(result.error);
+      if (!result.ok) {
+        toast(result.error);
+        return;
+      }
       setAnswer("");
       return;
     }
