@@ -104,10 +104,12 @@ function AppFrameInner({
   // store trustworthy as "the workspace"; before that an empty store is
   // just "not loaded yet", and views should not flash their empty state.
   const serverReady = sync.hydrated;
+  const syncError = sync.hydrated ? sync.error : null;
+  const retrySync = sync.retry;
 
   const value = React.useMemo(
-    () => ({ openDetail, openCapture, openCommand, serverReady }),
-    [openDetail, openCapture, openCommand, serverReady],
+    () => ({ openDetail, openCapture, openCommand, serverReady, syncError, retrySync }),
+    [openDetail, openCapture, openCommand, serverReady, syncError, retrySync],
   );
 
   return (
@@ -171,6 +173,10 @@ interface FrameApi {
   openCommand: () => void;
   /** First server pull has settled (successfully or not). */
   serverReady: boolean;
+  /** Why the latest settled pull failed; null when it succeeded. */
+  syncError: string | null;
+  /** Re-runs the server pull; resolves once its result is reflected. */
+  retrySync: () => Promise<void>;
 }
 
 const FrameContext = React.createContext<FrameApi | null>(null);
