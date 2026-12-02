@@ -37,9 +37,9 @@ export const ALLOWLIST: AllowEntry[] = [
   },
   {
     rule: "label-content-name-mismatch",
-    task: "SP-24",
+    task: "SP-66",
     reason:
-      "task row named by its title only (#197) while its visible text starts with the priority label; SP-24 follow-up",
+      "task row named by its title only (#197) while its visible text starts with the priority label; fixed by #207",
     match: /role="option"[^>]*class="group relative grid/,
   },
 
