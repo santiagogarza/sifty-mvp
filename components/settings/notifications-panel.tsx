@@ -120,6 +120,11 @@ export function NotificationsPanel({
       .catch(() => undefined);
   }, [tryLoad]);
 
+  const footerErrorRef = React.useRef<HTMLSpanElement>(null);
+  React.useEffect(() => {
+    if (saveError === "schedule") footerErrorRef.current?.scrollIntoView?.({ block: "nearest" });
+  }, [saveError]);
+
   const save = React.useCallback(async (next: NotificationPreferencesInput) => {
     setSaveState("saving");
     setSaveError(null);
@@ -520,7 +525,11 @@ export function NotificationsPanel({
           <span role="status">
             {saveError === "schedule" ? (
               // The heading alert already announces it; this repeats it beside the control for short screens.
-              <span aria-hidden className="text-[var(--warn)]">
+              <span
+                ref={footerErrorRef}
+                aria-hidden
+                className="scroll-mb-[calc(96px+env(safe-area-inset-bottom))] text-[var(--warn)] md:scroll-mb-4"
+              >
                 Couldn&apos;t save. Try again.
               </span>
             ) : (
