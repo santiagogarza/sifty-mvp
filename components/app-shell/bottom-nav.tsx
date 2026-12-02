@@ -184,6 +184,7 @@ function MoreMenu({
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
         data-testid="nav-more"
+        aria-current={active ? "true" : undefined}
         className={cn(slotClass, active ? "text-[var(--fg)]" : "text-[var(--fg-subtle)]")}
       >
         <span className="relative inline-flex">
@@ -202,7 +203,14 @@ function MoreMenu({
           </span>
         ) : null}
       </SheetTrigger>
-      <SheetContent aria-describedby={undefined} data-testid="more-sheet">
+      {/* The bar shows up to md, so the sheet stays a bottom sheet through
+          sm instead of switching to the side-panel layout. */}
+      <SheetContent
+        aria-describedby={undefined}
+        data-testid="more-sheet"
+        className="sm:left-0 sm:right-0 sm:top-auto sm:bottom-0 sm:w-auto sm:max-h-[88dvh]
+        sm:rounded-none sm:rounded-t-[var(--radius-xl)] sm:border-l-0 sm:border-t"
+      >
         <div className="flex items-center justify-between gap-3 px-5 pt-3 pb-2">
           <SheetTitle>More</SheetTitle>
           <SheetClose

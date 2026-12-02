@@ -206,6 +206,33 @@ test.describe("mobile detail sheet", () => {
   });
 });
 
+test.describe("mobile More menu", () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  // T2: views without a bar slot are one tap away behind More, and More
+  // stays marked as the current place while you're on one of them.
+  test("More -> Someday lands on Someday with More marked current", async ({ page }) => {
+    await gotoApp(page, "/today");
+    const more = page.getByTestId("nav-more");
+    await expect(more).not.toHaveAttribute("aria-current");
+
+    await more.tap();
+    const sheet = page.getByRole("dialog", { name: "More" });
+    await expect(sheet).toBeVisible();
+    await sheet.getByRole("link", { name: /Someday/ }).tap();
+
+    await expect(page).toHaveURL(/\/someday$/);
+    await expect(sheet).toBeHidden();
+    await expect(more).toHaveAttribute("aria-current", "true");
+
+    await more.tap();
+    await expect(sheet.getByRole("link", { name: /Someday/ })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+  });
+});
+
 test.describe("short desktop detail sheet", () => {
   test.use({ viewport: { width: 1280, height: 520 } });
 
