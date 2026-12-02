@@ -34,7 +34,7 @@ import {
   Sun,
   Trash2,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import Link from "next/link";
 import * as React from "react";
 import { LanguagePicker } from "./language-picker";
@@ -50,6 +50,7 @@ export interface SettingsAccount {
 
 export function SettingsClient({ account }: { account: SettingsAccount }) {
   const t = useTranslations("settings");
+  const format = useFormatter();
   const tier = useTierCopy();
   const { theme, setTheme } = useTheme();
   const modelPreference = useStore((s) => s.modelPreference);
@@ -205,7 +206,7 @@ export function SettingsClient({ account }: { account: SettingsAccount }) {
                     </div>
                   </div>
                   <Badge tone={primaryProvider(p) === "anthropic" ? "ember" : "mist"}>
-                    {primaryProvider(p)}
+                    {t("model.provider", { provider: primaryProvider(p) })}
                   </Badge>
                 </div>
                 <div className="text-[12px] text-[var(--fg-muted)] mt-1.5 leading-[1.5]">
@@ -230,7 +231,10 @@ export function SettingsClient({ account }: { account: SettingsAccount }) {
             label={t("behavior.triageModel")}
             value={MODELS[activePreference.routes.fast.primary].label}
           />
-          <Stat label={t("behavior.minDelay")} value="450 ms" />
+          <Stat
+            label={t("behavior.minDelay")}
+            value={format.number(450, { style: "unit", unit: "millisecond", unitDisplay: "short" })}
+          />
           <Stat label={t("behavior.editedProtected")} value={t("behavior.yes")} />
         </div>
       </SectionCard>

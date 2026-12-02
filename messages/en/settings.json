@@ -44,6 +44,7 @@
   "model": {
     "title": "AI model",
     "description": "Pick the trade-off between speed and depth. Each choice sets a primary model and a fallback from another provider, so an outage never stalls your list. Edits you make are protected from being overwritten.",
+    "provider": "{provider, select, anthropic {Anthropic} openai {OpenAI} other {{provider}}}",
     "routes": "Sift: {fast} · Plan: {deep}",
     "options": {
       "recommended": {

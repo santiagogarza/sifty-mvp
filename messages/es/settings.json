@@ -44,6 +44,7 @@
   "model": {
     "title": "Modelo de IA",
     "description": "Elige el equilibrio entre velocidad y profundidad. Cada opción define un modelo principal y uno de respaldo de otro proveedor, para que una caída nunca detenga tu lista. Los cambios que hagas están protegidos para que no se sobrescriban.",
+    "provider": "{provider, select, anthropic {Anthropic} openai {OpenAI} other {{provider}}}",
     "routes": "Clasificar: {fast} · Planear: {deep}",
     "options": {
       "recommended": {
