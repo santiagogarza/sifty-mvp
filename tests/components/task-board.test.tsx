@@ -246,9 +246,12 @@ describe("TaskBoard keyboard move", () => {
   });
 
   it("Enter mid-drag drops without opening the task", async () => {
-    const { onOpen } = await pickUp();
+    const { card, onOpen } = await pickUp();
     await press("ArrowRight");
-    await press("Enter");
+    // On the card itself, so the card's own handler runs before the sensor's.
+    await act(async () => {
+      fireEvent.keyDown(card, { code: "Enter", key: "Enter" });
+    });
     expect(setLifecycle).toHaveBeenCalledWith("low", "active");
     expect(onOpen).not.toHaveBeenCalled();
   });
