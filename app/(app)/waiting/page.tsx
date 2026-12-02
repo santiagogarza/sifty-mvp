@@ -16,7 +16,7 @@ export default function WaitingPage() {
         description="Things you've handed off — to a person, an agent, or a process. Move them back to Focus when the ball returns; Today will nudge you when a deadline arrives."
         selector={select}
         emptyTitle="Nothing in flight."
-        emptyDescription="Tasks you hand off to someone else wait here."
+        emptyDescription="Tasks you hand off wait here."
       />
     </PageShell>
   );

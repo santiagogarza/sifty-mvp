@@ -148,9 +148,9 @@ function AppFrameInner({
  * unreachable (transient, everything replays) or it refused a change
  * (terminal, kept on this device, retried on the next edit).
  */
-function SyncNotice({ error, rejected }: { error: string | null; rejected: number }) {
+export function SyncNotice({ error, rejected }: { error: string | null; rejected: number }) {
   const message = error
-    ? "Can't reach Sifty. Changes are saved on this device."
+    ? "Can't reach Sifty. Saved on this device."
     : rejected > 0
       ? `${rejected === 1 ? "One change" : `${rejected} changes`} couldn't sync. Kept on this device.`
       : null;
