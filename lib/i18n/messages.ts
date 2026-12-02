@@ -17,6 +17,21 @@ export function getMessages(locale: Locale): Messages {
   ) as unknown as Messages;
 }
 
+/** Namespaces only server code reads (mail, API errors, account seeding). */
+export const SERVER_ONLY_NAMESPACES = ["emails", "errors", "onboarding"] as const;
+
+/**
+ * `messages` without the server-only namespaces, for the client provider:
+ * whatever it receives is serialized into every page's HTML.
+ */
+export function clientMessages<T extends Record<string, unknown>>(
+  messages: T,
+): Omit<T, (typeof SERVER_ONLY_NAMESPACES)[number]> {
+  const out: Record<string, unknown> = { ...messages };
+  for (const ns of SERVER_ONLY_NAMESPACES) delete out[ns];
+  return out as Omit<T, (typeof SERVER_ONLY_NAMESPACES)[number]>;
+}
+
 function mergeTrees(base: CatalogTree, override: CatalogTree): CatalogTree {
   const out: CatalogTree = { ...base };
   for (const [key, value] of Object.entries(override)) {

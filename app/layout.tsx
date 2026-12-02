@@ -2,11 +2,12 @@ import { Analytics } from "@/components/observability/analytics";
 import { SentryClient } from "@/components/observability/sentry-client";
 import { BOTID_PROTECTED_ROUTES } from "@/lib/abuse/botid-routes";
 import { localeDirection } from "@/lib/i18n/config";
+import { clientMessages } from "@/lib/i18n/messages";
 import { getSiteUrl } from "@/lib/site/config";
 import { BotIdClient } from "botid/client";
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
@@ -76,7 +77,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
       </head>
       <body className="min-h-dvh">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider messages={clientMessages(await getMessages())}>
+          {children}
+        </NextIntlClientProvider>
         <SentryClient />
         <Analytics />
       </body>
