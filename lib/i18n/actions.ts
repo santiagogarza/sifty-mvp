@@ -1,7 +1,7 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE, isLocale } from "./config";
+import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE, LOCALE_PICKED_COOKIE, isLocale } from "./config";
 
 /**
  * Remember the language on this device (cookie). The signed-in app layout
@@ -11,10 +11,13 @@ import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE, isLocale } from "./config";
  */
 export async function setLocale(locale: string): Promise<void> {
   if (!isLocale(locale)) throw new Error(`Unsupported locale: ${locale}`);
-  (await cookies()).set(LOCALE_COOKIE, locale, {
+  const store = await cookies();
+  const options = {
     path: "/",
     maxAge: LOCALE_COOKIE_MAX_AGE,
-    sameSite: "lax",
+    sameSite: "lax" as const,
     secure: process.env.NODE_ENV === "production",
-  });
+  };
+  store.set(LOCALE_COOKIE, locale, options);
+  store.set(LOCALE_PICKED_COOKIE, locale, options);
 }

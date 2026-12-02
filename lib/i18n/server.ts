@@ -1,6 +1,12 @@
 import type { UserProfile } from "@/lib/domain/types";
 import { NextResponse } from "next/server";
-import { LOCALE_COOKIE, type Locale, isLocale, localeDirection } from "./config";
+import {
+  LOCALE_COOKIE,
+  LOCALE_PICKED_COOKIE,
+  type Locale,
+  isLocale,
+  localeDirection,
+} from "./config";
 import { localeOrDefault, resolveLocale } from "./resolve";
 import { formatterFor, translatorFor } from "./translate";
 
@@ -68,22 +74,24 @@ export function errorText(
 }
 
 /**
- * Keep the device and the account in agreement. A device with an explicit
- * language saves it on the account when they differ, so a choice made before
+ * Keep the device and the account in agreement. A language picked in the
+ * switcher is saved on the account when they differ, so a choice made before
  * signing in (or on the marketing site) also reaches other devices and
- * server-sent mail. A device with none yet gets the account's language back,
- * for the caller to adopt (`AdoptAccountLocale`); per-request locale
- * resolution never reads the session, so it stays cheap on every route.
- * Never fails the render.
+ * server-sent mail. One that only came from a `?lang=` link stays on this
+ * device. A device with no language yet gets the account's back, for the
+ * caller to adopt (`AdoptAccountLocale`); per-request locale resolution never
+ * reads the session, so it stays cheap on every route. Never fails the render.
  */
 export async function syncAccountLocale(user: UserProfile): Promise<Locale | null> {
   try {
     const { cookies } = await import("next/headers");
-    const chosen = (await cookies()).get(LOCALE_COOKIE)?.value;
-    if (!isLocale(chosen)) return isLocale(user.locale) ? user.locale : null;
-    if (chosen === user.locale) return null;
+    const store = await cookies();
+    const current = store.get(LOCALE_COOKIE)?.value;
+    if (!isLocale(current)) return isLocale(user.locale) ? user.locale : null;
+    const picked = store.get(LOCALE_PICKED_COOKIE)?.value;
+    if (picked !== current || current === user.locale) return null;
     const { getRepos } = await import("@/lib/db/repos");
-    await getRepos().users.setLocale(user.id, chosen);
+    await getRepos().users.setLocale(user.id, current);
   } catch {
     // Best effort: the cookie still drives this device.
   }
