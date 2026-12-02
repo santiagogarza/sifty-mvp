@@ -12,6 +12,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const taskDeleted = vi.fn();
 const memoryDeleted = vi.fn();
+const taskUpserted = vi.fn();
+const memoryUpserted = vi.fn();
 
 const t = (id: string) => ({ id, title: id }) as unknown as Task;
 const m = (id: string, text: string) =>
@@ -21,7 +23,9 @@ beforeEach(() => {
   vi.useFakeTimers();
   taskDeleted.mockClear();
   memoryDeleted.mockClear();
-  registerSyncHooks({ taskDeleted, memoryDeleted } as never);
+  taskUpserted.mockClear();
+  memoryUpserted.mockClear();
+  registerSyncHooks({ taskDeleted, memoryDeleted, taskUpserted, memoryUpserted } as never);
   useToastStore.setState({ toasts: [] });
   useStore.setState({
     tasks: [t("a"), t("b"), t("c")],
@@ -48,6 +52,10 @@ describe("deleteTaskWithUndo", () => {
     deleteTaskWithUndo("b");
     undo();
     expect(useStore.getState().tasks.map((x) => x.id)).toEqual(["a", "b", "c"]);
+    // The whole row is re-sent, so an edit dropped while it was hidden lands.
+    expect(taskUpserted).toHaveBeenCalledWith(expect.objectContaining({ id: "b" }), {
+      created: false,
+    });
     vi.advanceTimersByTime(UNDO_WINDOW_MS + 100);
     expect(taskDeleted).not.toHaveBeenCalled();
   });
@@ -73,6 +81,9 @@ describe("deleteMemoryWithUndo", () => {
     expect(useToastStore.getState().toasts.at(-1)).toMatchObject({ message: "Memory deleted" });
     undo();
     expect(useStore.getState().memories.map((x) => x.text)).toEqual(["Mornings", "Tea"]);
+    expect(memoryUpserted).toHaveBeenCalledWith(expect.objectContaining({ text: "Mornings" }), {
+      created: false,
+    });
     vi.advanceTimersByTime(UNDO_WINDOW_MS + 100);
     expect(memoryDeleted).not.toHaveBeenCalled();
   });

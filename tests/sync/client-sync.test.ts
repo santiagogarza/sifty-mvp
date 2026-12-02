@@ -587,3 +587,26 @@ describe("unsent tasks", () => {
     expect(client.sync.getSyncStatus()).toMatchObject({ rejected: 1, unsentTasks: [] });
   });
 });
+
+describe("undoable delete", () => {
+  it("an edit still pending when the task is deleted reaches the server after Undo", async () => {
+    const client = await bootAndPull();
+    const id = await captureSynced(client, "Draft the launch note");
+    const { deleteTaskWithUndo } = await import("@/lib/store/undoable-delete");
+    const { useToastStore } = await import("@/components/ui/toast");
+
+    client.store.getState().updateTask(id, { title: "Draft the launch note EDIT" });
+    deleteTaskWithUndo(id);
+    // Past the patch debounce while the row is hidden, before Undo.
+    await vi.advanceTimersByTimeAsync(1500);
+    useToastStore.getState().toasts.at(-1)!.action!.run();
+    await settle(client);
+
+    expect((await client.repos.tasks.get(client.userId, id))?.title).toBe(
+      "Draft the launch note EDIT",
+    );
+    expect(client.store.getState().tasks.find((t) => t.id === id)?.title).toBe(
+      "Draft the launch note EDIT",
+    );
+  });
+});

@@ -2,7 +2,7 @@
 
 import { toast } from "@/components/ui/toast";
 import type { Memory, Task } from "@/lib/domain/types";
-import { useStore } from "./store";
+import { getSyncHooks, useStore } from "./store";
 
 /**
  * Delete now, commit later. The item leaves the screen at once and a toast
@@ -56,7 +56,12 @@ export function deleteTaskWithUndo(id: string): void {
       useStore.setState((s) => ({ tasks: insertAt(s.tasks, index, task) }));
       useStore.getState().deleteTask(id);
     },
-    () => useStore.setState((s) => ({ tasks: insertAt(s.tasks, index, task) })),
+    () => {
+      useStore.setState((s) => ({ tasks: insertAt(s.tasks, index, task) }));
+      // A debounced edit that fired while the row was hidden found nothing to
+      // send and was dropped; push the whole row so the server matches.
+      getSyncHooks()?.taskUpserted(task, { created: false });
+    },
   );
 }
 
@@ -74,7 +79,10 @@ export function deleteMemoryWithUndo(id: string, restoreAs?: Memory): void {
       useStore.setState((s) => ({ memories: insertAt(s.memories, index, current) }));
       useStore.getState().removeMemory(id);
     },
-    () => useStore.setState((s) => ({ memories: insertAt(s.memories, index, memory) })),
+    () => {
+      useStore.setState((s) => ({ memories: insertAt(s.memories, index, memory) }));
+      getSyncHooks()?.memoryUpserted(memory, { created: false });
+    },
   );
 }
 
