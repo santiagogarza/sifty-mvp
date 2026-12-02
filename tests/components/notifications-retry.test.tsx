@@ -97,7 +97,7 @@ describe("NotificationsPanel", () => {
 
     const retry = await screen.findByRole("button", { name: "Try again" });
     await userEvent.click(retry);
-    const pending = screen.getByRole("button", { name: "Trying…" });
+    const pending = screen.getByRole("button", { name: "Trying again…" });
     expect(pending).toBe(retry);
     expect(document.activeElement).toBe(retry);
 
@@ -126,6 +126,53 @@ describe("NotificationsPanel", () => {
     await userEvent.click(morning);
     await waitFor(() => expect(screen.queryByRole("alert")).toBeNull(), { timeout: 2000 });
     expect(screen.queryByText("Couldn't save. Try again.")).toBeNull();
+  });
+
+  describe("scrolling a schedule error into view", () => {
+    let scrollIntoView: ReturnType<typeof vi.fn>;
+    beforeEach(() => {
+      scrollIntoView = vi.fn();
+      Element.prototype.scrollIntoView = scrollIntoView as unknown as Element["scrollIntoView"];
+    });
+    afterEach(() => {
+      Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+      vi.restoreAllMocks();
+    });
+
+    const failMorningPlan = async () => {
+      fetchMock
+        .mockResolvedValueOnce(json(200, prefsResponse(true)))
+        .mockResolvedValueOnce(json(500, { error: "Database unavailable" }));
+      renderPanel();
+      await userEvent.click(await screen.findByRole("switch", { name: "Morning plan" }));
+      await screen.findByRole("alert", {}, { timeout: 2000 });
+    };
+
+    it("scrolls the footer line into view when no error is on screen", async () => {
+      await failMorningPlan();
+      await waitFor(() => expect(scrollIntoView).toHaveBeenCalledWith({ block: "nearest" }));
+    });
+
+    it("leaves the page alone when the heading alert is already visible", async () => {
+      vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
+        this: HTMLElement,
+      ) {
+        const visible = this.getAttribute("role") === "alert";
+        return { top: visible ? 200 : -500, bottom: visible ? 215 : -485 } as DOMRect;
+      });
+      await failMorningPlan();
+      expect(scrollIntoView).not.toHaveBeenCalled();
+    });
+
+    it("never scrolls for a Channels error", async () => {
+      fetchMock
+        .mockResolvedValueOnce(json(200, prefsResponse(true)))
+        .mockResolvedValueOnce(json(500, { error: "Database unavailable" }));
+      renderPanel();
+      await userEvent.click(await screen.findByRole("switch", { name: "Email digests" }));
+      await screen.findByRole("alert", {}, { timeout: 2000 });
+      expect(scrollIntoView).not.toHaveBeenCalled();
+    });
   });
 
   it("reports a failed first save beside Channels, even when the network is down", async () => {

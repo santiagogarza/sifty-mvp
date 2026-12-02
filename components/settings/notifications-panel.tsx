@@ -120,9 +120,12 @@ export function NotificationsPanel({
       .catch(() => undefined);
   }, [tryLoad]);
 
+  const scheduleAlertRef = React.useRef<HTMLSpanElement>(null);
   const footerErrorRef = React.useRef<HTMLSpanElement>(null);
   React.useEffect(() => {
-    if (saveError === "schedule") footerErrorRef.current?.scrollIntoView?.({ block: "nearest" });
+    if (saveError !== "schedule") return;
+    if (inViewport(scheduleAlertRef.current) || inViewport(footerErrorRef.current)) return;
+    footerErrorRef.current?.scrollIntoView?.({ block: "nearest" });
   }, [saveError]);
 
   const save = React.useCallback(async (next: NotificationPreferencesInput) => {
@@ -270,7 +273,7 @@ export function NotificationsPanel({
                   if (!retrying) tryLoad();
                 }}
               >
-                {retrying ? "Trying…" : "Try again"}
+                {retrying ? "Trying again…" : "Try again"}
               </Button>
             </div>
           </Notice>
@@ -284,7 +287,11 @@ export function NotificationsPanel({
 
   const saveErrorFor = (section: SaveSection) =>
     saveError === section ? (
-      <span role="alert" className="text-[12px] text-[var(--warn)]">
+      <span
+        ref={section === "schedule" ? scheduleAlertRef : undefined}
+        role="alert"
+        className="text-[12px] text-[var(--warn)]"
+      >
         {SAVE_ERROR}
       </span>
     ) : null;
@@ -598,6 +605,15 @@ function pushDetail(
   return total > 0
     ? `Off here; on for ${total} other device${total === 1 ? "" : "s"}.`
     : "Reminders as system notifications, even when Sifty is closed.";
+}
+
+// The sticky top bar is 56px; below md a fixed bottom nav covers the last ~96px.
+function inViewport(el: HTMLElement | null): boolean {
+  if (!el || typeof window === "undefined") return false;
+  const rect = el.getBoundingClientRect();
+  const wide = window.matchMedia?.("(min-width: 768px)").matches ?? true;
+  const bottom = window.innerHeight - (wide ? 0 : 96);
+  return rect.top >= 56 && rect.bottom <= bottom;
 }
 
 /** The first save is triggered from the banner above Channels, so it reports there. */
