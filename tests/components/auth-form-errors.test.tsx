@@ -8,6 +8,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 /** Client-side checks stop obvious slips before any auth request (finding A1). */
 
 const signUpEmail = vi.fn();
+const signInEmail = vi.fn();
 const magicLink = vi.fn();
 const requestPasswordReset = vi.fn();
 vi.mock("@/lib/auth/client", async (importOriginal) => {
@@ -15,7 +16,10 @@ vi.mock("@/lib/auth/client", async (importOriginal) => {
   return {
     ...actual,
     authClient: {
-      signIn: { email: vi.fn(), magicLink: (...a: unknown[]) => magicLink(...a) },
+      signIn: {
+        email: (...a: unknown[]) => signInEmail(...a),
+        magicLink: (...a: unknown[]) => magicLink(...a),
+      },
       signUp: { email: (...a: unknown[]) => signUpEmail(...a) },
       requestPasswordReset: (...a: unknown[]) => requestPasswordReset(...a),
     },
@@ -57,5 +61,61 @@ describe("auth client-side checks", () => {
     await user.click(screen.getByRole("button", { name: "Send reset link" }));
     expect(screen.getByRole("alert").textContent).toBe("That email doesn't look right.");
     expect(requestPasswordReset).not.toHaveBeenCalled();
+  });
+});
+
+describe("server errors in the auth form", () => {
+  it("marks only the email when the validator flags only the email", async () => {
+    signUpEmail.mockResolvedValue({
+      error: { code: "VALIDATION_ERROR", message: "[body.email] Invalid email address" },
+    });
+    const user = userEvent.setup();
+    render(<AuthForm mode="sign-up" googleEnabled={false} />);
+    await user.type(screen.getByLabelText("Email"), "maya@");
+    await user.type(screen.getByLabelText("Password"), "longenough1");
+    await user.click(screen.getByRole("button", { name: "Create account" }));
+
+    const alert = await screen.findByTestId("auth-error");
+    expect(alert.textContent).toBe("That email doesn't look right.");
+    const email = screen.getByLabelText("Email");
+    const password = screen.getByLabelText("Password");
+    expect(email.getAttribute("aria-invalid")).toBe("true");
+    expect(email.getAttribute("aria-describedby")).toContain("auth-error");
+    expect(password.hasAttribute("aria-invalid")).toBe(false);
+    expect(password.getAttribute("aria-describedby") ?? "").not.toContain("auth-error");
+    expect(document.activeElement).toBe(email);
+  });
+
+  it("moves focus to the alert for form-level errors without marking fields", async () => {
+    for (const error of [
+      { code: "TOO_MANY_REQUESTS", message: "Too many attempts. Try again in a minute." },
+      { code: "SOMETHING_NEW" },
+    ]) {
+      signInEmail.mockResolvedValueOnce({ error });
+      const user = userEvent.setup();
+      render(<AuthForm mode="sign-in" googleEnabled={false} />);
+      await user.type(screen.getByLabelText("Email"), "maya@example.com");
+      await user.type(screen.getByLabelText("Password"), "whatever1");
+      await user.click(screen.getByRole("button", { name: "Sign in" }));
+
+      const alert = await screen.findByTestId("auth-error");
+      expect(document.activeElement).toBe(alert);
+      expect(screen.getByLabelText("Email").hasAttribute("aria-invalid")).toBe(false);
+      expect(screen.getByLabelText("Password").hasAttribute("aria-invalid")).toBe(false);
+      cleanup();
+    }
+  });
+
+  it("shows plain copy when the request fails outright", async () => {
+    signInEmail.mockRejectedValue(new TypeError("Failed to fetch"));
+    const user = userEvent.setup();
+    render(<AuthForm mode="sign-in" googleEnabled={false} />);
+    await user.type(screen.getByLabelText("Email"), "maya@example.com");
+    await user.type(screen.getByLabelText("Password"), "whatever1");
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+
+    const alert = await screen.findByTestId("auth-error");
+    expect(alert.textContent).toBe("Couldn't reach Sifty. Check your connection and try again.");
+    expect(document.activeElement).toBe(alert);
   });
 });

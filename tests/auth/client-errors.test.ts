@@ -1,4 +1,4 @@
-import { authErrorMessage, credentialsError, emailError } from "@/lib/auth/client";
+import { authErrorMessage, credentialsError, emailError, validatorField } from "@/lib/auth/client";
 import { describe, expect, it } from "vitest";
 
 const CHECK = "Check your email and password and try again.";
@@ -54,6 +54,17 @@ describe("authErrorMessage", () => {
       "Too many attempts. Try again in a minute.",
     );
     expect(authErrorMessage(null)).toBe("Something went wrong. Try again.");
+  });
+});
+
+describe("validatorField", () => {
+  it("is the email only when every flagged field is the email", () => {
+    expect(validatorField("[body.email] Invalid email address")).toBe("email");
+    expect(validatorField("[body.email] Invalid email address; [body.password] Too small")).toBe(
+      "both",
+    );
+    expect(validatorField("[body.password] Too small")).toBe("both");
+    expect(validatorField(undefined)).toBe("both");
   });
 });
 
