@@ -44,7 +44,8 @@ export default function MemoryPage() {
         <LoadError
           testId="memory-load-error"
           title="Couldn't load your memories."
-          detail="Nothing was deleted. Check your connection, then try again."
+          reassurance="Nothing was deleted."
+          error={syncError}
           onRetry={retrySync}
         />
       ) : (

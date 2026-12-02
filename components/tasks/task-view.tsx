@@ -95,7 +95,7 @@ export function TaskView({
         <LoadError
           testId="task-load-error"
           title="Couldn't load your tasks."
-          detail="Check your connection, then try again."
+          error={syncError}
           onRetry={retrySync}
         />
       ) : board ? (
