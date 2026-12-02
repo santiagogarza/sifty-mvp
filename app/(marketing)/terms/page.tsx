@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/terms",
 });
 
-const UPDATED = "2026-10-12";
+const UPDATED = "2026-12-01";
 
 export default function TermsPage() {
   const support = getSupportEmail();
@@ -88,13 +88,14 @@ export default function TermsPage() {
 
       <Section id="termination" title="Ending the relationship">
         <p>
-          You can stop using Sifty and ask us to delete your account at any time by emailing{" "}
+          You can stop using Sifty at any time. You can delete your account yourself in Settings,
+          which removes your data and cancels any subscription. If you can&rsquo;t sign in, email{" "}
           <a href={`mailto:${support}`} className="underline underline-offset-2">
             {support}
-          </a>
-          . We may suspend or close accounts that break these terms, with notice where practical. If
-          we shut Sifty down, we will give you at least 30 days&rsquo; notice and a way to export
-          your data.
+          </a>{" "}
+          and we will help. We may suspend or close accounts that break these terms, with notice
+          where practical. If we shut Sifty down, we will give you at least 30 days&rsquo; notice
+          and a way to export your data.
         </p>
       </Section>
 
@@ -109,13 +110,10 @@ export default function TermsPage() {
       </Section>
 
       <Section id="law" title="Governing law">
+        {/* Review note: confirm governing law matches LEGAL_ENTITY's state of incorporation. */}
         <p>
           These terms are governed by the laws of the State of Delaware, United States, and disputes
           will be resolved in its courts, unless the law where you live gives you other rights.
-          <span className="block mt-2 text-[13px] text-[var(--fg-subtle)]">
-            [Review note: confirm governing law matches {LEGAL_ENTITY}&rsquo;s state of
-            incorporation.]
-          </span>
         </p>
       </Section>
 

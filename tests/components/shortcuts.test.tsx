@@ -3,6 +3,7 @@ import { AppFrame } from "@/components/app-shell/app-frame";
 import { GlobalKeyboard, globalShortcutFor } from "@/components/app-shell/keyboard";
 import { SHORTCUT_GROUPS } from "@/components/app-shell/shortcuts";
 import { ShortcutsSheet } from "@/components/app-shell/shortcuts-sheet";
+import { useStore } from "@/lib/store/store";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -12,13 +13,15 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 // AppFrame pulls in Next's router and the sync hook; stub both so the
 // frame mounts in jsdom without a server.
 const push = vi.fn();
+let search = "";
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push, replace: vi.fn() }),
   usePathname: () => "/inbox",
-  useSearchParams: () => new URLSearchParams(),
+  useSearchParams: () => new URLSearchParams(search),
 }));
 vi.mock("@/lib/store/sync", () => ({
-  useServerSync: () => ({ hydrated: true, error: null, rejected: 0 }),
+  useServerSync: () => ({ hydrated: true, error: null, rejected: 0, unsentTasks: [] }),
+  useSyncStatus: () => ({ rejected: 0, unsentTasks: [] }),
 }));
 vi.mock("@/lib/ai/run-triage", () => ({
   resiftTask: vi.fn(),
@@ -39,6 +42,18 @@ function key(
 }
 
 describe("globalShortcutFor", () => {
+  it("stays out of a keyboard drag, which reads keys from the whole document", () => {
+    const card = document.createElement("div");
+    card.setAttribute("aria-roledescription", "draggable");
+    card.setAttribute("aria-pressed", "true");
+    expect(globalShortcutFor(key("c", card))).toBeNull();
+    expect(globalShortcutFor(key("?", card))).toBeNull();
+    expect(globalShortcutFor(key("k", card, { metaKey: true }))).toBeNull();
+    expect(globalShortcutFor(key("k", card, { ctrlKey: true }))).toBeNull();
+    card.setAttribute("aria-pressed", "false");
+    expect(globalShortcutFor(key("c", card))).toBe("capture");
+  });
+
   it("maps ? to the shortcuts sheet outside fields", () => {
     expect(globalShortcutFor(key("?"))).toBe("shortcuts");
     expect(globalShortcutFor(key("c"))).toBe("capture");
@@ -123,6 +138,120 @@ describe("AppFrame overlays", () => {
     await user.click(await screen.findByText("Go to Decisions"));
     expect(push).toHaveBeenCalledWith("/decisions");
   });
+
+  it("the first Tab stop is a skip link that lands on the task list", async () => {
+    window.matchMedia ??= ((query: string) =>
+      ({
+        matches: false,
+        media: query,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        addListener: () => {},
+        removeListener: () => {},
+        onchange: null,
+        dispatchEvent: () => false,
+      }) as MediaQueryList) as typeof window.matchMedia;
+    const user = userEvent.setup();
+    render(
+      <AppFrame>
+        <div role="listbox" aria-label="Tasks" tabIndex={-1} />
+      </AppFrame>,
+    );
+    await user.tab();
+    const skip = screen.getByRole("link", { name: "Skip to tasks" });
+    expect(skip).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("listbox", { name: "Tasks" })).toHaveFocus();
+  });
+
+  it("on a page without a task list (Settings, an empty view) the skip link says content", async () => {
+    window.matchMedia ??= ((query: string) =>
+      ({
+        matches: false,
+        media: query,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        addListener: () => {},
+        removeListener: () => {},
+        onchange: null,
+        dispatchEvent: () => false,
+      }) as MediaQueryList) as typeof window.matchMedia;
+    const user = userEvent.setup();
+    const { rerender } = render(
+      <AppFrame>
+        <h1>Settings</h1>
+      </AppFrame>,
+    );
+    await user.tab();
+    expect(screen.getByRole("link", { name: "Skip to content" })).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("main")).toHaveFocus();
+
+    // An empty task view renders its empty state, not a listbox.
+    rerender(
+      <AppFrame>
+        <div tabIndex={-1}>Inbox zero.</div>
+      </AppFrame>,
+    );
+    expect(screen.getByRole("link", { name: "Skip to content" })).toBeInTheDocument();
+
+    // The label follows the list as soon as one renders.
+    rerender(
+      <AppFrame>
+        <div role="listbox" aria-label="Tasks" tabIndex={-1} />
+      </AppFrame>,
+    );
+    expect(await screen.findByRole("link", { name: "Skip to tasks" })).toBeInTheDocument();
+  });
+
+  it("in board mode the skip link says content and lands on the page content", async () => {
+    window.matchMedia ??= ((query: string) =>
+      ({
+        matches: false,
+        media: query,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        addListener: () => {},
+        removeListener: () => {},
+        onchange: null,
+        dispatchEvent: () => false,
+      }) as MediaQueryList) as typeof window.matchMedia;
+    useStore.setState({ hydrated: true, viewMode: "board" });
+    try {
+      const user = userEvent.setup();
+      render(
+        <AppFrame>
+          <div>board</div>
+        </AppFrame>,
+      );
+      await user.tab();
+      const skip = screen.getByRole("link", { name: "Skip to content" });
+      expect(skip).toHaveFocus();
+      expect(screen.queryByRole("link", { name: "Skip to tasks" })).toBeNull();
+      await user.keyboard("{Enter}");
+      expect(screen.getByRole("main")).toHaveFocus();
+    } finally {
+      useStore.setState({ viewMode: "list" });
+    }
+  });
+
+  it("follows a ?view=list visit on a saved board: the list is showing, so it skips to tasks", async () => {
+    useStore.setState({ hydrated: true, viewMode: "board" });
+    search = "view=list";
+    try {
+      const user = userEvent.setup();
+      render(
+        <AppFrame>
+          <div role="listbox" aria-label="Tasks" tabIndex={-1} />
+        </AppFrame>,
+      );
+      await user.tab();
+      expect(screen.getByRole("link", { name: "Skip to tasks" })).toHaveFocus();
+    } finally {
+      search = "";
+      useStore.setState({ viewMode: "list" });
+    }
+  });
 });
 
 describe("GlobalKeyboard", () => {
@@ -154,6 +283,7 @@ describe("ShortcutsSheet", () => {
     expect(screen.getByText("Capture a task")).toBeInTheDocument();
     expect(screen.getByText("Command palette")).toBeInTheDocument();
     expect(screen.getByText("Show or hide this sheet")).toBeInTheDocument();
+    expect(screen.getByText("Complete the highlighted task (list view)")).toBeInTheDocument();
     for (const group of SHORTCUT_GROUPS) {
       for (const s of group.shortcuts) {
         expect(screen.getByText(s.description)).toBeInTheDocument();
@@ -168,6 +298,18 @@ describe("ShortcutsSheet", () => {
     expect(down).not.toHaveTextContent("then");
     const snooze = screen.getByText("Snooze until tomorrow").closest("li")!;
     expect(snooze).toHaveTextContent(/s\s*then\s*t/);
+    // `also` lists alternatives, so several of them are each joined by "or".
+    const pick = screen.getByText("Pick a suggested answer").closest("li")!;
+    expect(pick).toHaveTextContent(/1\s*or\s*2\s*or\s*3\s*or\s*4/);
+    expect(pick).not.toHaveTextContent("then");
+  });
+
+  it("lists Shift+click and Shift+↑/↓ as separate single chords", () => {
+    render(<ShortcutsSheet open onOpenChange={vi.fn()} />);
+    const click = screen.getByText("Select a range of tasks").closest("li")!;
+    expect(click).toHaveTextContent(/^Select a range of tasks\s*Shift\s*click$/);
+    const arrows = screen.getByText("Select a range from the keyboard").closest("li")!;
+    expect(arrows).toHaveTextContent(/^Select a range from the keyboard\s*Shift\s*↑\/↓$/);
   });
 
   it("Escape closes it", async () => {

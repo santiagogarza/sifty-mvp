@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { TaskDetailSheet } from "@/components/tasks/task-detail-sheet";
+import { useDecisionsStore } from "@/lib/decisions/client";
 import type { Task } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
@@ -218,5 +219,222 @@ describe("TaskDetailSheet repeat", () => {
     const current = useStore.getState().tasks.find((t) => t.id === "task_src")!;
     expect(current.recurrence).toEqual({ freq: "monthly", mode: "fixed", dayOfMonth: 28 });
     expect(screen.getByTestId("recurrence-row")).toHaveTextContent("Monthly on the 28th");
+  });
+});
+
+describe("TaskDetailSheet subtasks", () => {
+  const two = {
+    ...task,
+    subtasks: [
+      { id: "st_1", title: "Review calendar", done: true, order: 0 },
+      { id: "st_2", title: "Plan the week", done: false, order: 1 },
+    ],
+  };
+
+  it("removes a subtask by its named button", async () => {
+    const user = userEvent.setup();
+    useStore.setState({ tasks: [two] });
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    await user.click(screen.getByRole("button", { name: "Remove subtask: Review calendar" }));
+    expect(useStore.getState().tasks[0]!.subtasks.map((s) => s.title)).toEqual(["Plan the week"]);
+  });
+
+  it("after a keyboard removal, focus moves to the next remove button, then to Add a subtask", async () => {
+    const user = userEvent.setup();
+    useStore.setState({ tasks: [two] });
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+
+    screen.getByRole("button", { name: "Remove subtask: Review calendar" }).focus();
+    await user.keyboard("{Enter}");
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "Remove subtask: Plan the week" })).toHaveFocus(),
+    );
+
+    await user.keyboard("{Enter}");
+    await waitFor(() => expect(screen.getByPlaceholderText("Add a subtask")).toHaveFocus());
+    expect(useStore.getState().tasks[0]!.subtasks).toHaveLength(0);
+  });
+});
+
+describe("TaskDetailSheet labels", () => {
+  it("names the title, next action, and new-subtask fields", () => {
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    expect(screen.getByRole("textbox", { name: "Task title" })).toHaveValue("Weekly review");
+    expect(screen.getByRole("textbox", { name: "Next action" })).toHaveValue(
+      "Open last week's notes",
+    );
+    expect(screen.getByRole("textbox", { name: "New subtask" })).toBeInTheDocument();
+  });
+});
+
+describe("TaskDetailSheet clarifying question errors", () => {
+  it("shows a failed reply inline, where the user is looking, and keeps the text", async () => {
+    const user = userEvent.setup();
+    useStore.setState({
+      tasks: [{ ...task, clarifyingQuestion: "Which week?", siftId: "sift_1" }],
+    });
+    useDecisionsStore.setState({
+      decisions: [
+        {
+          id: "dec_1",
+          kind: "clarifying_question",
+          status: "open",
+          taskId: "task_src",
+          payload: {
+            kind: "clarifying_question",
+            question: "Which week?",
+            options: [],
+            siftId: "sift_1",
+            confidence: 0.4,
+          },
+          answer: null,
+          resumeToken: null,
+          createdAt: "2026-10-12T10:00:00.000Z",
+          updatedAt: "2026-10-12T10:00:00.000Z",
+          resolvedAt: null,
+          expiresAt: null,
+        },
+      ],
+      answer: async () => ({
+        ok: false,
+        error: "Couldn't send that answer. It's still here, so try again.",
+      }),
+    });
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    const field = screen.getByPlaceholderText("Answer briefly…");
+    await user.type(field, "Next week{enter}");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Couldn't send that answer.");
+    expect(field).toHaveValue("Next week");
+  });
+});
+
+describe("TaskDetailSheet answered elsewhere and brief errors", () => {
+  const decision = {
+    id: "dec_1",
+    kind: "clarifying_question" as const,
+    status: "open" as const,
+    taskId: "task_src",
+    payload: {
+      kind: "clarifying_question" as const,
+      question: "Which week?",
+      options: [],
+      siftId: "sift_1",
+      confidence: 0.4,
+    },
+    answer: null,
+    resumeToken: null,
+    createdAt: "2026-10-12T10:00:00.000Z",
+    updatedAt: "2026-10-12T10:00:00.000Z",
+    resolvedAt: null,
+    expiresAt: null,
+  };
+
+  it("a question answered elsewhere closes the form instead of offering a stray re-sift", async () => {
+    const user = userEvent.setup();
+    useStore.setState({
+      tasks: [{ ...task, clarifyingQuestion: "Which week?", siftId: "sift_1" }],
+    });
+    useDecisionsStore.setState({
+      decisions: [decision],
+      answer: async () => ({ ok: false, gone: true, error: "That question was already answered." }),
+    });
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    await user.type(screen.getByPlaceholderText("Answer briefly…"), "Next week{enter}");
+    expect(await screen.findByRole("status")).toHaveTextContent("already answered");
+    expect(screen.queryByPlaceholderText("Answer briefly…")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Let Sifty decide" })).toBeNull();
+  });
+
+  it("Prepare for agent with no AI key says so plainly", async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({ error: "AI is not configured on this server.", code: "no_ai_key" }),
+            {
+              status: 503,
+            },
+          ),
+      ),
+    );
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    await user.click(screen.getByRole("button", { name: /Prepare for agent/ }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Sifty's AI isn't available right now. Try again in a minute.",
+    );
+    vi.unstubAllGlobals();
+  });
+});
+
+describe("TaskDetailSheet calm colors", () => {
+  it("sliders turn warm exactly where the priority pill calls the axis urgent or important", () => {
+    useStore.setState({ tasks: [{ ...task, urgency: 0.65, importance: 0.6 }] });
+    const { rerender } = render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    for (const name of [/Urgency/, /Importance/]) {
+      expect(screen.getByRole("slider", { name }).className).toContain("accent-[var(--accent)]");
+    }
+    useStore.setState({ tasks: [{ ...task, urgency: 0.59, importance: 0.54 }] });
+    rerender(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    for (const name of [/Urgency/, /Importance/]) {
+      expect(screen.getByRole("slider", { name }).className).toContain("accent-[var(--fg-muted)]");
+    }
+  });
+
+  it("the Sifty asks panel uses the AI hue, not the urgent accent", () => {
+    useStore.setState({ tasks: [{ ...task, clarifyingQuestion: "Which week?" }] });
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    const panel = screen.getByTestId("clarifying-question");
+    expect(panel.className).toContain("bg-[var(--ai-soft)]");
+    expect(panel.className).not.toContain("accent");
+  });
+});
+
+describe("TaskDetailSheet title", () => {
+  it("is a wrapping field where Enter adds no newline and pasted newlines become spaces", async () => {
+    const user = userEvent.setup();
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    const title = screen.getByRole("textbox", { name: "Task title" });
+    expect(title.tagName).toBe("TEXTAREA");
+
+    await user.click(title);
+    await user.keyboard("{End}{Enter}");
+    expect(useStore.getState().tasks[0]!.title).toBe("Weekly review");
+
+    await user.paste(" and\nplan");
+    expect(useStore.getState().tasks[0]!.title).toBe("Weekly review and plan");
+  });
+
+  it("a multi-line paste in the middle keeps the caret after the pasted text", async () => {
+    const user = userEvent.setup();
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    const title = screen.getByRole("textbox", { name: "Task title" }) as HTMLTextAreaElement;
+    await user.click(title);
+    title.setSelectionRange(6, 6);
+    await user.paste(" and\nmonthly");
+    expect(useStore.getState().tasks[0]!.title).toBe("Weekly and monthly review");
+    await waitFor(() => expect(title.selectionStart).toBe("Weekly and monthly".length));
+  });
+});
+
+describe("TaskDetailSheet disclosures", () => {
+  it("AI rationale and Original capture announce open/closed and point at their panels", async () => {
+    const user = userEvent.setup();
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    for (const name of [/AI rationale/, /Original capture/]) {
+      const toggle = screen.getByRole("button", { name });
+      expect(toggle).toHaveAttribute("aria-expanded", "false");
+      await user.click(toggle);
+      expect(toggle).toHaveAttribute("aria-expanded", "true");
+      expect(document.getElementById(toggle.getAttribute("aria-controls")!)).not.toBeNull();
+    }
+  });
+
+  it("a fresh task's meta cells read 'None' and 'Not set'", () => {
+    useStore.setState({ tasks: [{ ...task, due: null, delegationCandidate: "unsure" }] });
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    expect(screen.getByText("None")).toBeInTheDocument();
+    expect(screen.getByText("Not set")).toBeInTheDocument();
   });
 });

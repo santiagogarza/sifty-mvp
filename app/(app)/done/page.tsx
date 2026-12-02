@@ -15,11 +15,13 @@ export default function DonePage() {
   return (
     <PageShell title={statusLabel("done")}>
       <TaskView
+        boardColumn="done"
         title="Done"
         description="Finished work, newest first. Uncheck anything to send it back to Focus."
         selector={selectDoneTasks}
         emptyTitle="Nothing finished yet."
         emptyDescription="Completed tasks land here, so checking one off never loses it."
+        emptyCapture={false}
       />
       <DroppedSection />
     </PageShell>

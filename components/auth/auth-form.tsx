@@ -2,7 +2,13 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { authClient, authErrorMessage } from "@/lib/auth/client";
+import {
+  authClient,
+  authErrorMessage,
+  credentialsError,
+  emailError,
+  validatorField,
+} from "@/lib/auth/client";
 import { safeNextPath } from "@/lib/auth/safe-next";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -18,6 +24,11 @@ interface AuthFormProps {
 
 type Sent = { kind: "verify" | "magic"; email: string } | null;
 
+/** The input(s) an error is about; "form" errors aren't tied to one. */
+type ErrorField = "email" | "password" | "both" | "form";
+
+const NETWORK_ERROR = "Couldn't reach Sifty. Check your connection and try again.";
+
 export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
   const router = useRouter();
   // Origin only matters for the same-origin comparison; the result is a path.
@@ -25,13 +36,33 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [displayName, setDisplayName] = React.useState("");
-  const [error, setError] = React.useState<string | null>(null);
+  const [errorState, setErrorState] = React.useState<{
+    message: string;
+    field: ErrorField;
+  } | null>(null);
+  const error = errorState?.message ?? null;
+  const setError = (message: string | null, field: ErrorField = "form") =>
+    setErrorState(message === null ? null : { message, field });
   const [pending, setPending] = React.useState<"password" | "magic" | "google" | null>(null);
   const [sent, setSent] = React.useState<Sent>(null);
+  const emailRef = React.useRef<HTMLInputElement>(null);
+  const passwordRef = React.useRef<HTMLInputElement>(null);
+  const errorRef = React.useRef<HTMLDivElement>(null);
+  const emailInvalid = errorState?.field === "email" || errorState?.field === "both";
+  const passwordInvalid = errorState?.field === "password" || errorState?.field === "both";
+
+  React.useEffect(() => {
+    if (errorState?.field === "email" || errorState?.field === "both") emailRef.current?.focus();
+    else if (errorState?.field === "password") passwordRef.current?.focus();
+    // The submit button is disabled while pending, so focus would otherwise fall to <body>.
+    else if (errorState?.field === "form") errorRef.current?.focus();
+  }, [errorState]);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    const invalid = credentialsError(mode, email, password);
+    if (invalid) return setError(invalid.message, invalid.field);
     setPending("password");
     try {
       if (mode === "sign-up") {
@@ -41,32 +72,35 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
           name: displayName.trim() || email.split("@")[0]!,
           callbackURL,
         });
-        if (error) return setError(authErrorMessage(error));
+        if (error) return setError(authErrorMessage(error), errorFieldFor(error));
         setSent({ kind: "verify", email });
         return;
       }
       const { error } = await authClient.signIn.email({ email, password, callbackURL });
       if (error) {
         if (error.code === "EMAIL_NOT_VERIFIED") setSent({ kind: "verify", email });
-        return setError(authErrorMessage(error));
+        return setError(authErrorMessage(error), errorFieldFor(error));
       }
       router.push(callbackURL);
       router.refresh();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Network error");
+    } catch {
+      setError(NETWORK_ERROR);
     } finally {
       setPending(null);
     }
   }
 
   async function onMagicLink() {
+    const invalidEmail = emailError(email);
+    if (invalidEmail) return setError(invalidEmail.message, invalidEmail.field);
     setError(null);
-    if (!email) return setError("Enter your email first.");
     setPending("magic");
     try {
       const { error } = await authClient.signIn.magicLink({ email, callbackURL });
-      if (error) return setError(authErrorMessage(error));
+      if (error) return setError(authErrorMessage(error), errorFieldFor(error));
       setSent({ kind: "magic", email });
+    } catch {
+      setError(NETWORK_ERROR);
     } finally {
       setPending(null);
     }
@@ -86,8 +120,8 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
         setPending(null);
       }
       // On success the browser is navigating to Google; keep the form disabled.
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Network error");
+    } catch {
+      setError(NETWORK_ERROR);
       setPending(null);
     }
   }
@@ -111,10 +145,13 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
             Email
           </label>
           <Input
+            ref={emailRef}
             id="auth-email"
             type="email"
             autoComplete="email"
             required
+            aria-invalid={emailInvalid || undefined}
+            aria-describedby={emailInvalid ? "auth-error" : undefined}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="mt-1.5"
@@ -145,29 +182,47 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
             {mode === "sign-in" ? (
               <Link
                 href="/forgot-password"
-                className="text-[12px] text-[var(--fg-muted)] hover:text-[var(--fg)]"
+                className="relative text-[12px] text-[var(--fg-muted)] after:absolute after:inset-x-0 after:-top-3 after:-bottom-[7px] hover:text-[var(--fg)]"
               >
                 Forgot password?
               </Link>
             ) : null}
           </div>
           <Input
+            ref={passwordRef}
             id="auth-password"
             type="password"
             autoComplete={mode === "sign-up" ? "new-password" : "current-password"}
             required
+            aria-invalid={passwordInvalid || undefined}
+            aria-describedby={
+              [
+                passwordInvalid && "auth-error",
+                mode === "sign-up" && !passwordInvalid && "auth-password-hint",
+              ]
+                .filter(Boolean)
+                .join(" ") || undefined
+            }
             minLength={mode === "sign-up" ? 8 : undefined}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className="mt-1.5"
-            placeholder={mode === "sign-up" ? "At least 8 characters" : ""}
           />
+          {mode === "sign-up" ? (
+            <p id="auth-password-hint" className="mt-1.5 text-[12px] text-[var(--fg-muted)]">
+              At least 8 characters
+            </p>
+          ) : null}
         </div>
         {error ? (
           <div
+            id="auth-error"
             role="alert"
             data-testid="auth-error"
-            className="text-[13px] text-[var(--warn)] mt-1"
+            ref={errorRef}
+            tabIndex={-1}
+            // Focused only so screen readers land on it; it isn't a control, so no focus ring.
+            className="text-[13px] text-[var(--warn)] mt-1 outline-none!"
           >
             {error}
           </div>
@@ -195,7 +250,26 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
           {pending === "magic" ? "Sending link…" : "Email me a sign-in link instead"}
         </Button>
       ) : null}
+
+      {mode === "sign-up" ? <TermsNotice /> : null}
     </div>
+  );
+}
+
+function TermsNotice() {
+  const link = "underline underline-offset-2 hover:text-[var(--fg)]";
+  return (
+    <p data-testid="auth-terms" className="text-[12px] leading-[1.5] text-[var(--fg-muted)]">
+      By continuing, you agree to the{" "}
+      <Link href="/terms" target="_blank" rel="noopener noreferrer" className={link}>
+        Terms<span className="sr-only"> (opens in a new tab)</span>
+      </Link>{" "}
+      and{" "}
+      <Link href="/privacy" target="_blank" rel="noopener noreferrer" className={link}>
+        Privacy Policy<span className="sr-only"> (opens in a new tab)</span>
+      </Link>
+      .
+    </p>
   );
 }
 
@@ -215,8 +289,8 @@ function CheckInbox({
           : await authClient.signIn.magicLink({ email: sent.email, callbackURL });
       if (error) return setResendError(authErrorMessage(error));
       setResent(true);
-    } catch (err) {
-      setResendError(err instanceof Error ? err.message : "Network error");
+    } catch {
+      setResendError(NETWORK_ERROR);
     }
   }
   return (
@@ -242,6 +316,23 @@ function CheckInbox({
       </div>
     </div>
   );
+}
+
+function errorFieldFor(error: { code?: string; message?: string }): ErrorField {
+  switch (error.code) {
+    case "INVALID_EMAIL":
+      return "email";
+    case "PASSWORD_TOO_SHORT":
+    case "PASSWORD_TOO_LONG":
+      return "password";
+    case "INVALID_EMAIL_OR_PASSWORD":
+    case "INVALID_PASSWORD":
+      return "both";
+    case "VALIDATION_ERROR":
+      return validatorField(error.message);
+    default:
+      return error.message?.startsWith("[body.") ? validatorField(error.message) : "form";
+  }
 }
 
 function Divider() {

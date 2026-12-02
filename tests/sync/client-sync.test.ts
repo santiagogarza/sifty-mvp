@@ -336,6 +336,74 @@ describe("reconcile", () => {
   });
 });
 
+describe("parallel pull", () => {
+  /** Holds `/api/auth/me` until `release()`; records the order requests went out. */
+  function holdSessionCheck(client: ClientHandle) {
+    const sent: string[] = [];
+    let release!: () => void;
+    const gate = new Promise<void>((r) => {
+      release = r;
+    });
+    const restore = client.intercept(async (method, path, proceed) => {
+      if (method === "GET") sent.push(path);
+      if (method !== "GET" || path !== "/api/auth/me") return null;
+      await gate;
+      return proceed();
+    });
+    return { sent, release, restore };
+  }
+
+  it("requests the snapshot without waiting for the session check", async () => {
+    const client = await bootClient();
+    const held = holdSessionCheck(client);
+    const pull = client.sync.syncFromServer();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(held.sent).toEqual(
+      expect.arrayContaining(["/api/auth/me", "/api/tasks", "/api/labels", "/api/memories"]),
+    );
+    held.release();
+    await expect(pull).resolves.toEqual({ authenticated: true, error: null });
+  });
+
+  it("drops the snapshot unread when the session check is refused", async () => {
+    const client = await bootAndPull();
+    await captureSynced(client, "Keep me local");
+    const before = client.store.getState().tasks.map((t) => t.id);
+    client.intercept((method, path) =>
+      method === "GET" && path === "/api/tasks"
+        ? new Response(JSON.stringify({ tasks: [] }), { status: 200 })
+        : method === "GET" && path === "/api/auth/me"
+          ? new Response(JSON.stringify({ error: "unauthorized" }), { status: 401 })
+          : null,
+    );
+    await expect(client.sync.syncFromServer()).resolves.toEqual({
+      authenticated: false,
+      error: null,
+    });
+    expect(client.store.getState().tasks.map((t) => t.id)).toEqual(before);
+  });
+
+  it("does not let a push that settles during the session check clear its dirty mark", async () => {
+    const client = await bootAndPull();
+    const id = await captureSynced(client, "Ship it");
+
+    const held = holdSessionCheck(client);
+    const pull = client.sync.syncFromServer();
+    await vi.advanceTimersByTimeAsync(0); // snapshot taken, session check held
+    client.store.getState().updateTask(id, { title: "Shipped" }, { editedFields: ["title"] });
+    await vi.advanceTimersByTimeAsync(500); // PATCH lands before the snapshot is reconciled
+    expect((await client.repos.tasks.get(client.userId, id))?.title).toBe("Shipped");
+    expect(ledger().dirty.tasks[id]).toBeDefined();
+
+    held.release();
+    await pull;
+    held.restore();
+    await settle(client);
+    expect(client.store.getState().tasks.find((t) => t.id === id)?.title).toBe("Shipped");
+    expect(ledger().dirty.tasks[id]).toBeUndefined();
+  });
+});
+
 describe("rejections", () => {
   it("treats a 4xx as terminal: no replay, surfaced as not syncing, retried only on the next edit", async () => {
     const client = await bootAndPull();
@@ -480,5 +548,134 @@ describe("replay ordering", () => {
 
     const healed = await bootAndPull(reloaded);
     expect((await healed.repos.tasks.get(healed.userId, id))?.labelIds).toEqual([labelId]);
+  });
+});
+
+describe("unsent tasks", () => {
+  it("a create that fails transiently is reported unsent until a later push lands", async () => {
+    const client = await bootAndPull();
+    const off = client.intercept((method, path) =>
+      method === "POST" && path === "/api/tasks"
+        ? new Response(JSON.stringify({ error: "boom" }), { status: 500 })
+        : null,
+    );
+    const task = client.store
+      .getState()
+      .createTask({ sourceText: "Email landlord about the lease" });
+    await settle(client);
+    expect(client.sync.getSyncStatus().unsentTasks).toEqual([task.id]);
+
+    off();
+    // The next edit replays the create (still dirty) and lands it.
+    client.store.getState().updateTask(task.id, { title: "Email the landlord" });
+    await settle(client);
+    await client.sync.syncFromServer();
+    await settle(client);
+    expect(await client.repos.tasks.get(client.userId, task.id)).not.toBeNull();
+    expect(client.sync.getSyncStatus().unsentTasks).toEqual([]);
+  });
+
+  it("a terminal rejection is counted as rejected, not unsent", async () => {
+    const client = await bootAndPull();
+    client.intercept((method, path) =>
+      method === "POST" && path === "/api/tasks"
+        ? new Response(JSON.stringify({ error: "Invalid input" }), { status: 400 })
+        : null,
+    );
+    client.store.getState().createTask({ sourceText: "Bad payload" });
+    await settle(client);
+    expect(client.sync.getSyncStatus()).toMatchObject({ rejected: 1, unsentTasks: [] });
+  });
+});
+
+describe("undoable delete", () => {
+  it("an edit still pending when the task is deleted reaches the server after Undo", async () => {
+    const client = await bootAndPull();
+    const id = await captureSynced(client, "Draft the launch note");
+    const { deleteTaskWithUndo } = await import("@/lib/store/undoable-delete");
+    const { useToastStore } = await import("@/components/ui/toast");
+
+    client.store.getState().updateTask(id, { title: "Draft the launch note EDIT" });
+    deleteTaskWithUndo(id);
+    // Past the patch debounce while the row is hidden, before Undo.
+    await vi.advanceTimersByTimeAsync(1500);
+    useToastStore.getState().toasts.at(-1)!.action!.run();
+    await settle(client);
+
+    expect((await client.repos.tasks.get(client.userId, id))?.title).toBe(
+      "Draft the launch note EDIT",
+    );
+    expect(client.store.getState().tasks.find((t) => t.id === id)?.title).toBe(
+      "Draft the launch note EDIT",
+    );
+  });
+});
+
+describe("undoable delete and a sift that finishes meanwhile", () => {
+  it("Undo does not overwrite a sift that finished on the server while the row was hidden", async () => {
+    const client = await bootAndPull();
+    const id = await captureSynced(client, "Book the dentist for Sam");
+    // Locally still organizing, as right after a capture.
+    client.store.setState((s) => ({
+      tasks: s.tasks.map((t) => (t.id === id ? { ...t, aiStatus: "running" as const } : t)),
+    }));
+    const { deleteTaskWithUndo } = await import("@/lib/store/undoable-delete");
+    const { useToastStore } = await import("@/components/ui/toast");
+
+    deleteTaskWithUndo(id);
+    // The sift lands server-side during the undo window.
+    await client.repos.tasks.update(client.userId, id, {
+      aiStatus: "ready",
+      urgency: 0.2,
+      importance: 0.2,
+    });
+    await vi.advanceTimersByTimeAsync(1500);
+    useToastStore.getState().toasts.at(-1)!.action!.run();
+    await settle(client);
+
+    const server = await client.repos.tasks.get(client.userId, id);
+    expect(server?.aiStatus).toBe("ready");
+    expect(server?.urgency).toBe(0.2);
+  });
+});
+
+describe("undoable delete and a pull inside the window", () => {
+  it("a pull keeps the hidden task hidden, and Undo leaves exactly one copy", async () => {
+    const client = await bootAndPull();
+    const id = await captureSynced(client, "Team offsite");
+    const { deleteTaskWithUndo } = await import("@/lib/store/undoable-delete");
+    const { useToastStore } = await import("@/components/ui/toast");
+
+    deleteTaskWithUndo(id);
+    await client.sync.syncFromServer();
+    await settle(client);
+    expect(client.store.getState().tasks.some((t) => t.id === id)).toBe(false);
+
+    useToastStore.getState().toasts.at(-1)!.action!.run();
+    await settle(client);
+    expect(client.store.getState().tasks.filter((t) => t.id === id)).toHaveLength(1);
+  });
+
+  it("an unsent capture deleted and restored around a pull still reaches the server", async () => {
+    const client = await bootAndPull();
+    const off = client.intercept((method, path) =>
+      method === "POST" && path === "/api/tasks"
+        ? new Response(JSON.stringify({ error: "offline" }), { status: 503 })
+        : null,
+    );
+    const task = client.store.getState().createTask({ sourceText: "Call the plumber" });
+    client.store.getState().setAiStatus(task.id, "ready");
+    await settle(client);
+    const { deleteTaskWithUndo } = await import("@/lib/store/undoable-delete");
+    const { useToastStore } = await import("@/components/ui/toast");
+
+    deleteTaskWithUndo(task.id);
+    off();
+    await client.sync.syncFromServer();
+    await settle(client);
+    useToastStore.getState().toasts.at(-1)!.action!.run();
+    await settle(client);
+
+    expect(await client.repos.tasks.get(client.userId, task.id)).not.toBeNull();
   });
 });

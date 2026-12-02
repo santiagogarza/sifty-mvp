@@ -42,10 +42,17 @@ export function confidencePercent(confidence: number): number {
 export function ConfidencePill({
   task,
   compact = false,
+  interactive = true,
   className,
 }: {
   task: Pick<Task, "aiStatus" | "confidence" | "rationale">;
   compact?: boolean;
+  /**
+   * False inside a control (board cards, list rows): the pill becomes plain
+   * text with a hover tooltip, since a focusable button there is a nested
+   * interactive control. The task's sheet shows the same detail.
+   */
+  interactive?: boolean;
   className?: string;
 }) {
   const band = confidenceBand(task);
@@ -55,25 +62,34 @@ export function ConfidencePill({
   const pct = confidencePercent(task.confidence);
   const low = band === "low";
   const label = compact ? "Unsure" : `Sifted · ${pct}%`;
+  const Trigger = interactive ? "button" : "span";
 
   return (
     <TooltipProvider delayDuration={250}>
       <TooltipRoot>
         <TooltipTrigger asChild>
-          <button
-            type="button"
+          <Trigger
+            type={interactive ? "button" : undefined}
             data-testid="confidence-pill"
             data-band={band}
-            aria-label={`Sifty confidence ${pct}%${low ? ", low" : ""}`}
+            // Compact sits inside a list row or board card, whose name is built
+            // from what it shows; there the name must be the visible word alone.
+            aria-label={compact ? undefined : `${label} confidence${low ? ", low" : ""}`}
             className={cn(
-              "inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 text-[11px] leading-[18px]",
-              "transition-colors duration-150 ease-[var(--ease-product)]",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
-              // Amber (the "Sifty asks" hue), not the rose used for overdue:
-              // this is a nudge to look, not a problem.
+              // A 24px-tall box (the WCAG 2.2 target-size minimum, which
+              // ignores pseudo elements) with the visible 20px pill drawn by
+              // ::before; the negative margin keeps the surrounding line height.
+              // The global `* { border-color }` rule skips pseudo elements, so
+              // ::before names --border itself.
+              "relative isolate -my-0.5 inline-flex h-6 shrink-0 items-center gap-1 px-[7px] text-[11px] leading-[18px]",
+              "before:absolute before:inset-x-0 before:inset-y-0.5 before:-z-10 before:rounded-full before:border before:border-[var(--border)] before:content-['']",
+              "transition-colors duration-150 ease-[var(--ease-product)] before:transition-colors before:duration-150 before:ease-[var(--ease-product)]",
+              "focus-visible:outline-none! focus-visible:before:ring-2 focus-visible:before:ring-[var(--border-focus)]",
+              // The AI hue (same as "Sifty asks"), not ember or rose: low
+              // confidence is a nudge to look, not something urgent.
               low
-                ? "border-[var(--accent)]/50 bg-[var(--accent-soft)]/60 text-[var(--accent)] hover:bg-[var(--accent-soft)]"
-                : "border-transparent text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg-muted)]",
+                ? "text-[var(--ai-text)] before:bg-[var(--ai-soft)]/60 hover:before:bg-[var(--ai-soft)]"
+                : "text-[var(--fg-subtle)] hover:text-[var(--fg-muted)] hover:before:bg-[var(--surface-hover)]",
               className,
             )}
           >
@@ -83,7 +99,7 @@ export function ConfidencePill({
               <Sparkles size={10} className="text-[var(--ai)]" />
             )}
             <span className="text-num">{label}</span>
-          </button>
+          </Trigger>
         </TooltipTrigger>
         <TooltipContent side="bottom" align="start" className="max-w-[48ch] px-2.5 py-2">
           <div className="flex items-center gap-1.5 font-medium">

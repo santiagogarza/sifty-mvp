@@ -6,7 +6,7 @@ import { LABEL_LIMITS, MEMORY_LIMITS, TASK_LIMITS } from "@/lib/domain/limits";
 import { toLocalIsoDate } from "@/lib/domain/snooze";
 import type { Label, Memory, Task } from "@/lib/domain/types";
 import * as React from "react";
-import { type SyncHooks, registerSyncHooks, useStore } from "./store";
+import { type SyncHooks, pendingDeletes, registerSyncHooks, useStore } from "./store";
 
 /**
  * Server sync.
@@ -49,6 +49,8 @@ import { type SyncHooks, registerSyncHooks, useStore } from "./store";
 const LEDGER_KEY = "sifty-sync-ledger-v1";
 const PATCH_DEBOUNCE_MS = 400;
 const AUTO_RESUME_LIMIT = 8;
+/** A pull GET that hangs this long (captive portal, dead link) fails. */
+export const PULL_TIMEOUT_MS = 10_000;
 
 type EntityKind = "tasks" | "memories" | "labels";
 
@@ -145,6 +147,11 @@ function saveLedger(): void {
 export interface SyncStatus {
   /** Entities whose changes the server refused; kept locally, not retried. */
   rejected: number;
+  /**
+   * Tasks whose latest push failed for a reason that may pass (network,
+   * 5xx). Still dirty, so they replay; until then they exist only here.
+   */
+  unsentTasks: readonly string[];
 }
 
 const statusListeners = new Set<() => void>();
@@ -155,13 +162,24 @@ function rejectedCount(): number {
   );
 }
 
-let statusSnapshot: SyncStatus = { rejected: rejectedCount() };
+const unsentTasks = new Set<string>();
+
+let statusSnapshot: SyncStatus = { rejected: rejectedCount(), unsentTasks: [] };
 
 function publishStatus(): void {
   const rejected = rejectedCount();
-  if (rejected === statusSnapshot.rejected) return;
-  statusSnapshot = { rejected };
+  const unsentChanged =
+    unsentTasks.size !== statusSnapshot.unsentTasks.length ||
+    statusSnapshot.unsentTasks.some((id) => !unsentTasks.has(id));
+  if (rejected === statusSnapshot.rejected && !unsentChanged) return;
+  statusSnapshot = { rejected, unsentTasks: Array.from(unsentTasks) };
   for (const listener of statusListeners) listener();
+}
+
+function noteTaskPush(id: string, ok: boolean): void {
+  if (ok || ledger.rejected.tasks.includes(id)) unsentTasks.delete(id);
+  else unsentTasks.add(id);
+  publishStatus();
 }
 
 export function getSyncStatus(): SyncStatus {
@@ -290,6 +308,8 @@ function enqueue(kind: EntityKind, id: string, job: () => Promise<boolean>): Pro
     } catch (err) {
       console.warn(`[sifty-sync] push failed for ${key}:`, err);
     }
+    // Signed out (pushes off) is not "unsent": nothing is trying to send.
+    if (kind === "tasks" && pushesEnabled) noteTaskPush(id, ok);
     const remaining = (pendingOps.get(key) ?? 1) - 1;
     if (remaining <= 0) pendingOps.delete(key);
     else pendingOps.set(key, remaining);
@@ -727,6 +747,9 @@ const hooks: SyncHooks = {
   isTaskDirty(taskId) {
     return isDirty("tasks", taskId) || patchTimers.has(`tasks:${taskId}`);
   },
+  pendingKeys(kind, id) {
+    return dirtyKeys(kind, id) ?? [];
+  },
 };
 
 registerSyncHooks(hooks);
@@ -738,6 +761,8 @@ export function resetLocalWorkspace(): void {
   useStore.setState({ tasks: [], labels: [], memories: [], welcomeDismissed: false });
   ledger = emptyLedger();
   saveLedger();
+  unsentTasks.clear();
+  publishStatus();
   publishStatus();
 }
 
@@ -759,6 +784,8 @@ export interface ServerSyncState extends SyncStatus {
   hydrated: boolean;
   authenticated: boolean;
   error: string | null;
+  /** Re-runs the pull; resolves once the new result is in `state`. */
+  retry: () => Promise<void>;
 }
 
 interface PullResult {
@@ -782,7 +809,12 @@ export function syncFromServer(): Promise<PullResult> {
   return pullPromise;
 }
 
-const SERVER_STATUS: SyncStatus = { rejected: 0 };
+const SERVER_STATUS: SyncStatus = { rejected: 0, unsentTasks: [] };
+
+/** Live sync status for components outside `AppFrame`'s pull state. */
+export function useSyncStatus(): SyncStatus {
+  return React.useSyncExternalStore(subscribeStatus, getSyncStatus, () => SERVER_STATUS);
+}
 
 export function useServerSync(): ServerSyncState {
   const [state, setState] = React.useState<PullResult & { hydrated: boolean }>({
@@ -791,64 +823,109 @@ export function useServerSync(): ServerSyncState {
     error: null,
   });
   const status = React.useSyncExternalStore(subscribeStatus, getSyncStatus, () => SERVER_STATUS);
+  const mounted = React.useRef(false);
 
-  React.useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const result = await syncFromServer();
-        if (!cancelled) setState({ hydrated: true, ...result });
-      } catch (err) {
-        if (!cancelled) {
-          setState({
-            hydrated: true,
-            authenticated: false,
-            error: err instanceof Error ? err.message : "Network error",
-          });
-        }
+  const pull = React.useCallback(async () => {
+    try {
+      const result = await syncFromServer();
+      if (mounted.current) setState({ hydrated: true, ...result });
+    } catch (err) {
+      if (mounted.current) {
+        setState({
+          hydrated: true,
+          authenticated: false,
+          error: err instanceof Error ? err.message : "Network error",
+        });
       }
-    })();
-    return () => {
-      cancelled = true;
-    };
+    }
   }, []);
 
-  return { ...state, ...status };
+  React.useEffect(() => {
+    mounted.current = true;
+    void pull();
+    return () => {
+      mounted.current = false;
+    };
+  }, [pull]);
+
+  // A failed pull retries on its own when the network comes back or the
+  // user returns to the tab, so "will sync" stays true without a reload.
+  const failed = state.hydrated && state.error !== null;
+  React.useEffect(() => {
+    if (!failed) return;
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void pull();
+    };
+    const onOnline = () => void pull();
+    window.addEventListener("online", onOnline);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.removeEventListener("online", onOnline);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [failed, pull]);
+
+  return { ...state, ...status, retry: pull };
+}
+
+// The deadline covers the wait for response headers only: a hung server
+// times out, but a slow link still gets to finish downloading the body.
+async function pullGet(path: string): Promise<Response> {
+  const controller = new AbortController();
+  const deadline = setTimeout(
+    () => controller.abort(new DOMException("The operation timed out.", "TimeoutError")),
+    PULL_TIMEOUT_MS,
+  );
+  try {
+    return await fetch(path, { credentials: "include", signal: controller.signal });
+  } finally {
+    clearTimeout(deadline);
+  }
 }
 
 async function pullAndReconcile(): Promise<PullResult> {
-  const meRes = await fetch("/api/auth/me", { credentials: "include" });
-  if (meRes.status === 401) {
-    pushesEnabled = false;
-    return { authenticated: false, error: null };
-  }
-  if (!meRes.ok) return { authenticated: false, error: "Failed to load session" };
-  const me = (await meRes.json()) as { user: { id: string } };
-
-  if (!ledgerExistedAtBoot && !ledger.lastUserId) {
-    // First run of the sync-aware build in this browser. Anything already
-    // in localStorage predates per-user tracking — claim it for the
-    // signed-in account so no local data is silently lost.
-    const store = useStore.getState();
-    for (const t of store.tasks) markDirty("tasks", t.id, ALL);
-    for (const m of store.memories) markDirty("memories", m.id, ALL);
-    for (const l of store.labels) markDirty("labels", l.id, ALL);
-  } else if (ledger.lastUserId && ledger.lastUserId !== me.user.id) {
-    // Different account on a shared browser: never replay the previous
-    // user's workspace into this one.
-    resetLocalWorkspace();
-  }
-  ledger.lastUserId = me.user.id;
-  saveLedger();
-  pushesEnabled = true;
-
+  // Set before the snapshot is requested, not after the session check: a
+  // push settling between the two would otherwise clear its dirty mark
+  // against a snapshot that predates it.
   pullInFlight = true;
   try {
-    const [tasksRes, labelsRes, memsRes] = await Promise.all([
-      fetch("/api/tasks", { credentials: "include" }),
-      fetch("/api/labels", { credentials: "include" }),
-      fetch("/api/memories", { credentials: "include" }),
+    // The snapshot GETs go out with the session check instead of after it
+    // (one round trip less on a cold load). They carry the same cookies, so
+    // they describe the same account `/api/auth/me` reports; when that
+    // check fails, they are dropped unread.
+    const snapshot = Promise.all([
+      pullGet("/api/tasks"),
+      pullGet("/api/labels"),
+      pullGet("/api/memories"),
     ]);
+    snapshot.catch(() => {});
+
+    const meRes = await pullGet("/api/auth/me");
+    if (meRes.status === 401) {
+      pushesEnabled = false;
+      return { authenticated: false, error: null };
+    }
+    if (!meRes.ok) return { authenticated: false, error: "Failed to load session" };
+    const me = (await meRes.json()) as { user: { id: string } };
+
+    if (!ledgerExistedAtBoot && !ledger.lastUserId) {
+      // First run of the sync-aware build in this browser. Anything already
+      // in localStorage predates per-user tracking — claim it for the
+      // signed-in account so no local data is silently lost.
+      const store = useStore.getState();
+      for (const t of store.tasks) markDirty("tasks", t.id, ALL);
+      for (const m of store.memories) markDirty("memories", m.id, ALL);
+      for (const l of store.labels) markDirty("labels", l.id, ALL);
+    } else if (ledger.lastUserId && ledger.lastUserId !== me.user.id) {
+      // Different account on a shared browser: never replay the previous
+      // user's workspace into this one.
+      resetLocalWorkspace();
+    }
+    ledger.lastUserId = me.user.id;
+    saveLedger();
+    pushesEnabled = true;
+
+    const [tasksRes, labelsRes, memsRes] = await snapshot;
     if (!tasksRes.ok || !labelsRes.ok || !memsRes.ok) {
       return { authenticated: true, error: "Failed to load workspace" };
     }
@@ -887,7 +964,7 @@ function reconcile(serverTasks: Task[], serverLabels: Label[], serverMemories: M
   const serverTaskIds = new Set(serverTasks.map((t) => t.id));
   const localTaskById = new Map(local.tasks.map((t) => [t.id, t]));
   const mergedTasks: Task[] = serverTasks
-    .filter((t) => !ledger.deleted.tasks.includes(t.id))
+    .filter((t) => !ledger.deleted.tasks.includes(t.id) && !pendingDeletes.tasks.has(t.id))
     .map((serverTask) => {
       const localTask = localTaskById.get(serverTask.id);
       const keys = localTask ? dirtyKeys("tasks", serverTask.id) : null;
@@ -914,7 +991,7 @@ function reconcile(serverTasks: Task[], serverLabels: Label[], serverMemories: M
   const serverMemoryIds = new Set(serverMemories.map((m) => m.id));
   const localMemoryById = new Map(local.memories.map((m) => [m.id, m]));
   const mergedMemories: Memory[] = serverMemories
-    .filter((m) => !ledger.deleted.memories.includes(m.id))
+    .filter((m) => !ledger.deleted.memories.includes(m.id) && !pendingDeletes.memories.has(m.id))
     .map((serverMemory) => {
       const localMemory = localMemoryById.get(serverMemory.id);
       const keys = localMemory ? dirtyKeys("memories", serverMemory.id) : null;
@@ -972,6 +1049,7 @@ function flushPending(): void {
     void replay("labels", id, () => pushLabelJob(id));
   }
   for (const id of Object.keys(ledger.dirty.tasks)) {
+    if (pendingDeletes.tasks.has(id)) continue;
     if (!state.tasks.some((t) => t.id === id)) {
       clearDirty("tasks", id);
       continue;
@@ -980,6 +1058,7 @@ function flushPending(): void {
     void replay("tasks", id, () => pushTaskPatchJob(id));
   }
   for (const id of Object.keys(ledger.dirty.memories)) {
+    if (pendingDeletes.memories.has(id)) continue;
     if (!state.memories.some((m) => m.id === id)) {
       clearDirty("memories", id);
       continue;

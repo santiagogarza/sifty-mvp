@@ -8,8 +8,10 @@ import { Kbd } from "@/components/ui/kbd";
 import { watchSift } from "@/lib/ai/run-triage";
 import { TASK_LIMITS } from "@/lib/domain/limits";
 import { describeDay, parseNaturalDate, stripMatch } from "@/lib/domain/nl-date";
+import { statusLabel } from "@/lib/domain/status";
+import type { Lifecycle } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
-import { ArrowUpRight, CalendarDays, Sparkles, X } from "lucide-react";
+import { CalendarDays, Plus, Sparkles, X } from "lucide-react";
 import * as React from "react";
 
 /**
@@ -33,14 +35,20 @@ import * as React from "react";
  *      visible before Capture). Accepted, the date is stored as a user-set
  *      due the sift will not overwrite, and the phrase leaves the title.
  *      Removed, the text is captured exactly as typed.
+ *   7. A draft keeps the target it was typed for: reopened from anywhere
+ *      (even `c`, which targets the Inbox), "Capture to Waiting on" text
+ *      stays a Waiting on capture, and the title says so.
  */
 
 export function CaptureDialog({
   open,
   onOpenChange,
+  lifecycle = "inbox",
 }: {
   open: boolean;
   onOpenChange: (v: boolean) => void;
+  /** Where a new draft lands. Anything but the Inbox is named in the title. */
+  lifecycle?: Lifecycle;
 }) {
   const { openDetail } = useFrame();
   const createTask = useStore((s) => s.createTask);
@@ -55,6 +63,12 @@ export function CaptureDialog({
   const textRef = React.useRef<HTMLTextAreaElement>(null);
 
   const hasDraft = text.length > 0 || context.length > 0;
+  const [draftTarget, setDraftTarget] = React.useState<Lifecycle>(lifecycle);
+  const target = hasDraft ? draftTarget : lifecycle;
+  // The first keystroke of a draft pins it to the target it was typed for.
+  const startDraft = () => {
+    if (!hasDraft) setDraftTarget(lifecycle);
+  };
 
   // Re-parsed on every open as well as every keystroke: a draft kept
   // across midnight must not carry yesterday's "tomorrow".
@@ -74,6 +88,7 @@ export function CaptureDialog({
       : null;
 
   const onTextChange = (next: string) => {
+    startDraft();
     setText(next);
     // A removed chip stays removed while its phrase is still in the text;
     // once the phrase is gone (deleted, or the field retyped) a fresh
@@ -110,6 +125,7 @@ export function CaptureDialog({
       sourceContext: context.trim() || null,
       due: accepted?.due ?? null,
       title: accepted ? stripMatch(text, accepted) : null,
+      lifecycle: target,
     });
     clearDraft();
     onOpenChange(false);
@@ -120,32 +136,37 @@ export function CaptureDialog({
     queueMicrotask(() => watchSift(task.id));
   };
 
+  const submitOnModEnter = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      submit();
+    }
+  };
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent placement="top" className="overflow-hidden">
-        <div className="flex items-center justify-between px-5 pt-4 pb-2">
+      <DialogContent placement="top" className="flex flex-col overflow-hidden">
+        <div className="flex shrink-0 items-center justify-between px-5 pt-4 pb-2">
           <div className="flex items-center gap-2">
             <Sparkles size={14} className="text-[var(--ai)]" />
-            <DialogTitle>Capture</DialogTitle>
+            <DialogTitle>
+              {target === "inbox" ? "Capture" : `Capture to ${statusLabel(target)}`}
+            </DialogTitle>
           </div>
           <DialogDescription className="hidden sm:block text-[12px]">
             Type the task as you'd say it. Sifty organizes it.
           </DialogDescription>
         </div>
 
-        <div className="px-5 pb-2">
+        <div className="min-h-0 overflow-y-auto px-5 pb-2">
           <Textarea
             ref={textRef}
             placeholder="What do you need to do?"
+            aria-label="Task"
             value={text}
             maxLength={TASK_LIMITS.sourceText}
             onChange={(e) => onTextChange(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-                e.preventDefault();
-                submit();
-              }
-            }}
+            onKeyDown={submitOnModEnter}
             rows={3}
             className="text-[15px] leading-[1.55] border-transparent bg-[var(--surface-muted)] px-3.5 py-3 focus:border-transparent"
           />
@@ -180,12 +201,19 @@ export function CaptureDialog({
           ) : null}
           {showContext ? (
             <div className="mt-2">
-              <div className="text-eyebrow mb-1.5">Context</div>
+              <label htmlFor="capture-context" className="text-eyebrow mb-1.5 block">
+                Context
+              </label>
               <Textarea
+                id="capture-context"
                 placeholder="Anything Sifty should know — links, deadlines, who's involved."
                 value={context}
                 maxLength={TASK_LIMITS.sourceContext}
-                onChange={(e) => setContext(e.target.value)}
+                onChange={(e) => {
+                  startDraft();
+                  setContext(e.target.value);
+                }}
+                onKeyDown={submitOnModEnter}
                 rows={3}
                 className="text-[14px] leading-[1.55] border-transparent bg-[var(--surface-muted)]"
               />
@@ -193,13 +221,13 @@ export function CaptureDialog({
           ) : null}
         </div>
 
-        <div className="flex items-center justify-between gap-2 border-t border-[var(--border)] px-5 py-3 bg-[var(--surface-muted)]">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-t border-[var(--border)] px-5 py-3 bg-[var(--surface-muted)]">
           <button
             type="button"
             onClick={() => setShowContext((v) => !v)}
             className="text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors flex items-center gap-1.5"
           >
-            <ArrowUpRight size={12} />
+            <Plus size={12} />
             {showContext ? "Hide context" : "Add context"}
           </button>
           <div className="flex items-center gap-3">

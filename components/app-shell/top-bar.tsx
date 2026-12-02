@@ -30,8 +30,15 @@ export function TopBar({
     <header
       className={cn(
         "sticky top-0 z-20",
-        "flex items-center justify-between gap-3 px-4 sm:px-6 md:px-8",
-        "h-14 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur",
+        "flex items-center justify-between gap-3",
+        // Background and rule run into the side safe areas; the controls stay clear of
+        // them. From md the sidebar holds the left edge, so only the right side extends.
+        "-ml-[env(safe-area-inset-left)] -mr-[env(safe-area-inset-right)]",
+        "pl-[calc(1rem+env(safe-area-inset-left))] pr-[calc(1rem+env(safe-area-inset-right))]",
+        "sm:pl-[calc(1.5rem+env(safe-area-inset-left))] sm:pr-[calc(1.5rem+env(safe-area-inset-right))]",
+        "md:ml-0 md:pl-8 md:pr-[calc(2rem+env(safe-area-inset-right))]",
+        // Home-screen installs draw under a translucent status bar.
+        "h-[calc(3.5rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur",
       )}
     >
       <div className="flex min-w-0 items-baseline gap-3">
@@ -41,7 +48,7 @@ export function TopBar({
           </h1>
         ) : null}
         {subtitle ? (
-          <span className="hidden sm:inline-block truncate text-[13px] text-[var(--fg-subtle)]">
+          <span className="hidden @xl:inline-block truncate text-[13px] text-[var(--fg-subtle)]">
             {subtitle}
           </span>
         ) : null}
@@ -58,13 +65,14 @@ export function TopBar({
         <button
           type="button"
           onClick={onCommand}
-          className="flex h-9 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-[13px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] transition-colors"
-          aria-label="Open command palette"
+          className="flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-[13px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] transition-colors"
+          aria-label="Search & jump (command palette)"
+          aria-keyshortcuts="/"
         >
           <Search size={13} />
           <span className="hidden md:inline">Search & jump</span>
           <span className="hidden md:inline-flex items-center gap-1">
-            <Kbd>/</Kbd>
+            <Kbd aria-hidden>/</Kbd>
           </span>
         </button>
 
@@ -73,12 +81,17 @@ export function TopBar({
           onClick={onCapture}
           className="hidden md:inline-flex"
           aria-label="Capture task"
+          aria-keyshortcuts="c"
         >
           <Plus size={14} strokeWidth={2.4} />
           Capture
-          <Kbd className="!h-4 ml-1 bg-[oklch(0%_0_0/0.18)] text-[var(--accent-fg)] border-[oklch(100%_0_0/0.15)]">
-            C
-          </Kbd>
+          {/* The key is drawn, not written: aria-keyshortcuts announces it, and as
+              text it would have to be part of the button's name (WCAG 2.5.3). */}
+          <Kbd
+            aria-hidden
+            data-key="C"
+            className="!h-4 ml-1 bg-[oklch(0%_0_0/0.18)] text-[var(--accent-fg)] border-[oklch(100%_0_0/0.15)] after:content-[attr(data-key)]"
+          />
         </Button>
       </div>
     </header>

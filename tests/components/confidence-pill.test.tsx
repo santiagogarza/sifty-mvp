@@ -52,7 +52,14 @@ describe("ConfidencePill", () => {
     render(<ConfidencePill task={{ aiStatus: "ready", confidence: 0.38, rationale: null }} />);
     const pill = screen.getByTestId("confidence-pill");
     expect(pill).toHaveAttribute("data-band", "low");
-    expect(pill).toHaveAccessibleName("Sifty confidence 38%, low");
+    expect(pill).toHaveAccessibleName("Sifted · 38% confidence, low");
+  });
+
+  it("low-confidence text uses the AA AI token, never the raw accent (T4, DC12)", () => {
+    render(<ConfidencePill task={{ aiStatus: "ready", confidence: 0.38, rationale: null }} />);
+    const pill = screen.getByTestId("confidence-pill");
+    expect(pill.className).toContain("text-[var(--ai-text)]");
+    expect(pill.className).not.toContain("text-[var(--accent)]");
   });
 
   it("in compact form renders only for low confidence", () => {
@@ -67,6 +74,18 @@ describe("ConfidencePill", () => {
     expect(screen.getByTestId("confidence-pill")).toHaveTextContent("Unsure");
   });
 
+  it("names start with the visible text, for voice control (SP-24)", () => {
+    const { rerender } = render(
+      <ConfidencePill compact task={{ aiStatus: "ready", confidence: 0.4, rationale: null }} />,
+    );
+    // Compact sits in rows and cards named from their text: its name is its word.
+    expect(screen.getByRole("button", { name: "Unsure" })).not.toHaveAttribute("aria-label");
+    rerender(<ConfidencePill task={{ aiStatus: "ready", confidence: 0.76, rationale: null }} />);
+    const pill = screen.getByTestId("confidence-pill");
+    expect(pill).toHaveTextContent("Sifted · 76%");
+    expect(pill).toHaveAccessibleName("Sifted · 76% confidence");
+  });
+
   it("renders nothing for tasks without a confidence", () => {
     render(<ConfidencePill task={{ aiStatus: "ready", confidence: 0, rationale: null }} />);
     expect(screen.queryByTestId("confidence-pill")).toBeNull();
@@ -79,6 +98,22 @@ describe("ConfidencePill", () => {
     expect((await screen.findAllByText("Confidence: 70%")).length).toBeGreaterThan(0);
     // The rationale paragraph is the only <p> the tooltip ever renders.
     expect(document.querySelector("[data-radix-popper-content-wrapper] p")).toBeNull();
+  });
+
+  it("the plain-text pill (rows, cards) still opens its tooltip on hover", async () => {
+    const user = userEvent.setup();
+    render(
+      <ConfidencePill
+        compact
+        interactive={false}
+        task={{ aiStatus: "ready", confidence: 0.38, rationale: "Personal or work?" }}
+      />,
+    );
+    const pill = screen.getByTestId("confidence-pill");
+    expect(pill.tagName).toBe("SPAN");
+    await user.hover(pill);
+    expect((await screen.findAllByText("Confidence: 38%")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("Personal or work?")).length).toBeGreaterThan(0);
   });
 
   it("clamps out-of-range confidences", () => {

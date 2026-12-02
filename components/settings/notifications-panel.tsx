@@ -1,8 +1,10 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import type { NotificationPreferencesInput } from "@/lib/db/repos/types";
-import { DEFAULT_PREFERENCES, type ResolvedPreferences } from "@/lib/notifications/preferences";
+import { DEFAULT_PREFERENCES } from "@/lib/notifications/preferences";
+import type { PreferencesView } from "@/lib/notifications/preferences-view";
 import {
   PushPermissionDeniedError,
   getCurrentSubscription,
@@ -16,26 +18,13 @@ import { cn } from "@/lib/utils/cn";
 import { Bell, BellOff, Check, Mail } from "lucide-react";
 import * as React from "react";
 
-interface PreferencesResponse {
-  preferences: ResolvedPreferences;
-  pushConfigured: boolean;
-  pushSubscriptions: Array<{
-    id: string;
-    endpoint: string;
-    userAgent: string | null;
-    createdAt: string;
-    lastUsedAt: string | null;
-  }>;
-  recentSends: Array<{
-    kind: string;
-    channel: string;
-    periodKey: string;
-    status: string;
-    sentAt: string | null;
-  }>;
-}
+type PreferencesResponse = PreferencesView;
 
 type SaveState = "idle" | "saving" | "saved" | "error";
+type SaveSection = "channels" | "schedule";
+
+const SAVE_ERROR = "Couldn't save that change. Try again.";
+const CHANNEL_KEYS = ["emailEnabled", "pushEnabled"] as const;
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const HOURS = Array.from({ length: 24 }, (_, h) => h);
@@ -56,64 +45,111 @@ export function NotificationsPanel({
   email,
   vapidPublicKey,
   unsubscribed,
+  initialData = null,
 }: {
   email: string;
   /** Null when the server has no VAPID keys: push is hidden. */
   vapidPublicKey: string | null;
   unsubscribed: string | null;
+  /** Read by the page on the server; null falls back to fetching on mount. */
+  initialData?: PreferencesResponse | null;
 }) {
-  const [data, setData] = React.useState<PreferencesResponse | null>(null);
-  const [prefs, setPrefs] = React.useState<NotificationPreferencesInput | null>(null);
-  const [saved, setSaved] = React.useState(false);
+  const initial = initialData ? splitPreferences(initialData) : null;
+  const [data, setData] = React.useState<PreferencesResponse | null>(initialData);
+  const [prefs, setPrefs] = React.useState<NotificationPreferencesInput | null>(
+    initial?.prefs ?? null,
+  );
+  const [saved, setSaved] = React.useState(initial?.saved ?? false);
   const [saveState, setSaveState] = React.useState<SaveState>("idle");
-  const [error, setError] = React.useState<string | null>(null);
+  const [loadError, setLoadError] = React.useState(false);
+  const [retrying, setRetrying] = React.useState(false);
+  /** Which section's heading carries the save-failure message. */
+  const [saveError, setSaveError] = React.useState<SaveSection | null>(null);
   const [pushBusy, setPushBusy] = React.useState(false);
   const [pushMessage, setPushMessage] = React.useState<string | null>(null);
   const [thisDeviceSubscribed, setThisDeviceSubscribed] = React.useState(false);
   /** What the server holds; a rejected autosave rolls the controls back to it. */
-  const lastSaved = React.useRef<NotificationPreferencesInput | null>(null);
-  const detectedZone = React.useMemo(() => {
-    try {
-      return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-    } catch {
-      return "UTC";
-    }
-  }, []);
-  const zones = React.useMemo(() => timeZoneOptions(detectedZone), [detectedZone]);
-  const support = React.useMemo(() => pushSupport(), []);
+  const lastSaved = React.useRef<NotificationPreferencesInput | null>(
+    initial?.saved ? initial.prefs : null,
+  );
+  // The browser's zone, push support, and zone list differ from the
+  // server's, so they wait for mount to keep the server render hydratable.
+  const [mounted, setMounted] = React.useState(false);
+  const detectedZone = React.useMemo(() => (mounted ? browserTimeZone() : null), [mounted]);
+  const currentZone = prefs?.timezone ?? null;
+  const zones = React.useMemo(
+    () => (detectedZone ? timeZoneOptions(detectedZone) : currentZone ? [currentZone] : []),
+    [detectedZone, currentZone],
+  );
+  const support = React.useMemo(() => (mounted ? pushSupport() : null), [mounted]);
+  // A never-saved account holds the server's placeholder zone until mount
+  // swaps in the browser's; showing it first would flash "UTC".
+  const zonePending = !saved && !mounted;
 
   const load = React.useCallback(async () => {
     const res = await fetch("/api/notifications/preferences", { credentials: "include" });
     if (!res.ok) throw new Error("Couldn't load notification settings.");
     const json = (await res.json()) as PreferencesResponse;
     setData(json);
-    const { saved: wasSaved, updatedAt: _u, ...rest } = json.preferences;
-    setSaved(wasSaved);
-    lastSaved.current = wasSaved ? rest : null;
+    const next = splitPreferences(json);
+    setSaved(next.saved);
+    lastSaved.current = next.saved ? next.prefs : null;
     // A fresh account gets the browser's zone pre-filled, not UTC.
-    setPrefs(wasSaved ? rest : { ...rest, timezone: detectedZone });
-  }, [detectedZone]);
+    setPrefs(next.saved ? next.prefs : { ...next.prefs, timezone: browserTimeZone() });
+  }, []);
 
+  // The error notice stays mounted while retrying so keyboard focus stays on Try again.
+  const tryLoad = React.useCallback(() => {
+    setRetrying(true);
+    load()
+      .then(() => setLoadError(false))
+      .catch((err) => {
+        console.error("Loading notification preferences failed:", err);
+        setLoadError(true);
+      })
+      .finally(() => setRetrying(false));
+  }, [load]);
+
+  const hasInitialData = initialData !== null;
   React.useEffect(() => {
-    load().catch((err) => setError(err instanceof Error ? err.message : String(err)));
+    setMounted(true);
+    if (hasInitialData) {
+      setPrefs((current) =>
+        current && !lastSaved.current ? { ...current, timezone: browserTimeZone() } : current,
+      );
+    } else {
+      tryLoad();
+    }
     getCurrentSubscription()
       .then((s) => setThisDeviceSubscribed(!!s))
       .catch(() => undefined);
-  }, [load]);
+  }, [tryLoad, hasInitialData]);
+
+  const scheduleAlertRef = React.useRef<HTMLSpanElement>(null);
+  const footerErrorRef = React.useRef<HTMLSpanElement>(null);
+  React.useEffect(() => {
+    if (saveError !== "schedule") return;
+    if (inViewport(scheduleAlertRef.current) || inViewport(footerErrorRef.current)) return;
+    footerErrorRef.current?.scrollIntoView?.({ block: "nearest" });
+  }, [saveError]);
 
   const save = React.useCallback(async (next: NotificationPreferencesInput) => {
     setSaveState("saving");
-    setError(null);
+    setSaveError(null);
     const res = await fetch("/api/notifications/preferences", {
       method: "PUT",
       credentials: "include",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(next),
-    });
-    if (!res.ok) {
-      const body = (await res.json().catch(() => ({}))) as { error?: string };
+    }).catch((err: unknown) => err);
+    if (!(res instanceof Response) || !res.ok) {
+      const detail =
+        res instanceof Response
+          ? (((await res.json().catch(() => ({}))) as { error?: string }).error ?? res.status)
+          : res;
+      console.error("Saving notification preferences failed:", detail);
       setSaveState("error");
-      setError(body.error ?? "Couldn't save.");
+      setSaveError(saveSection(lastSaved.current, next));
       // The server kept the last good row; show that instead of the
       // rejected edit so the controls never disagree with what is stored.
       if (lastSaved.current) setPrefs(lastSaved.current);
@@ -228,14 +264,54 @@ export function NotificationsPanel({
   };
 
   if (!prefs || !data) {
+    if (loadError) {
+      return (
+        <div className="max-w-2xl">
+          <Notice tone="warn">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span>Couldn&apos;t load notification settings.</span>
+              <Button
+                variant="secondary"
+                size="sm"
+                aria-disabled={retrying || undefined}
+                onClick={() => {
+                  if (!retrying) tryLoad();
+                }}
+              >
+                {retrying ? "Trying again…" : "Try again"}
+              </Button>
+            </div>
+          </Notice>
+        </div>
+      );
+    }
     return (
-      <div className="mt-6 text-[13px] text-[var(--fg-muted)]">
-        {error ?? "Loading notification settings…"}
+      <div className="mt-6">
+        <PanelSkeleton />
       </div>
     );
   }
 
+  const saveErrorFor = (section: SaveSection) =>
+    saveError === section ? (
+      <span
+        ref={section === "schedule" ? scheduleAlertRef : undefined}
+        role="alert"
+        className="text-[12px] text-[var(--warn)]"
+      >
+        {SAVE_ERROR}
+      </span>
+    ) : null;
+
   const showIosHint = isIOS() && !isStandalone();
+  const statusText =
+    saveState === "saving"
+      ? "Saving…"
+      : saveState === "saved"
+        ? "Saved"
+        : saved && saveState !== "error"
+          ? "Changes save automatically."
+          : "";
 
   return (
     <div className="max-w-2xl" data-testid="notifications-panel">
@@ -250,15 +326,14 @@ export function NotificationsPanel({
       {!saved ? (
         <Notice tone="info">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span>
-              Reminders are off until you confirm your time zone ({prefs.timezone}). Check the
-              settings below, then turn them on.
+            <span id={STAGED_HINT_ID}>
+              Nothing is scheduled yet. Check your times and time zone, then turn on reminders.
             </span>
             <Button
               variant="primary"
               size="sm"
               onClick={() => void save(prefs)}
-              disabled={saveState === "saving"}
+              disabled={zonePending || saveState === "saving"}
               data-testid="turn-on-reminders"
             >
               <Bell size={13} />
@@ -268,7 +343,11 @@ export function NotificationsPanel({
         </Notice>
       ) : null}
 
-      <Section title="Channels" description="Where digests go. Turn both off to pause everything.">
+      <Section
+        title="Channels"
+        description="Where digests go. Turn both off to pause everything."
+        status={saveErrorFor("channels")}
+      >
         <Row
           icon={Mail}
           title="Email"
@@ -278,6 +357,7 @@ export function NotificationsPanel({
               checked={prefs.emailEnabled}
               onChange={(v) => update({ emailEnabled: v })}
               label="Email digests"
+              staged={!saved}
             />
           }
         />
@@ -287,7 +367,7 @@ export function NotificationsPanel({
             title="Notifications on this device"
             detail={pushDetail(support, thisDeviceSubscribed, data.pushSubscriptions.length)}
             control={
-              support.ok ? (
+              support?.ok ? (
                 thisDeviceSubscribed ? (
                   <div className="flex items-center gap-1.5">
                     <Button variant="ghost" size="sm" onClick={sendTest} disabled={pushBusy}>
@@ -315,10 +395,10 @@ export function NotificationsPanel({
           <Row
             icon={BellOff}
             title="Notifications"
-            detail="Not set up on this server yet (VAPID keys missing). Email still works."
+            detail="Device notifications aren't available yet. Email still works."
           />
         )}
-        {showIosHint ? (
+        {mounted && showIosHint ? (
           <p className="mt-2 text-[12.5px] leading-[1.5] text-[var(--fg-muted)]">
             On iPhone and iPad, notifications only reach installed apps: tap{" "}
             <span className="text-[var(--fg)]">Share</span> →{" "}
@@ -336,23 +416,29 @@ export function NotificationsPanel({
       <Section
         title="Schedule"
         description="Times are in your time zone. Digests only go out when there is something to say."
+        status={saveErrorFor("schedule")}
       >
         <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] divide-y divide-[var(--border)]">
           <Field label="Time zone">
             <div className="flex items-center gap-2">
               <select
                 aria-label="Time zone"
-                value={prefs.timezone}
+                value={zonePending ? "" : prefs.timezone}
                 onChange={(e) => update({ timezone: e.target.value })}
+                disabled={zonePending}
                 className={selectClass}
               >
-                {zones.map((z) => (
-                  <option key={z} value={z}>
-                    {z.replace(/_/g, " ")}
-                  </option>
-                ))}
+                {zonePending ? (
+                  <option value="">Detecting…</option>
+                ) : (
+                  zones.map((z) => (
+                    <option key={z} value={z}>
+                      {z.replace(/_/g, " ")}
+                    </option>
+                  ))
+                )}
               </select>
-              {prefs.timezone !== detectedZone ? (
+              {detectedZone && prefs.timezone !== detectedZone ? (
                 <Button variant="link" size="sm" onClick={() => update({ timezone: detectedZone })}>
                   Use {detectedZone.replace(/_/g, " ")}
                 </Button>
@@ -367,6 +453,7 @@ export function NotificationsPanel({
                 checked={prefs.morningPlanEnabled}
                 onChange={(v) => update({ morningPlanEnabled: v })}
                 label="Morning plan"
+                staged={!saved}
               />
             }
           >
@@ -385,6 +472,7 @@ export function NotificationsPanel({
                 checked={prefs.dueRemindersEnabled}
                 onChange={(v) => update({ dueRemindersEnabled: v })}
                 label="Due reminders"
+                staged={!saved}
               />
             }
           >
@@ -403,6 +491,7 @@ export function NotificationsPanel({
                 checked={prefs.weeklyReviewEnabled}
                 onChange={(v) => update({ weeklyReviewEnabled: v })}
                 label="Weekly review"
+                staged={!saved}
               />
             }
           >
@@ -434,6 +523,7 @@ export function NotificationsPanel({
                   )
                 }
                 label="Quiet hours"
+                staged={!saved}
               />
             }
           >
@@ -456,15 +546,18 @@ export function NotificationsPanel({
         </div>
         <div className="mt-2 flex items-center justify-between text-[12px] text-[var(--fg-subtle)]">
           <span role="status">
-            {saveState === "saving"
-              ? "Saving…"
-              : saveState === "saved"
-                ? "Saved"
-                : saveState === "error"
-                  ? (error ?? "Couldn't save")
-                  : saved
-                    ? "Changes save automatically."
-                    : ""}
+            {saveError === "schedule" ? (
+              // The heading alert already announces it; this repeats it beside the control for short screens.
+              <span
+                ref={footerErrorRef}
+                aria-hidden
+                className="scroll-mb-[calc(96px+env(safe-area-inset-bottom))] text-[var(--warn)] md:scroll-mb-4"
+              >
+                Couldn&apos;t save. Try again.
+              </span>
+            ) : (
+              statusText
+            )}
           </span>
           {saved ? (
             <Button
@@ -502,15 +595,17 @@ export function NotificationsPanel({
   );
 }
 
+const STAGED_HINT_ID = "notifications-staged-hint";
+
 const selectClass =
   "h-8 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-2 text-[13px] text-[var(--fg)] disabled:opacity-40";
 
 function pushDetail(
-  support: ReturnType<typeof pushSupport>,
+  support: ReturnType<typeof pushSupport> | null,
   thisDevice: boolean,
   total: number,
 ): string {
-  if (!support.ok) {
+  if (support && !support.ok) {
     switch (support.reason) {
       case "ios_not_installed":
         return "Add Sifty to your Home Screen first — see below.";
@@ -528,6 +623,28 @@ function pushDetail(
   return total > 0
     ? `Off here; on for ${total} other device${total === 1 ? "" : "s"}.`
     : "Reminders as system notifications, even when Sifty is closed.";
+}
+
+// Measures the live app chrome: the sticky top bar grows with the safe-area inset on
+// installed iPhones, and the fixed bottom nav only shows below md.
+function inViewport(el: HTMLElement | null): boolean {
+  if (!el || typeof window === "undefined") return false;
+  const rect = el.getBoundingClientRect();
+  const top = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+  const nav = Array.from(document.querySelectorAll("nav")).find(
+    (n) => getComputedStyle(n).position === "fixed" && n.getClientRects().length > 0,
+  );
+  const bottom = nav ? nav.getBoundingClientRect().top : window.innerHeight;
+  return rect.top >= top && rect.bottom <= bottom;
+}
+
+/** The first save is triggered from the banner above Channels, so it reports there. */
+export function saveSection(
+  stored: NotificationPreferencesInput | null,
+  next: NotificationPreferencesInput,
+): SaveSection {
+  if (!stored) return "channels";
+  return CHANNEL_KEYS.some((key) => stored[key] !== next[key]) ? "channels" : "schedule";
 }
 
 function timeZoneOptions(detected: string): string[] {
@@ -575,33 +692,42 @@ function Switch({
   checked,
   onChange,
   label,
+  staged = false,
 }: {
   checked: boolean;
   onChange: (next: boolean) => void;
   label: string;
+  /**
+   * Before the first save the choice is only staged: it stays editable, but
+   * drawn grey so it never reads as an active reminder.
+   */
+  staged?: boolean;
 }) {
+  const live = checked && !staged;
   return (
     <button
       type="button"
       role="switch"
       aria-checked={checked}
       aria-label={label}
+      aria-describedby={staged ? STAGED_HINT_ID : undefined}
       onClick={() => onChange(!checked)}
       className={cn(
-        "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors",
+        "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors after:absolute after:-inset-x-[5px] after:-inset-y-[13px]",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
-        checked
+        live
           ? "border-[var(--accent)] bg-[var(--accent)]"
           : "border-[var(--border-strong)] bg-[var(--surface-muted)]",
       )}
     >
       <span
         className={cn(
-          "inline-flex h-4 w-4 items-center justify-center rounded-full bg-white shadow transition-transform",
+          "inline-flex h-4 w-4 items-center justify-center rounded-full transition-transform",
           checked ? "translate-x-[18px]" : "translate-x-[2px]",
+          staged ? "bg-[var(--fg-subtle)]" : "bg-white shadow",
         )}
       >
-        {checked ? <Check size={10} className="text-[var(--accent)]" /> : null}
+        {live ? <Check size={10} className="text-[var(--accent)]" /> : null}
       </span>
     </button>
   );
@@ -660,15 +786,21 @@ function Field({
 function Section({
   title,
   description,
+  status,
   children,
 }: {
   title: string;
   description?: string;
+  /** Shown beside the heading, e.g. a save failure for this section. */
+  status?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
     <section className="mt-6">
-      <div className="text-eyebrow mb-1.5">{title}</div>
+      <div className="mb-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <div className="text-eyebrow">{title}</div>
+        {status}
+      </div>
       {description ? (
         <p className="mb-3 max-w-prose text-[13px] leading-[1.5] text-[var(--fg-muted)]">
           {description}
@@ -693,4 +825,35 @@ function Notice({ tone, children }: { tone: "ok" | "warn" | "info"; children: Re
       {children}
     </div>
   );
+}
+
+/** Roughly the Channels and Schedule cards, so the page doesn't jump when they arrive. */
+function PanelSkeleton() {
+  return (
+    <div className="max-w-2xl">
+      <span className="sr-only">Loading notification settings…</span>
+      <Skeleton className="h-3 w-20" />
+      <Skeleton className="mt-3 h-3 w-[60%]" />
+      <Skeleton className="mt-4 h-[124px] w-full rounded-[var(--radius-md)]" />
+      <Skeleton className="mt-8 h-3 w-20" />
+      <Skeleton className="mt-3 h-3 w-[70%]" />
+      <Skeleton className="mt-4 h-[372px] w-full rounded-[var(--radius-md)]" />
+    </div>
+  );
+}
+
+function splitPreferences(view: PreferencesResponse): {
+  prefs: NotificationPreferencesInput;
+  saved: boolean;
+} {
+  const { saved, updatedAt: _u, ...prefs } = view.preferences;
+  return { prefs, saved };
+}
+
+function browserTimeZone(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  } catch {
+    return "UTC";
+  }
 }

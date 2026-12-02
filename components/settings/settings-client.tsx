@@ -5,7 +5,13 @@ import { PageShell } from "@/components/app-shell/page-shell";
 import { useTheme } from "@/components/app-shell/theme-context";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import {
   DEFAULT_MODEL_PREFERENCE,
@@ -48,6 +54,11 @@ export interface SettingsAccount {
 
 export function SettingsClient({ account }: { account: SettingsAccount }) {
   const { theme, setTheme } = useTheme();
+  // The provider can read the stored theme before this subtree hydrates, so
+  // render the server's "system" until mounted.
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
+  const activeTheme = mounted ? theme : "system";
   const modelPreference = useStore((s) => s.modelPreference);
   const setModelPreference = useStore((s) => s.setModelPreference);
   const hydrated = useStore((s) => s.hydrated);
@@ -146,12 +157,13 @@ export function SettingsClient({ account }: { account: SettingsAccount }) {
             ] as const
           ).map((opt) => {
             const Icon = opt.icon;
-            const active = theme === opt.key;
+            const active = activeTheme === opt.key;
             return (
               <button
                 key={opt.key}
                 type="button"
                 onClick={() => setTheme(opt.key)}
+                aria-pressed={active}
                 className={cn(
                   "rounded-[var(--radius-md)] border px-3 py-3",
                   "flex flex-col items-start gap-2 text-left transition-colors",
@@ -203,14 +215,17 @@ export function SettingsClient({ account }: { account: SettingsAccount }) {
                     />
                     <div className="text-[13.5px] text-[var(--fg)]">{p.label}</div>
                   </div>
-                  <Badge tone={primaryProvider(p) === "anthropic" ? "ember" : "mist"}>
-                    {primaryProvider(p)}
-                  </Badge>
+                  <Badge tone="neutral">{primaryProvider(p)}</Badge>
                 </div>
                 <div className="text-[12px] text-[var(--fg-muted)] mt-1.5 leading-[1.5]">
                   {p.description}
                 </div>
-                <div className="text-[11px] text-[var(--fg-subtle)] mt-1">
+                <div
+                  className={cn(
+                    "text-[11px] mt-1",
+                    active ? "text-[var(--fg-muted)]" : "text-[var(--fg-subtle)]",
+                  )}
+                >
                   Sift: {routeLine(p.routes.fast)} · Plan: {routeLine(p.routes.deep)}
                 </div>
               </button>
@@ -219,17 +234,19 @@ export function SettingsClient({ account }: { account: SettingsAccount }) {
         </div>
       </SectionCard>
 
-      <SectionCard
-        title="AI behavior"
-        description="Provider keys and the transport (AI Gateway or direct) are set in the server environment. Sifty never asks for a key in the browser."
-      >
-        <div className="grid grid-cols-2 gap-3 max-w-md">
-          <Stat label="Prompt version" value="triage.v1" />
-          <Stat label="Triage model" value={MODELS[activePreference.routes.fast.primary].label} />
-          <Stat label="Min visible delay" value="450 ms" />
-          <Stat label="Edited fields protected" value="Yes" />
-        </div>
-      </SectionCard>
+      {account.entitlement.tier === "creator" ? (
+        <SectionCard
+          title="AI behavior"
+          description="Provider keys and the transport (AI Gateway or direct) are set in the server environment. Sifty never asks for a key in the browser."
+        >
+          <div className="grid grid-cols-2 gap-3 max-w-md">
+            <Stat label="Prompt version" value="triage.v1" />
+            <Stat label="Triage model" value={MODELS[activePreference.routes.fast.primary].label} />
+            <Stat label="Min visible delay" value="450 ms" />
+            <Stat label="Edited fields protected" value="Yes" />
+          </div>
+        </SectionCard>
+      ) : null}
 
       <SectionCard
         title="Data"
@@ -244,18 +261,7 @@ export function SettingsClient({ account }: { account: SettingsAccount }) {
             <Download size={14} />
             Export your data
           </a>
-          <Button
-            variant="ghost"
-            onClick={() => {
-              if (confirm("Reset this browser's local Sifty cache? Synced data is unaffected.")) {
-                window.localStorage.removeItem("sifty-store-v1");
-                window.localStorage.removeItem("sifty-sync-ledger-v1");
-                window.location.reload();
-              }
-            }}
-          >
-            Reset local cache
-          </Button>
+          <ResetLocalCache />
         </div>
         <p className="mt-2 text-[12px] text-[var(--fg-subtle)] max-w-prose">
           The export is a JSON file with your tasks, labels, memories, and AI runs.
@@ -281,6 +287,40 @@ function primaryProvider(p: ModelPreferenceOption): string {
 /** "Claude Haiku 4.5 → GPT-5 mini" */
 function routeLine(route: StageRoute): string {
   return [route.primary, ...route.fallbacks].map((slug) => MODELS[slug].label).join(" → ");
+}
+
+function ResetLocalCache() {
+  const [open, setOpen] = React.useState(false);
+  const reset = () => {
+    window.localStorage.removeItem("sifty-store-v1");
+    window.localStorage.removeItem("sifty-sync-ledger-v1");
+    window.location.reload();
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button variant="ghost">Reset local cache</Button>
+      </DialogTrigger>
+      <DialogContent placement="center" className="w-[min(440px,calc(100vw-32px))]">
+        <div className="px-5 pt-5 pb-4">
+          <DialogTitle>Reset this browser's cache?</DialogTitle>
+          <DialogDescription className="mt-1.5 text-[13px] leading-[1.5]">
+            Sifty reloads and pulls your workspace fresh from your account. Synced tasks, labels,
+            and memories are not affected.
+          </DialogDescription>
+        </div>
+        <div className="flex items-center justify-end gap-2 border-t border-[var(--border)] px-5 py-3 bg-[var(--surface-muted)]">
+          <Button variant="ghost" onClick={() => setOpen(false)}>
+            Cancel
+          </Button>
+          <Button variant="primary" onClick={reset} data-testid="confirm-reset-cache">
+            Reset and reload
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
 }
 
 function DeleteAccount({ email }: { email: string }) {
@@ -326,16 +366,16 @@ function DeleteAccount({ email }: { email: string }) {
 
   return (
     <>
-      <Button
-        variant="secondary"
-        onClick={() => reset(true)}
-        className="border-[var(--warn)]/40 text-[var(--warn)] hover:bg-[var(--warn)]/10"
-      >
-        <Trash2 size={14} />
-        Delete account…
-      </Button>
-
       <Dialog open={open} onOpenChange={reset}>
+        <DialogTrigger asChild>
+          <Button
+            variant="secondary"
+            className="border-[var(--warn)]/40 text-[var(--warn)] hover:bg-[var(--warn)]/10"
+          >
+            <Trash2 size={14} />
+            Delete account…
+          </Button>
+        </DialogTrigger>
         <DialogContent placement="center" className="w-[min(480px,calc(100vw-32px))]">
           <div className="px-5 pt-5 pb-2">
             <DialogTitle>Delete your account?</DialogTitle>
@@ -353,6 +393,7 @@ function DeleteAccount({ email }: { email: string }) {
               autoComplete="off"
               spellCheck={false}
               placeholder={email}
+              aria-describedby="delete-account-hint"
               value={typed}
               onChange={(e) => setTyped(e.target.value)}
               onKeyDown={(e) => {
@@ -362,6 +403,9 @@ function DeleteAccount({ email }: { email: string }) {
                 }
               }}
             />
+            <p id="delete-account-hint" className="mt-1.5 text-[12px] text-[var(--fg-muted)]">
+              Type your email exactly to enable delete.
+            </p>
             {error ? (
               <p role="alert" className="mt-2 text-[12.5px] text-[var(--warn)]">
                 {error}
@@ -396,7 +440,7 @@ function accountDescription(account: SettingsAccount): string {
 
 function tierBadgeTone(tier: Tier): "ember" | "mist" | "sage" | "neutral" {
   return {
-    creator: "ember" as const,
+    creator: "neutral" as const,
     comped: "sage" as const,
     pro: "sage" as const,
     trialing: "mist" as const,

@@ -4,7 +4,7 @@ import { useFrame } from "@/components/app-shell/app-frame";
 import { isEditableTarget } from "@/components/app-shell/keyboard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input, Textarea } from "@/components/ui/input";
+import { AutoGrowTextarea, Input, Textarea } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { toast } from "@/components/ui/toast";
@@ -17,7 +17,8 @@ import {
   delegationValueMuted,
   normalizeAssigneeName,
 } from "@/lib/domain/assignee";
-import { LABEL_LIMITS, TASK_LIMITS } from "@/lib/domain/limits";
+import { DECISION_LIMITS, LABEL_LIMITS, TASK_LIMITS } from "@/lib/domain/limits";
+import { IMPORTANT_AT, URGENT_AT } from "@/lib/domain/priority";
 import { SNOOZE_LABELS, resolveSnooze, toLocalIsoDate } from "@/lib/domain/snooze";
 import { STATUSES_IN_ORDER, STATUS_META, statusLabel } from "@/lib/domain/status";
 import {
@@ -31,8 +32,11 @@ import {
 } from "@/lib/domain/types";
 import { isSiftCapMessage } from "@/lib/entitlements/entitlements";
 import { getSyncHooks, useStore } from "@/lib/store/store";
+import { useSyncStatus } from "@/lib/store/sync";
+import { deleteTaskWithUndo } from "@/lib/store/undoable-delete";
 import { cn } from "@/lib/utils/cn";
 import { formatExactTime, formatRelativeDay, isOverdue } from "@/lib/utils/dates";
+import { NETWORK_ERROR, friendlyError } from "@/lib/utils/friendly-error";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import {
   ArrowRight,
@@ -41,6 +45,7 @@ import {
   Check,
   ChevronRight,
   Clock,
+  CloudOff,
   Copy,
   Plus,
   RotateCw,
@@ -105,6 +110,9 @@ export function TaskDetailSheet({
       <SheetContent
         aria-describedby={undefined}
         tabIndex={-1}
+        // The panel only takes focus so screen readers land inside it; the
+        // global :focus-visible ring on it read as a warm "urgent" edge.
+        style={{ outline: "none" }}
         onOpenAutoFocus={(e) => {
           e.preventDefault();
           const active = document.activeElement;
@@ -153,7 +161,6 @@ function DetailBody({
   onDuplicate: () => void;
 }) {
   const updateTask = useStore((s) => s.updateTask);
-  const deleteTask = useStore((s) => s.deleteTask);
   const labels = useStore((s) => s.labels);
   const ensureLabel = useStore((s) => s.ensureLabel);
   const addSubtask = useStore((s) => s.addSubtask);
@@ -161,6 +168,7 @@ function DetailBody({
   const removeSubtask = useStore((s) => s.removeSubtask);
 
   const isDone = task.lifecycle === "done";
+  const unsent = useSyncStatus().unsentTasks.includes(task.id);
   const overdue = isOverdue(task.due);
 
   const [showRationale, setShowRationale] = React.useState(false);
@@ -191,7 +199,15 @@ function DetailBody({
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur px-4 sm:px-5 py-3">
         <div className="flex items-center gap-2 text-[12px] text-[var(--fg-subtle)]">
-          {organizing && task.priorityBucket === "unset" ? (
+          {unsent && task.priorityBucket === "unset" ? (
+            <span
+              data-testid="waiting-to-sync"
+              className="inline-flex h-6 items-center gap-1.5 rounded-full border border-[var(--border)] px-2 text-[12px] text-[var(--fg-muted)]"
+            >
+              <CloudOff size={12} aria-hidden />
+              Waiting to sync
+            </span>
+          ) : organizing && task.priorityBucket === "unset" ? (
             <AiThinking stage={task.siftStage} />
           ) : (
             <>
@@ -253,18 +269,33 @@ function DetailBody({
             {isDone ? <Check size={12} className="text-white" strokeWidth={3} /> : null}
           </button>
 
-          <input
+          {/* Wraps instead of scrolling sideways, so a long title reads in full
+              on a phone. A title is one line of meaning: Enter never adds a
+              newline, and pasted newlines become spaces. */}
+          <AutoGrowTextarea
             value={task.title}
             maxLength={TASK_LIMITS.title}
-            onChange={(e) =>
-              updateTask(task.id, { title: e.target.value }, { editedFields: ["title"] })
-            }
+            onChange={(e) => {
+              const el = e.target;
+              const raw = el.value;
+              const title = raw.replace(/\s*\n+\s*/g, " ");
+              updateTask(task.id, { title }, { editedFields: ["title"] });
+              if (title !== raw) {
+                // Keep the caret where the paste ended, not at the end.
+                const caret = raw.slice(0, el.selectionStart).replace(/\s*\n+\s*/g, " ").length;
+                requestAnimationFrame(() => el.setSelectionRange(caret, caret));
+              }
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") e.preventDefault();
+            }}
             className={cn(
-              "flex-1 bg-transparent text-[20px] leading-[1.25] font-medium tracking-[-0.015em]",
+              "flex-1 min-w-0 bg-transparent text-[20px] leading-[1.25] font-medium tracking-[-0.015em]",
               "border-0 focus:outline-none placeholder:text-[var(--fg-subtle)]",
               isDone && "line-through text-[var(--fg-subtle)]",
             )}
             placeholder="Task title"
+            aria-label="Task title"
           />
         </div>
 
@@ -280,9 +311,12 @@ function DetailBody({
         ) : null}
 
         <section {...fillProps(0, "mt-5")}>
-          <div className="text-eyebrow mb-1.5">Next action</div>
+          <label htmlFor={`next-action-${task.id}`} className="text-eyebrow mb-1.5 block">
+            Next action
+          </label>
           <div className="group relative">
             <Textarea
+              id={`next-action-${task.id}`}
               value={task.nextAction ?? ""}
               maxLength={TASK_LIMITS.nextAction}
               placeholder={nextActionPending ? "" : "What's the very next concrete step?"}
@@ -311,7 +345,7 @@ function DetailBody({
         <section {...fillProps(1, "mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4")}>
           <MetaCell
             label="Due"
-            value={formatRelativeDay(task.due) ?? "Unset"}
+            value={formatRelativeDay(task.due) ?? "None"}
             pending={firstFill && !task.due && !edited("due")}
             tone={overdue ? "warn" : "neutral"}
             icon={<CalendarDays size={12} />}
@@ -349,7 +383,16 @@ function DetailBody({
 
         <section {...fillProps(2, "mt-5")}>
           <div className="text-eyebrow mb-2">Priority</div>
-          <PriorityEditors task={task} />
+          {/* Dimmed until Sifty fills it, so the placeholder 40s don't read
+              as a decision; still editable throughout. */}
+          <div
+            className={cn(
+              "transition-opacity duration-200",
+              firstFill && !edited("urgency") && !edited("importance") && "opacity-50",
+            )}
+          >
+            <PriorityEditors task={task} />
+          </div>
         </section>
 
         <section {...fillProps(3, "mt-5")}>
@@ -386,6 +429,8 @@ function DetailBody({
           <button
             type="button"
             onClick={() => setShowRationale((v) => !v)}
+            aria-expanded={showRationale}
+            aria-controls={`rationale-${task.id}`}
             className="flex w-full items-center justify-between text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)]"
           >
             <span className="flex items-center gap-1.5">
@@ -401,7 +446,10 @@ function DetailBody({
             />
           </button>
           {showRationale ? (
-            <div className="mt-2 rounded-[var(--radius-md)] bg-[var(--ai-soft)] px-3 py-2.5">
+            <div
+              id={`rationale-${task.id}`}
+              className="mt-2 rounded-[var(--radius-md)] bg-[var(--ai-soft)] px-3 py-2.5"
+            >
               <p className="text-[12.5px] leading-[1.55] text-[var(--fg-muted)] whitespace-pre-wrap">
                 {task.rationale ?? "No rationale recorded yet."}
               </p>
@@ -418,6 +466,8 @@ function DetailBody({
           <button
             type="button"
             onClick={() => setShowSource((v) => !v)}
+            aria-expanded={showSource}
+            aria-controls={`source-${task.id}`}
             className="mt-3 flex w-full items-center justify-between text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)]"
           >
             <span>Original capture</span>
@@ -430,7 +480,10 @@ function DetailBody({
             />
           </button>
           {showSource ? (
-            <pre className="mt-2 whitespace-pre-wrap rounded-[var(--radius-md)] bg-[var(--surface-muted)] px-3 py-2.5 font-sans text-[12.5px] text-[var(--fg-muted)] leading-[1.55]">
+            <pre
+              id={`source-${task.id}`}
+              className="mt-2 whitespace-pre-wrap rounded-[var(--radius-md)] bg-[var(--surface-muted)] px-3 py-2.5 font-sans text-[12.5px] text-[var(--fg-muted)] leading-[1.55]"
+            >
               {task.sourceText}
               {task.sourceContext ? `\n\n— Context —\n${task.sourceContext}` : ""}
             </pre>
@@ -440,7 +493,7 @@ function DetailBody({
 
       <FilingStrip task={task} />
 
-      <div className="flex items-center justify-between gap-2 border-t border-[var(--border)] px-4 sm:px-5 py-3 bg-[var(--surface-muted)]">
+      <div className="flex items-center justify-between gap-2 border-t border-[var(--border)] px-4 sm:px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-[var(--surface-muted)]">
         <span className="text-[11.5px] text-[var(--fg-subtle)]">
           Updated {formatExactTime(task.updatedAt)}
         </span>
@@ -459,10 +512,8 @@ function DetailBody({
             variant="ghost"
             size="sm"
             onClick={() => {
-              if (confirm("Delete this task?")) {
-                deleteTask(task.id);
-                onClose();
-              }
+              deleteTaskWithUndo(task.id);
+              onClose();
             }}
             aria-label="Delete task"
           >
@@ -615,6 +666,8 @@ function FilingStrip({ task }: { task: Task }) {
  * task. The MVP never auto-launches an agent; the brief is copied out to
  * wherever the work will happen (an AI agent, a teammate, a doc).
  */
+const BRIEF_FAILED = "Couldn't prepare the brief. Try again.";
+
 function AgentBriefSection({ task }: { task: Task }) {
   const [generating, setGenerating] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -638,9 +691,13 @@ function AgentBriefSection({ task }: { task: Task }) {
       });
       const data = (await res.json().catch(() => ({}))) as {
         error?: string;
+        code?: string;
         task?: Task | null;
       };
-      if (!res.ok) throw new Error(data.error || `Brief failed (${res.status})`);
+      if (!res.ok) {
+        setError(friendlyError(data, BRIEF_FAILED));
+        return;
+      }
       if (data.task) {
         const store = useStore.getState();
         if (getSyncHooks()?.isTaskDirty(task.id)) {
@@ -654,7 +711,7 @@ function AgentBriefSection({ task }: { task: Task }) {
       }
       setExpanded(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Brief generation failed");
+      setError(err instanceof TypeError ? NETWORK_ERROR : BRIEF_FAILED);
     } finally {
       setGenerating(false);
     }
@@ -692,13 +749,17 @@ function AgentBriefSection({ task }: { task: Task }) {
         </Button>
       </div>
       {error ? (
-        <p className="text-[12.5px] text-[var(--warn)] leading-[1.5] mb-2">{error}</p>
+        <p role="alert" className="text-[12.5px] text-[var(--warn)] leading-[1.5] mb-2">
+          {error}
+        </p>
       ) : null}
       {task.agentBrief ? (
         <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-muted)]">
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
+            aria-expanded={expanded}
+            aria-controls={`brief-${task.id}`}
             className="flex w-full items-center justify-between px-3 py-2 text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)]"
           >
             <span>Handoff brief — ready to copy</span>
@@ -711,7 +772,7 @@ function AgentBriefSection({ task }: { task: Task }) {
             />
           </button>
           {expanded ? (
-            <div className="px-3 pb-3">
+            <div id={`brief-${task.id}`} className="px-3 pb-3">
               <pre className="whitespace-pre-wrap font-sans text-[12.5px] leading-[1.55] text-[var(--fg-muted)] max-h-64 overflow-y-auto">
                 {task.agentBrief}
               </pre>
@@ -753,6 +814,11 @@ function ClarifyingQuestion({ task }: { task: Task }) {
   const refresh = useDecisionsStore((s) => s.refresh);
   const [answer, setAnswer] = React.useState("");
   const [busy, setBusy] = React.useState(false);
+  // Inline, not a toast: the sheet covers the toast region.
+  const [replyError, setReplyError] = React.useState<string | null>(null);
+  // Answered elsewhere (another tab, an email link): the question is closed,
+  // so offering the form again would only start a stray re-sift.
+  const [answeredElsewhere, setAnsweredElsewhere] = React.useState(false);
   // A missing decision means "legacy task" only once a fetch made for this
   // question — started after it was shown, and successful — says so. A
   // fetch that failed, or that was already in flight, proves nothing, and
@@ -779,9 +845,14 @@ function ClarifyingQuestion({ task }: { task: Task }) {
     if (!text && !input.option) return;
     if (decision) {
       setBusy(true);
+      setReplyError(null);
       const result = await answerDecision(decision.id, { text, option: input.option ?? null });
       setBusy(false);
-      if (!result.ok) toast(result.error);
+      if (!result.ok) {
+        if (result.gone) setAnsweredElsewhere(true);
+        else setReplyError(result.error);
+        return;
+      }
       setAnswer("");
       return;
     }
@@ -804,9 +875,10 @@ function ClarifyingQuestion({ task }: { task: Task }) {
     if (busy || !checked) return;
     if (decision) {
       setBusy(true);
+      setReplyError(null);
       const result = await dismissDecision(decision.id);
       setBusy(false);
-      if (!result.ok) toast(result.error);
+      if (!result.ok) setReplyError(result.error);
       return;
     }
     updateTask(task.id, { clarifyingQuestion: null }, { editedFields: [] });
@@ -815,58 +887,73 @@ function ClarifyingQuestion({ task }: { task: Task }) {
   return (
     <div
       data-testid="clarifying-question"
-      className="mt-4 rounded-[var(--radius-md)] border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-3.5 py-3"
+      className="mt-4 rounded-[var(--radius-md)] border border-[var(--ai)]/30 bg-[var(--ai-soft)] px-3.5 py-3"
     >
       <div className="flex items-start gap-2">
-        <Sparkles size={13} className="text-[var(--accent)] mt-0.5" />
+        <Sparkles size={13} className="text-[var(--ai)] mt-0.5" />
         <div className="flex-1 min-w-0">
-          <div className="text-eyebrow mb-1 !text-[var(--accent)]">Sifty asks</div>
+          <div className="text-eyebrow mb-1 !text-[var(--ai-text)]">Sifty asks</div>
           <p className="text-[13.5px] leading-[1.5] text-[var(--fg)]">{task.clarifyingQuestion}</p>
-          {options.length ? (
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {options.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  disabled={busy || !checked}
-                  onClick={() => void reply({ option })}
-                  className="inline-flex h-7 items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 text-[12.5px] text-[var(--fg)] hover:bg-[var(--surface-hover)] disabled:opacity-50"
+          {answeredElsewhere ? (
+            <p role="status" className="mt-2 text-[12.5px] leading-[1.5] text-[var(--fg-muted)]">
+              That question was already answered. Sifty is working with that answer.
+            </p>
+          ) : (
+            <>
+              {options.length ? (
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {options.map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      disabled={busy || !checked}
+                      onClick={() => void reply({ option })}
+                      className="inline-flex h-7 items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 text-[12.5px] text-[var(--fg)] hover:bg-[var(--surface-hover)] disabled:opacity-50"
+                    >
+                      {option}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+              <form
+                className="mt-2 flex items-center gap-2"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void reply({ text: answer });
+                }}
+              >
+                <Input
+                  value={answer}
+                  placeholder={options.length ? "Or answer in your own words…" : "Answer briefly…"}
+                  aria-label="Your answer"
+                  maxLength={DECISION_LIMITS.answerText}
+                  onChange={(e) => setAnswer(e.target.value)}
+                  className="h-8 text-[13px] bg-[var(--bg)]"
+                />
+                <Button
+                  size="sm"
+                  variant="primary"
+                  type="submit"
+                  disabled={busy || !checked || !answer.trim()}
                 >
-                  {option}
-                </button>
-              ))}
-            </div>
-          ) : null}
-          <form
-            className="mt-2 flex items-center gap-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void reply({ text: answer });
-            }}
-          >
-            <Input
-              value={answer}
-              placeholder={options.length ? "Or answer in your own words…" : "Answer briefly…"}
-              onChange={(e) => setAnswer(e.target.value)}
-              className="h-8 text-[13px] bg-[var(--bg)]"
-            />
-            <Button
-              size="sm"
-              variant="primary"
-              type="submit"
-              disabled={busy || !checked || !answer.trim()}
-            >
-              Reply
-            </Button>
-          </form>
-          <button
-            type="button"
-            onClick={() => void letSiftyDecide()}
-            disabled={busy || !checked}
-            className="mt-2 text-[12px] text-[var(--fg-muted)] hover:text-[var(--fg)] underline-offset-2 hover:underline"
-          >
-            Let Sifty decide
-          </button>
+                  Reply
+                </Button>
+              </form>
+              {replyError ? (
+                <p role="alert" className="mt-2 text-[12.5px] leading-[1.5] text-[var(--warn)]">
+                  {replyError}
+                </p>
+              ) : null}
+              <button
+                type="button"
+                onClick={() => void letSiftyDecide()}
+                disabled={busy || !checked}
+                className="mt-2 text-[12px] text-[var(--fg-muted)] hover:text-[var(--fg)] underline-offset-2 hover:underline"
+              >
+                Let Sifty decide
+              </button>
+            </>
+          )}
         </div>
       </div>
     </div>
@@ -1159,11 +1246,13 @@ function PriorityEditors({ task }: { task: Task }) {
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <Slider
         label="Urgency"
+        warm={task.urgency >= URGENT_AT}
         value={task.urgency}
         onChange={(v) => updateTask(task.id, { urgency: v }, { editedFields: ["urgency"] })}
       />
       <Slider
         label="Importance"
+        warm={task.importance >= IMPORTANT_AT}
         value={task.importance}
         onChange={(v) => updateTask(task.id, { importance: v }, { editedFields: ["importance"] })}
       />
@@ -1174,10 +1263,13 @@ function PriorityEditors({ task }: { task: Task }) {
 function Slider({
   label,
   value,
+  warm,
   onChange,
 }: {
   label: string;
   value: number;
+  /** Past the urgent/important threshold for this axis. */
+  warm: boolean;
   onChange: (v: number) => void;
 }) {
   return (
@@ -1194,7 +1286,8 @@ function Slider({
         max={100}
         value={Math.round(value * 100)}
         onChange={(e) => onChange(Number(e.target.value) / 100)}
-        className="w-full accent-[var(--accent)]"
+        // Warm only past the same line that makes the priority pill say so.
+        className={cn("w-full", warm ? "accent-[var(--accent)]" : "accent-[var(--fg-muted)]")}
       />
     </label>
   );
@@ -1286,6 +1379,7 @@ function LabelEditor({
             else setAdding(false);
           }}
           placeholder="Label name"
+          aria-label="New label name"
           className="h-6 w-[140px] text-[12px]"
         />
       ) : atCap ? null : (
@@ -1343,8 +1437,20 @@ function SubtaskList({
   onAdd: (title: string) => void;
 }) {
   const [draft, setDraft] = React.useState("");
+  const listRef = React.useRef<HTMLDivElement>(null);
+  const addRef = React.useRef<HTMLInputElement>(null);
+  // After a keyboard removal the button unmounts and focus would fall back to
+  // the top of the sheet; keep it where the user was working instead.
+  const removeWithKeyboard = (index: number, id: string) => {
+    onRemove(id);
+    requestAnimationFrame(() => {
+      const buttons = listRef.current?.querySelectorAll<HTMLButtonElement>("[data-subtask-remove]");
+      const next = buttons?.[Math.min(index, (buttons?.length ?? 1) - 1)];
+      (next ?? addRef.current)?.focus();
+    });
+  };
   return (
-    <div className="flex flex-col gap-1">
+    <div ref={listRef} className="flex flex-col gap-1">
       {pending ? (
         <div className="flex flex-col gap-2.5 px-1.5 py-1" aria-hidden>
           <div className="flex items-center gap-2">
@@ -1357,7 +1463,7 @@ function SubtaskList({
           </div>
         </div>
       ) : null}
-      {subtasks.map((st) => (
+      {subtasks.map((st, index) => (
         <div
           key={st.id}
           className="group flex items-center gap-2 rounded-[var(--radius-sm)] px-1.5 py-1 hover:bg-[var(--surface-muted)]"
@@ -1366,7 +1472,8 @@ function SubtaskList({
             type="button"
             onClick={() => onToggle(st.id)}
             className={cn(
-              "size-[14px] rounded-full border flex items-center justify-center shrink-0",
+              "relative size-[14px] rounded-full border flex items-center justify-center shrink-0",
+              "after:absolute after:-inset-[5px] after:content-['']",
               st.done ? "bg-[var(--done)] border-[var(--done)]" : "border-[var(--border-strong)]",
             )}
             aria-label={st.done ? "Mark incomplete" : "Mark complete"}
@@ -1383,9 +1490,21 @@ function SubtaskList({
           </span>
           <button
             type="button"
-            onClick={() => onRemove(st.id)}
-            className="opacity-0 group-hover:opacity-100 transition-opacity text-[var(--fg-subtle)] hover:text-[var(--warn)]"
-            aria-label="Remove subtask"
+            data-subtask-remove
+            onClick={(e) => {
+              // `detail` is 0 for a click synthesized from Enter or Space.
+              if (e.detail === 0) removeWithKeyboard(index, st.id);
+              else onRemove(st.id);
+            }}
+            className={cn(
+              "-my-1 -mr-1 size-6 shrink-0 inline-flex items-center justify-center rounded-[var(--radius-sm)]",
+              "text-[var(--fg-subtle)] hover:text-[var(--warn)] transition-opacity",
+              // Hover reveals it on desktop; touch has no hover, and
+              // keyboard focus must never land on something invisible.
+              "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
+            )}
+            aria-label={`Remove subtask: ${st.title}`}
           >
             <Trash2 size={12} />
           </button>
@@ -1395,6 +1514,7 @@ function SubtaskList({
         <div className="flex items-center gap-2 mt-1">
           <ArrowRight size={12} className="text-[var(--fg-subtle)]" />
           <input
+            ref={addRef}
             value={draft}
             maxLength={TASK_LIMITS.subtaskTitle}
             onChange={(e) => setDraft(e.target.value)}
@@ -1406,6 +1526,7 @@ function SubtaskList({
               }
             }}
             placeholder="Add a subtask"
+            aria-label="New subtask"
             className="flex-1 bg-transparent text-[13px] text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:outline-none"
           />
         </div>

@@ -15,25 +15,25 @@ export function SiteFooter() {
   return (
     <footer className="relative z-10 border-t border-[var(--border)]">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-5 py-10 sm:px-6 md:flex-row md:items-start md:justify-between">
-        <div className="flex flex-col gap-3">
+        <div className="-mt-2.5 flex flex-col gap-0.5">
           <SiftyWordmark />
           <p className="text-[13px] text-[var(--fg-muted)]">
             © {year} {LEGAL_ENTITY}. Sifty is in early access.
           </p>
         </div>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-[13.5px]">
+        <nav aria-label="Footer" className="-my-3 flex flex-wrap gap-x-6 text-[13.5px]">
           {LINKS.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="text-[var(--fg-muted)] hover:text-[var(--fg)] rounded-[4px]"
+              className="inline-flex min-h-11 items-center text-[var(--fg-muted)] hover:text-[var(--fg)] rounded-[4px]"
             >
               {l.label}
             </Link>
           ))}
           <a
             href={`mailto:${support}`}
-            className="text-[var(--fg-muted)] hover:text-[var(--fg)] rounded-[4px]"
+            className="inline-flex min-h-11 items-center text-[var(--fg-muted)] hover:text-[var(--fg)] rounded-[4px]"
           >
             Support
           </a>

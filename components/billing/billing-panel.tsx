@@ -3,8 +3,10 @@
 import { RedeemInviteForm } from "@/components/billing/redeem-invite-form";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { proPriceLabel } from "@/lib/billing/plans";
 import type { Entitlement } from "@/lib/domain/types";
 import { FREE_SIFTS_PER_DAY, tierLabel, tierSummary } from "@/lib/entitlements/entitlements";
+import Link from "next/link";
 import * as React from "react";
 
 export function BillingPanel({
@@ -21,7 +23,7 @@ export function BillingPanel({
   subscriptionActive: boolean;
 }) {
   const [pending, setPending] = React.useState(false);
-  const [error, setError] = React.useState<string | null>(null);
+  const [error, setError] = React.useState<React.ReactNode>(null);
 
   async function startCheckout(cadence: "monthly" | "yearly") {
     setPending(true);
@@ -34,12 +36,35 @@ export function BillingPanel({
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        throw new Error(data.error ?? "Checkout failed");
+        // 409 (already subscribed) is the one server message written for users.
+        if (res.status === 409 && data.error) {
+          setError(data.error);
+          setPending(false);
+          return;
+        }
+        if (res.status === 401) {
+          setError(
+            <>
+              Your session ended.{" "}
+              <Link
+                href={`/sign-in?next=${encodeURIComponent("/settings/billing")}`}
+                className="underline underline-offset-4"
+              >
+                Sign in again
+              </Link>{" "}
+              to upgrade.
+            </>,
+          );
+          setPending(false);
+          return;
+        }
+        throw new Error(data.error ?? `Checkout failed (${res.status})`);
       }
       const { url } = (await res.json()) as { url: string };
       window.location.href = url;
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Checkout failed");
+      console.error("[billing] checkout:", err);
+      setError("Checkout isn't available right now. Try again in a minute.");
       setPending(false);
     }
   }
@@ -102,14 +127,26 @@ export function BillingPanel({
             {upgradeCopy(entitlement)}
           </p>
           {canCheckout ? (
-            <div className="flex gap-2 mt-4">
-              <Button variant="primary" disabled={pending} onClick={() => startCheckout("monthly")}>
-                Upgrade — Monthly
-              </Button>
-              <Button variant="ghost" disabled={pending} onClick={() => startCheckout("yearly")}>
-                Upgrade — Yearly
-              </Button>
-            </div>
+            <>
+              <div className="flex flex-wrap gap-2 mt-4">
+                <Button
+                  variant="primary"
+                  disabled={pending}
+                  onClick={() => startCheckout("monthly")}
+                >
+                  Upgrade — {proPriceLabel("monthly")}
+                </Button>
+                <Button variant="ghost" disabled={pending} onClick={() => startCheckout("yearly")}>
+                  Upgrade — {proPriceLabel("yearly")}
+                </Button>
+              </div>
+              <Link
+                href="/pricing"
+                className="mt-2 inline-flex min-h-6 items-center text-[13px] text-[var(--fg-muted)] underline-offset-4 hover:text-[var(--fg)] hover:underline"
+              >
+                Compare plans
+              </Link>
+            </>
           ) : null}
           {hasSubscription ? (
             <Button variant="ghost" disabled={pending} onClick={openPortal} className="mt-3">
@@ -159,7 +196,7 @@ function statusLine(ent: Entitlement): string {
 function upgradeCopy(ent: Entitlement): string {
   switch (ent.tier) {
     case "pro":
-      return "Unlimited sifting, autonomous execution budget, and connectors. Pause or cancel anytime from the portal.";
+      return "Unlimited sifting, plus autonomous execution and connectors as they ship. Pause or cancel anytime from the portal.";
     case "comped":
       return ent.compedUntil
         ? "Your invite covers Pro for now. Add a subscription to keep Pro after it ends, or wait until then."
@@ -167,6 +204,6 @@ function upgradeCopy(ent: Entitlement): string {
     case "trialing":
       return "You're on the Pro trial: unlimited sifting. Subscribe to keep it after the trial, or drop to Free and keep capturing with a few sifts a day. Promo codes work at checkout.";
     default:
-      return `Free includes capture, organize, sync, reminders, and ${FREE_SIFTS_PER_DAY} sifts a day. Pro removes the sifting cap and adds autonomous execution and connectors. Promo codes work at checkout.`;
+      return `Free includes capture, organize, sync, reminders, and ${FREE_SIFTS_PER_DAY} sifts a day. Pro removes the sifting cap and adds autonomous execution and connectors as they ship. Promo codes work at checkout.`;
   }
 }

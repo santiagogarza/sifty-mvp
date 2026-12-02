@@ -8,11 +8,14 @@ import type { PriorityBucket } from "./types";
  * lower bar than urgency, which encourages the app to surface meaningful
  * work over reactive work. Tweakable later.
  */
+export const URGENT_AT = 0.6;
+export const IMPORTANT_AT = 0.55;
+
 export function bucketFromScalars(urgency: number, importance: number): PriorityBucket {
   const u = clamp01(urgency);
   const i = clamp01(importance);
-  const isUrgent = u >= 0.6;
-  const isImportant = i >= 0.55;
+  const isUrgent = u >= URGENT_AT;
+  const isImportant = i >= IMPORTANT_AT;
   if (isUrgent && isImportant) return "do_now";
   if (!isUrgent && isImportant) return "schedule";
   if (isUrgent && !isImportant) return "delegate";
@@ -53,6 +56,26 @@ export function priorityPillLabel(bucket: PriorityBucket): string {
       return "Low priority";
     case "unset":
       return "Not ranked";
+  }
+}
+
+/**
+ * One word for the compact pill on phones, where the full label would eat
+ * the title's width. Distinct per bucket, so "Urgent" alone keeps meaning
+ * urgent-but-not-important; both axes together read as "Top".
+ */
+export function priorityShortLabel(bucket: PriorityBucket): string {
+  switch (bucket) {
+    case "do_now":
+      return "Top";
+    case "schedule":
+      return "Important";
+    case "delegate":
+      return "Urgent";
+    case "drop":
+      return "Low";
+    case "unset":
+      return "Unranked";
   }
 }
 

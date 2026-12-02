@@ -14,6 +14,15 @@ import * as React from "react";
  *  - "Ready" should disappear after a brief moment in the row, but stays
  *    visible in the detail sheet.
  */
+/** The words `AiStatusInline` shows, or null when it renders nothing. */
+export function aiStatusText(status: AiStatus, stage?: SiftStage | null): string | null {
+  if (status === "ready" || status === "idle") return null;
+  if (status === "pending" || status === "running") {
+    return status === "running" && stage ? SIFT_STAGE_LABELS[stage] : "Organizing";
+  }
+  return "Couldn't organize";
+}
+
 export function AiStatusInline({
   status,
   stage,
@@ -23,7 +32,8 @@ export function AiStatusInline({
   stage?: SiftStage | null;
   className?: string;
 }) {
-  if (status === "ready" || status === "idle") return null;
+  const text = aiStatusText(status, stage);
+  if (!text) return null;
   if (status === "pending" || status === "running") {
     return (
       <span
@@ -35,7 +45,7 @@ export function AiStatusInline({
         data-testid="ai-status"
       >
         <Sparkles size={11} />
-        {status === "running" && stage ? SIFT_STAGE_LABELS[stage] : "Organizing"}
+        {text}
       </span>
     );
   }
@@ -43,7 +53,7 @@ export function AiStatusInline({
     <span
       className={cn("inline-flex items-center gap-1.5 text-[11.5px] text-[var(--warn)]", className)}
     >
-      Couldn't organize
+      {text}
     </span>
   );
 }

@@ -67,7 +67,7 @@ export function TaskList({
 
   const { ghosts, dismissGhost } = useCompletionGhosts(tasks);
 
-  // Range selection (Shift+click). The anchor is the last plainly clicked
+  // Range selection (Shift+click, Shift+arrows). The anchor is the last plainly clicked
   // or keyboard-active row; selection only ever contains visible ids.
   const [selectedIds, setSelectedIds] = React.useState<ReadonlySet<string>>(() => new Set());
   const anchorRef = React.useRef<string | null>(null);
@@ -97,6 +97,21 @@ export function TaskList({
     if (range.length === 0) return;
     anchorRef.current = anchor;
     setSelectedIds(new Set(range));
+  };
+
+  // Shift+Up/Down: move the active row and extend the selection to it. A
+  // fresh range starts at the row the keyboard is on, not a stale click.
+  const extendSelection = (step: 1 | -1) => {
+    const from = tasks[activeIndex];
+    const next = from ? Math.min(tasks.length - 1, Math.max(0, activeIndex + step)) : 0;
+    const target = tasks[next];
+    if (!target) return;
+    const anchor = anchorRef.current;
+    if (selectedIds.size === 0 || !anchor || !visibleIds.includes(anchor)) {
+      anchorRef.current = (from ?? target).id;
+    }
+    selectRangeTo(target.id);
+    setActiveIndex(next);
   };
 
   const openRow = (id: string) => {
@@ -143,7 +158,10 @@ export function TaskList({
   React.useEffect(() => {
     if (!autoFocus || tasks.length === 0 || didInitialFocus.current) return;
     didInitialFocus.current = true;
-    listRef.current?.focus({ preventScroll: true });
+    // A fresh document counts programmatic focus as :focus-visible, which
+    // would ring the whole list in the accent on every page load. The ring
+    // still shows once the user actually navigates with the keyboard.
+    listRef.current?.focus({ preventScroll: true, focusVisible: false } as FocusOptions);
   }, [tasks.length, autoFocus]);
 
   React.useEffect(() => {
@@ -160,10 +178,16 @@ export function TaskList({
       if (cancelled || selectedIds.size > 0) e.preventDefault();
       return;
     }
+    // The bulk bar sits inside the listbox: Enter and letters there belong
+    // to its buttons, not to row navigation.
+    if ((e.target as HTMLElement).closest('[role="toolbar"]')) return;
     if (tasks.length === 0) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (handleSnoozeKey(e)) return;
-    if (e.key === "ArrowDown" || e.key === "j") {
+    if (e.shiftKey && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+      e.preventDefault();
+      extendSelection(e.key === "ArrowDown" ? 1 : -1);
+    } else if (e.key === "ArrowDown" || e.key === "j") {
       e.preventDefault();
       setActiveIndex((i) => Math.min(tasks.length - 1, Math.max(0, i + 1)));
     } else if (e.key === "ArrowUp" || e.key === "k") {
@@ -173,6 +197,12 @@ export function TaskList({
       e.preventDefault();
       const t = tasks[activeIndex];
       if (t) openRow(t.id);
+    } else if (e.key === "x" && !e.repeat) {
+      // Same toggle as the row's circle, which is kept out of the Tab order.
+      const t = tasks[activeIndex];
+      if (!t) return;
+      e.preventDefault();
+      toggleCompleteWithUndo(t);
     }
   };
 
@@ -217,7 +247,9 @@ export function TaskList({
     <div
       ref={listRef}
       role="listbox"
-      tabIndex={0}
+      // One Tab stop for the whole list: the container until a row is
+      // active, then that row (roving tabindex).
+      tabIndex={activeIndex >= 0 ? -1 : 0}
       aria-label="Tasks"
       aria-multiselectable
       onKeyDown={onKeyDown}
@@ -421,6 +453,28 @@ export function snoozeTask(task: Task, preset: SnoozePreset): void {
       run: () => updateTask(task.id, { due: previousDue }, { editedFields: ["due"] }),
     },
   });
+}
+
+/**
+ * `x`: the keyboard twin of the row's circle. A single key is easy to
+ * mis-press, so it confirms with an undoable toast that puts the task back
+ * in the status it came from (the ghost alone is mouse-only and brief).
+ */
+export function toggleCompleteWithUndo(task: Task): void {
+  const { updateTask } = useStore.getState();
+  const previous = task.lifecycle;
+  const completing = previous !== "done";
+  updateTask(task.id, { lifecycle: completing ? "done" : "active" });
+  toast(`${completing ? "Completed" : "Reopened"} "${shortTitle(task.title)}"`, {
+    action: {
+      label: "Undo",
+      run: () => updateTask(task.id, { lifecycle: previous }),
+    },
+  });
+}
+
+function shortTitle(title: string): string {
+  return title.length > 48 ? `${title.slice(0, 47).trimEnd()}…` : title;
 }
 
 interface CompletionGhost {

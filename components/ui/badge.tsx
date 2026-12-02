@@ -8,9 +8,9 @@ const badgeVariants = cva(
     variants: {
       tone: {
         neutral: "bg-[var(--surface-muted)] border-[var(--border)] text-[var(--fg-muted)]",
-        ember: "bg-[var(--accent-soft)] border-transparent text-[var(--accent)]",
-        mist: "bg-[var(--ai-soft)] border-transparent text-[var(--ai)]",
-        sage: "bg-[oklch(94%_0.02_160)] dark:bg-[oklch(20%_0.02_160)] border-transparent text-[var(--done)]",
+        ember: "bg-[var(--accent-soft)] border-transparent text-[var(--accent-text)]",
+        mist: "bg-[var(--ai-soft)] border-transparent text-[var(--ai-text)]",
+        sage: "bg-[oklch(94%_0.02_160)] dark:bg-[oklch(20%_0.02_160)] border-transparent text-[var(--done-text)]",
         rose: "bg-[oklch(95%_0.02_18)] dark:bg-[oklch(22%_0.02_18)] border-transparent text-[var(--warn)]",
         violet:
           "bg-[oklch(94%_0.025_290)] dark:bg-[oklch(22%_0.03_290)] border-transparent text-[oklch(56%_0.18_290)]",

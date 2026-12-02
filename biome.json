@@ -9,6 +9,7 @@
     "ignoreUnknown": true,
     "ignore": [
       ".next/**",
+      ".next-signed-out/**",
       "node_modules/**",
       "next-env.d.ts",
       "drizzle/**",

@@ -4,6 +4,7 @@ import { focusScore } from "@/lib/domain/priority";
 import { toLocalIsoDate } from "@/lib/domain/snooze";
 import { isTodayTaskOnDay } from "@/lib/domain/today";
 import type { Lifecycle, Task } from "@/lib/domain/types";
+import { isOverdue } from "@/lib/utils/dates";
 import { useMemo } from "react";
 import { useStore } from "./store";
 
@@ -195,4 +196,27 @@ export function computeTaskCounts(tasks: Task[], now = new Date()): TaskCounts {
 export function useTaskCounts(): TaskCounts {
   const tasks = useStore((s) => s.tasks);
   return useMemo(() => computeTaskCounts(tasks), [tasks]);
+}
+
+/** Which bottom-nav lists hold something overdue (the only time a count earns the accent). */
+export interface OverdueSlots {
+  today: boolean;
+  focus: boolean;
+  inbox: boolean;
+}
+
+export function computeOverdueSlots(tasks: Task[], now = new Date()): OverdueSlots {
+  const slots: OverdueSlots = { today: false, focus: false, inbox: false };
+  for (const t of tasks) {
+    if (!isOverdue(t.due, now)) continue;
+    if (isTodayTask(t, now)) slots.today = true;
+    if (t.lifecycle === "active") slots.focus = true;
+    if (t.lifecycle === "inbox") slots.inbox = true;
+  }
+  return slots;
+}
+
+export function useOverdueSlots(): OverdueSlots {
+  const tasks = useStore((s) => s.tasks);
+  return useMemo(() => computeOverdueSlots(tasks), [tasks]);
 }

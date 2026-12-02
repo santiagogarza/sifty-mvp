@@ -31,3 +31,6 @@ test-results/
 coverage/
 /.swc
 evals/.results/
+
+# e2e signed-out dev server (playwright.config.ts)
+.next-signed-out/

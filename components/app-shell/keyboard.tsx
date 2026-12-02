@@ -17,6 +17,19 @@ export function isEditableTarget(target: EventTarget | null): boolean {
 }
 
 /**
+ * A board card mid keyboard-drag (dnd-kit marks it `aria-pressed="true"`).
+ * The drag sensor reads every key on the document, so a dialog opened now
+ * would feed its typing into the hidden drag.
+ */
+export function isKeyboardDragTarget(target: EventTarget | null): boolean {
+  return (
+    target instanceof HTMLElement &&
+    target.getAttribute("aria-pressed") === "true" &&
+    target.hasAttribute("aria-roledescription")
+  );
+}
+
+/**
  * Which global action a keydown maps to, or null. Pure so the filter is
  * testable: Cmd/Ctrl+K works everywhere; the single-key bindings never fire
  * while typing, and never with a modifier held (Shift excepted, since `?`
@@ -33,6 +46,7 @@ export function globalShortcutFor(e: {
   // Auto-repeat from a held key must not re-fire (a held `?` would flicker
   // the sheet and leave it in whatever state the release lands on).
   if (e.repeat) return null;
+  if (isKeyboardDragTarget(e.target)) return null;
   if (e.key === "k" && (e.metaKey || e.ctrlKey)) return "command";
   if (isEditableTarget(e.target)) return null;
   if (e.metaKey || e.ctrlKey || e.altKey) return null;

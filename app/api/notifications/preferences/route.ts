@@ -1,7 +1,7 @@
 import { getSession } from "@/lib/auth/session";
 import { getRepos } from "@/lib/db/repos";
 import { PreferencesSchema, resolvePreferences } from "@/lib/notifications/preferences";
-import { isPushConfigured } from "@/lib/notifications/push";
+import { readPreferencesView } from "@/lib/notifications/preferences-view";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -19,30 +19,7 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request) {
   const session = await getSession(req);
   if (!session) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
-  const repos = getRepos();
-  const [row, subscriptions, recent] = await Promise.all([
-    repos.notificationPreferences.get(session.user.id),
-    repos.pushSubscriptions.listForUser(session.user.id),
-    repos.notificationSends.listForUser(session.user.id, 5),
-  ]);
-  return NextResponse.json({
-    preferences: resolvePreferences(row),
-    pushConfigured: isPushConfigured(),
-    pushSubscriptions: subscriptions.map((s) => ({
-      id: s.id,
-      endpoint: s.endpoint,
-      userAgent: s.userAgent,
-      createdAt: s.createdAt,
-      lastUsedAt: s.lastUsedAt,
-    })),
-    recentSends: recent.map((s) => ({
-      kind: s.kind,
-      channel: s.channel,
-      periodKey: s.periodKey,
-      status: s.status,
-      sentAt: s.sentAt,
-    })),
-  });
+  return NextResponse.json(await readPreferencesView(getRepos(), session.user.id));
 }
 
 export async function PUT(req: Request) {
