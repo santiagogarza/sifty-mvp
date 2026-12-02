@@ -16,6 +16,13 @@ describe("SyncNotice", () => {
     );
   });
 
+  it("a change that failed to send says so even when the last pull was fine", () => {
+    render(<SyncNotice error={null} rejected={0} unsent={1} />);
+    expect(screen.getByTestId("sync-notice")).toHaveTextContent(
+      "Can't reach Sifty. Saved on this device.",
+    );
+  });
+
   it("counts rejected changes, singular and plural", () => {
     const { unmount } = render(<SyncNotice error={null} rejected={1} />);
     expect(screen.getByTestId("sync-notice")).toHaveTextContent(

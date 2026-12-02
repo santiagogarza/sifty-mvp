@@ -19,7 +19,8 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 vi.mock("@/lib/store/sync", () => ({
-  useServerSync: () => ({ hydrated: true, error: null, rejected: 0 }),
+  useServerSync: () => ({ hydrated: true, error: null, rejected: 0, unsentTasks: [] }),
+  useSyncStatus: () => ({ rejected: 0, unsentTasks: [] }),
 }));
 vi.mock("@/lib/ai/run-triage", () => ({
   resiftTask: vi.fn(),

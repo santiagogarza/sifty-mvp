@@ -181,6 +181,7 @@ function AppFrameInner({
         rejected={sync.rejected}
         // Only task views render the Try again card; elsewhere the pill keeps Retry.
         onRetry={workspaceUnknown && isTaskView(pathname) ? undefined : sync.retry}
+        unsent={sync.unsentTasks.length}
       />
     </FrameContext.Provider>
   );
@@ -230,10 +231,13 @@ export function SyncNotice({
   error,
   rejected,
   onRetry,
+  unsent = 0,
 }: {
   error: string | null;
   rejected: number;
   onRetry?: () => Promise<void>;
+  /** Changes whose last send failed and will be retried. */
+  unsent?: number;
 }) {
   const [retrying, setRetrying] = React.useState(false);
   const retryRef = React.useRef<HTMLButtonElement>(null);
@@ -258,11 +262,12 @@ export function SyncNotice({
       }
     }, 0);
   };
-  const message = error
-    ? "Can't reach Sifty. Saved on this device."
-    : rejected > 0
-      ? `${rejected === 1 ? "One change" : `${rejected} changes`} couldn't sync. Kept on this device.`
-      : null;
+  const message =
+    error || unsent > 0
+      ? "Can't reach Sifty. Saved on this device."
+      : rejected > 0
+        ? `${rejected === 1 ? "One change" : `${rejected} changes`} couldn't sync. Kept on this device.`
+        : null;
   if (!message) return null;
   return (
     <div
