@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [master, main, production]
+    branches: [master, main, production, project/sifty-polish]
   pull_request:
-    branches: [master, main, production]
+    branches: [master, main, production, project/sifty-polish]
 
 permissions:
   contents: read
@@ -45,8 +45,9 @@ jobs:
 
   db:
     name: Postgres repo tests (production only)
-    # Only for the production branch and PRs into it; master's demo CI is unchanged.
-    if: github.ref_name == 'production' || github.base_ref == 'production'
+    # Only for production, the project/sifty-polish integration branch, and PRs
+    # into them; master's demo CI is unchanged.
+    if: github.ref_name == 'production' || github.base_ref == 'production' || github.ref_name == 'project/sifty-polish' || github.base_ref == 'project/sifty-polish'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -92,7 +93,7 @@ jobs:
     # needs no key and fails only on schema/rubric regressions or a prompt
     # edited without a version bump. Cost drift is a warning annotation.
     # Real-model runs live in evals-nightly.yml.
-    if: github.ref_name == 'production' || github.base_ref == 'production'
+    if: github.ref_name == 'production' || github.base_ref == 'production' || github.ref_name == 'project/sifty-polish' || github.base_ref == 'project/sifty-polish'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
