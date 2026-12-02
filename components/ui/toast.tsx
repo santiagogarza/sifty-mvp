@@ -77,7 +77,7 @@ export function Toaster() {
         // Clear of the bottom nav and of the sync notice's slot (it sits
         // 92px up and may wrap to two lines), so Undo is never painted over.
         "bottom-[172px] left-1/2 -translate-x-1/2",
-        "md:bottom-4 md:left-auto md:right-4 md:translate-x-0 md:items-end",
+        "md:bottom-[calc(1rem+env(safe-area-inset-bottom))] md:left-auto md:right-[calc(1rem+env(safe-area-inset-right))] md:translate-x-0 md:items-end",
       )}
     >
       {toasts.map((t) => (

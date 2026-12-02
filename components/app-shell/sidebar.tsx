@@ -52,7 +52,8 @@ export function Sidebar() {
   return (
     <TooltipProvider>
       <aside
-        className="hidden md:flex md:flex-col md:gap-6 md:py-6 md:px-3 md:w-[212px] md:shrink-0
+        className="hidden md:flex md:flex-col md:gap-6 md:py-6 md:px-3 md:shrink-0
+        md:-ml-[env(safe-area-inset-left)] md:pl-[calc(0.75rem+env(safe-area-inset-left))] md:w-[calc(212px+env(safe-area-inset-left))]
         border-r border-[var(--border)] bg-[var(--bg-sunken)]/50
         relative z-10"
       >

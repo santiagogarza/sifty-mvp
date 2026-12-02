@@ -69,7 +69,8 @@ export function BottomNav({ onCapture }: { onCapture: () => void }) {
       aria-label="Main"
       className="md:hidden fixed bottom-0 inset-x-0 z-30
       border-t border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur
-      pb-[max(env(safe-area-inset-bottom),8px)] pt-2"
+      pb-[max(env(safe-area-inset-bottom),8px)] pt-2
+      pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"
     >
       <ul className="grid grid-cols-5 items-end px-2">
         {items.map((item) => {

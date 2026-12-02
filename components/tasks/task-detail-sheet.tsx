@@ -444,7 +444,7 @@ function DetailBody({
 
       <FilingStrip task={task} />
 
-      <div className="flex items-center justify-between gap-2 border-t border-[var(--border)] px-4 sm:px-5 py-3 bg-[var(--surface-muted)]">
+      <div className="flex items-center justify-between gap-2 border-t border-[var(--border)] px-4 sm:px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-[var(--surface-muted)]">
         <span className="text-[11.5px] text-[var(--fg-subtle)]">
           Updated {formatExactTime(task.updatedAt)}
         </span>

@@ -129,8 +129,8 @@ export function CaptureDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent placement="top" className="overflow-hidden">
-        <div className="flex items-center justify-between px-5 pt-4 pb-2">
+      <DialogContent placement="top" className="flex flex-col overflow-hidden">
+        <div className="flex shrink-0 items-center justify-between px-5 pt-4 pb-2">
           <div className="flex items-center gap-2">
             <Sparkles size={14} className="text-[var(--ai)]" />
             <DialogTitle>Capture</DialogTitle>
@@ -140,7 +140,7 @@ export function CaptureDialog({
           </DialogDescription>
         </div>
 
-        <div className="px-5 pb-2">
+        <div className="min-h-0 overflow-y-auto px-5 pb-2">
           <Textarea
             ref={textRef}
             placeholder="What do you need to do?"
@@ -200,7 +200,7 @@ export function CaptureDialog({
           ) : null}
         </div>
 
-        <div className="flex items-center justify-between gap-2 border-t border-[var(--border)] px-5 py-3 bg-[var(--surface-muted)]">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-t border-[var(--border)] px-5 py-3 bg-[var(--surface-muted)]">
           <button
             type="button"
             onClick={() => setShowContext((v) => !v)}
