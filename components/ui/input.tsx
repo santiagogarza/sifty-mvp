@@ -45,3 +45,57 @@ export const Textarea = React.forwardRef<
     />
   );
 });
+
+/**
+ * A bare textarea that grows to fit its text, including soft-wrapped lines,
+ * so nothing hides behind an inner scrollbar. Unstyled: callers supply the look.
+ */
+export const AutoGrowTextarea = React.forwardRef<
+  HTMLTextAreaElement,
+  React.TextareaHTMLAttributes<HTMLTextAreaElement>
+>(function AutoGrowTextarea({ rows = 1, value, style, ...props }, forwardedRef) {
+  const innerRef = React.useRef<HTMLTextAreaElement | null>(null);
+  const setRef = React.useCallback(
+    (el: HTMLTextAreaElement | null) => {
+      innerRef.current = el;
+      if (typeof forwardedRef === "function") forwardedRef(el);
+      else if (forwardedRef) forwardedRef.current = el;
+    },
+    [forwardedRef],
+  );
+
+  const fit = React.useCallback(() => {
+    const el = innerRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    const border = el.offsetHeight - el.clientHeight;
+    el.style.height = `${el.scrollHeight + border}px`;
+  }, []);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: refit whenever the text changes
+  React.useLayoutEffect(fit, [fit, value]);
+
+  // Wrapping changes with width (rotation, sidebar, window resize).
+  React.useEffect(() => {
+    const el = innerRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    let lastWidth = el.clientWidth;
+    const ro = new ResizeObserver(() => {
+      if (el.clientWidth === lastWidth) return;
+      lastWidth = el.clientWidth;
+      fit();
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [fit]);
+
+  return (
+    <textarea
+      ref={setRef}
+      rows={rows}
+      value={value}
+      style={{ overflow: "hidden", resize: "none", ...style }}
+      {...props}
+    />
+  );
+});
