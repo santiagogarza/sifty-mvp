@@ -181,6 +181,19 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
               ? "Create account"
               : "Sign in"}
         </Button>
+        {mode === "sign-up" ? (
+          <p className="text-[12px] leading-[1.5] text-[var(--fg-muted)]">
+            By creating an account you agree to the{" "}
+            <Link href="/terms" className="underline underline-offset-2 hover:text-[var(--fg)]">
+              Terms
+            </Link>{" "}
+            and{" "}
+            <Link href="/privacy" className="underline underline-offset-2 hover:text-[var(--fg)]">
+              Privacy Policy
+            </Link>
+            .
+          </p>
+        ) : null}
       </form>
 
       {mode === "sign-in" ? (
