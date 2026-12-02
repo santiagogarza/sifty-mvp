@@ -20,6 +20,7 @@ export default function DonePage() {
         selector={selectDoneTasks}
         emptyTitle="Nothing finished yet."
         emptyDescription="Completed tasks land here, so checking one off never loses it."
+        emptyCapture={false}
       />
       <DroppedSection />
     </PageShell>

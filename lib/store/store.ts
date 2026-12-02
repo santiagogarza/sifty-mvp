@@ -116,6 +116,8 @@ interface SiftyState {
     due?: string | null;
     /** Provisional title when it should differ from the raw text (date phrase removed). */
     title?: string | null;
+    /** Where the capture lands; defaults to the Inbox. The sift only routes Inbox tasks. */
+    lifecycle?: Lifecycle;
   }) => Task;
   updateTask: (
     id: string,
@@ -254,7 +256,7 @@ export const useStore = create<SiftyState>()(
             return { instanceScope: scope === "instance" ? { ...rest, [taskId]: true } : rest };
           }),
 
-        createTask: ({ sourceText, sourceContext, due, title }) => {
+        createTask: ({ sourceText, sourceContext, due, title, lifecycle }) => {
           const now = new Date().toISOString();
           const text = sourceText.trim();
           const titleSource = title?.trim() || text;
@@ -270,7 +272,7 @@ export const useStore = create<SiftyState>()(
             title: provisionalTitle,
             description: sourceContext?.trim() || null,
             nextAction: null,
-            lifecycle: "inbox",
+            lifecycle: lifecycle ?? "inbox",
             aiStatus: "pending",
             aiError: null,
             aiAttempts: 0,

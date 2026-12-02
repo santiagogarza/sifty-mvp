@@ -13,10 +13,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 let serverReady = false;
 let syncError: string | null = null;
 const retrySync = vi.fn(async () => {});
+const openCapture = vi.fn();
 vi.mock("@/components/app-shell/app-frame", () => ({
   useFrame: () => ({
     openDetail: vi.fn(),
-    openCapture: vi.fn(),
+    openCapture,
     openCommand: vi.fn(),
     get serverReady() {
       return serverReady;
@@ -36,6 +37,7 @@ beforeEach(() => {
   serverReady = false;
   syncError = null;
   retrySync.mockClear();
+  openCapture.mockClear();
   useStore.setState({ hydrated: true, tasks: [], labels: [], viewMode: "list" });
 });
 
@@ -178,5 +180,45 @@ describe("TaskView failed first load", () => {
     renderInbox();
     expect(screen.getByText("Cached task")).toBeInTheDocument();
     expect(screen.queryByTestId("task-load-error")).toBeNull();
+  });
+});
+
+describe("TaskView empty-state capture", () => {
+  beforeEach(() => {
+    serverReady = true;
+  });
+
+  it("captures into the view's own status and drops the Inbox-only C hint", () => {
+    render(
+      <TaskView
+        title="Someday"
+        selector={() => []}
+        emptyTitle="Empty shelf."
+        emptyCapture="someday"
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Capture a task" }));
+    expect(openCapture).toHaveBeenCalledWith({ lifecycle: "someday" });
+    expect(screen.queryByText(/or press/)).toBeNull();
+  });
+
+  it("defaults to the Inbox", () => {
+    renderInbox();
+    fireEvent.click(screen.getByRole("button", { name: "Capture a task" }));
+    expect(openCapture).toHaveBeenCalledWith({ lifecycle: "inbox" });
+    expect(screen.getByText(/or press/)).toBeInTheDocument();
+  });
+
+  it("offers no capture when the view opts out (Done)", () => {
+    render(
+      <TaskView
+        title="Done"
+        selector={() => []}
+        emptyTitle="Nothing finished yet."
+        emptyCapture={false}
+      />,
+    );
+    expect(screen.getByText("Nothing finished yet.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Capture a task" })).toBeNull();
   });
 });

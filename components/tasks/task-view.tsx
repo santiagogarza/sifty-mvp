@@ -3,7 +3,7 @@
 import { useFrame } from "@/components/app-shell/app-frame";
 import { PageHeader } from "@/components/app-shell/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { Task } from "@/lib/domain/types";
+import type { Lifecycle, Task } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
 import { cn } from "@/lib/utils/cn";
 import * as React from "react";
@@ -30,6 +30,7 @@ export function TaskView({
   selector,
   emptyTitle,
   emptyDescription,
+  emptyCapture,
   rightSlot,
   aboveList,
 }: {
@@ -39,6 +40,8 @@ export function TaskView({
   selector: (tasks: Task[]) => Task[];
   emptyTitle: string;
   emptyDescription?: string;
+  /** Where the empty state's capture button files the task, or `false` to hide it. */
+  emptyCapture?: Lifecycle | false;
   rightSlot?: React.ReactNode;
   /** Rendered between the welcome card and the list, in list mode only. */
   aboveList?: React.ReactNode;
@@ -104,7 +107,13 @@ export function TaskView({
         <TaskList
           tasks={visible}
           onOpen={openDetail}
-          emptyState={<TaskEmptyState title={emptyTitle} description={emptyDescription} />}
+          emptyState={
+            <TaskEmptyState
+              title={emptyTitle}
+              description={emptyDescription}
+              capture={emptyCapture}
+            />
+          }
         />
       )}
     </>
