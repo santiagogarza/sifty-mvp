@@ -26,3 +26,11 @@ describe("LoadError", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: "Try again" })).toBeEnabled());
   });
 });
+
+describe("LoadError retry failures", () => {
+  it("swallows a rejecting onRetry and re-enables the button", async () => {
+    render(<LoadError title="Couldn't load." onRetry={() => Promise.reject(new Error("nope"))} />);
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Try again" })).toBeEnabled());
+  });
+});

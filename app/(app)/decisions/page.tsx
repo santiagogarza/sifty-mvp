@@ -49,6 +49,7 @@ function DecisionsView() {
   const decisions = useDecisionsStore((s) => s.decisions);
   const tasks = useDecisionsStore((s) => s.tasks);
   const loaded = useDecisionsStore((s) => s.loaded);
+  const everLoaded = useDecisionsStore((s) => s.everLoaded);
   const error = useDecisionsStore((s) => s.error);
   const refresh = useDecisionsStore((s) => s.refresh);
 
@@ -85,7 +86,12 @@ function DecisionsView() {
             : describeWaiting(questions, proposals)
         }
       />
-      {loaded && error && count === 0 ? (
+      {loaded && error && everLoaded ? (
+        <p role="status" className="mb-3 text-[13px] text-[var(--fg-muted)]">
+          Couldn't refresh. Showing what was loaded earlier.
+        </p>
+      ) : null}
+      {loaded && error && !everLoaded ? (
         <LoadError
           testId="decisions-load-error"
           title="Couldn't load your decisions."

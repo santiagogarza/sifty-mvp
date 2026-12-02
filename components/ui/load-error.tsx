@@ -26,6 +26,8 @@ export function LoadError({
     setRetrying(true);
     try {
       await onRetry();
+    } catch {
+      // The caller owns the error state; a failed retry just leaves it shown.
     } finally {
       setRetrying(false);
     }
