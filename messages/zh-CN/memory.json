@@ -1,17 +1,17 @@
 {
-  "title": "Memory",
-  "eyebrow": "Sifty's memory of you",
-  "heading": "What Sifty assumes",
-  "description": "Pinned notes are included in AI context when triaging. Anything here is editable. Sifty never saves a memory on its own — you write it, or confirm what it noticed in Decisions.",
-  "placeholder": "A preference, a fact, or a piece of context Sifty should remember…",
-  "add": "Add memory",
-  "empty": "No memories yet.",
+  "title": "记忆",
+  "eyebrow": "Sifty 对你的记忆",
+  "heading": "Sifty 的默认认知",
+  "description": "置顶的记忆会在梳理任务时作为 AI 上下文。这里的所有内容都可以编辑。Sifty 从不自行保存记忆——要么由你写下，要么由你在“待决策”中确认它注意到的内容。",
+  "placeholder": "Sifty 应该记住的偏好、事实或背景信息…",
+  "add": "添加记忆",
+  "empty": "还没有记忆。",
   "kind": {
-    "preference": "preference",
-    "fact": "fact",
-    "context": "context"
+    "preference": "偏好",
+    "fact": "事实",
+    "context": "背景"
   },
-  "pin": "Pin",
-  "unpin": "Unpin",
-  "delete": "Delete memory"
+  "pin": "置顶",
+  "unpin": "取消置顶",
+  "delete": "删除记忆"
 }

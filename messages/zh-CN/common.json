@@ -1,87 +1,87 @@
 {
   "actions": {
-    "back": "Back",
-    "cancel": "Cancel",
-    "close": "Close",
-    "confirm": "Confirm",
-    "continue": "Continue",
-    "delete": "Delete",
-    "dismiss": "Dismiss",
-    "edit": "Edit",
-    "retry": "Try again",
-    "save": "Save",
-    "undo": "Undo"
+    "back": "返回",
+    "cancel": "取消",
+    "close": "关闭",
+    "confirm": "确认",
+    "continue": "继续",
+    "delete": "删除",
+    "dismiss": "忽略",
+    "edit": "编辑",
+    "retry": "重试",
+    "save": "保存",
+    "undo": "撤销"
   },
   "states": {
-    "loading": "Loading…",
-    "saving": "Saving…",
-    "saved": "Saved"
+    "loading": "加载中…",
+    "saving": "保存中…",
+    "saved": "已保存"
   },
   "status": {
     "inbox": {
-      "label": "Inbox",
-      "short": "Inbox",
-      "description": "New — not yet sorted"
+      "label": "收件箱",
+      "short": "收件箱",
+      "description": "新任务，尚未整理"
     },
     "active": {
-      "label": "Focus",
-      "short": "Focus",
-      "description": "Committed — working on it"
+      "label": "专注",
+      "short": "专注",
+      "description": "已承诺，正在推进"
     },
     "waiting": {
-      "label": "Waiting on",
-      "short": "Waiting on",
-      "description": "Handed off — the ball is with someone else"
+      "label": "等待中",
+      "short": "等待中",
+      "description": "已交出，球在别人手里"
     },
     "someday": {
-      "label": "Someday",
-      "short": "Someday",
-      "description": "Not now, maybe later"
+      "label": "以后再说",
+      "short": "以后再说",
+      "description": "现在不做，以后再看"
     },
     "done": {
-      "label": "Done",
-      "short": "Done",
-      "description": "Finished"
+      "label": "已完成",
+      "short": "已完成",
+      "description": "已经做完"
     },
     "dropped": {
-      "label": "Dropped",
-      "short": "Dropped",
-      "description": "Let go — kept for reference"
+      "label": "已放弃",
+      "short": "已放弃",
+      "description": "不再推进，留作参考"
     }
   },
   "tiers": {
     "label": {
-      "creator": "Creator",
+      "creator": "创建者",
       "comped": "Pro",
       "pro": "Pro",
-      "trialing": "Pro trial",
-      "free": "Free"
+      "trialing": "Pro 试用",
+      "free": "免费版"
     },
     "summary": {
-      "creator": "Creator — unlimited",
-      "comped": "Pro via invite code",
-      "compedUntil": "Pro via invite code — until {date}",
-      "pro": "Sifty Pro — subscription active",
-      "trialing": "Pro trial",
-      "trialingUntil": "Pro trial — ends {date}",
-      "free": "Free — {count, plural, one {# sift} other {# sifts}} a day"
+      "creator": "创建者 — 无限制",
+      "comped": "Pro（邀请码）",
+      "compedUntil": "Pro（邀请码）— 有效期至 {date}",
+      "pro": "Sifty Pro — 订阅生效中",
+      "trialing": "Pro 试用",
+      "trialingUntil": "Pro 试用 — {date} 结束",
+      "free": "免费版 — 每天 {count, plural, other {# 次梳理}}"
     }
   },
   "dates": {
-    "today": "Today",
-    "tomorrow": "Tomorrow",
-    "yesterday": "Yesterday",
-    "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
-    "justNow": "just now",
-    "minutesAgo": "{count}m ago",
-    "hoursAgo": "{count}h ago"
+    "today": "今天",
+    "tomorrow": "明天",
+    "yesterday": "昨天",
+    "daysAgo": "{count, plural, other {# 天前}}",
+    "justNow": "刚刚",
+    "minutesAgo": "{count} 分钟前",
+    "hoursAgo": "{count} 小时前"
   },
   "snooze": {
-    "tomorrow": "Tomorrow",
-    "next_week": "Next week"
+    "tomorrow": "明天",
+    "next_week": "下周"
   },
   "language": {
-    "label": "Language",
-    "change": "Change language (current: {language})"
+    "label": "语言",
+    "change": "切换语言（当前：{language}）"
   }
 }

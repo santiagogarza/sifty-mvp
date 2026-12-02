@@ -1,81 +1,81 @@
 {
   "nav": {
-    "today": "Today",
-    "decisions": "Decisions",
-    "memory": "Memory",
-    "settings": "Settings",
-    "billing": "Billing",
-    "waitingOnYou": "Waiting on you",
-    "more": "More",
-    "tipLabel": "Tip",
-    "tipTooltip": "Pro tip: press / to open the command palette and c to capture.",
-    "tipBody": "Press <key>c</key> anywhere to capture. Press <key>/</key> to search and navigate."
+    "today": "今天",
+    "decisions": "待决策",
+    "memory": "记忆",
+    "settings": "设置",
+    "billing": "账单",
+    "waitingOnYou": "等你处理",
+    "more": "更多",
+    "tipLabel": "提示",
+    "tipTooltip": "小技巧：按 / 打开命令面板，按 c 记录任务。",
+    "tipBody": "在任意位置按 <key>c</key> 记录任务，按 <key>/</key> 搜索和跳转。"
   },
   "topBar": {
-    "openCommandPalette": "Open command palette",
-    "searchAndJump": "Search & jump",
-    "capture": "Capture",
-    "captureTask": "Capture task",
-    "decisionsWaiting": "{count, plural, =0 {Decisions} other {Decisions, # waiting}}"
+    "openCommandPalette": "打开命令面板",
+    "searchAndJump": "搜索与跳转",
+    "capture": "记录",
+    "captureTask": "记录任务",
+    "decisionsWaiting": "{count, plural, =0 {待决策} other {待决策，# 项等你处理}}"
   },
   "sync": {
-    "offline": "Can't reach Sifty — changes are saved locally and will sync.",
-    "rejected": "{count, plural, one {One change} other {# changes}} couldn't sync to your account — kept on this device."
+    "offline": "无法连接 Sifty — 更改已保存在本地，恢复连接后会自动同步。",
+    "rejected": "{count, plural, other {# 项更改}}未能同步到你的账号，已保留在此设备上。"
   },
   "palette": {
-    "title": "Command palette",
-    "description": "Search the app, jump to a task, or run a command.",
-    "placeholder": "Search or run a command…",
-    "empty": "Nothing matches “{query}”.",
+    "title": "命令面板",
+    "description": "搜索应用、跳转到任务或执行命令。",
+    "placeholder": "搜索或执行命令…",
+    "empty": "没有与“{query}”匹配的结果。",
     "groups": {
-      "task": "Tasks",
-      "navigate": "Navigate",
-      "system": "System"
+      "task": "任务",
+      "navigate": "导航",
+      "system": "系统"
     },
-    "goTo": "Go to {view}",
-    "captureNew": "Capture new task",
-    "switchToList": "Switch to list view",
-    "switchToBoard": "Switch to board view",
-    "toggleTheme": "Toggle theme",
-    "shortcuts": "Keyboard shortcuts"
+    "goTo": "前往{view}",
+    "captureNew": "记录新任务",
+    "switchToList": "切换到列表视图",
+    "switchToBoard": "切换到看板视图",
+    "toggleTheme": "切换主题",
+    "shortcuts": "键盘快捷键"
   },
   "shortcuts": {
-    "title": "Shortcuts",
-    "description": "Work the list without touching the mouse.",
-    "then": "then",
-    "or": "or",
+    "title": "快捷键",
+    "description": "不碰鼠标也能处理整个列表。",
+    "then": "然后",
+    "or": "或",
     "keys": {
       "click": "点击"
     },
     "groups": {
-      "capture": "Capture",
-      "navigate": "Navigate",
-      "tasks": "Tasks",
-      "decisions": "Decisions",
-      "help": "Help"
+      "capture": "记录",
+      "navigate": "导航",
+      "tasks": "任务",
+      "decisions": "待决策",
+      "help": "帮助"
     },
     "items": {
-      "capture": "Capture a task",
-      "submitCapture": "Submit the capture",
-      "closeCapture": "Close capture (your draft is kept)",
-      "commandPalette": "Command palette",
-      "moveDown": "Move down the list",
-      "moveUp": "Move up the list",
-      "openTask": "Open the highlighted task",
-      "closeOverlay": "Close the open overlay or clear a selection",
-      "snoozeTomorrow": "Snooze until tomorrow",
-      "snoozeNextWeek": "Snooze until next week",
-      "selectRange": "Select a range of tasks",
-      "duplicate": "Duplicate the open task",
-      "answerQuestion": "Type an answer to the highlighted question",
-      "pickAnswer": "Pick a suggested answer",
-      "letSiftyDecide": "Let Sifty decide",
-      "toggleSheet": "Show or hide this sheet"
+      "capture": "记录任务",
+      "submitCapture": "提交记录",
+      "closeCapture": "关闭记录窗口（草稿会保留）",
+      "commandPalette": "命令面板",
+      "moveDown": "在列表中下移",
+      "moveUp": "在列表中上移",
+      "openTask": "打开选中的任务",
+      "closeOverlay": "关闭当前浮层或清除选择",
+      "snoozeTomorrow": "推迟到明天",
+      "snoozeNextWeek": "推迟到下周",
+      "selectRange": "连续选择多个任务",
+      "duplicate": "复制当前打开的任务",
+      "answerQuestion": "为选中的问题输入回答",
+      "pickAnswer": "选择建议的回答",
+      "letSiftyDecide": "交给 Sifty 决定",
+      "toggleSheet": "显示或隐藏此面板"
     }
   },
   "notFound": {
-    "title": "This corner is empty.",
-    "body": "Maybe the link is old, or the task moved on. Either way, your inbox is over here.",
-    "back": "Back to Today"
+    "title": "这里空空如也。",
+    "body": "可能是链接过期了，也可能是任务已经挪走了。总之，你的收件箱在这边。",
+    "back": "返回今天"
   }
 }

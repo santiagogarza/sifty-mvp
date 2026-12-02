@@ -299,6 +299,12 @@ html:lang(ur) body {
   line-height: 1.35;
 }
 
+/* CJK breaks between any two characters, which strands a lone 字 on the
+ * last line of short headlines. */
+:lang(zh-CN) .text-display {
+  text-wrap: balance;
+}
+
 :is(:lang(ar), :lang(ur), :lang(hi), :lang(bn), :lang(zh-CN)) .text-eyebrow {
   font-size: 12px;
   text-transform: none;

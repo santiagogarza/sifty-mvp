@@ -1,97 +1,97 @@
 {
-  "title": "Settings",
-  "description": "A small set of controls. The rest of Sifty stays out of your way.",
+  "title": "设置",
+  "description": "只有少量选项，其余时候 Sifty 不会打扰你。",
   "account": {
-    "title": "Account",
-    "descriptionBypass": "Running with SIFTY_DISABLE_AUTH=1 — sign-in is bypassed for local development.",
-    "description": "Capture, organize, and sync are free for everyone. Sifting with AI is where plans differ.",
-    "siftsUnlimited": "{count, plural, one {# sift} other {# sifts}} today — unlimited",
-    "siftsFree": "{used} of {cap} free sifts used today",
-    "siftsFairUse": "{count, plural, one {# sift} other {# sifts}} today — unlimited, fair-use cap {cap}/day",
-    "billing": "Billing",
-    "notifications": "Notifications",
-    "aiCosts": "AI costs",
-    "signOut": "Sign out",
-    "signingOut": "Signing out…"
+    "title": "账号",
+    "descriptionBypass": "当前以 SIFTY_DISABLE_AUTH=1 运行——本地开发时跳过登录。",
+    "description": "记录、整理和同步对所有人免费，各套餐的区别在于 AI 梳理。",
+    "siftsUnlimited": "今天已梳理 {count, plural, other {# 次}} — 不限次数",
+    "siftsFree": "今天已使用 {used} 次免费梳理，共 {cap} 次",
+    "siftsFairUse": "今天已梳理 {count, plural, other {# 次}} — 不限次数，合理使用上限为每天 {cap} 次",
+    "billing": "账单",
+    "notifications": "通知",
+    "aiCosts": "AI 费用",
+    "signOut": "退出登录",
+    "signingOut": "正在退出…"
   },
   "sessions": {
-    "title": "Sessions",
-    "description": "Every device signed in to this account. Signing out elsewhere takes effect immediately.",
-    "loading": "Loading sessions…",
-    "thisDevice": "This device",
-    "lastActive": "Last active {when}",
-    "signOut": "Sign out",
-    "signingOut": "Signing out…",
-    "signOutOthers": "{count, plural, one {Sign out # other device} other {Sign out # other devices}}",
-    "unknownDevice": "Unknown device",
-    "browser": "Browser",
-    "browserOnOs": "{browser} on {os}",
-    "justNow": "just now",
-    "minutesAgo": "{count} min ago",
-    "hoursAgo": "{count} h ago"
+    "title": "会话",
+    "description": "所有登录了此账号的设备。在其他设备上退出登录会立即生效。",
+    "loading": "正在加载会话…",
+    "thisDevice": "此设备",
+    "lastActive": "最近活跃：{when}",
+    "signOut": "退出登录",
+    "signingOut": "正在退出…",
+    "signOutOthers": "{count, plural, other {退出其他 # 台设备}}",
+    "unknownDevice": "未知设备",
+    "browser": "浏览器",
+    "browserOnOs": "{os} 上的 {browser}",
+    "justNow": "刚刚",
+    "minutesAgo": "{count} 分钟前",
+    "hoursAgo": "{count} 小时前"
   },
   "language": {
-    "title": "Language",
-    "description": "The language Sifty uses on this browser."
+    "title": "语言",
+    "description": "Sifty 在你的所有设备和邮件中使用的语言。"
   },
   "appearance": {
-    "title": "Appearance",
-    "description": "Sifty looks best in the dark, but it's your call.",
-    "system": "System",
-    "light": "Light",
-    "dark": "Dark"
+    "title": "外观",
+    "description": "Sifty 在深色模式下最好看，不过由你决定。",
+    "system": "跟随系统",
+    "light": "浅色",
+    "dark": "深色"
   },
   "model": {
-    "title": "AI model",
-    "description": "Pick the trade-off between speed and depth. Each choice sets a primary model and a fallback from another provider, so an outage never stalls your list. Edits you make are protected from being overwritten.",
+    "title": "AI 模型",
+    "description": "在速度和深度之间做取舍。每个选项都会设置一个主模型，以及一个来自其他服务商的备用模型，这样任何一家出故障都不会卡住你的列表。你手动修改过的内容不会被覆盖。",
     "provider": "{provider, select, anthropic {Anthropic} openai {OpenAI} other {{provider}}}",
-    "routes": "Sift: {fast} · Plan: {deep}",
+    "routes": "梳理：{fast} · 规划：{deep}",
     "options": {
       "recommended": {
-        "label": "Recommended",
-        "description": "Claude Haiku for everyday sifting, Claude Sonnet when a task needs a plan."
+        "label": "推荐",
+        "description": "日常梳理用 Claude Haiku，任务需要规划时用 Claude Sonnet。"
       },
       "quality": {
-        "label": "Best quality",
-        "description": "Claude Sonnet for everything. Slower and pricier; worth it for high-stakes lists."
+        "label": "质量优先",
+        "description": "全部使用 Claude Sonnet。速度较慢、费用较高，适合事关重大的列表。"
       },
       "fast": {
-        "label": "Fastest",
-        "description": "Claude Haiku for everything, including planning. Best for capture-heavy days."
+        "label": "速度优先",
+        "description": "全部使用 Claude Haiku，包括规划。适合需要大量记录的日子。"
       },
       "openai": {
-        "label": "Prefer OpenAI",
-        "description": "GPT-5 mini and GPT-5 first, with Claude as the fallback."
+        "label": "优先 OpenAI",
+        "description": "优先使用 GPT-5 mini 和 GPT-5，Claude 作为备用。"
       }
     }
   },
   "behavior": {
-    "title": "AI behavior",
-    "description": "Provider keys and the transport (AI Gateway or direct) are set in the server environment. Sifty never asks for a key in the browser.",
-    "promptVersion": "Prompt version",
-    "triageModel": "Triage model",
-    "minDelay": "Min visible delay",
-    "editedProtected": "Edited fields protected",
-    "yes": "Yes"
+    "title": "AI 行为",
+    "description": "服务商密钥和传输方式（AI Gateway 或直连）在服务器环境中配置。Sifty 从不在浏览器中索要密钥。",
+    "promptVersion": "提示词版本",
+    "triageModel": "分类模型",
+    "minDelay": "最短显示延迟",
+    "editedProtected": "保护已编辑字段",
+    "yes": "是"
   },
   "data": {
-    "title": "Data",
-    "description": "Tasks, labels, and memories sync to your account. This browser also keeps a local cache for instant loads — resetting it does not delete synced data.",
-    "export": "Export your data",
-    "resetCache": "Reset local cache",
-    "resetConfirm": "Reset this browser's local Sifty cache? Synced data is unaffected.",
-    "exportNote": "The export is a JSON file with your tasks, labels, memories, and AI runs."
+    "title": "数据",
+    "description": "任务、标签和记忆会同步到你的账号。此浏览器还保留一份本地缓存以便快速加载——重置缓存不会删除已同步的数据。",
+    "export": "导出数据",
+    "resetCache": "重置本地缓存",
+    "resetConfirm": "重置此浏览器中的 Sifty 本地缓存？已同步的数据不受影响。",
+    "exportNote": "导出文件为 JSON 格式，包含你的任务、标签、记忆和 AI 运行记录。"
   },
   "deleteAccount": {
-    "title": "Delete account",
-    "description": "Permanently deletes your account, every task, label, memory, and AI run, and cancels any subscription. There is no undo — export first if you want a copy.",
-    "open": "Delete account…",
-    "dialogTitle": "Delete your account?",
-    "dialogBody": "This removes everything in Sifty for <hl>{email}</hl> and cancels any subscription. It cannot be undone.",
-    "confirmLabel": "Type your email to confirm",
-    "keep": "Keep account",
-    "deleting": "Deleting…",
-    "confirm": "Delete everything",
-    "error": "Couldn't delete the account."
+    "title": "删除账号",
+    "description": "永久删除你的账号以及所有任务、标签、记忆和 AI 运行记录，并取消所有订阅。此操作无法撤销——如需保留副本，请先导出。",
+    "open": "删除账号…",
+    "dialogTitle": "删除你的账号？",
+    "dialogBody": "这会删除 <hl>{email}</hl> 在 Sifty 中的所有内容，并取消所有订阅。此操作无法撤销。",
+    "confirmLabel": "输入你的邮箱以确认",
+    "keep": "保留账号",
+    "deleting": "删除中…",
+    "confirm": "全部删除",
+    "error": "无法删除账号。"
   }
 }
