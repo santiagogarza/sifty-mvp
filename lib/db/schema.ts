@@ -48,6 +48,8 @@ export const users = pgTable(
     trialStartedAt: timestamp("trial_started_at", { withTimezone: true }),
     /** Stripe customer id, set on first checkout. */
     stripeCustomerId: text("stripe_customer_id"),
+    /** Chosen language (`lib/i18n/config` Locale); null follows the browser. */
+    locale: text("locale"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },

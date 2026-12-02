@@ -55,8 +55,8 @@
 
   /* Type scale — modular, slightly tightened. */
   --font-sans: "InterVariable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-    "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Newsreader", ui-serif, Georgia, "Times New Roman", serif;
+    "Helvetica Neue", Arial, var(--font-scripts), sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, "Times New Roman", var(--font-scripts), serif;
   --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Monaco, "Courier New", monospace;
 
   /* Easing — never bouncy. The app is calm. */
@@ -69,6 +69,19 @@
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-xl: 16px;
+}
+
+:root {
+  /* Script fallbacks (app/fonts.ts) follow the system stack, so each script
+   * uses an installed font first and downloads Noto only when it must. */
+  --font-scripts:
+    "Segoe UI Arabic", "Geeza Pro", var(--font-noto-arabic), "Nirmala UI",
+    "Kohinoor Devanagari", var(--font-noto-devanagari), "Kohinoor Bangla", "Bangla Sangam MN",
+    var(--font-noto-bengali), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", var(--font-noto-sc);
+  /* Urdu reads in Nastaliq, not the Naskh style Arabic fonts draw. */
+  --font-urdu: var(--font-noto-nastaliq), "Jameel Noori Nastaleeq", "Urdu Typesetting",
+    var(--font-sans);
 }
 
 /* -----------------------------------------------------------------
@@ -265,6 +278,30 @@ button,
   font-weight: 380;
   letter-spacing: -0.02em;
   line-height: 1.05;
+}
+
+/* Per-script typography. Tracking breaks Arabic joining and Indic
+ * conjuncts, and tall scripts clip at Latin display line heights. */
+:lang(ur) {
+  font-family: var(--font-urdu);
+}
+
+html:lang(ur) body {
+  line-height: 2;
+}
+
+:is(:lang(ar), :lang(ur), :lang(hi), :lang(bn)),
+:is(:lang(ar), :lang(ur), :lang(hi), :lang(bn)) * {
+  letter-spacing: normal !important;
+}
+
+:is(:lang(ar), :lang(ur), :lang(hi), :lang(bn), :lang(zh-CN)) .text-display {
+  line-height: 1.35;
+}
+
+:is(:lang(ar), :lang(ur), :lang(hi), :lang(bn), :lang(zh-CN)) .text-eyebrow {
+  font-size: 12px;
+  text-transform: none;
 }
 
 .text-num {

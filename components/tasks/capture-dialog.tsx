@@ -157,7 +157,7 @@ export function CaptureDialog({
             <div className="mt-2 flex flex-wrap items-center gap-2 animate-fade-in">
               <span
                 data-testid="capture-due-chip"
-                className="inline-flex h-7 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] pl-2.5 pr-1 text-[12.5px] text-[var(--fg)]"
+                className="inline-flex h-7 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] ps-2.5 pe-1 text-[12.5px] text-[var(--fg)]"
               >
                 <CalendarDays size={12} className="text-[var(--fg-muted)]" />
                 <span>
@@ -205,7 +205,7 @@ export function CaptureDialog({
             onClick={() => setShowContext((v) => !v)}
             className="text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors flex items-center gap-1.5"
           >
-            <ArrowUpRight size={12} />
+            <ArrowUpRight size={12} className="rtl:-scale-x-100" />
             {showContext ? t("hideContext") : t("addContext")}
           </button>
           <div className="flex items-center gap-3">
@@ -224,7 +224,7 @@ export function CaptureDialog({
             <span className="hidden sm:flex items-center gap-1.5 text-[11.5px] text-[var(--fg-subtle)]">
               <Kbd>⌘</Kbd>
               <Kbd>↵</Kbd>
-              <span className="ml-1">{t("submitHint")}</span>
+              <span className="ms-1">{t("submitHint")}</span>
             </span>
             <Button variant="primary" onClick={submit} disabled={!text.trim()}>
               {t("submit")}

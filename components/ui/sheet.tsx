@@ -42,12 +42,12 @@ export const SheetContent = React.forwardRef<
         ref={ref}
         className={cn(
           "fixed z-50",
-          "left-0 right-0 bottom-0 max-h-[88dvh] rounded-t-[var(--radius-xl)]",
-          "sm:left-auto sm:bottom-0 sm:top-0 sm:right-0 sm:max-h-none sm:rounded-t-none sm:rounded-l-[var(--radius-xl)]",
+          "start-0 end-0 bottom-0 max-h-[88dvh] rounded-t-[var(--radius-xl)]",
+          "sm:start-auto sm:bottom-0 sm:top-0 sm:end-0 sm:max-h-none sm:rounded-t-none sm:rounded-s-[var(--radius-xl)]",
           "sm:w-[min(560px,90vw)]",
-          "border-t sm:border-t-0 sm:border-l border-[var(--border-strong)]",
+          "border-t sm:border-t-0 sm:border-s border-[var(--border-strong)]",
           "bg-[var(--bg-elevated)]",
-          "shadow-[-40px_0_80px_-30px_oklch(0%_0_0/0.4)]",
+          "shadow-[-40px_0_80px_-30px_oklch(0%_0_0/0.4)] rtl:shadow-[40px_0_80px_-30px_oklch(0%_0_0/0.4)]",
           "data-[state=open]:animate-rise",
           // overflow-hidden keeps the bottom sheet's rounded corners honest
           // and makes the body region (not the panel) the thing that scrolls

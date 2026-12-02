@@ -120,7 +120,7 @@ export function SettingsClient({ account }: { account: SettingsAccount }) {
             ) : null}
             {account.authBypass ? null : (
               <Button variant="ghost" size="sm" onClick={signOut} disabled={signingOut}>
-                <LogOut size={13} />
+                <LogOut size={13} className="rtl:-scale-x-100" />
                 {signingOut ? t("account.signingOut") : t("account.signOut")}
               </Button>
             )}
@@ -156,7 +156,7 @@ export function SettingsClient({ account }: { account: SettingsAccount }) {
                 onClick={() => setTheme(opt.key)}
                 className={cn(
                   "rounded-[var(--radius-md)] border px-3 py-3",
-                  "flex flex-col items-start gap-2 text-left transition-colors",
+                  "flex flex-col items-start gap-2 text-start transition-colors",
                   active
                     ? "border-[var(--accent)] bg-[var(--accent-soft)]"
                     : "border-[var(--border)] hover:bg-[var(--surface-hover)]",
@@ -188,7 +188,7 @@ export function SettingsClient({ account }: { account: SettingsAccount }) {
                 aria-pressed={active}
                 data-testid={`model-option-${p.id}`}
                 className={cn(
-                  "rounded-[var(--radius-md)] border px-3.5 py-3 text-left transition-colors",
+                  "rounded-[var(--radius-md)] border px-3.5 py-3 text-start transition-colors",
                   active
                     ? "border-[var(--accent)] bg-[var(--accent-soft)]"
                     : "border-[var(--border)] hover:bg-[var(--surface-hover)]",

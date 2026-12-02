@@ -56,7 +56,7 @@ export function Sidebar() {
     <TooltipProvider>
       <aside
         className="hidden md:flex md:flex-col md:gap-6 md:py-6 md:px-3 md:w-[212px] md:shrink-0
-        border-r border-[var(--border)] bg-[var(--bg-sunken)]/50
+        border-e border-[var(--border)] bg-[var(--bg-sunken)]/50
         relative z-10"
       >
         <Link href="/today" className="flex items-center gap-2 px-2.5">

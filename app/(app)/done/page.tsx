@@ -59,8 +59,8 @@ function DroppedSection() {
         <ChevronRight
           size={13}
           className={cn(
-            "transition-transform duration-200 ease-[var(--ease-product)]",
-            expanded && "rotate-90",
+            "transition-transform duration-200 ease-[var(--ease-product)] rtl:-scale-x-100",
+            expanded && "rotate-90 rtl:-rotate-90",
           )}
         />
       </button>

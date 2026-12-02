@@ -25,7 +25,7 @@ export function DecisionsEmptyState() {
       <p className="mt-1.5 mx-auto max-w-prose text-[13px] leading-[1.5] text-[var(--fg-muted)]">
         {t("subtitle")}
       </p>
-      <ul className="mx-auto mt-5 flex max-w-[440px] flex-col gap-2.5 text-left text-[13px] text-[var(--fg-muted)]">
+      <ul className="mx-auto mt-5 flex max-w-[440px] flex-col gap-2.5 text-start text-[13px] text-[var(--fg-muted)]">
         <li className="flex items-start gap-2.5">
           <Sparkles size={13} className="mt-[3px] shrink-0 text-[var(--accent)]" />
           <span>{t.rich("questions", { hl })}</span>

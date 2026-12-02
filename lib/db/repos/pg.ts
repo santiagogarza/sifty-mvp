@@ -99,6 +99,7 @@ export function createPostgresRepos(): Repos {
         email: row!.email,
         displayName: row!.displayName,
         isCreator: row!.isCreator,
+        locale: row!.locale ?? null,
         createdAt: row!.createdAt.toISOString(),
       };
     },
@@ -111,6 +112,7 @@ export function createPostgresRepos(): Repos {
         email: row.email,
         displayName: row.displayName,
         isCreator: row.isCreator,
+        locale: row.locale ?? null,
         createdAt: row.createdAt.toISOString(),
       };
     },
@@ -126,6 +128,7 @@ export function createPostgresRepos(): Repos {
         email: row.email,
         displayName: row.displayName,
         isCreator: row.isCreator,
+        locale: row.locale ?? null,
         createdAt: row.createdAt.toISOString(),
       };
     },
@@ -134,6 +137,13 @@ export function createPostgresRepos(): Repos {
       await db
         .update(schema.users)
         .set({ isCreator, updatedAt: new Date() })
+        .where(eq(schema.users.id, userId));
+    },
+    async setLocale(userId, locale) {
+      const db = getDb();
+      await db
+        .update(schema.users)
+        .set({ locale, updatedAt: new Date() })
         .where(eq(schema.users.id, userId));
     },
     async setStripeCustomerId(userId, customerId) {
@@ -156,6 +166,7 @@ export function createPostgresRepos(): Repos {
         email: row.email,
         displayName: row.displayName,
         isCreator: row.isCreator,
+        locale: row.locale ?? null,
         createdAt: row.createdAt.toISOString(),
       }));
     },
@@ -171,6 +182,7 @@ export function createPostgresRepos(): Repos {
         email: row.email,
         displayName: row.displayName,
         isCreator: row.isCreator,
+        locale: row.locale ?? null,
         createdAt: row.createdAt.toISOString(),
       };
     },

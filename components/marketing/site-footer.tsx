@@ -1,3 +1,4 @@
+import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { SiftyWordmark } from "@/components/marketing/sifty-wordmark";
 import { LEGAL_ENTITY, getSupportEmail } from "@/lib/site/config";
 import { useTranslations } from "next-intl";
@@ -22,6 +23,7 @@ export function SiteFooter() {
           <p className="text-[13px] text-[var(--fg-muted)]">
             {t("copyright", { year: String(year), entity: LEGAL_ENTITY })}
           </p>
+          <LanguageSwitcher align="start" className="-ms-2.5 self-start" />
         </div>
         <nav aria-label={t("navLabel")} className="flex flex-wrap gap-x-6 gap-y-2 text-[13.5px]">
           {LINKS.map((l) => (

@@ -626,7 +626,9 @@ function Switch({
       <span
         className={cn(
           "inline-flex h-4 w-4 items-center justify-center rounded-full bg-white shadow transition-transform",
-          checked ? "translate-x-[18px]" : "translate-x-[2px]",
+          checked
+            ? "translate-x-[18px] rtl:-translate-x-[18px]"
+            : "translate-x-[2px] rtl:-translate-x-[2px]",
         )}
       >
         {checked ? <Check size={10} className="text-[var(--accent)]" /> : null}

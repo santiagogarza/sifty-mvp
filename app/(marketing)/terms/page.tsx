@@ -50,7 +50,7 @@ export default async function TermsPage() {
 
       <Section id="acceptable" title={t("acceptable.title")}>
         <p>{t("acceptable.intro")}</p>
-        <ul className="list-disc pl-5 flex flex-col gap-1.5">
+        <ul className="list-disc ps-5 flex flex-col gap-1.5">
           <li>{t("acceptable.law")}</li>
           <li>{t("acceptable.interfere")}</li>
           <li>{t("acceptable.resell")}</li>

@@ -1,9 +1,21 @@
 /**
- * Locales Sifty ships. English is the default and the fallback for any key a
- * catalog has not translated yet. Edge-safe: imported by the request config
- * and the client language picker alike.
+ * Locales Sifty ships. English is the source language, the default, and the
+ * fallback for any key a catalog has not translated yet. Edge-safe: imported
+ * by middleware, the request config, and the client language switcher.
  */
-export const LOCALES = ["en", "es"] as const;
+export const LOCALES = [
+  "en",
+  "es",
+  "zh-CN",
+  "hi",
+  "fr",
+  "ar",
+  "bn",
+  "pt-BR",
+  "ru",
+  "ur",
+  "id",
+] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "en";
@@ -12,12 +24,96 @@ export const DEFAULT_LOCALE: Locale = "en";
 export const LOCALE_COOKIE = "NEXT_LOCALE";
 export const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
-/** Each language named in itself, so the picker is readable in any locale. */
+/** `?lang=xx` on any page switches language (used by hreflang links). */
+export const LOCALE_QUERY_PARAM = "lang";
+
+/** Set by middleware when `?lang=` arrives, so the same request renders in it. */
+export const LOCALE_HEADER = "x-sifty-locale";
+
+/** Each language named in itself, so the switcher is readable in any locale. */
 export const LOCALE_NAMES: Record<Locale, string> = {
   en: "English",
   es: "Español",
+  "zh-CN": "简体中文",
+  hi: "हिन्दी",
+  fr: "Français",
+  ar: "العربية",
+  bn: "বাংলা",
+  "pt-BR": "Português (Brasil)",
+  ru: "Русский",
+  ur: "اردو",
+  id: "Bahasa Indonesia",
 };
+
+/** English names, for tooling output and the translator guide. */
+export const LOCALE_ENGLISH_NAMES: Record<Locale, string> = {
+  en: "English",
+  es: "Spanish",
+  "zh-CN": "Chinese (Simplified)",
+  hi: "Hindi",
+  fr: "French",
+  ar: "Arabic (Modern Standard)",
+  bn: "Bengali",
+  "pt-BR": "Portuguese (Brazil)",
+  ru: "Russian",
+  ur: "Urdu",
+  id: "Indonesian",
+};
+
+const RTL_LOCALES: ReadonlySet<Locale> = new Set(["ar", "ur"]);
+
+export type Direction = "ltr" | "rtl";
+
+export function localeDirection(locale: Locale): Direction {
+  return RTL_LOCALES.has(locale) ? "rtl" : "ltr";
+}
 
 export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && (LOCALES as readonly string[]).includes(value);
+}
+
+/**
+ * Map any BCP 47 tag to a supported locale: exact match first
+ * (`pt-BR`), then case-insensitive (`zh-cn`), then by language with
+ * regional and script variants folded in (`zh-Hans-SG` → `zh-CN`,
+ * `pt-PT` → `pt-BR`, `es-MX` → `es`).
+ */
+export function matchLocale(tag: string | null | undefined): Locale | null {
+  if (!tag) return null;
+  const clean = tag.trim().replace(/_/g, "-");
+  if (!clean || clean === "*") return null;
+  if (isLocale(clean)) return clean;
+  const lower = clean.toLowerCase();
+  const exact = LOCALES.find((l) => l.toLowerCase() === lower);
+  if (exact) return exact;
+  const language = lower.split("-")[0];
+  if (language === "zh") {
+    // Traditional Chinese readers are better served by English than by
+    // Simplified until a zh-TW catalog exists.
+    return /-(hant|tw|hk|mo)\b/.test(lower) ? null : "zh-CN";
+  }
+  return LOCALES.find((l) => l.split("-")[0] === language) ?? null;
+}
+
+/**
+ * Best supported locale for an `Accept-Language` header, honoring q-values
+ * and header order; null when nothing matches.
+ */
+export function negotiateLocale(header: string | null | undefined): Locale | null {
+  if (!header) return null;
+  const ranked = header
+    .split(",")
+    .map((part, index) => {
+      const [tag = "", ...params] = part.trim().split(";");
+      const q = params.map((p) => p.trim()).find((p) => p.startsWith("q="));
+      const quality = q ? Number.parseFloat(q.slice(2)) : 1;
+      return { tag, quality: Number.isFinite(quality) ? quality : 0, index };
+    })
+    .filter((entry) => entry.tag && entry.quality > 0)
+    .sort((a, b) => b.quality - a.quality || a.index - b.index);
+  for (const { tag } of ranked) {
+    const match = matchLocale(tag);
+    if (match) return match;
+  }
+  return null;
 }

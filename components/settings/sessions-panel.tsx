@@ -80,7 +80,7 @@ export function SessionsPanel() {
                   <div className="text-[13.5px] text-[var(--fg)] truncate">
                     {device.label}
                     {isCurrent ? (
-                      <span className="ml-2 text-[11px] uppercase tracking-wide text-[var(--accent)]">
+                      <span className="ms-2 text-[11px] uppercase tracking-wide text-[var(--accent)]">
                         {t("thisDevice")}
                       </span>
                     ) : null}

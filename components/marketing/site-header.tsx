@@ -1,3 +1,4 @@
+import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { SiftyWordmark } from "@/components/marketing/sifty-wordmark";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { cn } from "@/lib/utils/cn";
@@ -10,7 +11,7 @@ export function SiteHeader() {
     <header className="relative z-10">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-20 focus:rounded-[var(--radius-sm)] focus:bg-[var(--surface)] focus:px-3 focus:py-2 focus:text-[13px]"
+        className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-3 focus:z-20 focus:rounded-[var(--radius-sm)] focus:bg-[var(--surface)] focus:px-3 focus:py-2 focus:text-[13px]"
       >
         {t("skipToContent")}
       </a>
@@ -20,6 +21,7 @@ export function SiteHeader() {
       >
         <SiftyWordmark />
         <div className="flex items-center gap-1 sm:gap-2">
+          <LanguageSwitcher />
           <Link
             href="/pricing"
             className={cn(

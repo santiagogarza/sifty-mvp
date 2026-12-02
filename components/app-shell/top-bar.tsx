@@ -1,6 +1,7 @@
 "use client";
 
 import { useOpenDecisionCount } from "@/components/decisions/decisions-sync";
+import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
 import { cn } from "@/lib/utils/cn";
@@ -51,6 +52,7 @@ export function TopBar({
 
       <div className="flex items-center gap-2">
         {rightSlot}
+        <LanguageSwitcher showLabel={false} />
         {/* Phones have no sidebar and the bottom nav is full, so the one
             thing that must stay reachable — what is waiting on you — rides
             in the top bar. */}
@@ -78,7 +80,7 @@ export function TopBar({
         >
           <Plus size={14} strokeWidth={2.4} />
           {t("capture")}
-          <Kbd className="!h-4 ml-1 bg-[oklch(0%_0_0/0.18)] text-[var(--accent-fg)] border-[oklch(100%_0_0/0.15)]">
+          <Kbd className="!h-4 ms-1 bg-[oklch(0%_0_0/0.18)] text-[var(--accent-fg)] border-[oklch(100%_0_0/0.15)]">
             C
           </Kbd>
         </Button>
@@ -97,7 +99,7 @@ function MobileDecisionsLink() {
       className="md:hidden relative flex h-9 w-9 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] transition-colors"
     >
       <MessageCircleQuestion size={15} />
-      <DecisionCount value={count} className="absolute -top-1.5 -right-1.5" />
+      <DecisionCount value={count} className="absolute -top-1.5 -end-1.5" />
     </Link>
   );
 }

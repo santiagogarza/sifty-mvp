@@ -268,12 +268,12 @@ const DecisionCard = React.forwardRef<
           type="button"
           onClick={() => decision.taskId && openDetail(decision.taskId)}
           disabled={!decision.taskId}
-          className="group/title min-w-0 text-left text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)] inline-flex items-center gap-1 disabled:hover:text-[var(--fg-muted)]"
+          className="group/title min-w-0 text-start text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)] inline-flex items-center gap-1 disabled:hover:text-[var(--fg-muted)]"
         >
           <span className="truncate">{title}</span>
           <ArrowUpRight
             size={12}
-            className="shrink-0 opacity-0 group-hover/title:opacity-100 transition-opacity"
+            className="shrink-0 opacity-0 group-hover/title:opacity-100 transition-opacity rtl:-scale-x-100"
           />
         </button>
         <span className="shrink-0 text-[11.5px] text-[var(--fg-subtle)] tabular-nums">

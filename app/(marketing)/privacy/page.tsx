@@ -35,7 +35,7 @@ export default async function PrivacyPage() {
       </Section>
 
       <Section id="collect" title={t("collect.title")}>
-        <ul className="list-disc pl-5 flex flex-col gap-1.5">
+        <ul className="list-disc ps-5 flex flex-col gap-1.5">
           <li>{t.rich("collect.account", { strong })}</li>
           <li>{t.rich("collect.content", { strong })}</li>
           <li>{t.rich("collect.usage", { strong })}</li>
@@ -46,7 +46,7 @@ export default async function PrivacyPage() {
       </Section>
 
       <Section id="use" title={t("use.title")}>
-        <ul className="list-disc pl-5 flex flex-col gap-1.5">
+        <ul className="list-disc ps-5 flex flex-col gap-1.5">
           <li>{t("use.provide")}</li>
           <li>{t("use.account")}</li>
           <li>{t("use.health")}</li>
@@ -63,7 +63,7 @@ export default async function PrivacyPage() {
         <p>{t("processors.intro")}</p>
         <div className="overflow-x-auto rounded-[var(--radius-md)] border border-[var(--border)]">
           <table className="w-full text-[14px]">
-            <thead className="bg-[var(--surface-muted)] text-left text-[var(--fg)]">
+            <thead className="bg-[var(--surface-muted)] text-start text-[var(--fg)]">
               <tr>
                 <th scope="col" className="px-3 py-2 font-medium">
                   {t("processors.provider")}

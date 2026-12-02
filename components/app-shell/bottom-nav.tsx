@@ -78,7 +78,7 @@ export function BottomNav({ onCapture }: { onCapture: () => void }) {
                 <span className="relative inline-flex">
                   <Icon size={18} />
                   {item.count > 0 ? (
-                    <span className="absolute -top-1 -right-2 min-w-[14px] h-[14px] rounded-full bg-[var(--accent)] text-[var(--accent-fg)] text-[9px] font-medium px-1 inline-flex items-center justify-center text-num">
+                    <span className="absolute -top-1 -end-2 min-w-[14px] h-[14px] rounded-full bg-[var(--accent)] text-[var(--accent-fg)] text-[9px] font-medium px-1 inline-flex items-center justify-center text-num">
                       {item.count > 99 ? "99+" : item.count}
                     </span>
                   ) : null}

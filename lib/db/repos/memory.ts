@@ -152,6 +152,7 @@ export function createMemoryRepos(): MemoryReposHandle {
         email: input.email,
         displayName: input.displayName,
         isCreator: input.isCreator,
+        locale: null,
         createdAt: now,
       };
       state.users.set(id, profile);
@@ -171,6 +172,10 @@ export function createMemoryRepos(): MemoryReposHandle {
     async setCreator(userId, isCreator) {
       const u = state.users.get(userId);
       if (u) state.users.set(userId, { ...u, isCreator });
+    },
+    async setLocale(userId, locale) {
+      const u = state.users.get(userId);
+      if (u) state.users.set(userId, { ...u, locale });
     },
     async setStripeCustomerId(userId, customerId) {
       state.stripeCustomers.set(userId, customerId);

@@ -1,10 +1,14 @@
+import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 
 export default async function NotFound() {
   const t = await getTranslations("shell.notFound");
   return (
-    <div className="min-h-dvh flex items-center justify-center px-6">
+    <div className="relative min-h-dvh flex items-center justify-center px-6">
+      <div className="absolute end-3 top-3">
+        <LanguageSwitcher />
+      </div>
       <div className="text-center max-w-md">
         <div className="text-eyebrow mb-3">404</div>
         <h1 className="text-display text-[40px]">{t("title")}</h1>

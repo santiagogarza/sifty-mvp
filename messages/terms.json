@@ -1,0 +1,27 @@
+{
+  "$comment": "Brand names, product names, and symbols that stay in English in every locale. A catalog value made only of these (plus placeholders and punctuation) may equal English, and the code scan ignores them. Per-locale exceptions go in messages/<locale>/meta.json → identical.",
+  "terms": [
+    "Sifty Pro",
+    "Sifty",
+    "Google",
+    "Stripe",
+    "Vercel AI Gateway",
+    "Vercel",
+    "Anthropic",
+    "OpenAI",
+    "Claude",
+    "GPT",
+    "Resend",
+    "Upstash",
+    "Neon",
+    "Sentry",
+    "Markdown",
+    "Pro",
+    "Esc",
+    "Enter",
+    "Shift",
+    "Tab",
+    "Ctrl",
+    "Cmd"
+  ]
+}

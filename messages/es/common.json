@@ -79,5 +79,9 @@
   "snooze": {
     "tomorrow": "Mañana",
     "next_week": "La próxima semana"
+  },
+  "language": {
+    "label": "Idioma",
+    "change": "Cambiar idioma (actual: {language})"
   }
 }

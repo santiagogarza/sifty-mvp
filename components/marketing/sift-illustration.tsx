@@ -31,7 +31,7 @@ export function SiftIllustration() {
       </div>
 
       <div className="hidden md:flex items-center justify-center text-[var(--fg-subtle)]">
-        <ArrowRight size={18} aria-hidden="true" />
+        <ArrowRight size={18} aria-hidden="true" className="rtl:-scale-x-100" />
       </div>
 
       <div className="surface-card p-4 flex flex-col gap-3 border-[var(--ai)]/30">

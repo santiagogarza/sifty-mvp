@@ -99,6 +99,13 @@
       "when": 1791822715718,
       "tag": "0013_recurring_tasks",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796237521031,
+      "tag": "0014_user_locale",
+      "breakpoints": true
     }
   ]
 }

@@ -113,30 +113,30 @@ function RollupTable({
     <div className="overflow-x-auto rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)]">
       <table className="w-full text-[13px] tabular-nums">
         <thead>
-          <tr className="text-left text-[var(--fg-muted)] border-b border-[var(--border)]">
+          <tr className="text-start text-[var(--fg-muted)] border-b border-[var(--border)]">
             <th className="font-normal px-3 py-2">{keyHeader}</th>
-            <th className="font-normal px-3 py-2 text-right">{t("columns.runs")}</th>
-            <th className="font-normal px-3 py-2 text-right">{t("columns.failed")}</th>
-            <th className="font-normal px-3 py-2 text-right">{t("columns.in")}</th>
-            <th className="font-normal px-3 py-2 text-right">{t("columns.out")}</th>
-            <th className="font-normal px-3 py-2 text-right">{t("columns.cost")}</th>
+            <th className="font-normal px-3 py-2 text-end">{t("columns.runs")}</th>
+            <th className="font-normal px-3 py-2 text-end">{t("columns.failed")}</th>
+            <th className="font-normal px-3 py-2 text-end">{t("columns.in")}</th>
+            <th className="font-normal px-3 py-2 text-end">{t("columns.out")}</th>
+            <th className="font-normal px-3 py-2 text-end">{t("columns.cost")}</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((row) => (
             <tr key={row.key} className="border-b border-[var(--border)] last:border-b-0">
               <td className="px-3 py-1.5 text-[var(--fg)] max-w-[260px] truncate">{row.label}</td>
-              <td className="px-3 py-1.5 text-right">{row.runs}</td>
-              <td className="px-3 py-1.5 text-right">
+              <td className="px-3 py-1.5 text-end">{row.runs}</td>
+              <td className="px-3 py-1.5 text-end">
                 {row.failed > 0 ? (
                   <span className="text-[var(--warn)]">{row.failed}</span>
                 ) : (
                   <span className="text-[var(--fg-subtle)]">0</span>
                 )}
               </td>
-              <td className="px-3 py-1.5 text-right">{formatTokens(row.inputTokens)}</td>
-              <td className="px-3 py-1.5 text-right">{formatTokens(row.outputTokens)}</td>
-              <td className="px-3 py-1.5 text-right">{formatUsd(row.costCents)}</td>
+              <td className="px-3 py-1.5 text-end">{formatTokens(row.inputTokens)}</td>
+              <td className="px-3 py-1.5 text-end">{formatTokens(row.outputTokens)}</td>
+              <td className="px-3 py-1.5 text-end">{formatUsd(row.costCents)}</td>
             </tr>
           ))}
         </tbody>

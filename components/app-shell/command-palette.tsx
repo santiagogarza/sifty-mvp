@@ -133,7 +133,7 @@ export function CommandPalette({
         id: t.id,
         group: "task" as const,
         label: t.title,
-        icon: <ArrowRight size={14} className="text-[var(--fg-subtle)]" />,
+        icon: <ArrowRight size={14} className="text-[var(--fg-subtle)] rtl:-scale-x-100" />,
         run: () => openDetail(t.id),
       }));
 
@@ -281,7 +281,7 @@ function CommandGroups({
                   onMouseEnter={() => setActive(idx)}
                   onClick={() => onPick(it)}
                   className={cn(
-                    "flex w-full items-center gap-2.5 rounded-[var(--radius-sm)] px-3 py-2 text-left",
+                    "flex w-full items-center gap-2.5 rounded-[var(--radius-sm)] px-3 py-2 text-start",
                     "text-[13.5px] text-[var(--fg)]",
                     "transition-colors duration-100 ease-[var(--ease-product)]",
                     active && "bg-[var(--surface-hover)]",

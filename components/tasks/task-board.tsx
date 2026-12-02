@@ -60,7 +60,7 @@ const DONE_VISIBLE_LIMIT = 25;
  * cqw fall back to the reading column. Shared with the board-mode page
  * header so its text lines up with the first column.
  */
-export const BOARD_BREAKOUT_CLASS = "w-[min(1360px,100cqw)] ml-[calc(50%-min(1360px,100cqw)/2)]";
+export const BOARD_BREAKOUT_CLASS = "w-[min(1360px,100cqw)] ms-[calc(50%-min(1360px,100cqw)/2)]";
 export const BOARD_GUTTER_CLASS = "px-4 sm:px-6 md:px-8";
 
 // Prefer the column under the pointer; fall back to overlap so drops just

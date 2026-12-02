@@ -231,7 +231,7 @@ export function TaskList({
       {pendingSnooze ? <SnoozeHint /> : null}
       {rows.map((row, i) => {
         const divider =
-          i < rows.length - 1 ? <div className="ml-9 h-px bg-[var(--border)] opacity-60" /> : null;
+          i < rows.length - 1 ? <div className="ms-9 h-px bg-[var(--border)] opacity-60" /> : null;
         if (row.kind === "ghost") {
           return (
             <div
@@ -310,7 +310,7 @@ function BulkBar({ ids, onClear }: { ids: string[]; onClear: () => void }) {
       className={cn(
         "sticky top-2 z-10 mb-2 flex items-center justify-between gap-3",
         "rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)]/95 backdrop-blur",
-        "py-1.5 pl-4 pr-1.5 shadow-sm animate-fade-in",
+        "py-1.5 ps-4 pe-1.5 shadow-sm animate-fade-in",
       )}
     >
       <span className="text-[12.5px] text-[var(--fg-muted)]">

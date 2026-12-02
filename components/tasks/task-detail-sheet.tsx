@@ -207,11 +207,11 @@ function DetailBody({
                 importance={task.importance}
               />
               {organizing ? (
-                <span className="ml-2">
+                <span className="ms-2">
                   <AiThinking stage={task.siftStage} />
                 </span>
               ) : (
-                <ConfidencePill task={task} className="ml-1" />
+                <ConfidencePill task={task} className="ms-1" />
               )}
             </>
           )}
@@ -404,8 +404,8 @@ function DetailBody({
             <ChevronRight
               size={13}
               className={cn(
-                "transition-transform duration-200 ease-[var(--ease-product)]",
-                showRationale && "rotate-90",
+                "transition-transform duration-200 ease-[var(--ease-product)] rtl:-scale-x-100",
+                showRationale && "rotate-90 rtl:-rotate-90",
               )}
             />
           </button>
@@ -433,8 +433,8 @@ function DetailBody({
             <ChevronRight
               size={13}
               className={cn(
-                "transition-transform duration-200 ease-[var(--ease-product)]",
-                showSource && "rotate-90",
+                "transition-transform duration-200 ease-[var(--ease-product)] rtl:-scale-x-100",
+                showSource && "rotate-90 rtl:-rotate-90",
               )}
             />
           </button>
@@ -526,7 +526,7 @@ function OrganizeFailed({ task }: { task: Task }) {
           className="shrink-0 inline-flex items-center gap-1 text-[12.5px] text-[var(--accent)] hover:underline"
         >
           {t("seePlans")}
-          <ArrowRight size={12} />
+          <ArrowRight size={12} className="rtl:-scale-x-100" />
         </Link>
       ) : (
         <Button variant="ghost" size="sm" onClick={() => resiftTask(task.id)}>
@@ -602,7 +602,7 @@ function FilingStrip({ task }: { task: Task }) {
         </div>
       ) : (
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-eyebrow mr-1">{t("moveTo")}</span>
+          <span className="text-eyebrow me-1">{t("moveTo")}</span>
           {FILE_TARGETS.map((to) => (
             <button
               key={to}
@@ -721,8 +721,8 @@ function AgentBriefSection({ task }: { task: Task }) {
             <ChevronRight
               size={13}
               className={cn(
-                "transition-transform duration-200 ease-[var(--ease-product)]",
-                expanded && "rotate-90",
+                "transition-transform duration-200 ease-[var(--ease-product)] rtl:-scale-x-100",
+                expanded && "rotate-90 rtl:-rotate-90",
               )}
             />
           </button>
@@ -941,7 +941,7 @@ function MetaCell({
           type="button"
           className={cn(
             "rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)]",
-            "px-3 py-2 text-left transition-colors hover:bg-[var(--surface-hover)]",
+            "px-3 py-2 text-start transition-colors hover:bg-[var(--surface-hover)]",
             "flex flex-col gap-1",
           )}
         >
@@ -997,7 +997,7 @@ function DueEditor({ task }: { task: Task }) {
           key={p.label}
           type="button"
           onClick={() => updateTask(task.id, { due: p.due }, { editedFields: ["due"] })}
-          className="flex items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-1.5 text-[13px] hover:bg-[var(--surface-hover)] text-left"
+          className="flex items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-1.5 text-[13px] hover:bg-[var(--surface-hover)] text-start"
         >
           <span>{p.label}</span>
           <span className="text-[11.5px] text-[var(--fg-subtle)]">{showDay(p.due)}</span>
@@ -1016,7 +1016,7 @@ function DueEditor({ task }: { task: Task }) {
         <button
           type="button"
           onClick={() => updateTask(task.id, { due: null }, { editedFields: ["due"] })}
-          className="rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-[12.5px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]"
+          className="rounded-[var(--radius-sm)] px-2.5 py-1.5 text-start text-[12.5px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]"
         >
           {t("clear")}
         </button>
@@ -1037,7 +1037,7 @@ function EffortPicker({ task }: { task: Task }) {
           type="button"
           onClick={() => updateTask(task.id, { effort: opt }, { editedFields: ["effort"] })}
           className={cn(
-            "flex items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-[13px] hover:bg-[var(--surface-hover)]",
+            "flex items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-1.5 text-start text-[13px] hover:bg-[var(--surface-hover)]",
             task.effort === opt && "bg-[var(--surface-hover)]",
           )}
         >
@@ -1089,7 +1089,7 @@ function DelegationPicker({ task }: { task: Task }) {
           type="button"
           onClick={() => selectOption(opt)}
           className={cn(
-            "flex min-h-9 items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-2 text-left text-[13px] hover:bg-[var(--surface-hover)]",
+            "flex min-h-9 items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-2 text-start text-[13px] hover:bg-[var(--surface-hover)]",
             task.delegationCandidate === opt && "bg-[var(--surface-hover)]",
           )}
         >
@@ -1126,7 +1126,7 @@ function DelegationPicker({ task }: { task: Task }) {
             <button
               type="button"
               onClick={clearName}
-              className="min-h-9 rounded-[var(--radius-sm)] px-2.5 py-2 text-left text-[12.5px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]"
+              className="min-h-9 rounded-[var(--radius-sm)] px-2.5 py-2 text-start text-[12.5px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]"
             >
               {t("clearName")}
             </button>
@@ -1152,7 +1152,7 @@ function StatusPicker({ task }: { task: Task }) {
           type="button"
           onClick={() => updateTask(task.id, { lifecycle: opt })}
           className={cn(
-            "flex items-start gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left hover:bg-[var(--surface-hover)]",
+            "flex items-start gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-start hover:bg-[var(--surface-hover)]",
             task.lifecycle === opt && "bg-[var(--surface-hover)]",
           )}
         >
@@ -1329,7 +1329,7 @@ function LabelEditor({
                   key={l.id}
                   type="button"
                   onClick={() => add(l.name)}
-                  className="flex items-center gap-2 rounded-[var(--radius-sm)] px-2 py-1.5 text-left text-[13px] hover:bg-[var(--surface-hover)]"
+                  className="flex items-center gap-2 rounded-[var(--radius-sm)] px-2 py-1.5 text-start text-[13px] hover:bg-[var(--surface-hover)]"
                 >
                   <Badge tone={l.tone}>{l.name}</Badge>
                 </button>
@@ -1338,7 +1338,7 @@ function LabelEditor({
               <button
                 type="button"
                 onClick={() => setAdding(true)}
-                className="flex items-center gap-2 rounded-[var(--radius-sm)] px-2 py-1.5 text-left text-[12.5px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]"
+                className="flex items-center gap-2 rounded-[var(--radius-sm)] px-2 py-1.5 text-start text-[12.5px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]"
               >
                 <Plus size={11} /> {t("new")}
               </button>
@@ -1415,7 +1415,7 @@ function SubtaskList({
       ))}
       {subtasks.length < TASK_LIMITS.maxSubtasks ? (
         <div className="flex items-center gap-2 mt-1">
-          <ArrowRight size={12} className="text-[var(--fg-subtle)]" />
+          <ArrowRight size={12} className="text-[var(--fg-subtle)] rtl:-scale-x-100" />
           <input
             value={draft}
             maxLength={TASK_LIMITS.subtaskTitle}
@@ -1440,7 +1440,7 @@ function ConfidenceMeter({ value }: { value: number }) {
   const pct = Math.max(0, Math.min(100, value * 100));
   return (
     <span className="relative h-1 w-20 overflow-hidden rounded-full bg-[var(--surface-hover)]">
-      <span className="absolute inset-y-0 left-0 bg-[var(--ai)]" style={{ width: `${pct}%` }} />
+      <span className="absolute inset-y-0 start-0 bg-[var(--ai)]" style={{ width: `${pct}%` }} />
     </span>
   );
 }

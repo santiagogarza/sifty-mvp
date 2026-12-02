@@ -60,7 +60,7 @@ export function PriorityPill({
             aria-label={t("aria", { label })}
             className={cn(
               "inline-flex shrink-0 items-center gap-1.5 rounded-full border text-[11px] font-medium leading-[18px]",
-              compact ? "px-1.5 sm:pl-1.5 sm:pr-2" : "pl-1.5 pr-2",
+              compact ? "px-1.5 sm:ps-1.5 sm:pe-2" : "ps-1.5 pe-2",
               tone === "ember" && "border-transparent bg-[var(--accent-soft)] text-[var(--accent)]",
               tone === "mist" && "border-transparent bg-[var(--ai-soft)] text-[var(--ai)]",
               tone === "sage" &&

@@ -60,7 +60,7 @@ export function RecurrenceRow({ task }: { task: Task }) {
           data-testid="recurrence-row"
           className={cn(
             "flex w-full items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)]",
-            "px-3 py-2 text-left text-[13px] transition-colors hover:bg-[var(--surface-hover)]",
+            "px-3 py-2 text-start text-[13px] transition-colors hover:bg-[var(--surface-hover)]",
           )}
         >
           <Repeat
@@ -255,7 +255,7 @@ function OptionButton({
       aria-checked={selected}
       onClick={onClick}
       className={cn(
-        "flex items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-[13px] hover:bg-[var(--surface-hover)]",
+        "flex items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-1.5 text-start text-[13px] hover:bg-[var(--surface-hover)]",
         selected && "bg-[var(--surface-hover)]",
       )}
     >
@@ -283,7 +283,7 @@ function ModeOption({
       aria-checked={selected}
       onClick={onClick}
       className={cn(
-        "flex w-full items-start gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left hover:bg-[var(--surface-hover)]",
+        "flex w-full items-start gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-start hover:bg-[var(--surface-hover)]",
         selected && "bg-[var(--surface-hover)]",
       )}
     >

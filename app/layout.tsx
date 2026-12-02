@@ -1,11 +1,13 @@
 import { Analytics } from "@/components/observability/analytics";
 import { SentryClient } from "@/components/observability/sentry-client";
 import { BOTID_PROTECTED_ROUTES } from "@/lib/abuse/botid-routes";
+import { localeDirection } from "@/lib/i18n/config";
 import { getSiteUrl } from "@/lib/site/config";
 import { BotIdClient } from "botid/client";
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
+import { fontVariables } from "./fonts";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -58,7 +60,12 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html
+      lang={locale}
+      dir={localeDirection(locale)}
+      className={fontVariables}
+      suppressHydrationWarning
+    >
       <head>
         <BotIdClient protect={[...BOTID_PROTECTED_ROUTES]} />
         {/* Render the theme as early as possible so the first paint is correct. */}

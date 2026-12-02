@@ -65,7 +65,7 @@ export function WelcomeCard() {
         type="button"
         onClick={dismissWelcome}
         aria-label={t("dismiss")}
-        className="absolute right-3 top-3 rounded-full p-1 text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"
+        className="absolute end-3 top-3 rounded-full p-1 text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"
       >
         <X size={14} />
       </button>
