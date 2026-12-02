@@ -38,8 +38,9 @@ export const ALLOWLIST: AllowEntry[] = [
   {
     rule: "label-content-name-mismatch",
     task: "SP-24",
-    reason: 'confidence pill shows "Unsure"/"76%" but is named "Sifty confidence …"',
-    match: /data-testid="confidence-pill"/,
+    reason:
+      "task row named by its title only (#197) while its visible text starts with the priority label",
+    match: /role="option"[^>]*class="group relative grid/,
   },
 
   // Roles: controls nested inside focusable rows/cards.
