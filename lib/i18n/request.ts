@@ -11,30 +11,17 @@ import { resolveLocale } from "./resolve";
  * preference, so links and bookmarks stay the same in every language.
  * `?lang=xx` (handled in middleware) switches it from a link, which is what
  * the hreflang alternates on public pages point at.
+ *
+ * This runs on every route, so it reads only the request: no session, no
+ * database. The account's saved language reaches a new device through the
+ * signed-in app layout, which turns it into the cookie (`AdoptAccountLocale`).
  */
 export default getRequestConfig(async () => {
   const [cookieStore, headerList] = await Promise.all([cookies(), headers()]);
-  const cookie = cookieStore.get(LOCALE_COOKIE)?.value;
-  const query = headerList.get(LOCALE_HEADER);
   const { locale } = resolveLocale({
-    query,
-    cookie,
-    account: !query && !cookie ? await accountLocale() : null,
+    query: headerList.get(LOCALE_HEADER),
+    cookie: cookieStore.get(LOCALE_COOKIE)?.value,
     acceptLanguage: headerList.get("accept-language"),
   });
   return { locale, messages: getMessages(locale) };
 });
-
-/**
- * The signed-in account's saved language, for a device that has no cookie
- * yet. Only reached without a locale cookie; `getSession` itself skips the
- * database when there is no session cookie.
- */
-async function accountLocale(): Promise<string | null> {
-  try {
-    const { getSession } = await import("@/lib/auth/session");
-    return (await getSession())?.user.locale ?? null;
-  } catch {
-    return null;
-  }
-}

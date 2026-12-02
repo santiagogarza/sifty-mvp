@@ -1,5 +1,6 @@
 import { AppFrame } from "@/components/app-shell/app-frame";
 import { PaymentFailedBanner } from "@/components/billing/payment-failed-banner";
+import { AdoptAccountLocale } from "@/components/i18n/adopt-account-locale";
 import { ServiceWorkerRegistrar } from "@/components/notifications/service-worker-registrar";
 import { getSession } from "@/lib/auth/session";
 import { paymentProblem } from "@/lib/entitlements/entitlements";
@@ -23,12 +24,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     const path = (await headers()).get("x-sifty-path");
     redirect(path ? `/sign-in?next=${encodeURIComponent(path)}` : "/sign-in");
   }
-  await syncAccountLocale(session.user);
+  const accountLocale = await syncAccountLocale(session.user);
   const problem = paymentProblem(session.entitlement, session.user.isCreator);
   return (
     <AppFrame notice={problem ? <PaymentFailedBanner problem={problem} /> : null}>
       {children}
       <ServiceWorkerRegistrar />
+      {accountLocale ? <AdoptAccountLocale locale={accountLocale} /> : null}
     </AppFrame>
   );
 }

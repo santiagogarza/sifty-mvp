@@ -48,10 +48,11 @@ describe("setLocale (the switcher's server action)", () => {
     });
   });
 
-  it("also saves it on the account when signed in", async () => {
+  it("reaches the account through the app layout's sync", async () => {
     sessionUser = await makeUser("persist@example.com");
     await setLocale("ru");
     expect(jar.get("NEXT_LOCALE")?.value).toBe("ru");
+    expect(await syncAccountLocale(sessionUser)).toBeNull();
     expect((await getTestRepos().users.getById(sessionUser.id))?.locale).toBe("ru");
   });
 
@@ -72,8 +73,17 @@ describe("syncAccountLocale", () => {
   it("leaves the account alone without a valid cookie", async () => {
     const user = await makeUser("nosync@example.com");
     jar.set("NEXT_LOCALE", { value: "nope" });
-    await syncAccountLocale(user);
+    expect(await syncAccountLocale(user)).toBeNull();
     expect((await getTestRepos().users.getById(user.id))?.locale ?? null).toBeNull();
+  });
+
+  it("hands a new device the account's language to adopt", async () => {
+    const user = await makeUser("adopt@example.com");
+    await getTestRepos().users.setLocale(user.id, "ar");
+    const saved = await getTestRepos().users.getById(user.id);
+    expect(await syncAccountLocale(saved!)).toBe("ar");
+    jar.set("NEXT_LOCALE", { value: "ar" });
+    expect(await syncAccountLocale(saved!)).toBeNull();
   });
 });
 

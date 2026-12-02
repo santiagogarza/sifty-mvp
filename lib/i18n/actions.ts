@@ -4,8 +4,10 @@ import { cookies } from "next/headers";
 import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE, isLocale } from "./config";
 
 /**
- * Remember the language on this device (cookie) and, when signed in, on the
- * account, so other devices and server-sent mail follow it too.
+ * Remember the language on this device (cookie). The signed-in app layout
+ * copies it onto the account on its next render (`syncAccountLocale`), so
+ * other devices and server-sent mail follow it too. Kept free of auth and
+ * database imports: every page with a switcher compiles this action.
  */
 export async function setLocale(locale: string): Promise<void> {
   if (!isLocale(locale)) throw new Error(`Unsupported locale: ${locale}`);
@@ -15,17 +17,4 @@ export async function setLocale(locale: string): Promise<void> {
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
   });
-  try {
-    const [{ getSession }, { getRepos }] = await Promise.all([
-      import("@/lib/auth/session"),
-      import("@/lib/db/repos"),
-    ]);
-    const session = await getSession();
-    if (session && session.user.locale !== locale) {
-      await getRepos().users.setLocale(session.user.id, locale);
-    }
-  } catch (err) {
-    const { reportError } = await import("@/lib/observability/report-error");
-    reportError(err, { area: "i18n.setLocale" });
-  }
 }

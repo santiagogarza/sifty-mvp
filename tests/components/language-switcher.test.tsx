@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { AdoptAccountLocale } from "@/components/i18n/adopt-account-locale";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { LOCALES } from "@/lib/i18n/config";
@@ -69,5 +70,13 @@ describe("LanguageSwitcher", () => {
   it("is reachable from the marketing footer", () => {
     renderWithIntl(<SiteFooter />);
     expect(screen.getByTestId("language-switcher")).toBeInTheDocument();
+  });
+});
+
+describe("AdoptAccountLocale", () => {
+  it("turns the account's language into this device's cookie, then re-renders", async () => {
+    renderWithIntl(<AdoptAccountLocale locale="ru" />);
+    await waitFor(() => expect(refresh).toHaveBeenCalledTimes(1));
+    expect(setLocale).toHaveBeenCalledWith("ru");
   });
 });

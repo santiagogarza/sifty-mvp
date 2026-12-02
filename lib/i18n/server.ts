@@ -68,20 +68,26 @@ export function errorText(
 }
 
 /**
- * Save this device's explicit language on the account when they differ, so
- * a choice made before signing in (or on the marketing site) also reaches
- * other devices and server-sent mail. Never fails the render.
+ * Keep the device and the account in agreement. A device with an explicit
+ * language saves it on the account when they differ, so a choice made before
+ * signing in (or on the marketing site) also reaches other devices and
+ * server-sent mail. A device with none yet gets the account's language back,
+ * for the caller to adopt (`AdoptAccountLocale`); per-request locale
+ * resolution never reads the session, so it stays cheap on every route.
+ * Never fails the render.
  */
-export async function syncAccountLocale(user: UserProfile): Promise<void> {
+export async function syncAccountLocale(user: UserProfile): Promise<Locale | null> {
   try {
     const { cookies } = await import("next/headers");
     const chosen = (await cookies()).get(LOCALE_COOKIE)?.value;
-    if (!isLocale(chosen) || chosen === user.locale) return;
+    if (!isLocale(chosen)) return isLocale(user.locale) ? user.locale : null;
+    if (chosen === user.locale) return null;
     const { getRepos } = await import("@/lib/db/repos");
     await getRepos().users.setLocale(user.id, chosen);
   } catch {
     // Best effort: the cookie still drives this device.
   }
+  return null;
 }
 
 /**
