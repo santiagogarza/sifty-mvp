@@ -79,6 +79,9 @@ describe("BottomNav badges", () => {
     expect(badge("Focus").className).toContain("bg-[var(--accent)]");
     expect(badge("Today").className).toContain("bg-[var(--accent)]");
     expect(badge("Inbox").className).not.toContain("bg-[var(--accent)]");
+    for (const label of ["Focus", "Inbox"]) {
+      expect(badge(label).className).toContain("text-num");
+    }
     expect(badge("Inbox").className).toContain("bg-[var(--surface-muted)]");
   });
 
