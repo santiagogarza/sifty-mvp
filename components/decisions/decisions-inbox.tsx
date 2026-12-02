@@ -380,7 +380,7 @@ const DecisionCard = React.forwardRef<
             onChange={(e) => setText(e.target.value)}
             placeholder={options.length ? "Or type an answer…" : "Type an answer…"}
             aria-label="Your answer"
-            className="h-9 flex-1 text-[13.5px]"
+            className="h-9 w-full shrink-0 text-[13.5px] sm:w-auto sm:flex-1 sm:shrink"
           />
           <div className="flex items-center gap-1.5 justify-end">
             <Button type="submit" size="sm" variant="primary" disabled={!text.trim() || !!busy}>

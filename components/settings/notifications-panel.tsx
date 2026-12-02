@@ -36,6 +36,10 @@ interface PreferencesResponse {
 }
 
 type SaveState = "idle" | "saving" | "saved" | "error";
+type SaveSection = "channels" | "schedule";
+
+const SAVE_ERROR = "Couldn't save that change. Try again.";
+const CHANNEL_KEYS = ["emailEnabled", "pushEnabled"] as const;
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const HOURS = Array.from({ length: 24 }, (_, h) => h);
@@ -66,7 +70,9 @@ export function NotificationsPanel({
   const [prefs, setPrefs] = React.useState<NotificationPreferencesInput | null>(null);
   const [saved, setSaved] = React.useState(false);
   const [saveState, setSaveState] = React.useState<SaveState>("idle");
-  const [error, setError] = React.useState<string | null>(null);
+  const [loadError, setLoadError] = React.useState(false);
+  /** Which section's heading carries the save-failure message. */
+  const [saveError, setSaveError] = React.useState<SaveSection | null>(null);
   const [pushBusy, setPushBusy] = React.useState(false);
   const [pushMessage, setPushMessage] = React.useState<string | null>(null);
   const [thisDeviceSubscribed, setThisDeviceSubscribed] = React.useState(false);
@@ -94,26 +100,38 @@ export function NotificationsPanel({
     setPrefs(wasSaved ? rest : { ...rest, timezone: detectedZone });
   }, [detectedZone]);
 
+  const tryLoad = React.useCallback(() => {
+    setLoadError(false);
+    load().catch((err) => {
+      console.error("Loading notification preferences failed:", err);
+      setLoadError(true);
+    });
+  }, [load]);
+
   React.useEffect(() => {
-    load().catch((err) => setError(err instanceof Error ? err.message : String(err)));
+    tryLoad();
     getCurrentSubscription()
       .then((s) => setThisDeviceSubscribed(!!s))
       .catch(() => undefined);
-  }, [load]);
+  }, [tryLoad]);
 
   const save = React.useCallback(async (next: NotificationPreferencesInput) => {
     setSaveState("saving");
-    setError(null);
+    setSaveError(null);
     const res = await fetch("/api/notifications/preferences", {
       method: "PUT",
       credentials: "include",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(next),
-    });
-    if (!res.ok) {
-      const body = (await res.json().catch(() => ({}))) as { error?: string };
+    }).catch((err: unknown) => err);
+    if (!(res instanceof Response) || !res.ok) {
+      const detail =
+        res instanceof Response
+          ? (((await res.json().catch(() => ({}))) as { error?: string }).error ?? res.status)
+          : res;
+      console.error("Saving notification preferences failed:", detail);
       setSaveState("error");
-      setError(body.error ?? "Couldn't save.");
+      setSaveError(saveSection(lastSaved.current, next));
       // The server kept the last good row; show that instead of the
       // rejected edit so the controls never disagree with what is stored.
       if (lastSaved.current) setPrefs(lastSaved.current);
@@ -228,12 +246,31 @@ export function NotificationsPanel({
   };
 
   if (!prefs || !data) {
+    if (loadError) {
+      return (
+        <div className="max-w-2xl">
+          <Notice tone="warn">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span>Couldn&apos;t load notification settings.</span>
+              <Button variant="secondary" size="sm" onClick={tryLoad}>
+                Try again
+              </Button>
+            </div>
+          </Notice>
+        </div>
+      );
+    }
     return (
-      <div className="mt-6 text-[13px] text-[var(--fg-muted)]">
-        {error ?? "Loading notification settings…"}
-      </div>
+      <div className="mt-6 text-[13px] text-[var(--fg-muted)]">Loading notification settings…</div>
     );
   }
+
+  const saveErrorFor = (section: SaveSection) =>
+    saveError === section ? (
+      <span role="alert" className="text-[12px] text-[var(--warn)]">
+        {SAVE_ERROR}
+      </span>
+    ) : null;
 
   const showIosHint = isIOS() && !isStandalone();
 
@@ -268,7 +305,11 @@ export function NotificationsPanel({
         </Notice>
       ) : null}
 
-      <Section title="Channels" description="Where digests go. Turn both off to pause everything.">
+      <Section
+        title="Channels"
+        description="Where digests go. Turn both off to pause everything."
+        status={saveErrorFor("channels")}
+      >
         <Row
           icon={Mail}
           title="Email"
@@ -336,6 +377,7 @@ export function NotificationsPanel({
       <Section
         title="Schedule"
         description="Times are in your time zone. Digests only go out when there is something to say."
+        status={saveErrorFor("schedule")}
       >
         <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] divide-y divide-[var(--border)]">
           <Field label="Time zone">
@@ -460,11 +502,9 @@ export function NotificationsPanel({
               ? "Saving…"
               : saveState === "saved"
                 ? "Saved"
-                : saveState === "error"
-                  ? (error ?? "Couldn't save")
-                  : saved
-                    ? "Changes save automatically."
-                    : ""}
+                : saved && saveState !== "error"
+                  ? "Changes save automatically."
+                  : ""}
           </span>
           {saved ? (
             <Button
@@ -530,6 +570,15 @@ function pushDetail(
     : "Reminders as system notifications, even when Sifty is closed.";
 }
 
+/** The first save is triggered from the banner above Channels, so it reports there. */
+export function saveSection(
+  stored: NotificationPreferencesInput | null,
+  next: NotificationPreferencesInput,
+): SaveSection {
+  if (!stored) return "channels";
+  return CHANNEL_KEYS.some((key) => stored[key] !== next[key]) ? "channels" : "schedule";
+}
+
 function timeZoneOptions(detected: string): string[] {
   const supported =
     typeof Intl.supportedValuesOf === "function" ? Intl.supportedValuesOf("timeZone") : [];
@@ -588,7 +637,7 @@ function Switch({
       aria-label={label}
       onClick={() => onChange(!checked)}
       className={cn(
-        "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors",
+        "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors after:absolute after:-inset-x-[5px] after:-inset-y-[13px]",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
         checked
           ? "border-[var(--accent)] bg-[var(--accent)]"
@@ -660,15 +709,21 @@ function Field({
 function Section({
   title,
   description,
+  status,
   children,
 }: {
   title: string;
   description?: string;
+  /** Shown beside the heading, e.g. a save failure for this section. */
+  status?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
     <section className="mt-6">
-      <div className="text-eyebrow mb-1.5">{title}</div>
+      <div className="mb-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <div className="text-eyebrow">{title}</div>
+        {status}
+      </div>
       {description ? (
         <p className="mb-3 max-w-prose text-[13px] leading-[1.5] text-[var(--fg-muted)]">
           {description}

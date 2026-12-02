@@ -36,6 +36,8 @@ interface DecisionsState {
   count: number;
   /** First fetch has settled (ok or not). */
   loaded: boolean;
+  /** Some fetch has succeeded, so `decisions` reflects the server (maybe stale). */
+  everLoaded: boolean;
   error: string | null;
   /**
    * Fetch the inbox. Resolves with a fetch that *started after this call*
@@ -65,6 +67,7 @@ export const useDecisionsStore = create<DecisionsState>()((set, get) => ({
   tasks: {},
   count: 0,
   loaded: false,
+  everLoaded: false,
   error: null,
 
   async refresh() {
@@ -76,7 +79,7 @@ export const useDecisionsStore = create<DecisionsState>()((set, get) => ({
         const seqAtStart = mutationSeq;
         const res = await fetch("/api/decisions", { credentials: "include" });
         if (res.status === 401) {
-          set({ decisions: [], tasks: {}, count: 0, loaded: true, error: null });
+          set({ decisions: [], tasks: {}, count: 0, loaded: true, everLoaded: true, error: null });
           return { ok: true };
         }
         if (!res.ok) throw new Error(`decisions ${res.status}`);
@@ -91,6 +94,7 @@ export const useDecisionsStore = create<DecisionsState>()((set, get) => ({
           tasks: Object.fromEntries(body.tasks.map((t) => [t.id, t])),
           count: Math.max(0, body.count - (body.decisions.length - decisions.length)),
           loaded: true,
+          everLoaded: true,
           error: null,
         });
         return { ok: true };

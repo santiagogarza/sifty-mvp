@@ -41,6 +41,21 @@ describe("PriorityPill", () => {
     expect(pill).toHaveAttribute("aria-label", "Priority: Urgent + important");
   });
 
+  it("pill text uses the AA text tokens, not the raw fills (T4)", () => {
+    const cases = [
+      ["do_now", "--accent-text", "--accent"],
+      ["schedule", "--ai-text", "--ai"],
+      ["delegate", "--done-text", "--done"],
+    ] as const;
+    for (const [bucket, token, raw] of cases) {
+      const { unmount } = render(<PriorityPill bucket={bucket} />);
+      const pill = screen.getByTestId("priority-pill");
+      expect(pill.className).toContain(`text-[var(${token})]`);
+      expect(pill.className).not.toContain(`text-[var(${raw})]`);
+      unmount();
+    }
+  });
+
   it("compact form hides nothing but the unranked bucket", () => {
     const { unmount } = render(<PriorityPill bucket="unset" compact />);
     expect(screen.queryByTestId("priority-pill")).toBeNull();

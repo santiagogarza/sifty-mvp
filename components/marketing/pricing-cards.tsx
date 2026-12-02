@@ -98,7 +98,7 @@ function PlanCard({
             <span>
               {f.label}
               {f.status === "rolling-out" ? (
-                <span className="ml-2 rounded-full bg-[var(--ai-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--ai)] align-middle">
+                <span className="ml-2 rounded-full bg-[var(--ai-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--ai-text)] align-middle">
                   rolling out
                 </span>
               ) : null}

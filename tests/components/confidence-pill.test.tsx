@@ -55,6 +55,13 @@ describe("ConfidencePill", () => {
     expect(pill).toHaveAccessibleName("Sifty confidence 38%, low");
   });
 
+  it("low-confidence text uses the AA accent token, not the raw accent (T4)", () => {
+    render(<ConfidencePill task={{ aiStatus: "ready", confidence: 0.38, rationale: null }} />);
+    const pill = screen.getByTestId("confidence-pill");
+    expect(pill.className).toContain("text-[var(--accent-text)]");
+    expect(pill.className).not.toContain("text-[var(--accent)]");
+  });
+
   it("in compact form renders only for low confidence", () => {
     const { rerender } = render(
       <ConfidencePill compact task={{ aiStatus: "ready", confidence: 0.9, rationale: null }} />,
