@@ -32,6 +32,13 @@ const VIEWPORTS: Record<ScanWhere["viewport"], BrowserContextOptions> = {
   },
 };
 const THEMES: ScanWhere["theme"][] = ["light", "dark"];
+type Theme = ScanWhere["theme"];
+const opposite = (t: Theme): Theme => (t === "light" ? "dark" : "light");
+/**
+ * Pages also scanned with Sifty's theme opposite to the OS scheme, so styles
+ * keyed to `prefers-color-scheme` instead of `data-theme` can't slip through.
+ */
+const MISMATCH_TARGETS = new Set(["today", "inbox", "settings", "decisions"]);
 
 type Data = "demo" | "starter" | "empty" | "loading" | "error";
 
@@ -170,14 +177,23 @@ function describeViolation(v: Result): string {
 }
 
 for (const target of TARGETS) {
-  for (const theme of THEMES) {
+  const schemes: Array<{ theme: Theme; os: Theme }> = THEMES.flatMap((theme) =>
+    MISMATCH_TARGETS.has(target.id)
+      ? [
+          { theme, os: theme },
+          { theme, os: opposite(theme) },
+        ]
+      : [{ theme, os: theme }],
+  );
+  for (const { theme, os } of schemes) {
     for (const viewport of Object.keys(VIEWPORTS) as ScanWhere["viewport"][]) {
-      test(`a11y: ${target.id} (${theme}, ${viewport})`, async ({ browser, baseURL }) => {
+      const label = os === theme ? theme : `${theme} on ${os} OS`;
+      test(`a11y: ${target.id} (${label}, ${viewport})`, async ({ browser, baseURL }) => {
         test.skip(target.signedOut === true && !signedOutAvailable, "no signed-out server");
         const where: ScanWhere = { target: target.id, theme, viewport };
         const context = await browser.newContext({
           ...VIEWPORTS[viewport],
-          colorScheme: theme,
+          colorScheme: os,
           baseURL: target.signedOut ? SIGNED_OUT_URL : baseURL,
         });
         await context.addInitScript(
@@ -225,7 +241,7 @@ for (const target of TARGETS) {
           expect(
             await page.evaluate(() => document.documentElement.dataset.theme ?? null),
             "theme applied",
-          ).not.toBe(theme === "light" ? "dark" : "light");
+          ).not.toBe(opposite(theme));
 
           const { violations } = await new AxeBuilder({ page })
             .withTags(TAGS)
