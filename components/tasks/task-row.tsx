@@ -65,11 +65,9 @@ export const TaskRow = React.forwardRef<
   const overdue = isOverdue(due);
   const dueLabel = formatRelativeDay(due);
   const assignee = task.delegationCandidate === "person" ? assigneeDisplayValue(task) : null;
-  const dueTone: "rose" | "ember" | "neutral" = overdue
-    ? "rose"
-    : isToday(due)
-      ? "ember"
-      : "neutral";
+  // Finished work isn't late: a done task's date is history, not a warning.
+  const dueTone: "rose" | "ember" | "neutral" =
+    task.lifecycle === "done" ? "neutral" : overdue ? "rose" : isToday(due) ? "ember" : "neutral";
 
   const onComplete = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -139,6 +137,7 @@ export const TaskRow = React.forwardRef<
           urgency={task.urgency}
           importance={task.importance}
           compact
+          className={isDone ? "grayscale" : undefined}
         />
       </span>
 

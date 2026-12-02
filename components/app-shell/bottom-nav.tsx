@@ -4,7 +4,7 @@ import { useOpenDecisionCount } from "@/components/decisions/decisions-sync";
 import { STATUS_ICONS } from "@/components/tasks/status-icon";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { STATUS_META } from "@/lib/domain/status";
-import { useTaskCounts } from "@/lib/store/selectors";
+import { useOverdueSlots, useTaskCounts } from "@/lib/store/selectors";
 import { cn } from "@/lib/utils/cn";
 import { Brain, Ellipsis, MessageCircleQuestion, Plus, Settings, Sun, X } from "lucide-react";
 import Link from "next/link";
@@ -46,14 +46,16 @@ export function BottomNav({ onCapture }: { onCapture: () => void }) {
   const pathname = usePathname();
   const counts = useTaskCounts();
   const openDecisions = useOpenDecisionCount();
+  const overdue = useOverdueSlots();
 
   const items = [
-    { href: "/today", label: "Today", icon: Sun, count: counts.today },
+    { href: "/today", label: "Today", icon: Sun, count: counts.today, overdue: overdue.today },
     {
       href: "/focus",
       label: STATUS_META.active.label,
       icon: STATUS_ICONS.active,
       count: counts.focus,
+      overdue: overdue.focus,
     },
     null,
     {
@@ -61,6 +63,7 @@ export function BottomNav({ onCapture }: { onCapture: () => void }) {
       label: STATUS_META.inbox.label,
       icon: STATUS_ICONS.inbox,
       count: counts.inbox,
+      overdue: overdue.inbox,
     },
   ] as const;
 
@@ -98,7 +101,7 @@ export function BottomNav({ onCapture }: { onCapture: () => void }) {
                 aria-current={active ? "page" : undefined}
                 className={cn(slotClass, active ? "text-[var(--fg)]" : "text-[var(--fg-subtle)]")}
               >
-                <SlotIcon icon={item.icon} count={item.count} />
+                <SlotIcon icon={item.icon} count={item.count} overdue={item.overdue} />
                 <span className="leading-none">{item.label}</span>
               </Link>
             </li>
@@ -118,12 +121,20 @@ export function BottomNav({ onCapture }: { onCapture: () => void }) {
   );
 }
 
-function SlotIcon({ icon: Icon, count }: { icon: Icon; count: number }) {
+function SlotIcon({ icon: Icon, count, overdue }: { icon: Icon; count: number; overdue: boolean }) {
   return (
     <span className="relative inline-flex">
       <Icon size={18} />
       {count > 0 ? (
-        <span className="absolute -top-1 -right-2 min-w-[14px] h-[14px] rounded-full bg-[var(--accent)] text-[var(--accent-fg)] text-[9px] font-medium px-1 inline-flex items-center justify-center text-num">
+        <span
+          className={cn(
+            "absolute -top-1 -right-2 min-w-[14px] h-[14px] rounded-full text-[9px] font-medium px-1 inline-flex items-center justify-center text-num",
+            // Counts are sizes, not alarms: the accent is kept for overdue work.
+            overdue
+              ? "bg-[var(--accent)] text-[var(--accent-fg)]"
+              : "bg-[var(--surface-muted)] text-[var(--fg-muted)] ring-1 ring-[var(--border)]",
+          )}
+        >
           {count > 99 ? "99+" : count}
         </span>
       ) : null}

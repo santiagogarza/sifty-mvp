@@ -1,5 +1,6 @@
 import type { Task } from "@/lib/domain/types";
 import {
+  computeOverdueSlots,
   computeTaskCounts,
   isTodayTask,
   selectFocusTasks,
@@ -125,5 +126,34 @@ describe("computeTaskCounts", () => {
     // The sidebar badge and the Today list can never disagree.
     expect(counts.today).toBe(selectTodayTasks(tasks).length);
     expect(counts.today).toBe(3);
+  });
+});
+
+describe("computeOverdueSlots", () => {
+  it("flags only the lists holding an open overdue task", () => {
+    expect(computeOverdueSlots([makeTask({ lifecycle: "inbox", due: iso(0) })], NOW)).toEqual({
+      today: false,
+      focus: false,
+      inbox: false,
+    });
+    expect(computeOverdueSlots([makeTask({ lifecycle: "active", due: iso(-1) })], NOW)).toEqual({
+      today: true,
+      focus: true,
+      inbox: false,
+    });
+    expect(computeOverdueSlots([makeTask({ lifecycle: "inbox", due: iso(-2) })], NOW)).toEqual({
+      today: true,
+      focus: false,
+      inbox: true,
+    });
+  });
+
+  it("ignores finished and parked work", () => {
+    const tasks = [
+      makeTask({ lifecycle: "done", due: iso(-1) }),
+      makeTask({ lifecycle: "dropped", due: iso(-1) }),
+      makeTask({ lifecycle: "someday", due: iso(-1) }),
+    ];
+    expect(computeOverdueSlots(tasks, NOW)).toEqual({ today: false, focus: false, inbox: false });
   });
 });

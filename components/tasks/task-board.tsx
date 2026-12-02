@@ -251,11 +251,15 @@ function BoardCardContent({
 
   const overdue = isOverdue(task.due);
   const dueLabel = formatRelativeDay(task.due);
-  const dueTone: "rose" | "ember" | "neutral" = overdue
-    ? "rose"
-    : isToday(task.due)
-      ? "ember"
-      : "neutral";
+  // Finished work isn't late: a done task's date is history, not a warning.
+  const dueTone: "rose" | "ember" | "neutral" =
+    task.lifecycle === "done"
+      ? "neutral"
+      : overdue
+        ? "rose"
+        : isToday(task.due)
+          ? "ember"
+          : "neutral";
 
   const isDone = task.lifecycle === "done";
   // Mirror AiStatusInline's render condition so in-flight triage shows too.
@@ -290,6 +294,7 @@ function BoardCardContent({
               bucket={task.priorityBucket}
               urgency={task.urgency}
               importance={task.importance}
+              className={isDone ? "grayscale" : undefined}
             />
           ) : null}
           {dueLabel ? (

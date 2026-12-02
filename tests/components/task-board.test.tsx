@@ -88,3 +88,40 @@ describe("TaskBoard priority and repeat", () => {
     expect(plainCard.querySelector("[data-testid='repeat-glyph']")).toBeNull();
   });
 });
+
+function localDay(offset: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + offset);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+describe("TaskBoard done cards (T13)", () => {
+  it("a done card's past due date and pill go neutral; an open overdue card stays rose", () => {
+    useStore.setState({
+      tasks: [
+        {
+          ...makeTask("fin", 0.9),
+          lifecycle: "done",
+          priorityBucket: "do_now",
+          due: localDay(-1),
+          completedAt: new Date().toISOString(),
+        },
+        { ...makeTask("late", 0.9), lifecycle: "active", due: localDay(-1) },
+      ],
+    });
+    render(<TaskBoard onOpen={vi.fn()} />);
+    const done = screen.getByText("Card fin").closest("[class*='surface-card']")!;
+    const doneChip = [...done.querySelectorAll("span")].find(
+      (el) => el.textContent === "Yesterday",
+    )!;
+    expect(doneChip.className).not.toContain("--warn");
+    expect(done.querySelector("[data-testid='priority-pill']")).toHaveClass("grayscale");
+
+    const late = screen.getByText("Card late").closest("[class*='surface-card']")!;
+    const lateChip = [...late.querySelectorAll("span")].find(
+      (el) => el.textContent === "Yesterday",
+    )!;
+    expect(lateChip.className).toContain("--warn");
+  });
+});
