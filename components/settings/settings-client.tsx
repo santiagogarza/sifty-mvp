@@ -7,7 +7,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogDescription,
   DialogTitle,
@@ -280,6 +279,7 @@ function routeLine(route: StageRoute): string {
 }
 
 function ResetLocalCache() {
+  const [open, setOpen] = React.useState(false);
   const reset = () => {
     window.localStorage.removeItem("sifty-store-v1");
     window.localStorage.removeItem("sifty-sync-ledger-v1");
@@ -287,7 +287,7 @@ function ResetLocalCache() {
   };
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="ghost">Reset local cache</Button>
       </DialogTrigger>
@@ -300,9 +300,9 @@ function ResetLocalCache() {
           </DialogDescription>
         </div>
         <div className="flex items-center justify-end gap-2 border-t border-[var(--border)] px-5 py-3 bg-[var(--surface-muted)]">
-          <DialogClose asChild>
-            <Button variant="ghost">Cancel</Button>
-          </DialogClose>
+          <Button variant="ghost" onClick={() => setOpen(false)}>
+            Cancel
+          </Button>
           <Button variant="primary" onClick={reset} data-testid="confirm-reset-cache">
             Reset and reload
           </Button>

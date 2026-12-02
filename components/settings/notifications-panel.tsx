@@ -235,7 +235,7 @@ export function NotificationsPanel({
     );
   }
 
-  const showIosHint = mounted && isIOS() && !isStandalone();
+  const showIosHint = isIOS() && !isStandalone();
 
   return (
     <div className="max-w-2xl" data-testid="notifications-panel">
@@ -318,7 +318,7 @@ export function NotificationsPanel({
             detail="Device notifications aren't available yet. Email still works."
           />
         )}
-        {showIosHint ? (
+        {mounted && showIosHint ? (
           <p className="mt-2 text-[12.5px] leading-[1.5] text-[var(--fg-muted)]">
             On iPhone and iPad, notifications only reach installed apps: tap{" "}
             <span className="text-[var(--fg)]">Share</span> →{" "}
@@ -530,37 +530,6 @@ function pushDetail(
     : "Reminders as system notifications, even when Sifty is closed.";
 }
 
-/** Roughly the Channels and Schedule cards, so the page doesn't jump when they arrive. */
-function PanelSkeleton() {
-  return (
-    <div className="max-w-2xl">
-      <span className="sr-only">Loading notification settings…</span>
-      <Skeleton className="h-3 w-20" />
-      <Skeleton className="mt-3 h-3 w-[60%]" />
-      <Skeleton className="mt-4 h-[124px] w-full rounded-[var(--radius-md)]" />
-      <Skeleton className="mt-8 h-3 w-20" />
-      <Skeleton className="mt-3 h-3 w-[70%]" />
-      <Skeleton className="mt-4 h-[372px] w-full rounded-[var(--radius-md)]" />
-    </div>
-  );
-}
-
-function splitPreferences(view: PreferencesResponse): {
-  prefs: NotificationPreferencesInput;
-  saved: boolean;
-} {
-  const { saved, updatedAt: _u, ...prefs } = view.preferences;
-  return { prefs, saved };
-}
-
-function browserTimeZone(): string {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-  } catch {
-    return "UTC";
-  }
-}
-
 function timeZoneOptions(detected: string): string[] {
   const supported =
     typeof Intl.supportedValuesOf === "function" ? Intl.supportedValuesOf("timeZone") : [];
@@ -724,4 +693,35 @@ function Notice({ tone, children }: { tone: "ok" | "warn" | "info"; children: Re
       {children}
     </div>
   );
+}
+
+/** Roughly the Channels and Schedule cards, so the page doesn't jump when they arrive. */
+function PanelSkeleton() {
+  return (
+    <div className="max-w-2xl">
+      <span className="sr-only">Loading notification settings…</span>
+      <Skeleton className="h-3 w-20" />
+      <Skeleton className="mt-3 h-3 w-[60%]" />
+      <Skeleton className="mt-4 h-[124px] w-full rounded-[var(--radius-md)]" />
+      <Skeleton className="mt-8 h-3 w-20" />
+      <Skeleton className="mt-3 h-3 w-[70%]" />
+      <Skeleton className="mt-4 h-[372px] w-full rounded-[var(--radius-md)]" />
+    </div>
+  );
+}
+
+function splitPreferences(view: PreferencesResponse): {
+  prefs: NotificationPreferencesInput;
+  saved: boolean;
+} {
+  const { saved, updatedAt: _u, ...prefs } = view.preferences;
+  return { prefs, saved };
+}
+
+function browserTimeZone(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  } catch {
+    return "UTC";
+  }
 }
