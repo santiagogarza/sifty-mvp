@@ -1,4 +1,4 @@
-import { authErrorMessage, credentialsError } from "@/lib/auth/client";
+import { authErrorMessage, credentialsError, emailError } from "@/lib/auth/client";
 import { describe, expect, it } from "vitest";
 
 const CHECK = "Check your email and password and try again.";
@@ -12,10 +12,32 @@ describe("authErrorMessage", () => {
           "[body.email] Invalid email address; [body.password] Too small: expected string to have >=1 characters",
       }),
     ).toBe(CHECK);
-    expect(authErrorMessage({ message: "[body.email] Invalid email address" })).toBe(CHECK);
     expect(authErrorMessage({ code: "SOMETHING_NEW", message: "[body.name] Required" })).toBe(
       CHECK,
     );
+  });
+
+  it("only mentions the password when the validator flagged it", () => {
+    const BAD_EMAIL = "That email doesn't look right.";
+    expect(
+      authErrorMessage({ code: "VALIDATION_ERROR", message: "[body.email] Invalid email address" }),
+    ).toBe(BAD_EMAIL);
+    expect(authErrorMessage({ message: "[body.email] Invalid email address" })).toBe(BAD_EMAIL);
+    expect(
+      authErrorMessage({
+        code: "VALIDATION_ERROR",
+        message: "[body.email] Invalid email address; [body.password] Too small",
+      }),
+    ).toBe(CHECK);
+    expect(
+      authErrorMessage({ code: "VALIDATION_ERROR", message: "[body.password] Too small" }),
+    ).toBe(CHECK);
+    expect(authErrorMessage({ code: "VALIDATION_ERROR" })).toBe(CHECK);
+  });
+
+  it("states the password length limits as next steps", () => {
+    expect(authErrorMessage({ code: "PASSWORD_TOO_SHORT" })).toBe("Use at least 8 characters.");
+    expect(authErrorMessage({ code: "PASSWORD_TOO_LONG" })).toBe("Use 200 characters or fewer.");
   });
 
   it("maps a server-rejected email to the same copy as the client check", () => {
@@ -32,6 +54,17 @@ describe("authErrorMessage", () => {
       "Too many attempts. Try again in a minute.",
     );
     expect(authErrorMessage(null)).toBe("Something went wrong. Try again.");
+  });
+});
+
+describe("emailError", () => {
+  it("asks for an email, then a plausible one", () => {
+    expect(emailError("")).toEqual({ message: "Enter your email.", field: "email" });
+    expect(emailError("maya@")).toBeNull();
+    expect(emailError("maya")).toEqual({
+      message: "That email doesn't look right.",
+      field: "email",
+    });
   });
 });
 

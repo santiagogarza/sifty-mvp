@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { authClient, authErrorMessage, credentialsError } from "@/lib/auth/client";
+import { authClient, authErrorMessage, credentialsError, emailError } from "@/lib/auth/client";
 import { safeNextPath } from "@/lib/auth/safe-next";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -71,6 +71,8 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
   }
 
   async function onMagicLink() {
+    const invalidEmail = emailError(email);
+    if (invalidEmail) return setError(invalidEmail.message, invalidEmail.field);
     setError(null);
     if (!email) return setError("Enter your email first.");
     setPending("magic");
