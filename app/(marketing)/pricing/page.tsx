@@ -51,7 +51,7 @@ export default function PricingPage() {
         Have an invite code?{" "}
         <Link
           href="/redeem"
-          className="text-[var(--accent)] underline underline-offset-2 hover:opacity-80 rounded-[4px]"
+          className="text-[var(--accent-text)] underline underline-offset-2 hover:opacity-80 rounded-[4px]"
         >
           Redeem it here
         </Link>

@@ -113,7 +113,7 @@ export default async function LandingPage() {
                 <div className="flex items-center gap-2">
                   <h3 className="text-[17px] text-[var(--fg)]">{step.title}</h3>
                   {step.soon ? (
-                    <span className="rounded-full bg-[var(--ai-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--ai)]">
+                    <span className="rounded-full bg-[var(--ai-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--ai-text)]">
                       rolling out
                     </span>
                   ) : null}

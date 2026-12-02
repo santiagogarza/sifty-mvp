@@ -72,7 +72,7 @@ export function ConfidencePill({
               // Amber (the "Sifty asks" hue), not the rose used for overdue:
               // this is a nudge to look, not a problem.
               low
-                ? "border-[var(--accent)]/50 bg-[var(--accent-soft)]/60 text-[var(--accent)] hover:bg-[var(--accent-soft)]"
+                ? "border-[var(--accent)]/50 bg-[var(--accent-soft)]/60 text-[var(--accent-text)] hover:bg-[var(--accent-soft)]"
                 : "border-transparent text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg-muted)]",
               className,
             )}

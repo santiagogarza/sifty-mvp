@@ -54,8 +54,9 @@ export function PriorityPill({
             className={cn(
               "inline-flex shrink-0 items-center gap-1.5 rounded-full border text-[11px] font-medium leading-[18px]",
               compact ? "px-1.5 sm:pl-1.5 sm:pr-2" : "pl-1.5 pr-2",
-              tone === "ember" && "border-transparent bg-[var(--accent-soft)] text-[var(--accent)]",
-              tone === "mist" && "border-transparent bg-[var(--ai-soft)] text-[var(--ai)]",
+              tone === "ember" &&
+                "border-transparent bg-[var(--accent-soft)] text-[var(--accent-text)]",
+              tone === "mist" && "border-transparent bg-[var(--ai-soft)] text-[var(--ai-text)]",
               tone === "sage" &&
                 "border-transparent bg-[oklch(94%_0.02_160)] text-[var(--done)] dark:bg-[oklch(20%_0.02_160)]",
               tone === "neutral" &&
