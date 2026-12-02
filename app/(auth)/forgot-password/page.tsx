@@ -16,7 +16,7 @@ export default function ForgotPasswordPage() {
       <div className="mt-6 text-[13px] text-[var(--fg-muted)]">
         <Link
           href="/sign-in"
-          className="relative text-[var(--accent)] after:absolute after:inset-x-0 after:-inset-y-3.5 hover:underline"
+          className="relative text-[var(--accent)] after:absolute after:inset-x-0 after:-inset-y-3.5 underline underline-offset-2"
         >
           Back to sign in
         </Link>
