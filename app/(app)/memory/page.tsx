@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/app-shell/page-header";
 import { PageShell } from "@/components/app-shell/page-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/input";
+import { AutoGrowTextarea, Textarea } from "@/components/ui/input";
 import { MEMORY_LIMITS } from "@/lib/domain/limits";
 import type { Memory } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
@@ -77,24 +77,25 @@ function MemoryList({ memories }: { memories: Memory[] }) {
             key={m.id}
             className={cn(
               "group rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)]",
-              "px-3.5 py-3 flex items-start gap-3 transition-colors",
+              "px-3.5 py-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-3 transition-colors",
               m.pinned && "border-[var(--accent)]/40",
             )}
           >
-            <Brain size={14} className="text-[var(--ai)] mt-0.5" />
-            <textarea
-              value={m.text}
-              maxLength={MEMORY_LIMITS.text}
-              onChange={(e) => update(m.id, { text: e.target.value })}
-              onBlur={() => {
-                // An emptied memory is a deleted memory — don't keep a
-                // blank row around (or try to sync one).
-                if (!m.text.trim()) remove(m.id);
-              }}
-              className="flex-1 bg-transparent text-[13.5px] leading-[1.5] text-[var(--fg)] focus:outline-none resize-none"
-              rows={Math.min(5, Math.max(1, m.text.split("\n").length))}
-            />
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex flex-1 min-w-0 items-start gap-3">
+              <Brain size={14} className="text-[var(--ai)] mt-[3px] shrink-0" />
+              <AutoGrowTextarea
+                value={m.text}
+                maxLength={MEMORY_LIMITS.text}
+                onChange={(e) => update(m.id, { text: e.target.value })}
+                onBlur={() => {
+                  // An emptied memory is a deleted memory — don't keep a
+                  // blank row around (or try to sync one).
+                  if (!m.text.trim()) remove(m.id);
+                }}
+                className="flex-1 min-w-0 bg-transparent text-[13.5px] leading-[1.5] text-[var(--fg)] focus:outline-none"
+              />
+            </div>
+            <div className="flex items-center justify-end gap-1 shrink-0 -mb-1 sm:mb-0">
               <Badge
                 tone={m.kind === "preference" ? "ember" : m.kind === "fact" ? "mist" : "neutral"}
               >

@@ -5,7 +5,13 @@ import { PageShell } from "@/components/app-shell/page-shell";
 import { useTheme } from "@/components/app-shell/theme-context";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import {
   DEFAULT_MODEL_PREFERENCE,
@@ -48,6 +54,11 @@ export interface SettingsAccount {
 
 export function SettingsClient({ account }: { account: SettingsAccount }) {
   const { theme, setTheme } = useTheme();
+  // The provider can read the stored theme before this subtree hydrates, so
+  // render the server's "system" until mounted.
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
+  const activeTheme = mounted ? theme : "system";
   const modelPreference = useStore((s) => s.modelPreference);
   const setModelPreference = useStore((s) => s.setModelPreference);
   const hydrated = useStore((s) => s.hydrated);
@@ -146,12 +157,13 @@ export function SettingsClient({ account }: { account: SettingsAccount }) {
             ] as const
           ).map((opt) => {
             const Icon = opt.icon;
-            const active = theme === opt.key;
+            const active = activeTheme === opt.key;
             return (
               <button
                 key={opt.key}
                 type="button"
                 onClick={() => setTheme(opt.key)}
+                aria-pressed={active}
                 className={cn(
                   "rounded-[var(--radius-md)] border px-3 py-3",
                   "flex flex-col items-start gap-2 text-left transition-colors",
@@ -210,7 +222,12 @@ export function SettingsClient({ account }: { account: SettingsAccount }) {
                 <div className="text-[12px] text-[var(--fg-muted)] mt-1.5 leading-[1.5]">
                   {p.description}
                 </div>
-                <div className="text-[11px] text-[var(--fg-subtle)] mt-1">
+                <div
+                  className={cn(
+                    "text-[11px] mt-1",
+                    active ? "text-[var(--fg-muted)]" : "text-[var(--fg-subtle)]",
+                  )}
+                >
                   Sift: {routeLine(p.routes.fast)} · Plan: {routeLine(p.routes.deep)}
                 </div>
               </button>
@@ -326,16 +343,16 @@ function DeleteAccount({ email }: { email: string }) {
 
   return (
     <>
-      <Button
-        variant="secondary"
-        onClick={() => reset(true)}
-        className="border-[var(--warn)]/40 text-[var(--warn)] hover:bg-[var(--warn)]/10"
-      >
-        <Trash2 size={14} />
-        Delete account…
-      </Button>
-
       <Dialog open={open} onOpenChange={reset}>
+        <DialogTrigger asChild>
+          <Button
+            variant="secondary"
+            className="border-[var(--warn)]/40 text-[var(--warn)] hover:bg-[var(--warn)]/10"
+          >
+            <Trash2 size={14} />
+            Delete account…
+          </Button>
+        </DialogTrigger>
         <DialogContent placement="center" className="w-[min(480px,calc(100vw-32px))]">
           <div className="px-5 pt-5 pb-2">
             <DialogTitle>Delete your account?</DialogTitle>

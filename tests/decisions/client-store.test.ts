@@ -58,7 +58,14 @@ beforeEach(() => {
       }),
   );
   vi.stubGlobal("fetch", fetchMock);
-  useDecisionsStore.setState({ decisions: [], tasks: {}, count: 0, loaded: false, error: null });
+  useDecisionsStore.setState({
+    decisions: [],
+    tasks: {},
+    count: 0,
+    loaded: false,
+    everLoaded: false,
+    error: null,
+  });
 });
 
 afterEach(() => {

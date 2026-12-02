@@ -8,7 +8,7 @@ import { CREATOR_EMAIL } from "@/lib/auth/session-shared";
 export const SITE_NAME = "Sifty";
 export const LEGAL_ENTITY = "Waimaka, Inc";
 export const SITE_DESCRIPTION =
-  "Capture a task in a second. Sifty fills in the details, prioritizes it, breaks it down, and gets most of it done before you come back.";
+  "Capture a task in a second. Sifty fills in the details, prioritizes it, and breaks it down. Doing the work for you is next.";
 
 const DEFAULT_SITE_URL = "http://localhost:3000";
 
@@ -44,7 +44,11 @@ export interface Processor {
 }
 
 export const PROCESSORS: Processor[] = [
-  { name: "Vercel", purpose: "Hosting, serverless compute, and request logs", region: "US" },
+  {
+    name: "Vercel",
+    purpose: "Hosting, serverless compute, request logs, and cookieless page analytics",
+    region: "US",
+  },
   { name: "Neon", purpose: "Postgres database storing your account and tasks", region: "US" },
   { name: "Stripe", purpose: "Payments and subscription billing", region: "US" },
   { name: "Resend", purpose: "Transactional email (verification, receipts)", region: "US" },

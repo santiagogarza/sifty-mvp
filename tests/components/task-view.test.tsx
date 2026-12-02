@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { TaskView } from "@/components/tasks/task-view";
+import type { Task } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /**
@@ -10,6 +11,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
  */
 
 let serverReady = false;
+let syncError: string | null = null;
+const retrySync = vi.fn(async () => {});
 vi.mock("@/components/app-shell/app-frame", () => ({
   useFrame: () => ({
     openDetail: vi.fn(),
@@ -18,6 +21,10 @@ vi.mock("@/components/app-shell/app-frame", () => ({
     get serverReady() {
       return serverReady;
     },
+    get syncError() {
+      return syncError;
+    },
+    retrySync,
   }),
 }));
 vi.mock("@/components/app-shell/page-header", () => ({
@@ -27,12 +34,50 @@ vi.mock("@/components/tasks/view-mode-toggle", () => ({ ViewModeToggle: () => nu
 
 beforeEach(() => {
   serverReady = false;
+  syncError = null;
+  retrySync.mockClear();
   useStore.setState({ hydrated: true, tasks: [], labels: [], viewMode: "list" });
 });
 
 afterEach(() => {
   cleanup();
 });
+
+const cachedTask: Task = {
+  id: "cached",
+  sourceText: "Cached task",
+  sourceContext: null,
+  title: "Cached task",
+  description: null,
+  nextAction: null,
+  lifecycle: "inbox",
+  aiStatus: "ready",
+  aiError: null,
+  aiAttempts: 1,
+  urgency: 0.4,
+  importance: 0.4,
+  priorityBucket: "schedule",
+  effort: "small",
+  due: null,
+  delegationCandidate: "self",
+  assigneeName: null,
+  confidence: 0.8,
+  clarifyingQuestion: null,
+  rationale: null,
+  agentBrief: null,
+  siftId: null,
+  siftStage: null,
+  plan: null,
+  recurrence: null,
+  seriesId: null,
+  siftedWithAssumptions: false,
+  labelIds: [],
+  subtasks: [],
+  editedFields: [],
+  createdAt: "2026-07-01T10:00:00.000Z",
+  updatedAt: "2026-07-01T10:00:00.000Z",
+  completedAt: null,
+};
 
 function renderInbox() {
   return render(<TaskView title="Inbox" selector={(tasks) => tasks} emptyTitle="Inbox zero." />);
@@ -49,85 +94,20 @@ describe("TaskView first load", () => {
   });
 
   it("renders a non-empty local cache immediately", () => {
-    useStore.setState({
-      tasks: [
-        {
-          id: "cached",
-          sourceText: "Cached task",
-          sourceContext: null,
-          title: "Cached task",
-          description: null,
-          nextAction: null,
-          lifecycle: "inbox",
-          aiStatus: "ready",
-          aiError: null,
-          aiAttempts: 1,
-          urgency: 0.4,
-          importance: 0.4,
-          priorityBucket: "schedule",
-          effort: "small",
-          due: null,
-          delegationCandidate: "self",
-          assigneeName: null,
-          confidence: 0.8,
-          clarifyingQuestion: null,
-          rationale: null,
-          agentBrief: null,
-          siftId: null,
-          siftStage: null,
-          plan: null,
-          recurrence: null,
-          seriesId: null,
-          siftedWithAssumptions: false,
-          labelIds: [],
-          subtasks: [],
-          editedFields: [],
-          createdAt: "2026-07-01T10:00:00.000Z",
-          updatedAt: "2026-07-01T10:00:00.000Z",
-          completedAt: null,
-        },
-      ],
-    });
+    useStore.setState({ tasks: [cachedTask] });
     renderInbox();
     expect(screen.getByText("Cached task")).toBeInTheDocument();
   });
 });
 
 describe("TaskView welcome location line", () => {
-  const exampleTask = (id: string, lifecycle: "inbox" | "active") => ({
+  const exampleTask = (id: string, lifecycle: "inbox" | "active"): Task => ({
+    ...cachedTask,
     id,
-    sourceText: id,
-    sourceContext: null,
     title: id,
-    description: null,
-    nextAction: null,
+    sourceText: id,
     lifecycle,
-    aiStatus: "ready" as const,
-    aiError: null,
-    aiAttempts: 1,
-    urgency: 0.4,
-    importance: 0.6,
-    priorityBucket: "schedule" as const,
-    effort: "small" as const,
-    due: null,
-    delegationCandidate: "self" as const,
-    assigneeName: null,
-    confidence: 0.8,
-    clarifyingQuestion: null,
-    rationale: null,
-    agentBrief: null,
-    siftId: null,
-    siftStage: null,
-    plan: null,
-    recurrence: null,
-    seriesId: null,
-    siftedWithAssumptions: false,
     labelIds: ["label_ex"],
-    subtasks: [],
-    editedFields: [],
-    createdAt: "2026-07-01T10:00:00.000Z",
-    updatedAt: "2026-07-01T10:00:00.000Z",
-    completedAt: null,
   });
 
   beforeEach(() => {
@@ -160,5 +140,43 @@ describe("TaskView welcome location line", () => {
     renderInboxOnly();
     expect(screen.getByTestId("welcome-card")).not.toHaveTextContent(/is here|more is in/);
     expect(screen.queryByRole("link", { name: "Focus" })).toBeNull();
+  });
+});
+
+describe("TaskView failed first load", () => {
+  it("shows the load error, not the empty state, when the pull failed with no cache", () => {
+    serverReady = true;
+    syncError = "Failed to load workspace";
+    renderInbox();
+    expect(screen.getByRole("alert")).toHaveTextContent("Couldn't load your tasks.");
+    expect(screen.queryByText("Inbox zero.")).toBeNull();
+  });
+
+  it("shows the load error in board mode too", () => {
+    serverReady = true;
+    syncError = "Failed to load workspace";
+    useStore.setState({ viewMode: "board" });
+    renderInbox();
+    expect(screen.getByTestId("task-load-error")).toBeInTheDocument();
+    expect(screen.queryByText("Nothing on the board yet.")).toBeNull();
+  });
+
+  it("re-runs the pull from Try again", async () => {
+    serverReady = true;
+    syncError = "Failed to load workspace";
+    renderInbox();
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    });
+    expect(retrySync).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps showing cached tasks when the pull failed", () => {
+    serverReady = true;
+    syncError = "Failed to load workspace";
+    useStore.setState({ tasks: [cachedTask] });
+    renderInbox();
+    expect(screen.getByText("Cached task")).toBeInTheDocument();
+    expect(screen.queryByTestId("task-load-error")).toBeNull();
   });
 });

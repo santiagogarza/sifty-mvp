@@ -25,6 +25,11 @@ export interface DemoTask {
   sourceContext: string | null;
   createdDaysAgo: number;
   labelNames: string[];
+  /**
+   * Suggested answers for `patch.clarifyingQuestion`. When set, the seed also
+   * opens the matching Decisions row, so the sheet and `/decisions` agree.
+   */
+  questionOptions?: string[];
   patch: {
     title: string;
     description: string | null;
@@ -267,6 +272,7 @@ export function demoTasks(): DemoTask[] {
       sourceContext: null,
       createdDaysAgo: 0,
       labelNames: ["Work"],
+      questionOptions: ["Planning it", "Preparing for it", "Both"],
       patch: {
         title: "Team offsite",
         description: null,

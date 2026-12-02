@@ -19,7 +19,10 @@ export default async function ResetPasswordPage({
             This reset link has expired or was already used.
           </p>
           <div className="mt-6 text-[13px] text-[var(--fg-muted)]">
-            <Link href="/forgot-password" className="text-[var(--accent)] hover:underline">
+            <Link
+              href="/forgot-password"
+              className="relative text-[var(--accent)] after:absolute after:inset-x-0 after:-inset-y-3.5 underline underline-offset-2"
+            >
               Request a new link
             </Link>
           </div>
