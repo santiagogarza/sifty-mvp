@@ -211,5 +211,11 @@ jobs:
           NODE_ENV: production
         run: pnpm build
 
+      # Two steps so the axe sweep doesn't compete with the smoke suite for
+      # the runner and the dev servers; a11y still reports when smoke fails.
       - name: Run e2e smoke
-        run: pnpm test:e2e
+        run: pnpm test:e2e --project=onboarding --project=chromium
+
+      - name: Run accessibility checks (axe)
+        if: ${{ !cancelled() }}
+        run: pnpm test:e2e --project=a11y
