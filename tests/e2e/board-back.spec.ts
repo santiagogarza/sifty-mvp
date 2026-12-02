@@ -112,16 +112,8 @@ test("a later return lands where the board was left, not where the link was clic
     .getByRole("link", { name: /^Today/ })
     .click();
   await expect(page).toHaveURL(/\/today$/);
-  console.log(
-    "DBG state",
-    await page.evaluate(() => JSON.stringify(history.state?.siftyBoardScrollLeft)),
-  );
   await page.goBack();
   await expect(page).toHaveURL(/\/inbox$/);
-  console.log(
-    "DBG back",
-    await page.evaluate(() => JSON.stringify(history.state?.siftyBoardScrollLeft)),
-  );
   await page.waitForTimeout(AFTER_SPOTLIGHT_MS);
   expect(await scrollLeft(page)).toBe(0);
   await expect(page.getByRole("region", { name: "Inbox column" })).toBeInViewport();
@@ -149,6 +141,10 @@ test("opening and closing a card's sheet keeps the saved position", async ({ pag
   const left = await followDoneLink(page, "/inbox");
   await page.goBack();
   await expect.poll(() => scrollLeft(page)).toBe(left);
+  const savedLeft = () => page.evaluate(() => history.state?.siftyBoardScrollLeft);
+  // No save may still be pending when the sheet opens, or a late one rewrites the key.
+  await expect.poll(savedLeft).toBe(left);
+  await page.waitForTimeout(400);
 
   await page
     .getByRole("button", { name: /Finished thing 10\b/ })
@@ -158,6 +154,8 @@ test("opening and closing a card's sheet keeps the saved position", async ({ pag
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page).toHaveURL(/\/inbox$/);
+  await page.waitForTimeout(400);
+  expect(await savedLeft()).toBe(left);
 
   await sidebarTodayAndBack(page);
   expect(await scrollLeft(page)).toBe(left);
@@ -212,6 +210,37 @@ test("leaving right after scrolling still saves the new position", async ({ page
   await expect(page).toHaveURL(/\/inbox$/);
   await page.waitForTimeout(AFTER_SPOTLIGHT_MS);
   expect(await scrollLeft(page)).toBe(0);
+});
+
+test("leaving by keyboard right after scrolling still saves the new position", async ({ page }) => {
+  await openBoardWithLongDone(page);
+  await followDoneLink(page, "/inbox");
+  await page.goBack();
+  await expect(page).toHaveURL(/\/inbox$/);
+  await expect.poll(() => scrollLeft(page)).toBeGreaterThan(0);
+
+  // Enter on a link fires click but no pointerdown; the click must flush the save.
+  const savedAtActivation = await page.evaluate(async () => {
+    const frame = () => new Promise((r) => requestAnimationFrame(r));
+    document.querySelector("[data-board-scroller]")!.scrollTo({ left: 0 });
+    await frame();
+    await frame();
+    let saved: unknown;
+    const today = [...document.querySelectorAll<HTMLAnchorElement>("nav a")].find((a) =>
+      a.textContent?.trim().startsWith("Today"),
+    )!;
+    today.addEventListener(
+      "click",
+      () => {
+        saved = (history.state as Record<string, unknown> | null)?.siftyBoardScrollLeft;
+      },
+      { once: true },
+    );
+    today.focus();
+    today.click();
+    return saved;
+  });
+  expect(savedAtActivation).toBe(0);
 });
 
 test("a fresh visit from the Done list still opens on the page's column", async ({ page }) => {
