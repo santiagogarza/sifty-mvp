@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { TaskDetailSheet } from "@/components/tasks/task-detail-sheet";
+import { useDecisionsStore } from "@/lib/decisions/client";
 import type { Task } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
@@ -263,5 +264,106 @@ describe("TaskDetailSheet labels", () => {
       "Open last week's notes",
     );
     expect(screen.getByRole("textbox", { name: "New subtask" })).toBeInTheDocument();
+  });
+});
+
+describe("TaskDetailSheet clarifying question errors", () => {
+  it("shows a failed reply inline, where the user is looking, and keeps the text", async () => {
+    const user = userEvent.setup();
+    useStore.setState({
+      tasks: [{ ...task, clarifyingQuestion: "Which week?", siftId: "sift_1" }],
+    });
+    useDecisionsStore.setState({
+      decisions: [
+        {
+          id: "dec_1",
+          kind: "clarifying_question",
+          status: "open",
+          taskId: "task_src",
+          payload: {
+            kind: "clarifying_question",
+            question: "Which week?",
+            options: [],
+            siftId: "sift_1",
+            confidence: 0.4,
+          },
+          answer: null,
+          resumeToken: null,
+          createdAt: "2026-10-12T10:00:00.000Z",
+          updatedAt: "2026-10-12T10:00:00.000Z",
+          resolvedAt: null,
+          expiresAt: null,
+        },
+      ],
+      answer: async () => ({
+        ok: false,
+        error: "Couldn't send that answer. It's still here, so try again.",
+      }),
+    });
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    const field = screen.getByPlaceholderText("Answer briefly…");
+    await user.type(field, "Next week{enter}");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Couldn't send that answer.");
+    expect(field).toHaveValue("Next week");
+  });
+});
+
+describe("TaskDetailSheet answered elsewhere and brief errors", () => {
+  const decision = {
+    id: "dec_1",
+    kind: "clarifying_question" as const,
+    status: "open" as const,
+    taskId: "task_src",
+    payload: {
+      kind: "clarifying_question" as const,
+      question: "Which week?",
+      options: [],
+      siftId: "sift_1",
+      confidence: 0.4,
+    },
+    answer: null,
+    resumeToken: null,
+    createdAt: "2026-10-12T10:00:00.000Z",
+    updatedAt: "2026-10-12T10:00:00.000Z",
+    resolvedAt: null,
+    expiresAt: null,
+  };
+
+  it("a question answered elsewhere closes the form instead of offering a stray re-sift", async () => {
+    const user = userEvent.setup();
+    useStore.setState({
+      tasks: [{ ...task, clarifyingQuestion: "Which week?", siftId: "sift_1" }],
+    });
+    useDecisionsStore.setState({
+      decisions: [decision],
+      answer: async () => ({ ok: false, gone: true, error: "That question was already answered." }),
+    });
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    await user.type(screen.getByPlaceholderText("Answer briefly…"), "Next week{enter}");
+    expect(await screen.findByRole("status")).toHaveTextContent("already answered");
+    expect(screen.queryByPlaceholderText("Answer briefly…")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Let Sifty decide" })).toBeNull();
+  });
+
+  it("Prepare for agent with no AI key says so plainly", async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({ error: "AI is not configured on this server.", code: "no_ai_key" }),
+            {
+              status: 503,
+            },
+          ),
+      ),
+    );
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    await user.click(screen.getByRole("button", { name: /Prepare for agent/ }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Sifty's AI isn't available right now. Try again in a minute.",
+    );
+    vi.unstubAllGlobals();
   });
 });

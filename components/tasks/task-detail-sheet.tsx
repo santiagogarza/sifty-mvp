@@ -17,7 +17,7 @@ import {
   delegationValueMuted,
   normalizeAssigneeName,
 } from "@/lib/domain/assignee";
-import { LABEL_LIMITS, TASK_LIMITS } from "@/lib/domain/limits";
+import { DECISION_LIMITS, LABEL_LIMITS, TASK_LIMITS } from "@/lib/domain/limits";
 import { SNOOZE_LABELS, resolveSnooze, toLocalIsoDate } from "@/lib/domain/snooze";
 import { STATUSES_IN_ORDER, STATUS_META, statusLabel } from "@/lib/domain/status";
 import {
@@ -33,6 +33,7 @@ import { isSiftCapMessage } from "@/lib/entitlements/entitlements";
 import { getSyncHooks, useStore } from "@/lib/store/store";
 import { cn } from "@/lib/utils/cn";
 import { formatExactTime, formatRelativeDay, isOverdue } from "@/lib/utils/dates";
+import { NETWORK_ERROR, friendlyError } from "@/lib/utils/friendly-error";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import {
   ArrowRight,
@@ -619,6 +620,8 @@ function FilingStrip({ task }: { task: Task }) {
  * task. The MVP never auto-launches an agent; the brief is copied out to
  * wherever the work will happen (an AI agent, a teammate, a doc).
  */
+const BRIEF_FAILED = "Couldn't prepare the brief. Try again.";
+
 function AgentBriefSection({ task }: { task: Task }) {
   const [generating, setGenerating] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -642,9 +645,13 @@ function AgentBriefSection({ task }: { task: Task }) {
       });
       const data = (await res.json().catch(() => ({}))) as {
         error?: string;
+        code?: string;
         task?: Task | null;
       };
-      if (!res.ok) throw new Error(data.error || `Brief failed (${res.status})`);
+      if (!res.ok) {
+        setError(friendlyError(data, BRIEF_FAILED));
+        return;
+      }
       if (data.task) {
         const store = useStore.getState();
         if (getSyncHooks()?.isTaskDirty(task.id)) {
@@ -658,7 +665,7 @@ function AgentBriefSection({ task }: { task: Task }) {
       }
       setExpanded(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Brief generation failed");
+      setError(err instanceof TypeError ? NETWORK_ERROR : BRIEF_FAILED);
     } finally {
       setGenerating(false);
     }
@@ -696,7 +703,9 @@ function AgentBriefSection({ task }: { task: Task }) {
         </Button>
       </div>
       {error ? (
-        <p className="text-[12.5px] text-[var(--warn)] leading-[1.5] mb-2">{error}</p>
+        <p role="alert" className="text-[12.5px] text-[var(--warn)] leading-[1.5] mb-2">
+          {error}
+        </p>
       ) : null}
       {task.agentBrief ? (
         <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-muted)]">
@@ -757,6 +766,11 @@ function ClarifyingQuestion({ task }: { task: Task }) {
   const refresh = useDecisionsStore((s) => s.refresh);
   const [answer, setAnswer] = React.useState("");
   const [busy, setBusy] = React.useState(false);
+  // Inline, not a toast: the sheet covers the toast region.
+  const [replyError, setReplyError] = React.useState<string | null>(null);
+  // Answered elsewhere (another tab, an email link): the question is closed,
+  // so offering the form again would only start a stray re-sift.
+  const [answeredElsewhere, setAnsweredElsewhere] = React.useState(false);
   // A missing decision means "legacy task" only once a fetch made for this
   // question — started after it was shown, and successful — says so. A
   // fetch that failed, or that was already in flight, proves nothing, and
@@ -783,9 +797,14 @@ function ClarifyingQuestion({ task }: { task: Task }) {
     if (!text && !input.option) return;
     if (decision) {
       setBusy(true);
+      setReplyError(null);
       const result = await answerDecision(decision.id, { text, option: input.option ?? null });
       setBusy(false);
-      if (!result.ok) toast(result.error);
+      if (!result.ok) {
+        if (result.gone) setAnsweredElsewhere(true);
+        else setReplyError(result.error);
+        return;
+      }
       setAnswer("");
       return;
     }
@@ -808,9 +827,10 @@ function ClarifyingQuestion({ task }: { task: Task }) {
     if (busy || !checked) return;
     if (decision) {
       setBusy(true);
+      setReplyError(null);
       const result = await dismissDecision(decision.id);
       setBusy(false);
-      if (!result.ok) toast(result.error);
+      if (!result.ok) setReplyError(result.error);
       return;
     }
     updateTask(task.id, { clarifyingQuestion: null }, { editedFields: [] });
@@ -826,52 +846,66 @@ function ClarifyingQuestion({ task }: { task: Task }) {
         <div className="flex-1 min-w-0">
           <div className="text-eyebrow mb-1 !text-[var(--accent-text)]">Sifty asks</div>
           <p className="text-[13.5px] leading-[1.5] text-[var(--fg)]">{task.clarifyingQuestion}</p>
-          {options.length ? (
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {options.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  disabled={busy || !checked}
-                  onClick={() => void reply({ option })}
-                  className="inline-flex h-7 items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 text-[12.5px] text-[var(--fg)] hover:bg-[var(--surface-hover)] disabled:opacity-50"
+          {answeredElsewhere ? (
+            <p role="status" className="mt-2 text-[12.5px] leading-[1.5] text-[var(--fg-muted)]">
+              That question was already answered. Sifty is working with that answer.
+            </p>
+          ) : (
+            <>
+              {options.length ? (
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {options.map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      disabled={busy || !checked}
+                      onClick={() => void reply({ option })}
+                      className="inline-flex h-7 items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 text-[12.5px] text-[var(--fg)] hover:bg-[var(--surface-hover)] disabled:opacity-50"
+                    >
+                      {option}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+              <form
+                className="mt-2 flex items-center gap-2"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void reply({ text: answer });
+                }}
+              >
+                <Input
+                  value={answer}
+                  placeholder={options.length ? "Or answer in your own words…" : "Answer briefly…"}
+                  aria-label="Your answer"
+                  maxLength={DECISION_LIMITS.answerText}
+                  onChange={(e) => setAnswer(e.target.value)}
+                  className="h-8 text-[13px] bg-[var(--bg)]"
+                />
+                <Button
+                  size="sm"
+                  variant="primary"
+                  type="submit"
+                  disabled={busy || !checked || !answer.trim()}
                 >
-                  {option}
-                </button>
-              ))}
-            </div>
-          ) : null}
-          <form
-            className="mt-2 flex items-center gap-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void reply({ text: answer });
-            }}
-          >
-            <Input
-              value={answer}
-              placeholder={options.length ? "Or answer in your own words…" : "Answer briefly…"}
-              aria-label="Your answer"
-              onChange={(e) => setAnswer(e.target.value)}
-              className="h-8 text-[13px] bg-[var(--bg)]"
-            />
-            <Button
-              size="sm"
-              variant="primary"
-              type="submit"
-              disabled={busy || !checked || !answer.trim()}
-            >
-              Reply
-            </Button>
-          </form>
-          <button
-            type="button"
-            onClick={() => void letSiftyDecide()}
-            disabled={busy || !checked}
-            className="mt-2 text-[12px] text-[var(--fg-muted)] hover:text-[var(--fg)] underline-offset-2 hover:underline"
-          >
-            Let Sifty decide
-          </button>
+                  Reply
+                </Button>
+              </form>
+              {replyError ? (
+                <p role="alert" className="mt-2 text-[12.5px] leading-[1.5] text-[var(--warn)]">
+                  {replyError}
+                </p>
+              ) : null}
+              <button
+                type="button"
+                onClick={() => void letSiftyDecide()}
+                disabled={busy || !checked}
+                className="mt-2 text-[12px] text-[var(--fg-muted)] hover:text-[var(--fg)] underline-offset-2 hover:underline"
+              >
+                Let Sifty decide
+              </button>
+            </>
+          )}
         </div>
       </div>
     </div>

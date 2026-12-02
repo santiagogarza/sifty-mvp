@@ -117,6 +117,22 @@ describe("DecisionsInbox", () => {
     expect(answer).toHaveBeenCalledWith("dec_old", { text: "Next Friday", option: null });
   });
 
+  it("a failed answer keeps the typed text and says so plainly", async () => {
+    answer.mockResolvedValue({
+      ok: false,
+      error: "Couldn't send that answer. It's still here, so try again.",
+    });
+    renderInbox();
+    const inputs = screen.getAllByLabelText("Your answer");
+    await userEvent.type(inputs[1]!, "Next Friday{enter}");
+    await waitFor(() =>
+      expect(useToastStore.getState().toasts.map((t) => t.message)).toContain(
+        "Couldn't send that answer. It's still here, so try again.",
+      ),
+    );
+    expect(inputs[1]).toHaveValue("Next Friday");
+  });
+
   it("j/k move the active card, Enter focuses its answer field, Esc returns to the card", async () => {
     renderInbox();
     const list = screen.getByRole("list", { name: "Decisions" });
