@@ -66,12 +66,51 @@ export function dismissToast(id: string): void {
   useToastStore.getState().dismiss(id);
 }
 
+/**
+ * Where focus goes after a toast button removes its toast: back to the
+ * element that had it before focus entered the toast (a task row, so j/k
+ * keep working), else the task list, never <body>.
+ */
+function restoreFocus(previous: HTMLElement | null) {
+  const list = () => document.querySelector<HTMLElement>('[role="listbox"]');
+  const target = previous?.isConnected && previous !== document.body ? previous : list();
+  target?.focus({ preventScroll: true });
+  // The action may remove that element when React commits it, which
+  // happens after this handler; catch focus falling to <body> then.
+  setTimeout(() => {
+    const active = document.activeElement;
+    if (!active || active === document.body) list()?.focus({ preventScroll: true });
+  }, 0);
+}
+
 export function Toaster() {
   const toasts = useToastStore((s) => s.toasts);
+  const returnFocusRef = React.useRef<HTMLElement | null>(null);
   if (toasts.length === 0) return null;
+
+  const finish = (id: string, run?: () => void) => {
+    const previous = returnFocusRef.current;
+    returnFocusRef.current = null;
+    run?.();
+    dismissToast(id);
+    restoreFocus(previous);
+  };
+
   return (
     <div
       aria-live="polite"
+      onFocus={(e) => {
+        // Only remember focus arriving from outside the toasts.
+        const from = e.relatedTarget;
+        if (from instanceof HTMLElement && !e.currentTarget.contains(from)) {
+          returnFocusRef.current = from;
+        }
+      }}
+      onBlur={(e) => {
+        const to = e.relatedTarget;
+        if (to instanceof Node && e.currentTarget.contains(to)) return;
+        returnFocusRef.current = null;
+      }}
       className={cn(
         "pointer-events-none fixed z-40 flex flex-col items-center gap-2",
         // Clear of the bottom nav and of the sync notice's slot (it sits
@@ -95,10 +134,7 @@ export function Toaster() {
           {t.action ? (
             <button
               type="button"
-              onClick={() => {
-                t.action?.run();
-                dismissToast(t.id);
-              }}
+              onClick={() => finish(t.id, t.action?.run)}
               className="rounded-full px-2.5 py-1 text-[12.5px] font-medium text-[var(--accent)] hover:bg-[var(--accent-soft)]"
             >
               {t.action.label}
@@ -106,7 +142,7 @@ export function Toaster() {
           ) : null}
           <button
             type="button"
-            onClick={() => dismissToast(t.id)}
+            onClick={() => finish(t.id)}
             aria-label="Dismiss"
             className="rounded-full p-1 text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"
           >

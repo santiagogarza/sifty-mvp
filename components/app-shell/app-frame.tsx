@@ -4,9 +4,7 @@ import { DecisionsSync } from "@/components/decisions/decisions-sync";
 import { CaptureDialog } from "@/components/tasks/capture-dialog";
 import { TaskDetailSheet } from "@/components/tasks/task-detail-sheet";
 import { Toaster } from "@/components/ui/toast";
-import { STATUS_VIEWS } from "@/lib/domain/status";
 import type { Lifecycle } from "@/lib/domain/types";
-import { useStore } from "@/lib/store/store";
 import { useServerSync } from "@/lib/store/sync";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import * as React from "react";
@@ -141,7 +139,7 @@ function AppFrameInner({
 
   return (
     <FrameContext.Provider value={value}>
-      <SkipLink pathname={pathname} />
+      <SkipLink />
       <div className="relative flex min-h-dvh">
         <Sidebar />
         {/* @container lets the board view size itself against the main pane
@@ -187,21 +185,20 @@ function AppFrameInner({
 }
 
 const MAIN_ID = "main-content";
-const TASK_VIEW_HREFS = ["/today", ...STATUS_VIEWS.map((v) => v.href)];
 
 function isTaskView(pathname: string | null): boolean {
   return TASK_VIEW_HREFS.some((href) => pathname === href);
 }
 
 /**
- * First Tab stop on every app page. On a task view in list mode it lands
- * on the list (where j/k/x work); elsewhere, and on the board, it says
- * "content" and lands on the page content.
+ * First Tab stop on every app page. When the page shows a task list it
+ * says "tasks" and lands on the list (where j/k/x work); otherwise (board,
+ * empty or loading view, Settings) it says "content" and lands on <main>.
+ * The label follows the DOM, since only the page knows whether a list
+ * rendered.
  */
-function SkipLink({ pathname }: { pathname: string | null }) {
-  const hydrated = useStore((s) => s.hydrated);
-  const board = useStore((s) => s.viewMode === "board");
-  const toTasks = TASK_VIEW_HREFS.some((href) => pathname === href) && !(hydrated && board);
+function SkipLink() {
+  const hasList = useHasTaskList();
   return (
     <a
       href={`#${MAIN_ID}`}
@@ -216,9 +213,23 @@ function SkipLink({ pathname }: { pathname: string | null }) {
       focus:rounded-[var(--radius-md)] focus:border focus:border-[var(--border-strong)]
       focus:bg-[var(--bg-elevated)] focus:px-3.5 focus:py-2 focus:text-[13px] focus:text-[var(--fg)] focus:shadow-sm"
     >
-      {toTasks ? "Skip to tasks" : "Skip to content"}
+      {hasList ? "Skip to tasks" : "Skip to content"}
     </a>
   );
+}
+
+function useHasTaskList(): boolean {
+  const [hasList, setHasList] = React.useState(false);
+  React.useEffect(() => {
+    const main = document.getElementById(MAIN_ID);
+    if (!main) return;
+    const check = () => setHasList(main.querySelector('[role="listbox"]') !== null);
+    check();
+    const observer = new MutationObserver(check);
+    observer.observe(main, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, []);
+  return hasList;
 }
 
 /**

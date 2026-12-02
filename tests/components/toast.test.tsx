@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { Toaster, dismissToast, toast, useToastStore } from "@/components/ui/toast";
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /** Toast lifetime: auto-dismiss, manual dismiss, the action, and the cap. */
@@ -64,5 +65,76 @@ describe("toast", () => {
     expect(shown.join("|")).not.toContain("one");
     // Dismissing an already-dropped toast is a no-op, not an error.
     expect(() => dismissToast(ids[0]!)).not.toThrow();
+  });
+});
+
+/** Keyboard Undo must hand focus back, or j/k stop working after it. */
+describe("toast focus return", () => {
+  beforeEach(() => {
+    vi.useRealTimers();
+  });
+
+  function Page({ showRow = true }: { showRow?: boolean }) {
+    return (
+      <>
+        <div role="listbox" aria-label="Tasks" tabIndex={-1}>
+          {showRow ? (
+            <div role="option" aria-selected tabIndex={0}>
+              Alpha
+            </div>
+          ) : null}
+        </div>
+        <Toaster />
+      </>
+    );
+  }
+
+  it("Undo by keyboard runs the action and refocuses the element focus came from", async () => {
+    const user = userEvent.setup();
+    const run = vi.fn();
+    render(<Page />);
+    const row = screen.getByRole("option", { name: "Alpha" });
+    row.focus();
+    act(() => {
+      toast('Completed "Alpha"', { action: { label: "Undo", run } });
+    });
+
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Undo" })).toHaveFocus();
+    await user.keyboard("{Enter}");
+
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId("toast")).toBeNull();
+    expect(row).toHaveFocus();
+  });
+
+  it("Dismiss by keyboard also returns focus", async () => {
+    const user = userEvent.setup();
+    render(<Page />);
+    const row = screen.getByRole("option", { name: "Alpha" });
+    row.focus();
+    act(() => {
+      toast("Moved 1 to Someday", { action: { label: "Undo", run: vi.fn() } });
+    });
+    await user.tab();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Dismiss" })).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(row).toHaveFocus();
+  });
+
+  it("falls back to the task list when the previous element is gone", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<Page />);
+    screen.getByRole("option", { name: "Alpha" }).focus();
+    act(() => {
+      toast('Completed "Alpha"', {
+        action: { label: "Undo", run: () => rerender(<Page showRow={false} />) },
+      });
+    });
+    await user.tab();
+    await user.keyboard("{Enter}");
+    expect(screen.queryByRole("option")).toBeNull();
+    await waitFor(() => expect(screen.getByRole("listbox", { name: "Tasks" })).toHaveFocus());
   });
 });

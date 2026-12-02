@@ -150,6 +150,46 @@ describe("AppFrame overlays", () => {
     expect(screen.getByRole("listbox", { name: "Tasks" })).toHaveFocus();
   });
 
+  it("on a page without a task list (Settings, an empty view) the skip link says content", async () => {
+    window.matchMedia ??= ((query: string) =>
+      ({
+        matches: false,
+        media: query,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        addListener: () => {},
+        removeListener: () => {},
+        onchange: null,
+        dispatchEvent: () => false,
+      }) as MediaQueryList) as typeof window.matchMedia;
+    const user = userEvent.setup();
+    const { rerender } = render(
+      <AppFrame>
+        <h1>Settings</h1>
+      </AppFrame>,
+    );
+    await user.tab();
+    expect(screen.getByRole("link", { name: "Skip to content" })).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("main")).toHaveFocus();
+
+    // An empty task view renders its empty state, not a listbox.
+    rerender(
+      <AppFrame>
+        <div tabIndex={-1}>Inbox zero.</div>
+      </AppFrame>,
+    );
+    expect(screen.getByRole("link", { name: "Skip to content" })).toBeInTheDocument();
+
+    // The label follows the list as soon as one renders.
+    rerender(
+      <AppFrame>
+        <div role="listbox" aria-label="Tasks" tabIndex={-1} />
+      </AppFrame>,
+    );
+    expect(await screen.findByRole("link", { name: "Skip to tasks" })).toBeInTheDocument();
+  });
+
   it("in board mode the skip link says content and lands on the page content", async () => {
     window.matchMedia ??= ((query: string) =>
       ({
