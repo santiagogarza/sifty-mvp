@@ -31,12 +31,14 @@ import {
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
+import Link from "next/link";
 import * as React from "react";
 import { AiStatusInline } from "./ai-status";
 import { BOARD_BREAKOUT_CLASS, BOARD_GUTTER_CLASS } from "./board-layout";
 import { ConfidencePill, confidenceBand } from "./confidence-pill";
 import { PriorityPill } from "./priority-pill";
 import { RepeatGlyph } from "./repeat-glyph";
+import { VIEW_PARAM } from "./use-view-mode";
 
 /**
  * Kanban board: one column per lifecycle stage, drag a card between columns
@@ -175,6 +177,8 @@ export function TaskBoard({
     }),
   );
 
+  const [scroller, setScroller] = React.useState<HTMLDivElement | null>(null);
+  const moreRight = useCanScrollRight(scroller);
   const scrollerRef = React.useRef<HTMLDivElement>(null);
   const [outlined, setOutlined] = React.useState<BoardLifecycle | null>(null);
   const hasColumns = !tasks.every((t) => t.lifecycle === "dropped");
@@ -271,7 +275,8 @@ export function TaskBoard({
   };
 
   if (!hasColumns && emptyState) {
-    return <>{emptyState}</>;
+    // Same breakout as the board header, so the empty state lines up under it.
+    return <div className={cn(BOARD_BREAKOUT_CLASS, BOARD_GUTTER_CLASS)}>{emptyState}</div>;
   }
 
   return (
@@ -291,11 +296,17 @@ export function TaskBoard({
     >
       {/* select-none: a drag that starts a few px off a card must not start
           highlighting text; card text is readable in the detail sheet. */}
-      <div className={cn(BOARD_BREAKOUT_CLASS, "select-none")}>
+      <div className={cn(BOARD_BREAKOUT_CLASS, "relative select-none")}>
+        {/* scroll-pl matches the gutter so snapping to the first column
+            doesn't scroll the gutter away. */}
         <div
-          ref={scrollerRef}
+          ref={(el) => {
+            scrollerRef.current = el;
+            setScroller(el);
+          }}
           className={cn(
             "relative flex gap-3 overflow-x-auto pb-10 snap-x snap-proximity",
+            "scroll-pl-4 sm:scroll-pl-6 md:scroll-pl-8",
             BOARD_GUTTER_CLASS,
           )}
         >
@@ -310,12 +321,39 @@ export function TaskBoard({
             />
           ))}
         </div>
+        <div
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute inset-y-0 right-0 w-12",
+            "bg-linear-to-l from-[var(--bg)] to-transparent",
+            "transition-opacity duration-200 ease-[var(--ease-product)]",
+            moreRight ? "opacity-100" : "opacity-0",
+          )}
+        />
       </div>
       <DragOverlay dropAnimation={{ duration: 180, easing: "cubic-bezier(0.32, 0.72, 0.18, 1)" }}>
         {activeTask ? <BoardCardContent task={activeTask} labelMap={labelMap} overlay /> : null}
       </DragOverlay>
     </DndContext>
   );
+}
+
+/** True while the scroller has columns hidden past its right edge. */
+function useCanScrollRight(el: HTMLElement | null) {
+  const [canScroll, setCanScroll] = React.useState(false);
+  React.useEffect(() => {
+    if (!el) return;
+    const update = () => setCanScroll(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+    observer?.observe(el);
+    return () => {
+      el.removeEventListener("scroll", update);
+      observer?.disconnect();
+    };
+  }, [el]);
+  return canScroll;
 }
 
 function BoardColumnView({
@@ -332,6 +370,7 @@ function BoardColumnView({
   outlined: boolean;
 }) {
   const { setNodeRef, isOver } = useDroppable({ id: column.lifecycle });
+  // The full history is the Done list; on the board /done is this board.
   const isDone = column.lifecycle === "done";
   const visible = isDone ? column.tasks.slice(0, DONE_VISIBLE_LIMIT) : column.tasks;
   const hidden = column.tasks.length - visible.length;
@@ -383,9 +422,12 @@ function BoardColumnView({
           </div>
         ) : null}
         {hidden > 0 ? (
-          <div className="px-2 py-1.5 text-[11.5px] text-[var(--fg-subtle)]">
+          <Link
+            href={`/done?${VIEW_PARAM}=list`}
+            className="rounded-[var(--radius-sm)] px-2 py-1.5 text-[11.5px] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:underline"
+          >
             +{hidden} more completed
-          </div>
+          </Link>
         ) : null}
       </div>
     </section>

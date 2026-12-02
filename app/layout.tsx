@@ -2,6 +2,7 @@ import { Analytics } from "@/components/observability/analytics";
 import { SentryClient } from "@/components/observability/sentry-client";
 import { BOTID_PROTECTED_ROUTES } from "@/lib/abuse/botid-routes";
 import { SITE_DESCRIPTION, getSiteUrl } from "@/lib/site/config";
+import { VIEW_PREPAINT_SCRIPT } from "@/lib/store/view-prepaint";
 import { BotIdClient } from "botid/client";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `(()=>{try{const s=localStorage.getItem("sifty.theme")||"system";const m=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";const t=s==="system"?m:s;document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(_){}})();`,
           }}
         />
+        <script dangerouslySetInnerHTML={{ __html: VIEW_PREPAINT_SCRIPT }} />
       </head>
       <body className="min-h-dvh">
         {children}

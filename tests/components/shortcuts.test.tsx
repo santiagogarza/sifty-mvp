@@ -13,10 +13,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 // AppFrame pulls in Next's router and the sync hook; stub both so the
 // frame mounts in jsdom without a server.
 const push = vi.fn();
+let search = "";
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push, replace: vi.fn() }),
   usePathname: () => "/inbox",
-  useSearchParams: () => new URLSearchParams(),
+  useSearchParams: () => new URLSearchParams(search),
 }));
 vi.mock("@/lib/store/sync", () => ({
   useServerSync: () => ({ hydrated: true, error: null, rejected: 0, unsentTasks: [] }),
@@ -230,6 +231,24 @@ describe("AppFrame overlays", () => {
       await user.keyboard("{Enter}");
       expect(screen.getByRole("main")).toHaveFocus();
     } finally {
+      useStore.setState({ viewMode: "list" });
+    }
+  });
+
+  it("follows a ?view=list visit on a saved board: the list is showing, so it skips to tasks", async () => {
+    useStore.setState({ hydrated: true, viewMode: "board" });
+    search = "view=list";
+    try {
+      const user = userEvent.setup();
+      render(
+        <AppFrame>
+          <div role="listbox" aria-label="Tasks" tabIndex={-1} />
+        </AppFrame>,
+      );
+      await user.tab();
+      expect(screen.getByRole("link", { name: "Skip to tasks" })).toHaveFocus();
+    } finally {
+      search = "";
       useStore.setState({ viewMode: "list" });
     }
   });

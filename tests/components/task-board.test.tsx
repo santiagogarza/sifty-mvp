@@ -335,3 +335,21 @@ describe("TaskBoard spotlight", () => {
     }
   });
 });
+
+describe("TaskBoard Done overflow", () => {
+  it("links the hidden completed tasks to the Done list", () => {
+    const done = Array.from({ length: 27 }, (_, i) => ({
+      ...makeTask(`done-${i}`, 0.9),
+      lifecycle: "done" as const,
+      completedAt: `2026-07-01T10:${String(i).padStart(2, "0")}:00.000Z`,
+    }));
+    useStore.setState({ tasks: done, viewMode: "board" });
+    render(<TaskBoard onOpen={vi.fn()} />);
+    const more = screen.getByRole("link", { name: "+2 more completed" });
+    // A per-visit override: following it must not flip the saved board mode.
+    expect(more).toHaveAttribute("href", "/done?view=list");
+    more.addEventListener("click", (e) => e.preventDefault());
+    fireEvent.click(more);
+    expect(useStore.getState().viewMode).toBe("board");
+  });
+});

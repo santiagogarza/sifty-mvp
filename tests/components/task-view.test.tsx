@@ -38,11 +38,14 @@ vi.mock("@/components/app-shell/page-header", () => ({
   ),
 }));
 vi.mock("@/components/tasks/view-mode-toggle", () => ({ ViewModeToggle: () => null }));
+let search = "";
+vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams(search) }));
 
 beforeEach(() => {
   setBoardImportForTesting(null);
   serverReady = false;
   workspaceUnknown = false;
+  search = "";
   retrySync.mockClear();
   openCapture.mockClear();
   useStore.setState({ hydrated: true, tasks: [], labels: [], viewMode: "list" });
@@ -305,12 +308,88 @@ describe("TaskView board mode", () => {
     useStore.setState({ viewMode: "board", tasks: [cachedTask] });
     renderInbox();
     expect(screen.getByRole("heading", { name: "Board" })).toBeInTheDocument();
-    expect(screen.getByTestId("task-skeleton")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Loading board…");
     expect(screen.queryByLabelText("Inbox column")).toBeNull();
     expect(screen.queryByText("Cached task")).toBeNull();
 
     expect(await screen.findByLabelText("Inbox column")).toBeInTheDocument();
-    expect(screen.queryByTestId("task-skeleton")).toBeNull();
+    expect(screen.queryByText("Loading board…")).toBeNull();
     expect(screen.getByText("Cached task")).toBeInTheDocument();
+  });
+});
+
+describe("TaskView board loading", () => {
+  it("shows the board header and a labelled column skeleton while the board loads", () => {
+    useStore.setState({ viewMode: "board" });
+    const { container } = renderInbox();
+    expect(screen.getByRole("heading", { name: "Board" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Inbox" })).toBeNull();
+    const loading = screen.getByRole("status");
+    expect(loading).toHaveTextContent("Loading board…");
+    expect(loading).toHaveAttribute("aria-busy", "true");
+    const columns = loading.querySelectorAll("[data-skeleton='column']");
+    expect(columns).toHaveLength(5);
+    for (const column of columns) {
+      expect(column.querySelectorAll("[data-skeleton='card']").length).toBeGreaterThan(0);
+    }
+    expect(container.querySelector("[data-view-only]")).toBeNull();
+  });
+
+  it("before rehydration, carries both layouts for the pre-paint data-view switch", () => {
+    useStore.setState({ hydrated: false, viewMode: "list" });
+    const { container } = renderInbox();
+    const list = container.querySelectorAll("[data-view-only='list']");
+    const board = container.querySelectorAll("[data-view-only='board']");
+    expect(list).toHaveLength(2);
+    expect(board).toHaveLength(2);
+    expect(list[0]).toContainElement(screen.getByRole("heading", { name: "Inbox" }));
+    expect(board[0]).toContainElement(screen.getByRole("heading", { name: "Board" }));
+    expect(board[1]!.querySelector("[role='status']")).toHaveTextContent("Loading board…");
+    expect(list[1]!.querySelector("[data-skeleton]")).toBeNull();
+  });
+
+  it("puts a failed board load in the board's frame, under its header", () => {
+    serverReady = true;
+    workspaceUnknown = true;
+    useStore.setState({ viewMode: "board" });
+    renderInbox();
+    const headerFrame = screen.getByRole("heading", { name: "Board" }).parentElement!;
+    const errorFrame = screen.getByTestId("task-load-error").parentElement!;
+    expect(errorFrame).not.toBe(headerFrame);
+    expect(errorFrame.className).not.toBe("");
+    expect(errorFrame.className).toBe(headerFrame.className);
+  });
+
+  it("keeps the error in the board's frame above locally captured cards", async () => {
+    serverReady = true;
+    workspaceUnknown = true;
+    useStore.setState({ viewMode: "board", tasks: [cachedTask] });
+    renderInbox();
+    const headerFrame = screen.getByRole("heading", { name: "Board" }).parentElement!;
+    const errorFrame = screen.getByTestId("task-load-error").parentElement!;
+    expect(await screen.findByRole("region", { name: "Inbox column" })).toHaveTextContent(
+      "Cached task",
+    );
+    for (const cls of headerFrame.className.split(" ")) expect(errorFrame).toHaveClass(cls);
+  });
+});
+
+describe("TaskView ?view= override", () => {
+  it("?view=list shows the list for this visit without changing the saved mode", () => {
+    search = "view=list";
+    serverReady = true;
+    useStore.setState({ viewMode: "board", tasks: [cachedTask] });
+    renderInbox();
+    expect(screen.getByRole("heading", { name: "Inbox" })).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: /column$/ })).toBeNull();
+    expect(screen.getByText("Cached task")).toBeInTheDocument();
+    expect(useStore.getState().viewMode).toBe("board");
+  });
+
+  it("ignores values it does not know", () => {
+    search = "view=grid";
+    useStore.setState({ viewMode: "board" });
+    renderInbox();
+    expect(screen.getByRole("heading", { name: "Board" })).toBeInTheDocument();
   });
 });
