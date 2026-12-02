@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { authClient, authErrorMessage } from "@/lib/auth/client";
+import { authClient, authErrorMessage, credentialsError, emailError } from "@/lib/auth/client";
 import { safeNextPath } from "@/lib/auth/safe-next";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -50,6 +50,8 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    const invalid = credentialsError(mode, email, password);
+    if (invalid) return setError(invalid.message, invalid.field);
     setPending("password");
     try {
       if (mode === "sign-up") {
@@ -78,6 +80,8 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
   }
 
   async function onMagicLink() {
+    const invalidEmail = emailError(email);
+    if (invalidEmail) return setError(invalidEmail.message, invalidEmail.field);
     setError(null);
     if (!email) return setError("Enter your email first.", "email");
     setPending("magic");
@@ -228,7 +232,26 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
           {pending === "magic" ? "Sending link…" : "Email me a sign-in link instead"}
         </Button>
       ) : null}
+
+      {mode === "sign-up" ? <TermsNotice /> : null}
     </div>
+  );
+}
+
+function TermsNotice() {
+  const link = "underline underline-offset-2 hover:text-[var(--fg)]";
+  return (
+    <p data-testid="auth-terms" className="text-[12px] leading-[1.5] text-[var(--fg-muted)]">
+      By continuing, you agree to the{" "}
+      <Link href="/terms" target="_blank" rel="noopener noreferrer" className={link}>
+        Terms<span className="sr-only"> (opens in a new tab)</span>
+      </Link>{" "}
+      and{" "}
+      <Link href="/privacy" target="_blank" rel="noopener noreferrer" className={link}>
+        Privacy Policy<span className="sr-only"> (opens in a new tab)</span>
+      </Link>
+      .
+    </p>
   );
 }
 

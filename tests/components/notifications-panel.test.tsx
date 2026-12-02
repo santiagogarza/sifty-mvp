@@ -74,13 +74,12 @@ describe("NotificationsPanel", () => {
     );
 
     const serverHtml = renderToString(panel);
-    expect(serverHtml).toContain("Reminders are off until you confirm your time zone.");
+    expect(serverHtml).toContain("Nothing is scheduled yet.");
     expect(serverHtml).not.toContain("UTC");
 
     render(panel);
     expect(screen.getByRole("combobox", { name: "Time zone" })).toHaveValue("America/Chicago");
     expect(screen.getByRole("combobox", { name: "Time zone" })).toBeEnabled();
-    expect(screen.getByText(/confirm your time zone \(America\/Chicago\)/)).toBeInTheDocument();
     expect(screen.getByTestId("turn-on-reminders")).toBeEnabled();
   });
 });

@@ -84,7 +84,7 @@ export function TaskView({
       ) : (
         header
       )}
-      {ready ? <WelcomeCard /> : null}
+      {ready ? <WelcomeCard here={board ? undefined : visible} /> : null}
       {ready && !board && !loadFailed ? aboveList : null}
       {!ready ? (
         <TaskListSkeleton />

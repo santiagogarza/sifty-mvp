@@ -109,6 +109,8 @@ export function DecisionsInbox({
       return;
     }
     if (current instanceof HTMLElement && current.tagName === "INPUT") return;
+    // Focus already inside the active card (a chip, a button) stays put.
+    if (current?.closest("[data-decision-id]")?.getAttribute("data-decision-id") === id) return;
     cardRefs.current.get(id)?.focusCard();
   }, [activeIndex, decisions]);
 
@@ -123,8 +125,8 @@ export function DecisionsInbox({
   return (
     <div
       ref={listRef}
-      role="listbox"
-      tabIndex={0}
+      role="list"
+      tabIndex={-1}
       aria-label="Decisions"
       onKeyDown={onKeyDown}
       onPointerDown={(e) => {
@@ -175,6 +177,8 @@ const DecisionCard = React.forwardRef<
   const inputRef = React.useRef<HTMLInputElement>(null);
   const [text, setText] = React.useState("");
   const [busy, setBusy] = React.useState<"answer" | "dismiss" | null>(null);
+  const labelId = `decision-${decision.id}-label`;
+  const titleId = `decision-${decision.id}-title`;
 
   const payload = decision.payload;
   const question = payload.kind === "clarifying_question" ? payload.question : null;
@@ -244,14 +248,15 @@ const DecisionCard = React.forwardRef<
   return (
     <div
       ref={cardRef}
-      role="option"
-      aria-selected={active}
+      role="listitem"
+      aria-current={active ? "true" : undefined}
+      aria-labelledby={`${titleId} ${labelId}`}
       tabIndex={active ? 0 : -1}
       data-testid="decision-card"
       data-decision-id={decision.id}
-      onFocus={(e) => {
-        if (e.target === e.currentTarget) onActivate();
-      }}
+      // Any focus inside the card makes it the active one, so `d` and `1`–`4`
+      // act on the card the user is in.
+      onFocus={onActivate}
       onPointerDown={onActivate}
       className={cn(
         "group rounded-[var(--radius-lg)] border bg-[var(--surface)] px-4 py-3.5 sm:px-5 sm:py-4",
@@ -270,7 +275,9 @@ const DecisionCard = React.forwardRef<
           disabled={!decision.taskId}
           className="group/title min-w-0 text-left text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)] inline-flex items-center gap-1 disabled:hover:text-[var(--fg-muted)]"
         >
-          <span className="truncate">{title}</span>
+          <span id={titleId} className="truncate">
+            {title}
+          </span>
           <ArrowUpRight
             size={12}
             className="shrink-0 opacity-0 group-hover/title:opacity-100 transition-opacity"
@@ -288,6 +295,7 @@ const DecisionCard = React.forwardRef<
             <div className="min-w-0">
               <p className="text-eyebrow !text-[var(--ai)]">Remember this?</p>
               <p
+                id={labelId}
                 className="mt-1 text-[15px] leading-[1.45] text-[var(--fg)] tracking-[-0.005em]"
                 data-testid="memory-proposal-text"
               >
@@ -333,25 +341,28 @@ const DecisionCard = React.forwardRef<
       {!proposal ? (
         <div className="mt-2 flex items-start gap-2">
           <Sparkles size={14} className="mt-[3px] shrink-0 text-[var(--accent)]" />
-          <p className="text-[15px] leading-[1.45] text-[var(--fg)] tracking-[-0.005em]">
+          <p
+            id={labelId}
+            className="text-[15px] leading-[1.45] text-[var(--fg)] tracking-[-0.005em]"
+          >
             {question ?? "Sifty needs your input."}
           </p>
         </div>
       ) : null}
 
       {!proposal && options.length > 0 ? (
-        <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Suggested answers">
+        <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Suggested answers">
           {options.map((option, i) => (
             <button
               key={option}
               type="button"
-              tabIndex={-1}
               onClick={() => void submit({ option })}
               className={cn(
                 "inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-strong)]",
                 "bg-[var(--surface)] px-3 text-[13px] text-[var(--fg)]",
                 "hover:bg-[var(--surface-hover)] hover:border-[var(--border-focus)]",
                 "active:translate-y-[0.5px] transition-colors",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)]",
               )}
             >
               {option}
