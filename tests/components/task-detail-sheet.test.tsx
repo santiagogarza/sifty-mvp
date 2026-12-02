@@ -157,6 +157,13 @@ describe("TaskDetailSheet duplicate", () => {
   });
 });
 
+describe("TaskDetailSheet title", () => {
+  it("lets the user's own text pick its direction", () => {
+    renderWithIntl(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />, { locale: "ar" });
+    expect(screen.getByRole("dialog").querySelector("textarea")).toHaveAttribute("dir", "auto");
+  });
+});
+
 describe("TaskDetailSheet repeat", () => {
   it("header shows the labeled priority pill", () => {
     renderWithIntl(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);

@@ -76,6 +76,20 @@ describe("TaskRow in Spanish", () => {
   });
 });
 
+describe("TaskRow in a right-to-left locale", () => {
+  it("lets the user's own text pick its direction", () => {
+    const task = makeTask({
+      id: "task_ar",
+      lifecycle: "active",
+      title: "Draft launch post.",
+      nextAction: "Write the outline.",
+    });
+    renderWithIntl(<TaskRow task={task} onOpen={vi.fn()} labels={[]} />, { locale: "ar" });
+    expect(screen.getByText("Draft launch post.")).toHaveAttribute("dir", "auto");
+    expect(screen.getByText("Write the outline.")).toHaveAttribute("dir", "auto");
+  });
+});
+
 describe("TaskRow complete circle", () => {
   it("marks an active task done without opening the sheet", async () => {
     const task = makeTask({ id: "task_1", lifecycle: "active" });
