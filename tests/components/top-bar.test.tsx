@@ -26,8 +26,9 @@ describe("TopBar accessible names", () => {
     expect(capture).toHaveAttribute("aria-keyshortcuts", "c");
     const kbd = capture.querySelector("kbd");
     expect(kbd).toHaveAttribute("aria-hidden", "true");
-    const visible = capture.cloneNode(true) as HTMLElement;
-    visible.querySelector("kbd")?.remove();
-    expect(visible.textContent?.trim()).toBe("Capture");
+    // The key hint is CSS-generated, so the button's only text is its label.
+    expect(kbd).toHaveAttribute("data-key", "C");
+    expect(kbd).toHaveClass("after:content-[attr(data-key)]");
+    expect(capture.textContent?.trim()).toBe("Capture");
   });
 });

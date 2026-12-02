@@ -85,12 +85,13 @@ export function TopBar({
         >
           <Plus size={14} strokeWidth={2.4} />
           Capture
+          {/* The key is drawn, not written: aria-keyshortcuts announces it, and as
+              text it would have to be part of the button's name (WCAG 2.5.3). */}
           <Kbd
             aria-hidden
-            className="!h-4 ml-1 bg-[oklch(0%_0_0/0.18)] text-[var(--accent-fg)] border-[oklch(100%_0_0/0.15)]"
-          >
-            C
-          </Kbd>
+            data-key="C"
+            className="!h-4 ml-1 bg-[oklch(0%_0_0/0.18)] text-[var(--accent-fg)] border-[oklch(100%_0_0/0.15)] after:content-[attr(data-key)]"
+          />
         </Button>
       </div>
     </header>
