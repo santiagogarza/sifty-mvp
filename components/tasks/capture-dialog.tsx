@@ -11,7 +11,7 @@ import { describeDay, parseNaturalDate, stripMatch } from "@/lib/domain/nl-date"
 import { statusLabel } from "@/lib/domain/status";
 import type { Lifecycle } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
-import { ArrowUpRight, CalendarDays, Sparkles, X } from "lucide-react";
+import { CalendarDays, Plus, Sparkles, X } from "lucide-react";
 import * as React from "react";
 
 /**
@@ -227,7 +227,7 @@ export function CaptureDialog({
             onClick={() => setShowContext((v) => !v)}
             className="text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors flex items-center gap-1.5"
           >
-            <ArrowUpRight size={12} />
+            <Plus size={12} />
             {showContext ? "Hide context" : "Add context"}
           </button>
           <div className="flex items-center gap-3">

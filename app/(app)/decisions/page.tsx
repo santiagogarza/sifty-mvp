@@ -6,6 +6,7 @@ import { PageShell } from "@/components/app-shell/page-shell";
 import { DecisionsEmptyState } from "@/components/decisions/decisions-empty-state";
 import { DecisionsInbox } from "@/components/decisions/decisions-inbox";
 import { LoadError } from "@/components/ui/load-error";
+import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
 import { useDecisionsStore } from "@/lib/decisions/client";
 import { describeWaiting } from "@/lib/decisions/copy";
@@ -26,6 +27,33 @@ export default function DecisionsPage() {
         <DecisionsView />
       </React.Suspense>
     </PageShell>
+  );
+}
+
+/**
+ * Two quiet card shapes, shown only if loading takes long enough to notice;
+ * a fast load goes straight to the inbox without a flash.
+ */
+function DecisionsSkeleton() {
+  const [visible, setVisible] = React.useState(false);
+  React.useEffect(() => {
+    const timer = setTimeout(() => setVisible(true), 300);
+    return () => clearTimeout(timer);
+  }, []);
+  if (!visible) return null;
+  return (
+    <div className="flex flex-col gap-3" data-testid="decisions-loading" aria-hidden>
+      {["w-[70%]", "w-[55%]"].map((width) => (
+        <div
+          key={width}
+          className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 sm:px-5 sm:py-4"
+        >
+          <Skeleton className="h-3 w-24 mb-3" />
+          <Skeleton className={`h-4 ${width} mb-3`} />
+          <Skeleton className="h-9 w-full" />
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -106,7 +134,9 @@ function DecisionsView() {
           focusId={focusId}
           emptyState={<DecisionsEmptyState />}
         />
-      ) : null}
+      ) : (
+        <DecisionsSkeleton />
+      )}
     </>
   );
 }

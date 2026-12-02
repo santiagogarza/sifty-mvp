@@ -3,7 +3,7 @@
 import { DecisionsSync } from "@/components/decisions/decisions-sync";
 import { CaptureDialog } from "@/components/tasks/capture-dialog";
 import { TaskDetailSheet } from "@/components/tasks/task-detail-sheet";
-import { Toaster } from "@/components/ui/toast";
+import { Toaster, toast } from "@/components/ui/toast";
 import { STATUS_VIEWS } from "@/lib/domain/status";
 import type { Lifecycle } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
@@ -125,6 +125,29 @@ function AppFrameInner({
     if (sync.error === null) setWorkspaceUnknown(false);
     else if (useStore.getState().tasks.length === 0) setWorkspaceUnknown(true);
   }, [sync.hydrated, sync.error]);
+
+  // A link to a task that isn't here (deleted elsewhere, or another
+  // account's) would otherwise do nothing at all. Only decide once a pull has
+  // succeeded: if it failed, the task may well exist on the server. A task
+  // that was open in this session and then vanished (deleted from its own
+  // sheet) just closes, without the message.
+  const detailTaskMissing = useStore(
+    (s) => !!detailTaskId && !s.tasks.some((t) => t.id === detailTaskId),
+  );
+  const seenTaskRef = React.useRef<string | null>(null);
+  React.useEffect(() => {
+    if (detailTaskId && !detailTaskMissing) seenTaskRef.current = detailTaskId;
+  }, [detailTaskId, detailTaskMissing]);
+  React.useEffect(() => {
+    if (!detailTaskMissing) return;
+    if (seenTaskRef.current === detailTaskId) {
+      closeDetail();
+      return;
+    }
+    if (!serverReady || syncError) return;
+    toast("That task no longer exists.");
+    closeDetail();
+  }, [serverReady, syncError, detailTaskMissing, detailTaskId, closeDetail]);
 
   const value = React.useMemo(
     () => ({

@@ -22,6 +22,8 @@ export function delegationMetaLabel(
     const name = assigneeDisplayValue(task);
     if (name) return name;
   }
+  // The closed cell reads as a state, not a verdict on the user.
+  if (task.delegationCandidate === "unsure") return "Not set";
   return delegationLabel(task.delegationCandidate);
 }
 

@@ -36,7 +36,7 @@ export default function MemoryPage() {
       <PageHeader
         eyebrow="Sifty's memory of you"
         title="What Sifty assumes"
-        description="Pinned notes are included in AI context when triaging. Anything here is editable. Sifty never saves a memory on its own — you write it, or confirm what it noticed in Decisions."
+        description="Pinned notes go into every sift. Edit anything; Sifty never saves a memory without you."
       />
       {loading ? (
         <MemoryListSkeleton />
@@ -106,7 +106,7 @@ function MemoryList({ memories }: { memories: Memory[] }) {
       <div className="flex flex-col gap-2">
         {memories.length === 0 ? (
           <div className="text-[13px] text-[var(--fg-subtle)] py-6 text-center">
-            No memories yet.
+            Nothing yet. Try something like “Mornings are for deep work.”
           </div>
         ) : null}
         {memories.map((m) => (
@@ -145,7 +145,13 @@ function MemoryList({ memories }: { memories: Memory[] }) {
                   "text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]",
                   m.pinned && "text-[var(--fg)]",
                 )}
-                aria-label={m.pinned ? "Unpin" : "Pin"}
+                aria-label="Pin"
+                aria-pressed={m.pinned}
+                title={
+                  m.pinned
+                    ? "Pinned: Sifty uses it in every sift"
+                    : "Pin: Sifty uses it in every sift"
+                }
               >
                 <Pin size={12} />
               </button>

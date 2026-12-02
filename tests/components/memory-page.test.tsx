@@ -34,14 +34,14 @@ describe("/memory load states", () => {
   it("shows a skeleton, not 'No memories yet', until the first pull settles", () => {
     render(<MemoryPage />);
     expect(screen.getByTestId("memory-loading")).toBeInTheDocument();
-    expect(screen.queryByText(/No memories yet/)).toBeNull();
+    expect(screen.queryByText(/Nothing yet/)).toBeNull();
   });
 
   it("a failed pull with nothing cached shows the error block and retries", async () => {
     frame = { serverReady: true, syncError: "Failed to load workspace" };
     render(<MemoryPage />);
     expect(screen.getByRole("alert")).toHaveTextContent("Couldn't load your memories.");
-    expect(screen.queryByText(/No memories yet/)).toBeNull();
+    expect(screen.queryByText(/Nothing yet/)).toBeNull();
     expect(screen.queryByPlaceholderText(/A preference, a fact/)).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(retrySync).toHaveBeenCalledTimes(1);
@@ -58,7 +58,16 @@ describe("/memory load states", () => {
   it("an empty workspace that loaded fine shows the empty state", () => {
     frame = { serverReady: true, syncError: null };
     render(<MemoryPage />);
-    expect(screen.getByText(/No memories yet/)).toBeInTheDocument();
+    expect(screen.getByText(/Nothing yet/)).toBeInTheDocument();
+  });
+
+  it("the pin button reports its state and explains itself", () => {
+    useStore.setState({ memories: [memory] });
+    frame = { serverReady: true, syncError: null };
+    render(<MemoryPage />);
+    const pin = screen.getByRole("button", { name: "Pin" });
+    expect(pin).toHaveAttribute("aria-pressed", "true");
+    expect(pin).toHaveAttribute("title", expect.stringMatching(/every sift/));
   });
 
   it("a pinned memory says so in words, and preference is not ember", () => {

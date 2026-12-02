@@ -345,7 +345,7 @@ function DetailBody({
         <section {...fillProps(1, "mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4")}>
           <MetaCell
             label="Due"
-            value={formatRelativeDay(task.due) ?? "Unset"}
+            value={formatRelativeDay(task.due) ?? "None"}
             pending={firstFill && !task.due && !edited("due")}
             tone={overdue ? "warn" : "neutral"}
             icon={<CalendarDays size={12} />}
@@ -383,7 +383,16 @@ function DetailBody({
 
         <section {...fillProps(2, "mt-5")}>
           <div className="text-eyebrow mb-2">Priority</div>
-          <PriorityEditors task={task} />
+          {/* Dimmed until Sifty fills it, so the placeholder 40s don't read
+              as a decision; still editable throughout. */}
+          <div
+            className={cn(
+              "transition-opacity duration-200",
+              firstFill && !edited("urgency") && !edited("importance") && "opacity-50",
+            )}
+          >
+            <PriorityEditors task={task} />
+          </div>
         </section>
 
         <section {...fillProps(3, "mt-5")}>
@@ -420,6 +429,8 @@ function DetailBody({
           <button
             type="button"
             onClick={() => setShowRationale((v) => !v)}
+            aria-expanded={showRationale}
+            aria-controls={`rationale-${task.id}`}
             className="flex w-full items-center justify-between text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)]"
           >
             <span className="flex items-center gap-1.5">
@@ -435,7 +446,10 @@ function DetailBody({
             />
           </button>
           {showRationale ? (
-            <div className="mt-2 rounded-[var(--radius-md)] bg-[var(--ai-soft)] px-3 py-2.5">
+            <div
+              id={`rationale-${task.id}`}
+              className="mt-2 rounded-[var(--radius-md)] bg-[var(--ai-soft)] px-3 py-2.5"
+            >
               <p className="text-[12.5px] leading-[1.55] text-[var(--fg-muted)] whitespace-pre-wrap">
                 {task.rationale ?? "No rationale recorded yet."}
               </p>
@@ -452,6 +466,8 @@ function DetailBody({
           <button
             type="button"
             onClick={() => setShowSource((v) => !v)}
+            aria-expanded={showSource}
+            aria-controls={`source-${task.id}`}
             className="mt-3 flex w-full items-center justify-between text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)]"
           >
             <span>Original capture</span>
@@ -464,7 +480,10 @@ function DetailBody({
             />
           </button>
           {showSource ? (
-            <pre className="mt-2 whitespace-pre-wrap rounded-[var(--radius-md)] bg-[var(--surface-muted)] px-3 py-2.5 font-sans text-[12.5px] text-[var(--fg-muted)] leading-[1.55]">
+            <pre
+              id={`source-${task.id}`}
+              className="mt-2 whitespace-pre-wrap rounded-[var(--radius-md)] bg-[var(--surface-muted)] px-3 py-2.5 font-sans text-[12.5px] text-[var(--fg-muted)] leading-[1.55]"
+            >
               {task.sourceText}
               {task.sourceContext ? `\n\n— Context —\n${task.sourceContext}` : ""}
             </pre>
@@ -741,6 +760,8 @@ function AgentBriefSection({ task }: { task: Task }) {
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
+            aria-expanded={expanded}
+            aria-controls={`brief-${task.id}`}
             className="flex w-full items-center justify-between px-3 py-2 text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)]"
           >
             <span>Handoff brief — ready to copy</span>
@@ -753,7 +774,7 @@ function AgentBriefSection({ task }: { task: Task }) {
             />
           </button>
           {expanded ? (
-            <div className="px-3 pb-3">
+            <div id={`brief-${task.id}`} className="px-3 pb-3">
               <pre className="whitespace-pre-wrap font-sans text-[12.5px] leading-[1.55] text-[var(--fg-muted)] max-h-64 overflow-y-auto">
                 {task.agentBrief}
               </pre>
@@ -1453,7 +1474,8 @@ function SubtaskList({
             type="button"
             onClick={() => onToggle(st.id)}
             className={cn(
-              "size-[14px] rounded-full border flex items-center justify-center shrink-0",
+              "relative size-[14px] rounded-full border flex items-center justify-center shrink-0",
+              "after:absolute after:-inset-[5px] after:content-['']",
               st.done ? "bg-[var(--done)] border-[var(--done)]" : "border-[var(--border-strong)]",
             )}
             aria-label={st.done ? "Mark incomplete" : "Mark complete"}
