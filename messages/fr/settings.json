@@ -1,97 +1,96 @@
 {
-  "title": "Settings",
-  "description": "A small set of controls. The rest of Sifty stays out of your way.",
+  "title": "Paramètres",
+  "description": "Quelques réglages, pas plus. Le reste de Sifty se fait discret.",
   "account": {
-    "title": "Account",
-    "descriptionBypass": "Running with SIFTY_DISABLE_AUTH=1 — sign-in is bypassed for local development.",
-    "description": "Capture, organize, and sync are free for everyone. Sifting with AI is where plans differ.",
-    "siftsUnlimited": "{count, plural, one {# sift} other {# sifts}} today — unlimited",
-    "siftsFree": "{used} of {cap} free sifts used today",
-    "siftsFairUse": "{count, plural, one {# sift} other {# sifts}} today — unlimited, fair-use cap {cap}/day",
-    "billing": "Billing",
+    "title": "Compte",
+    "descriptionBypass": "Exécution avec SIFTY_DISABLE_AUTH=1 — la connexion est désactivée pour le développement local.",
+    "description": "Noter, organiser et synchroniser sont gratuits pour tous. Les offres se distinguent par le tri par IA.",
+    "siftsUnlimited": "{count, plural, one {# tri} many {# de tris} other {# tris}} aujourd’hui — illimité",
+    "siftsFree": "Tris gratuits utilisés aujourd’hui : {used} sur {cap}",
+    "siftsFairUse": "{count, plural, one {# tri} many {# de tris} other {# tris}} aujourd’hui — illimité, plafond d’usage raisonnable de {cap} par jour",
+    "billing": "Facturation",
     "notifications": "Notifications",
-    "aiCosts": "AI costs",
-    "signOut": "Sign out",
-    "signingOut": "Signing out…"
+    "aiCosts": "Coûts de l’IA",
+    "signOut": "Se déconnecter",
+    "signingOut": "Déconnexion…"
   },
   "sessions": {
     "title": "Sessions",
-    "description": "Every device signed in to this account. Signing out elsewhere takes effect immediately.",
-    "loading": "Loading sessions…",
-    "thisDevice": "This device",
-    "lastActive": "Last active {when}",
-    "signOut": "Sign out",
-    "signingOut": "Signing out…",
-    "signOutOthers": "{count, plural, one {Sign out # other device} other {Sign out # other devices}}",
-    "unknownDevice": "Unknown device",
-    "browser": "Browser",
-    "browserOnOs": "{browser} on {os}",
-    "justNow": "just now",
-    "minutesAgo": "{count} min ago",
-    "hoursAgo": "{count} h ago"
+    "description": "Tous les appareils connectés à ce compte. Une déconnexion à distance prend effet immédiatement.",
+    "loading": "Chargement des sessions…",
+    "thisDevice": "Cet appareil",
+    "lastActive": "Dernière activité : {when}",
+    "signOut": "Déconnecter",
+    "signingOut": "Déconnexion…",
+    "signOutOthers": "{count, plural, one {Déconnecter # autre appareil} many {Déconnecter # d’autres appareils} other {Déconnecter # autres appareils}}",
+    "unknownDevice": "Appareil inconnu",
+    "browser": "Navigateur",
+    "browserOnOs": "{browser} sur {os}",
+    "justNow": "à l’instant",
+    "minutesAgo": "il y a {count} min",
+    "hoursAgo": "il y a {count} h"
   },
   "language": {
-    "title": "Language",
-    "description": "The language Sifty uses on this browser."
+    "title": "Langue",
+    "description": "La langue utilisée par Sifty dans ce navigateur."
   },
   "appearance": {
-    "title": "Appearance",
-    "description": "Sifty looks best in the dark, but it's your call.",
-    "system": "System",
-    "light": "Light",
-    "dark": "Dark"
+    "title": "Apparence",
+    "description": "Sifty est plus beau en mode sombre, mais c’est vous qui voyez.",
+    "system": "Système",
+    "light": "Clair",
+    "dark": "Sombre"
   },
   "model": {
-    "title": "AI model",
-    "description": "Pick the trade-off between speed and depth. Each choice sets a primary model and a fallback from another provider, so an outage never stalls your list. Edits you make are protected from being overwritten.",
-    "provider": "{provider, select, anthropic {Anthropic} openai {OpenAI} other {{provider}}}",
-    "routes": "Sift: {fast} · Plan: {deep}",
+    "title": "Modèle d’IA",
+    "description": "Choisissez le compromis entre rapidité et profondeur. Chaque option définit un modèle principal et un modèle de secours chez un autre fournisseur, pour qu’une panne ne bloque jamais votre liste. Vos modifications ne sont jamais écrasées.",
+    "routes": "Tri : {fast} · Plan : {deep}",
     "options": {
       "recommended": {
-        "label": "Recommended",
-        "description": "Claude Haiku for everyday sifting, Claude Sonnet when a task needs a plan."
+        "label": "Recommandé",
+        "description": "Claude Haiku pour le tri au quotidien, Claude Sonnet quand une tâche demande un plan."
       },
       "quality": {
-        "label": "Best quality",
-        "description": "Claude Sonnet for everything. Slower and pricier; worth it for high-stakes lists."
+        "label": "Qualité maximale",
+        "description": "Claude Sonnet pour tout. Plus lent et plus cher ; à privilégier pour les listes à fort enjeu."
       },
       "fast": {
-        "label": "Fastest",
-        "description": "Claude Haiku for everything, including planning. Best for capture-heavy days."
+        "label": "Le plus rapide",
+        "description": "Claude Haiku pour tout, y compris la planification. Idéal pour les journées où vous notez beaucoup."
       },
       "openai": {
-        "label": "Prefer OpenAI",
-        "description": "GPT-5 mini and GPT-5 first, with Claude as the fallback."
+        "label": "Privilégier OpenAI",
+        "description": "GPT-5 mini et GPT-5 en premier, avec Claude en secours."
       }
     }
   },
   "behavior": {
-    "title": "AI behavior",
-    "description": "Provider keys and the transport (AI Gateway or direct) are set in the server environment. Sifty never asks for a key in the browser.",
-    "promptVersion": "Prompt version",
-    "triageModel": "Triage model",
-    "minDelay": "Min visible delay",
-    "editedProtected": "Edited fields protected",
-    "yes": "Yes"
+    "title": "Comportement de l’IA",
+    "description": "Les clés des fournisseurs et le mode de transport (AI Gateway ou direct) sont définis dans l’environnement du serveur. Sifty ne vous demande jamais de clé dans le navigateur.",
+    "promptVersion": "Version du prompt",
+    "triageModel": "Modèle de tri",
+    "minDelay": "Délai minimal affiché",
+    "editedProtected": "Champs modifiés protégés",
+    "yes": "Oui"
   },
   "data": {
-    "title": "Data",
-    "description": "Tasks, labels, and memories sync to your account. This browser also keeps a local cache for instant loads — resetting it does not delete synced data.",
-    "export": "Export your data",
-    "resetCache": "Reset local cache",
-    "resetConfirm": "Reset this browser's local Sifty cache? Synced data is unaffected.",
-    "exportNote": "The export is a JSON file with your tasks, labels, memories, and AI runs."
+    "title": "Données",
+    "description": "Les tâches, les étiquettes et les souvenirs sont synchronisés avec votre compte. Ce navigateur garde aussi un cache local pour un chargement instantané — le réinitialiser ne supprime pas les données synchronisées.",
+    "export": "Exporter vos données",
+    "resetCache": "Réinitialiser le cache local",
+    "resetConfirm": "Réinitialiser le cache local de Sifty dans ce navigateur ? Les données synchronisées ne sont pas touchées.",
+    "exportNote": "L’export est un fichier JSON contenant vos tâches, étiquettes, souvenirs et exécutions de l’IA."
   },
   "deleteAccount": {
-    "title": "Delete account",
-    "description": "Permanently deletes your account, every task, label, memory, and AI run, and cancels any subscription. There is no undo — export first if you want a copy.",
-    "open": "Delete account…",
-    "dialogTitle": "Delete your account?",
-    "dialogBody": "This removes everything in Sifty for <hl>{email}</hl> and cancels any subscription. It cannot be undone.",
-    "confirmLabel": "Type your email to confirm",
-    "keep": "Keep account",
-    "deleting": "Deleting…",
-    "confirm": "Delete everything",
-    "error": "Couldn't delete the account."
+    "title": "Supprimer le compte",
+    "description": "Supprime définitivement votre compte, toutes vos tâches, étiquettes, souvenirs et exécutions de l’IA, et résilie tout abonnement. Impossible de revenir en arrière — exportez d’abord vos données si vous voulez en garder une copie.",
+    "open": "Supprimer le compte…",
+    "dialogTitle": "Supprimer votre compte ?",
+    "dialogBody": "Cette action efface tout ce que Sifty contient pour <hl>{email}</hl> et résilie tout abonnement. Elle est irréversible.",
+    "confirmLabel": "Saisissez votre adresse e-mail pour confirmer",
+    "keep": "Garder le compte",
+    "deleting": "Suppression…",
+    "confirm": "Tout supprimer",
+    "error": "Impossible de supprimer le compte."
   }
 }

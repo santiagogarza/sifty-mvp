@@ -1,29 +1,29 @@
 {
   "starterTasks": {
     "venue": {
-      "sourceText": "reply to dana about the venue deposit before friday, she needs a yes/no",
-      "title": "Reply to Dana about the venue deposit",
-      "description": "She needs a yes/no before Friday.",
-      "nextAction": "Check the budget line, then send Dana a one-line answer.",
-      "rationale": "Explicit deadline (Friday) and someone is blocked on the answer, so it is urgent and important. Quick: one decision and one short reply."
+      "sourceText": "répondre à dana pour l’acompte de la salle avant vendredi, elle attend un oui ou un non",
+      "title": "Répondre à Dana au sujet de l’acompte de la salle",
+      "description": "Elle attend un oui ou un non avant vendredi.",
+      "nextAction": "Vérifier la ligne budgétaire, puis envoyer à Dana une réponse en une phrase.",
+      "rationale": "Échéance explicite (vendredi) et quelqu’un attend la réponse pour avancer : c’est urgent et important. Rapide : une décision et une courte réponse."
     },
     "reading": {
-      "sourceText": "plan the q4 reading list — three books, one per month, mix fiction and work",
-      "title": "Plan the Q4 reading list",
-      "description": "Three books, one per month; mix fiction and work.",
-      "nextAction": "Write down six candidates, then pick three.",
-      "rationale": "Important to you but not time-bound — a schedule-it task, not a today task. Broken into the three steps the capture already implies.",
+      "sourceText": "préparer la liste de lecture du T4 — trois livres, un par mois, mélanger romans et boulot",
+      "title": "Préparer la liste de lecture du T4",
+      "description": "Trois livres, un par mois ; mélanger romans et lectures professionnelles.",
+      "nextAction": "Noter six titres possibles, puis en choisir trois.",
+      "rationale": "Important pour vous, mais sans contrainte de temps — une tâche à planifier, pas une tâche pour aujourd’hui. Découpée selon les trois étapes que la saisie sous-entend déjà.",
       "subtasks": {
-        "list": "List six candidates",
-        "pick": "Pick one per month",
-        "order": "Order or reserve the first one"
+        "list": "Lister six titres possibles",
+        "pick": "En choisir un par mois",
+        "order": "Commander ou réserver le premier"
       }
     },
     "dentist": {
-      "sourceText": "dentist",
-      "title": "Dentist",
-      "clarifyingQuestion": "Book an appointment, or prepare for one that's already booked?",
-      "rationale": "One word, no verb. Rather than guess, Sifty asks one question — answer it and the task gets sifted again."
+      "sourceText": "dentiste",
+      "title": "Dentiste",
+      "clarifyingQuestion": "Prendre rendez-vous, ou préparer un rendez-vous déjà pris ?",
+      "rationale": "Un seul mot, sans verbe. Plutôt que de deviner, Sifty pose une question — répondez-y et la tâche sera triée à nouveau."
     }
   },
   "labels": {

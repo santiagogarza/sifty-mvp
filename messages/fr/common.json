@@ -1,87 +1,87 @@
 {
   "actions": {
-    "back": "Back",
-    "cancel": "Cancel",
-    "close": "Close",
-    "confirm": "Confirm",
-    "continue": "Continue",
-    "delete": "Delete",
-    "dismiss": "Dismiss",
-    "edit": "Edit",
-    "retry": "Try again",
-    "save": "Save",
-    "undo": "Undo"
+    "back": "Retour",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "confirm": "Confirmer",
+    "continue": "Continuer",
+    "delete": "Supprimer",
+    "dismiss": "Ignorer",
+    "edit": "Modifier",
+    "retry": "Réessayer",
+    "save": "Enregistrer",
+    "undo": "Annuler"
   },
   "states": {
-    "loading": "Loading…",
-    "saving": "Saving…",
-    "saved": "Saved"
+    "loading": "Chargement…",
+    "saving": "Enregistrement…",
+    "saved": "Enregistré"
   },
   "status": {
     "inbox": {
-      "label": "Inbox",
-      "short": "Inbox",
-      "description": "New — not yet sorted"
+      "label": "Boîte de réception",
+      "short": "Réception",
+      "description": "Nouveau — pas encore trié"
     },
     "active": {
-      "label": "Focus",
-      "short": "Focus",
-      "description": "Committed — working on it"
+      "label": "En cours",
+      "short": "En cours",
+      "description": "Engagé — vous y travaillez"
     },
     "waiting": {
-      "label": "Waiting on",
-      "short": "Waiting on",
-      "description": "Handed off — the ball is with someone else"
+      "label": "En attente",
+      "short": "En attente",
+      "description": "Confié — la balle est dans le camp de quelqu’un d’autre"
     },
     "someday": {
-      "label": "Someday",
-      "short": "Someday",
-      "description": "Not now, maybe later"
+      "label": "Un jour",
+      "short": "Un jour",
+      "description": "Pas maintenant, peut-être plus tard"
     },
     "done": {
-      "label": "Done",
-      "short": "Done",
-      "description": "Finished"
+      "label": "Terminé",
+      "short": "Terminé",
+      "description": "Fini"
     },
     "dropped": {
-      "label": "Dropped",
-      "short": "Dropped",
-      "description": "Let go — kept for reference"
+      "label": "Abandonné",
+      "short": "Abandonné",
+      "description": "Laissé de côté — conservé pour mémoire"
     }
   },
   "tiers": {
     "label": {
-      "creator": "Creator",
+      "creator": "Créateur",
       "comped": "Pro",
       "pro": "Pro",
-      "trialing": "Pro trial",
-      "free": "Free"
+      "trialing": "Essai Pro",
+      "free": "Gratuit"
     },
     "summary": {
-      "creator": "Creator — unlimited",
-      "comped": "Pro via invite code",
-      "compedUntil": "Pro via invite code — until {date}",
-      "pro": "Sifty Pro — subscription active",
-      "trialing": "Pro trial",
-      "trialingUntil": "Pro trial — ends {date}",
-      "free": "Free — {count, plural, one {# sift} other {# sifts}} a day"
+      "creator": "Créateur — illimité",
+      "comped": "Pro via un code d’invitation",
+      "compedUntil": "Pro via un code d’invitation — jusqu’au {date}",
+      "pro": "Sifty Pro — abonnement actif",
+      "trialing": "Essai Pro",
+      "trialingUntil": "Essai Pro — se termine le {date}",
+      "free": "Gratuit — {count, plural, one {# tri} many {# de tris} other {# tris}} par jour"
     }
   },
   "dates": {
-    "today": "Today",
-    "tomorrow": "Tomorrow",
-    "yesterday": "Yesterday",
-    "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
-    "justNow": "just now",
-    "minutesAgo": "{count}m ago",
-    "hoursAgo": "{count}h ago"
+    "today": "Aujourd’hui",
+    "tomorrow": "Demain",
+    "yesterday": "Hier",
+    "daysAgo": "{count, plural, one {il y a # jour} many {il y a # de jours} other {il y a # jours}}",
+    "justNow": "à l’instant",
+    "minutesAgo": "il y a {count} min",
+    "hoursAgo": "il y a {count} h"
   },
   "snooze": {
-    "tomorrow": "Tomorrow",
-    "next_week": "Next week"
+    "tomorrow": "Demain",
+    "next_week": "La semaine prochaine"
   },
   "language": {
-    "label": "Language",
-    "change": "Change language (current: {language})"
+    "label": "Langue",
+    "change": "Changer de langue (actuelle : {language})"
   }
 }

@@ -1,131 +1,131 @@
 {
   "greeting": {
-    "late": "Late one",
-    "morning": "Good morning",
-    "afternoon": "Good afternoon",
-    "evening": "Good evening"
+    "late": "Encore debout",
+    "morning": "Bonjour",
+    "afternoon": "Bon après-midi",
+    "evening": "Bonsoir"
   },
   "views": {
     "today": {
-      "pageTitle": "Today",
-      "title": "What matters today",
-      "description": "Overdue, due today, and anything Sifty believes belongs in your top of mind.",
-      "emptyTitle": "Nothing pressing today.",
-      "emptyDescription": "When something needs your attention, it'll show up here. Until then, enjoy the quiet."
+      "pageTitle": "Aujourd’hui",
+      "title": "Ce qui compte aujourd’hui",
+      "description": "Les tâches en retard, celles pour aujourd’hui, et tout ce que Sifty juge prioritaire pour vous.",
+      "emptyTitle": "Rien d’urgent aujourd’hui.",
+      "emptyDescription": "Quand quelque chose demandera votre attention, cela apparaîtra ici. D’ici là, profitez du calme."
     },
     "focus": {
-      "description": "Work you've committed to, sorted by Sifty's read on what to do next. Sliding the priority moves things; letting AI re-triage rebalances.",
-      "emptyTitle": "Nothing in Focus.",
-      "emptyDescription": "Move tasks here from Inbox when you're ready to commit to them."
+      "description": "Les tâches sur lesquelles vous vous êtes engagé, classées selon ce que Sifty pense que vous devriez faire ensuite. Ajuster la priorité les déplace ; relancer le tri par IA rééquilibre la liste.",
+      "emptyTitle": "Rien en cours.",
+      "emptyDescription": "Déplacez ici des tâches de la boîte de réception quand vous êtes prêt à vous y engager."
     },
     "inbox": {
-      "description": "Newly captured tasks. Review, then move them into Focus, Waiting on, or Someday — or just leave them; Today will pull what matters.",
-      "emptyTitle": "Inbox zero.",
-      "emptyDescription": "Capture anything on your mind. Sifty will organize it before you next check."
+      "description": "Les tâches tout juste notées. Passez-les en revue, puis déplacez-les vers En cours, En attente ou Un jour — ou laissez-les là : Aujourd’hui fera remonter ce qui compte.",
+      "emptyTitle": "Boîte de réception vide.",
+      "emptyDescription": "Notez tout ce qui vous passe par la tête. Sifty l’aura organisé avant votre prochain passage."
     },
     "waiting": {
-      "description": "Things you've handed off — to a person, an agent, or a process. Move them back to Focus when the ball returns; Today will nudge you when a deadline arrives.",
-      "emptyTitle": "Nothing in flight."
+      "description": "Ce que vous avez confié — à une personne, à un agent ou à un processus. Remettez-les dans En cours quand la balle revient dans votre camp ; Aujourd’hui vous préviendra à l’approche d’une échéance.",
+      "emptyTitle": "Rien en attente."
     },
     "someday": {
-      "description": "A quiet shelf for ideas that aren't urgent. Revisit when the season is right.",
-      "emptyTitle": "Empty shelf."
+      "description": "Une étagère tranquille pour les idées qui ne pressent pas. Revenez-y le moment venu.",
+      "emptyTitle": "Étagère vide."
     },
     "done": {
-      "description": "Finished work, newest first. Uncheck anything to send it back to Focus.",
-      "emptyTitle": "Nothing finished yet.",
-      "emptyDescription": "Completed tasks land here, so checking one off never loses it."
+      "description": "Le travail terminé, du plus récent au plus ancien. Décochez une tâche pour la renvoyer dans En cours.",
+      "emptyTitle": "Rien de terminé pour l’instant.",
+      "emptyDescription": "Les tâches terminées arrivent ici : cocher une tâche ne la fait jamais disparaître."
     }
   },
   "board": {
-    "title": "Board",
-    "description": "Everything on the board, by status. Drag a card to move it.",
-    "emptyTitle": "Nothing on the board yet.",
-    "emptyDescription": "Capture a task and it will land in the Inbox column.",
-    "column": "{status} column",
-    "dropHere": "Drop here",
-    "moreCompleted": "+{count} more completed"
+    "title": "Tableau",
+    "description": "Tout le tableau, par statut. Faites glisser une carte pour la déplacer.",
+    "emptyTitle": "Rien sur le tableau pour l’instant.",
+    "emptyDescription": "Notez une tâche : elle arrivera dans la colonne Réception.",
+    "column": "Colonne {status}",
+    "dropHere": "Déposer ici",
+    "moreCompleted": "+{count} autres terminées"
   },
   "viewMode": {
-    "group": "View mode",
-    "list": "List view",
-    "board": "Board view"
+    "group": "Mode d’affichage",
+    "list": "Vue liste",
+    "board": "Vue tableau"
   },
   "empty": {
-    "capture": "Capture a task",
-    "orPress": "or press <key>C</key>"
+    "capture": "Noter une tâche",
+    "orPress": "ou appuyez sur <key>C</key>"
   },
   "welcome": {
-    "dismiss": "Dismiss welcome",
-    "eyebrow": "Welcome",
-    "title": "Three example tasks, already sifted.",
-    "body": "Capture anything in your own words — press <key>C</key>. Sifty sifts it into a clear title, the next step, priority, effort, labels, and subtasks. Every field stays editable, and the sheet shows why it decided what it did.",
-    "limits": "Capture is unlimited. Free accounts get {sifts, plural, one {# sift} other {# sifts}} a day; your first {days} days include unlimited sifting.",
-    "captureFirst": "Capture your first task",
-    "removeExamples": "Remove the examples"
+    "dismiss": "Masquer le message de bienvenue",
+    "eyebrow": "Bienvenue",
+    "title": "Trois exemples de tâches, déjà triées.",
+    "body": "Notez n’importe quoi avec vos propres mots — appuyez sur <key>C</key>. Sifty en tire un titre clair, la prochaine étape, la priorité, l’effort, les étiquettes et les sous-tâches. Chaque champ reste modifiable, et le panneau explique pourquoi Sifty a fait ces choix.",
+    "limits": "Les saisies sont illimitées. Les comptes gratuits ont droit à {sifts, plural, one {# tri} many {# de tris} other {# tris}} par jour ; vos {days} premiers jours incluent le tri illimité.",
+    "captureFirst": "Noter votre première tâche",
+    "removeExamples": "Supprimer les exemples"
   },
   "list": {
-    "label": "Tasks",
+    "label": "Tâches",
     "bulk": {
-      "label": "Bulk actions",
-      "selected": "<n>{count}</n> selected",
-      "moveTo": "Move to {status}",
-      "moved": "Moved {count} to {status}",
-      "clear": "Clear"
+      "label": "Actions groupées",
+      "selected": "{count, plural, one {<n>#</n> sélectionnée} many {<n>#</n> sélectionnées} other {<n>#</n> sélectionnées}}",
+      "moveTo": "Déplacer vers {status}",
+      "moved": "{count, plural, one {# tâche déplacée} many {# de tâches déplacées} other {# tâches déplacées}} vers {status}",
+      "clear": "Effacer"
     },
     "snooze": {
-      "hint": "Snooze until",
-      "cancel": "· Esc to cancel",
-      "done": "Snoozed until {date}"
+      "hint": "Reporter à",
+      "cancel": "· Échap pour annuler",
+      "done": "Reporté au {date}"
     }
   },
   "row": {
-    "markDone": "Mark as done",
-    "markNotDone": "Mark as not done"
+    "markDone": "Marquer comme terminée",
+    "markNotDone": "Marquer comme non terminée"
   },
   "plan": {
-    "eyebrow": "Daily plan",
-    "running": "Sifty is planning your day…",
-    "stale": "The last plan did not finish. Re-plan to try again.",
-    "failed": "Planning failed — try again.",
-    "idle": "Sifty can re-rank Today against everything on your list.",
-    "replan": "Re-plan today",
-    "planning": "Planning…",
-    "more": "and {count} more",
+    "eyebrow": "Plan du jour",
+    "running": "Sifty planifie votre journée…",
+    "stale": "Le dernier plan n’a pas abouti. Replanifiez pour réessayer.",
+    "failed": "La planification a échoué — réessayez.",
+    "idle": "Sifty peut reclasser Aujourd’hui par rapport à tout le reste de votre liste.",
+    "replan": "Replanifier la journée",
+    "planning": "Planification…",
+    "more": "et {count} de plus",
     "move": {
-      "moved_in": "Moved into Today",
-      "moved_out": "Moved out of Today",
-      "rescored": "Re-ranked",
-      "withReason": "{move}: {reason}"
+      "moved_in": "Ajoutée à Aujourd’hui",
+      "moved_out": "Retirée d’Aujourd’hui",
+      "rescored": "Reclassée",
+      "withReason": "{move} : {reason}"
     },
-    "planned": "Planned {time} · {moves, plural, =0 {nothing moved} one {# move} other {# moves}} · {considered, plural, one {# open task} other {# open tasks}} considered",
-    "attempted": "Attempted {time}",
+    "planned": "Planifié le {time} · {moves, plural, =0 {aucun changement} one {# changement} many {# de changements} other {# changements}} · {considered, plural, one {# tâche ouverte examinée} many {# de tâches ouvertes examinées} other {# tâches ouvertes examinées}}",
+    "attempted": "Tenté le {time}",
     "errors": {
-      "couldNotStart": "Planning could not start — try again.",
-      "offline": "Can't reach Sifty — try again in a moment.",
-      "proFeature": "Daily planning is part of Sifty Pro. Upgrade to have Sifty plan your day.",
-      "fairUseCap": "You've hit today's fair-use limit for sifting. It resets tomorrow."
+      "couldNotStart": "La planification n’a pas pu démarrer — réessayez.",
+      "offline": "Impossible de joindre Sifty — réessayez dans un instant.",
+      "proFeature": "Le plan du jour fait partie de Sifty Pro. Passez à Pro pour que Sifty planifie votre journée.",
+      "fairUseCap": "Vous avez atteint le plafond d’usage raisonnable du tri pour aujourd’hui. Il sera réinitialisé demain."
     }
   },
   "ai": {
-    "organizing": "Organizing",
-    "failed": "Couldn't organize",
-    "thinking": "Sifty is organizing this…",
+    "organizing": "Organisation",
+    "failed": "Organisation impossible",
+    "thinking": "Sifty organise cette tâche…",
     "stageRunning": "{stage}…",
-    "stageStep": "{stage} (step {step} of {total})",
+    "stageStep": "{stage} (étape {step} sur {total})",
     "stages": {
-      "enrich": "Enriching",
-      "prioritize": "Prioritizing",
-      "triage": "Triaging",
-      "subtasks": "Breaking down",
-      "plan": "Planning"
+      "enrich": "Enrichissement",
+      "prioritize": "Priorisation",
+      "triage": "Tri",
+      "subtasks": "Découpage",
+      "plan": "Planification"
     }
   },
   "confidence": {
-    "unsure": "Unsure",
-    "sifted": "Sifted · {pct}%",
-    "aria": "Sifty confidence {pct}%",
-    "ariaLow": "Sifty confidence {pct}%, low",
-    "tooltip": "Confidence: {pct}%"
+    "unsure": "Incertain",
+    "sifted": "Trié · {pct} %",
+    "aria": "Confiance de Sifty : {pct} %",
+    "ariaLow": "Confiance de Sifty : {pct} %, faible",
+    "tooltip": "Confiance : {pct} %"
   }
 }
