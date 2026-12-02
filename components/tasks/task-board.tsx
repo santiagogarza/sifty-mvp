@@ -32,6 +32,7 @@ import {
   useSensors,
 } from "@dnd-kit/core";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import * as React from "react";
 import { AiStatusInline } from "./ai-status";
 import { BOARD_BREAKOUT_CLASS, BOARD_GUTTER_CLASS } from "./board-layout";
@@ -143,6 +144,13 @@ function saveBoardReturn(scrollLeft: number) {
   window.history.replaceState({ ...window.history.state, [RETURN_KEY]: scrollLeft }, "");
 }
 
+/** The board's entry URL; the detail sheet's `?task=` opens and closes on the same entry. */
+function boardEntry(): string {
+  const params = new URLSearchParams(window.location.search);
+  params.delete("task");
+  return `${window.location.pathname}?${params}`;
+}
+
 /** The board scroll saved on this history entry, if the user has been here before. */
 export function savedBoardScroll(): number | null {
   const left = (window.history.state as Record<string, unknown> | null)?.[RETURN_KEY];
@@ -239,23 +247,40 @@ export function TaskBoard({
 
   React.useEffect(() => {
     if (!scroller) return;
-    const entry = window.location.pathname + window.location.search;
+    const entry = boardEntry();
     let timer = 0;
+    const save = () => {
+      window.clearTimeout(timer);
+      timer = 0;
+      // A late timer must not write onto the next page's entry.
+      if (boardEntry() === entry) saveBoardReturn(scroller.scrollLeft);
+    };
     const onScroll = () => {
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        // A late timer must not write onto the next page's entry.
-        if (window.location.pathname + window.location.search === entry) {
-          saveBoardReturn(scroller.scrollLeft);
-        }
-      }, SAVE_SCROLL_MS);
+      timer = window.setTimeout(save, SAVE_SCROLL_MS);
+    };
+    // A click that leaves the page must not drop a save still in its debounce.
+    const flush = () => {
+      if (timer) save();
     };
     scroller.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("pointerdown", flush, true);
     return () => {
       window.clearTimeout(timer);
       scroller.removeEventListener("scroll", onScroll);
+      document.removeEventListener("pointerdown", flush, true);
     };
   }, [scroller]);
+
+  // Opening or closing the detail sheet replaces the entry's state, dropping the saved scroll.
+  const taskParam = useSearchParams()?.get("task") ?? null;
+  const sheetWasOpen = React.useRef(taskParam != null);
+  React.useEffect(() => {
+    if (scroller && sheetWasOpen.current && taskParam == null) {
+      saveBoardReturn(scroller.scrollLeft);
+    }
+    sheetWasOpen.current = taskParam != null;
+  }, [scroller, taskParam]);
 
   // The first "over" fires right after pick-up for the card's own column;
   // skipping repeats keeps it from replacing the pick-up instructions.
