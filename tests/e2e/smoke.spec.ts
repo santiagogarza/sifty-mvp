@@ -357,3 +357,9 @@ test("rate limit returns 429 with Retry-After when bursting the triage route", a
   }
   expect(limited.headers()["retry-after"]).toBeTruthy();
 });
+
+test("the Capture button's key hint is drawn by CSS", async ({ page }) => {
+  await gotoApp(page, "/today");
+  const hint = page.getByRole("button", { name: "Capture task" }).locator("kbd");
+  expect(await hint.evaluate((k) => getComputedStyle(k, "::after").content)).toBe('"C"');
+});
