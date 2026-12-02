@@ -43,7 +43,7 @@ Add rows for any other term you find yourself translating twice. See
 | settings | الإعدادات | |
 | billing | الفوترة | |
 | notifications / push | الإشعارات / الإشعارات الفورية | |
-| label (tag) | تصنيف (ج. تصنيفات) | |
+| label (tag) | تصنيف (ج. تصنيفات) | Starter labels: Example مثال · Personal شخصي · Work عمل · Writing كتابة · Admin إداري · Errand مهام خارجية. |
 | board | اللوحة | Kanban board view. |
 | command palette | لوحة الأوامر | |
 | AI agent | وكيل ذكاء اصطناعي | "Agent brief" = «موجز للوكيل». |
@@ -77,9 +77,9 @@ Add rows for any other term you find yourself translating twice. See
   Arabic word between two Latin names (e.g. the company name and Sifty in
   the footer) or bidi merges them into one left-to-right run.
 - Bidi marks: after Arabic text, digits become "Arabic numbers" and a
-  following `%`, a leading `$` or `+` detaches and flips («%20», «96$»).
+  following `%`, a leading `+` detaches and flips («%20», «3+»).
   Put an invisible LEFT-TO-RIGHT MARK (U+200E) before the sign (and after
-  `%`), as CLDR does: `{pct}\u200e%\u200e`, `\u200e{price}`, `\u200e+{count}`. Values from
-  `Intl` already carry these marks.
+  `%`), as CLDR does: `{pct}\u200e%\u200e`, `\u200e+{count}`. Values from `Intl`
+  (prices via `formatPrice`, dates, numbers) already carry these marks.
 - Words to avoid: transliterations such as «تاسك» or «سيفت»; «يرجى» chains
   in every message (use it sparingly); «من فضلك» in buttons.

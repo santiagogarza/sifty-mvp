@@ -115,7 +115,7 @@
   "plans": {
     "forever": "إلى الأبد",
     "perMonth": "شهريًا",
-    "yearly": "أو ‎{price} سنويًا (وفّر {percent}‎%‎)",
+    "yearly": "أو {price} سنويًا (وفّر {percent}‎%‎)",
     "startFree": "ابدأ مجانًا",
     "startTrial": "ابدأ تجربة Pro لمدة {days} يومًا",
     "free": {

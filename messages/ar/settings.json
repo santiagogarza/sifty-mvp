@@ -32,7 +32,7 @@
   },
   "language": {
     "title": "اللغة",
-    "description": "اللغة التي يستخدمها Sifty في هذا المتصفح."
+    "description": "اللغة التي يستخدمها Sifty على أجهزتك وفي رسائل البريد الإلكتروني."
   },
   "appearance": {
     "title": "المظهر",
@@ -44,6 +44,7 @@
   "model": {
     "title": "نموذج الذكاء الاصطناعي",
     "description": "اختر التوازن بين السرعة والعمق. يحدد كل خيار نموذجًا أساسيًا ونموذجًا احتياطيًا من مزوّد آخر، فلا يتوقف عمل قائمتك بسبب أي انقطاع. والتعديلات التي تجريها محمية من الاستبدال.",
+    "provider": "{provider, select, anthropic {Anthropic} openai {OpenAI} other {{provider}}}",
     "routes": "الفرز: {fast} · التخطيط: {deep}",
     "options": {
       "recommended": {
