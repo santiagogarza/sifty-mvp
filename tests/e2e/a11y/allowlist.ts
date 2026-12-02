@@ -27,44 +27,7 @@ export interface AllowEntry {
   viewports?: Array<"desktop" | "mobile">;
 }
 
-const fg = (...hex: string[]) => new RegExp(`foreground color: (${hex.join("|")})\\b`);
-
 export const ALLOWLIST: AllowEntry[] = [
-  // Contrast: shared tokens in app/globals.css.
-  {
-    rule: "color-contrast",
-    task: "SP-10",
-    reason: "--fg-subtle text (#7f7973) under 4.5:1 in both themes",
-    match: fg("#7f7973"),
-  },
-  {
-    rule: "color-contrast",
-    task: "SP-10",
-    reason: "mist/--ai (#227b8d) and sage (#639379) pill text in light",
-    match: fg("#227b8d", "#639379"),
-    themes: ["light"],
-  },
-  {
-    rule: "color-contrast",
-    task: "SP-10",
-    reason: "--warn error text (#d15a63) on white in light",
-    match: fg("#d15a63"),
-    themes: ["light"],
-  },
-  {
-    rule: "color-contrast",
-    task: "SP-19",
-    reason: "ember pill/tag/link text (--accent) on soft ember and page backgrounds",
-    match: fg("#ce4[0-9a-f]{3}", "#ee5e23"),
-  },
-  {
-    rule: "link-in-text-block",
-    task: "SP-59",
-    reason: '"Sign in" link on /sign-up distinguished by color only',
-    match: /href="\/sign-in"/,
-    targets: ["sign-up"],
-  },
-
   // Accessible names.
   {
     rule: "label-content-name-mismatch",
