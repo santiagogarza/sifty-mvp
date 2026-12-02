@@ -1384,8 +1384,15 @@ function SubtaskList({
           <button
             type="button"
             onClick={() => onRemove(st.id)}
-            className="opacity-0 group-hover:opacity-100 transition-opacity text-[var(--fg-subtle)] hover:text-[var(--warn)]"
-            aria-label="Remove subtask"
+            className={cn(
+              "-my-1 -mr-1 size-6 shrink-0 inline-flex items-center justify-center rounded-[var(--radius-sm)]",
+              "text-[var(--fg-subtle)] hover:text-[var(--warn)] transition-opacity",
+              // Hover reveals it on desktop; touch has no hover, and
+              // keyboard focus must never land on something invisible.
+              "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-60",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
+            )}
+            aria-label={`Remove subtask: ${st.title}`}
           >
             <Trash2 size={12} />
           </button>
