@@ -67,9 +67,13 @@ export const AutoGrowTextarea = React.forwardRef<
   const fit = React.useCallback(() => {
     const el = innerRef.current;
     if (!el) return;
+    // Collapsing to `auto` briefly shortens the page, and the browser clamps
+    // scroll positions to fit; setting the height back does not undo that.
+    const scrollers = scrollableAncestors(el).map((s) => [s, s.scrollTop] as const);
     el.style.height = "auto";
     const border = el.offsetHeight - el.clientHeight;
     el.style.height = `${el.scrollHeight + border}px`;
+    for (const [s, top] of scrollers) if (s.scrollTop !== top) s.scrollTop = top;
   }, []);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: refit whenever the text changes
@@ -99,3 +103,16 @@ export const AutoGrowTextarea = React.forwardRef<
     />
   );
 });
+
+function scrollableAncestors(el: HTMLElement): Element[] {
+  const out: Element[] = [];
+  for (let node = el.parentElement; node; node = node.parentElement) {
+    const { overflowY } = getComputedStyle(node);
+    if ((overflowY === "auto" || overflowY === "scroll") && node.scrollHeight > node.clientHeight) {
+      out.push(node);
+    }
+  }
+  const root = document.scrollingElement;
+  if (root && !out.includes(root)) out.push(root);
+  return out;
+}
