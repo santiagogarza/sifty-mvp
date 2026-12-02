@@ -150,14 +150,16 @@ export const TaskRow = React.forwardRef<
         className={cn(
           // The button fills the 24px column (the WCAG 2.2 target-size box,
           // which ignores pseudo elements); ::before draws the 20px circle at
-          // its left edge and ::after pads the hit area to 32px, 44px on touch.
+          // its left edge and ::after pads the hit area to 32px; on touch it
+          // is 44px wide but only 40px tall, the height of a one-line row, so
+          // it never reaches into the row above or below.
           // The negative margin keeps the row height.
           "relative -my-0.5 flex size-6 items-center rounded-full pl-1",
           // The global `* { border-color }` rule skips pseudo elements, so
           // ::before names --border itself.
           "before:absolute before:left-0 before:top-0.5 before:size-5 before:rounded-full before:border before:border-[var(--border)] before:content-['']",
           "before:transition-all before:duration-150 before:ease-[var(--ease-product)]",
-          "after:absolute after:-inset-1 after:content-[''] pointer-coarse:after:-inset-2.5",
+          "after:absolute after:-inset-1 after:content-[''] pointer-coarse:after:-inset-x-2.5 pointer-coarse:after:-inset-y-2",
           !isDone && "before:bg-[var(--surface-muted)] hover:before:bg-[var(--surface-hover)]",
           isDone && "before:bg-[var(--done)]",
         )}
