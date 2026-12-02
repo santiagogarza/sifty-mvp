@@ -44,6 +44,9 @@
     "description": "Trabaja tu lista sin tocar el mouse.",
     "then": "luego",
     "or": "o",
+    "keys": {
+      "click": "clic"
+    },
     "groups": {
       "capture": "Capturar",
       "navigate": "Navegar",

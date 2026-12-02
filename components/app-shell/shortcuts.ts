@@ -7,6 +7,8 @@
  */
 
 export const MOD = "MOD" as const;
+/** A mouse click; the word comes from `shell.shortcuts.keys.click`. */
+export const CLICK = "CLICK" as const;
 
 export type ShortcutId =
   | "capture"
@@ -31,8 +33,8 @@ export type ShortcutGroupId = "capture" | "navigate" | "tasks" | "decisions" | "
 export interface Shortcut {
   id: ShortcutId;
   keys: ReadonlyArray<ReadonlyArray<string>>;
-  /** Alternative chords that do the same thing. */
-  also?: ReadonlyArray<ReadonlyArray<string>>;
+  /** Alternatives that do the same thing, each its own sequence of chords. */
+  also?: ReadonlyArray<ReadonlyArray<ReadonlyArray<string>>>;
 }
 
 export interface ShortcutGroup {
@@ -52,9 +54,9 @@ export const SHORTCUT_GROUPS: ReadonlyArray<ShortcutGroup> = [
   {
     id: "navigate",
     shortcuts: [
-      { id: "commandPalette", keys: [["/"]], also: [[MOD, "K"]] },
-      { id: "moveDown", keys: [["↓"]], also: [["j"]] },
-      { id: "moveUp", keys: [["↑"]], also: [["k"]] },
+      { id: "commandPalette", keys: [["/"]], also: [[[MOD, "K"]]] },
+      { id: "moveDown", keys: [["↓"]], also: [[["j"]]] },
+      { id: "moveUp", keys: [["↑"]], also: [[["k"]]] },
       { id: "openTask", keys: [["↵"]] },
       { id: "closeOverlay", keys: [["Esc"]] },
     ],
@@ -64,7 +66,7 @@ export const SHORTCUT_GROUPS: ReadonlyArray<ShortcutGroup> = [
     shortcuts: [
       { id: "snoozeTomorrow", keys: [["s"], ["t"]] },
       { id: "snoozeNextWeek", keys: [["s"], ["w"]] },
-      { id: "selectRange", keys: [["Shift", "click"]] },
+      { id: "selectRange", keys: [["Shift", CLICK]] },
       { id: "duplicate", keys: [["Shift", "D"]] },
     ],
   },
@@ -72,7 +74,7 @@ export const SHORTCUT_GROUPS: ReadonlyArray<ShortcutGroup> = [
     id: "decisions",
     shortcuts: [
       { id: "answerQuestion", keys: [["↵"]] },
-      { id: "pickAnswer", keys: [["1"]], also: [["2"], ["3"], ["4"]] },
+      { id: "pickAnswer", keys: [["1"]], also: [[["2"]], [["3"]], [["4"]]] },
       { id: "letSiftyDecide", keys: [["d"]] },
     ],
   },

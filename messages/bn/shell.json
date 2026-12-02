@@ -44,6 +44,9 @@
     "description": "Work the list without touching the mouse.",
     "then": "then",
     "or": "or",
+    "keys": {
+      "click": "ক্লিক"
+    },
     "groups": {
       "capture": "Capture",
       "navigate": "Navigate",

@@ -4,7 +4,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { Kbd } from "@/components/ui/kbd";
 import { useTranslations } from "next-intl";
 import * as React from "react";
-import { MOD, SHORTCUT_GROUPS, type Shortcut, isApplePlatform } from "./shortcuts";
+import { CLICK, MOD, SHORTCUT_GROUPS, type Shortcut, isApplePlatform } from "./shortcuts";
 
 /**
  * Keyboard cheat sheet. Opened with `?` (or from the command palette).
@@ -64,7 +64,7 @@ function Chords({ shortcut, mod }: { shortcut: Shortcut; mod: string }) {
         {i > 0 ? <span className="text-[10.5px] text-[var(--fg-subtle)]">{t("then")}</span> : null}
         <span className="inline-flex items-center gap-0.5">
           {chord.map((key) => (
-            <Kbd key={key}>{key === MOD ? mod : key}</Kbd>
+            <Kbd key={key}>{key === MOD ? mod : key === CLICK ? t("keys.click") : key}</Kbd>
           ))}
         </span>
       </React.Fragment>
@@ -72,12 +72,12 @@ function Chords({ shortcut, mod }: { shortcut: Shortcut; mod: string }) {
   return (
     <span className="inline-flex shrink-0 items-center gap-1">
       {render(shortcut.keys)}
-      {shortcut.also ? (
-        <>
+      {shortcut.also?.map((alternative) => (
+        <React.Fragment key={alternative.flat().join("+")}>
           <span className="text-[10.5px] text-[var(--fg-subtle)]">{t("or")}</span>
-          {render(shortcut.also)}
-        </>
-      ) : null}
+          {render(alternative)}
+        </React.Fragment>
+      ))}
     </span>
   );
 }
