@@ -123,6 +123,31 @@ describe("AppFrame overlays", () => {
     await user.click(await screen.findByText("Go to Decisions"));
     expect(push).toHaveBeenCalledWith("/decisions");
   });
+
+  it("the first Tab stop is a skip link that lands on the task list", async () => {
+    window.matchMedia ??= ((query: string) =>
+      ({
+        matches: false,
+        media: query,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        addListener: () => {},
+        removeListener: () => {},
+        onchange: null,
+        dispatchEvent: () => false,
+      }) as MediaQueryList) as typeof window.matchMedia;
+    const user = userEvent.setup();
+    render(
+      <AppFrame>
+        <div role="listbox" aria-label="Tasks" tabIndex={-1} />
+      </AppFrame>,
+    );
+    await user.tab();
+    const skip = screen.getByRole("link", { name: "Skip to tasks" });
+    expect(skip).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("listbox", { name: "Tasks" })).toHaveFocus();
+  });
 });
 
 describe("GlobalKeyboard", () => {
@@ -154,6 +179,7 @@ describe("ShortcutsSheet", () => {
     expect(screen.getByText("Capture a task")).toBeInTheDocument();
     expect(screen.getByText("Command palette")).toBeInTheDocument();
     expect(screen.getByText("Show or hide this sheet")).toBeInTheDocument();
+    expect(screen.getByText("Complete the highlighted task")).toBeInTheDocument();
     for (const group of SHORTCUT_GROUPS) {
       for (const s of group.shortcuts) {
         expect(screen.getByText(s.description)).toBeInTheDocument();

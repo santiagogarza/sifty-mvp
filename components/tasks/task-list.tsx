@@ -56,6 +56,7 @@ export function TaskList({
   autoFocus?: boolean;
 }) {
   const labels = useStore((s) => s.labels);
+  const updateTask = useStore((s) => s.updateTask);
   const [activeIndex, setActiveIndex] = React.useState<number>(-1);
   const listRef = React.useRef<HTMLDivElement>(null);
   const rowRefs = React.useRef<(HTMLDivElement | null)[]>([]);
@@ -173,6 +174,12 @@ export function TaskList({
       e.preventDefault();
       const t = tasks[activeIndex];
       if (t) openRow(t.id);
+    } else if (e.key === "x" && !e.repeat) {
+      // Same toggle as the row's circle, which is kept out of the Tab order.
+      const t = tasks[activeIndex];
+      if (!t) return;
+      e.preventDefault();
+      updateTask(t.id, { lifecycle: t.lifecycle === "done" ? "active" : "done" });
     }
   };
 
@@ -217,7 +224,9 @@ export function TaskList({
     <div
       ref={listRef}
       role="listbox"
-      tabIndex={0}
+      // One Tab stop for the whole list: the container until a row is
+      // active, then that row (roving tabindex).
+      tabIndex={activeIndex >= 0 ? -1 : 0}
       aria-label="Tasks"
       aria-multiselectable
       onKeyDown={onKeyDown}
