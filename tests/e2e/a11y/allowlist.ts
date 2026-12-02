@@ -32,15 +32,6 @@ export interface AllowEntry {
 }
 
 export const ALLOWLIST: AllowEntry[] = [
-  // Accessible names.
-  {
-    rule: "label-content-name-mismatch",
-    task: "SP-24",
-    reason: 'top-bar "Search & jump" named "Open command palette"; Capture text not in its name',
-    maxNodes: 1,
-    match: /aria-label="(Open command palette|Capture task)"/,
-  },
-
   // Roles: controls nested inside focusable rows/cards.
   {
     rule: "nested-interactive",
