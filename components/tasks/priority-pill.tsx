@@ -82,8 +82,12 @@ export function PriorityPill({
             />
             {/* Named by its visible word, so a row naming itself from its cells
                 says what it shows (WCAG 2.5.3). */}
-            <span className="sr-only">Priority: </span>
-            {compact ? <span className="sm:hidden">{priorityShortLabel(bucket)}</span> : null}
+            <span className="sr-only">Priority:</span>{" "}
+            {compact ? (
+              <>
+                <span className="sm:hidden">{priorityShortLabel(bucket)}</span>{" "}
+              </>
+            ) : null}
             <span className={cn(compact && "hidden sm:inline")}>{label}</span>
           </span>
         </TooltipTrigger>

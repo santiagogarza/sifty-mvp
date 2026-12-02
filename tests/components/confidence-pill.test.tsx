@@ -78,9 +78,8 @@ describe("ConfidencePill", () => {
     const { rerender } = render(
       <ConfidencePill compact task={{ aiStatus: "ready", confidence: 0.4, rationale: null }} />,
     );
-    expect(screen.getByRole("button", { name: "Unsure, Sifty confidence 40%" })).toHaveTextContent(
-      "Unsure",
-    );
+    // Compact sits in rows and cards named from their text: its name is its word.
+    expect(screen.getByRole("button", { name: "Unsure" })).not.toHaveAttribute("aria-label");
     rerender(<ConfidencePill task={{ aiStatus: "ready", confidence: 0.76, rationale: null }} />);
     const pill = screen.getByTestId("confidence-pill");
     expect(pill).toHaveTextContent("Sifted · 76%");
