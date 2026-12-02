@@ -177,8 +177,9 @@ describe("ShortcutsSheet", () => {
 
   it("names the mouse click from the catalog", () => {
     renderWithIntl(<ShortcutsSheet open onOpenChange={vi.fn()} />, { locale: "es" });
-    const range = screen.getByText("Seleccionar un rango de tareas").closest("li")!;
-    expect(range).toHaveTextContent(/Shift\s*clic/);
+    const es = CATALOGS.es.shell.shortcuts;
+    const range = screen.getByText(es.items.selectRange).closest("li")!;
+    expect(range).toHaveTextContent(new RegExp(`Shift\\s*${es.keys.click}`));
     expect(range).not.toHaveTextContent("CLICK");
   });
 

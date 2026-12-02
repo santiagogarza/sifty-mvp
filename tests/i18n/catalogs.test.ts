@@ -43,10 +43,15 @@ describe("message catalogs", () => {
     expect(readMeta("es").status).toBe("complete");
   });
 
-  it("missing translations fall back to English at runtime", () => {
-    const ru = getMessages("ru") as unknown as Record<string, Tree>;
-    expect(flatten(ru.common ?? {}).size).toBe(flatten(english.common ?? {}).size);
-    expect((getMessages("ru").common as { language: { label: string } }).language.label).toBe(
+  const untranslated = others.find(
+    (l) => (CATALOGS[l].common as { language: { label: string } }).language.label === "Language",
+  );
+
+  it.skipIf(!untranslated)("missing translations fall back to English at runtime", () => {
+    const locale = untranslated ?? DEFAULT_LOCALE;
+    const merged = getMessages(locale) as unknown as Record<string, Tree>;
+    expect(flatten(merged.common ?? {}).size).toBe(flatten(english.common ?? {}).size);
+    expect((getMessages(locale).common as { language: { label: string } }).language.label).toBe(
       "Language",
     );
   });

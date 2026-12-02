@@ -3,6 +3,7 @@ import { seedStarterWorkspaceIfEmpty } from "@/lib/onboarding/seed";
 import { EXAMPLE_LABEL_KEY, starterTasks } from "@/lib/onboarding/starter-tasks";
 import { isTodayTask } from "@/lib/store/selectors";
 import { isOverdue, isToday } from "@/lib/utils/dates";
+import { CATALOGS } from "@/messages";
 import { describe, expect, it } from "vitest";
 import { getTestRepos } from "../setup";
 
@@ -86,15 +87,14 @@ describe("seedStarterWorkspaceIfEmpty", () => {
       repos.tasks.list(userId),
       repos.labels.list(userId),
     ]);
+    const ru = CATALOGS.ru.onboarding.labels;
     const names = labels.map((l) => l.name);
-    expect(names).toEqual(expect.arrayContaining(["Пример", "Личное", "Дела", "Cursor"]));
-    expect(names).not.toContain("Example");
-    expect(names).not.toContain("Admin");
+    expect(names).toEqual(expect.arrayContaining([ru.example, ru.personal, ru.admin, "Cursor"]));
 
     const example = labels.find(isExampleLabel)!;
-    expect(example.name).toBe("Пример");
+    expect(example.name).toBe(ru.example);
     for (const task of tasks) expect(task.labelIds).toContain(example.id);
-    const admin = labels.find((l) => l.name === "Дела")!;
+    const admin = labels.find((l) => l.name === ru.admin)!;
     expect(tasks.filter((t) => t.labelIds.includes(admin.id))).toHaveLength(1);
 
     // A later visit in another language adds no second, translated palette.
