@@ -52,7 +52,7 @@ describe("ConfidencePill", () => {
     render(<ConfidencePill task={{ aiStatus: "ready", confidence: 0.38, rationale: null }} />);
     const pill = screen.getByTestId("confidence-pill");
     expect(pill).toHaveAttribute("data-band", "low");
-    expect(pill).toHaveAccessibleName("Sifty confidence 38%, low");
+    expect(pill).toHaveAccessibleName("Sifted · 38% confidence, low");
   });
 
   it("low-confidence text uses the AA accent token, not the raw accent (T4)", () => {
@@ -72,6 +72,19 @@ describe("ConfidencePill", () => {
       <ConfidencePill compact task={{ aiStatus: "ready", confidence: 0.4, rationale: null }} />,
     );
     expect(screen.getByTestId("confidence-pill")).toHaveTextContent("Unsure");
+  });
+
+  it("names start with the visible text, for voice control (SP-24)", () => {
+    const { rerender } = render(
+      <ConfidencePill compact task={{ aiStatus: "ready", confidence: 0.4, rationale: null }} />,
+    );
+    expect(screen.getByRole("button", { name: "Unsure, Sifty confidence 40%" })).toHaveTextContent(
+      "Unsure",
+    );
+    rerender(<ConfidencePill task={{ aiStatus: "ready", confidence: 0.76, rationale: null }} />);
+    const pill = screen.getByTestId("confidence-pill");
+    expect(pill).toHaveTextContent("Sifted · 76%");
+    expect(pill).toHaveAccessibleName("Sifted · 76% confidence");
   });
 
   it("renders nothing for tasks without a confidence", () => {
