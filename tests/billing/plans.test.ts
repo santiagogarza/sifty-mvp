@@ -4,6 +4,7 @@ import {
   PRO_PRICES,
   PRO_TRIAL_DAYS,
   formatPrice,
+  proPriceLabel,
   yearlySavingsPercent,
 } from "@/lib/billing/plans";
 import { TRIAL_DAYS } from "@/lib/entitlements/entitlements";
@@ -23,6 +24,11 @@ describe("plan catalog", () => {
 
   it("derives the yearly saving from the two prices", () => {
     expect(yearlySavingsPercent()).toBe(20);
+  });
+
+  it("labels the upgrade buttons with the catalog prices and the derived saving", () => {
+    expect(proPriceLabel("monthly")).toBe("$10/month");
+    expect(proPriceLabel("yearly")).toBe("$96/year (save 20%)");
   });
 
   it("matches decision D3: 5 free sifts a day and the entitlement trial length", () => {

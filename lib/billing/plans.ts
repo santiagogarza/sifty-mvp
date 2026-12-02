@@ -78,3 +78,11 @@ export function yearlySavingsPercent(): number {
   const saved = monthlyTotal - PRO_PRICES.yearly.amountCents;
   return Math.round((saved / monthlyTotal) * 100);
 }
+
+/** "$10/month", or "$96/year (save 20%)" for yearly. */
+export function proPriceLabel(cadence: Cadence): string {
+  const price = PRO_PRICES[cadence];
+  if (cadence === "monthly") return `${formatPrice(price)}/month`;
+  const saving = yearlySavingsPercent();
+  return saving > 0 ? `${formatPrice(price)}/year (save ${saving}%)` : `${formatPrice(price)}/year`;
+}
