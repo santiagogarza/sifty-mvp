@@ -100,6 +100,49 @@ describe("TaskView first load", () => {
   });
 });
 
+describe("TaskView welcome location line", () => {
+  const exampleTask = (id: string, lifecycle: "inbox" | "active"): Task => ({
+    ...cachedTask,
+    id,
+    title: id,
+    sourceText: id,
+    lifecycle,
+    labelIds: ["label_ex"],
+  });
+
+  beforeEach(() => {
+    useStore.setState({
+      welcomeDismissed: false,
+      labels: [{ id: "label_ex", name: "Example", tone: "mist" }],
+      tasks: [exampleTask("ex_inbox", "inbox"), exampleTask("ex_focus", "active")],
+    });
+  });
+
+  const renderInboxOnly = () =>
+    render(
+      <TaskView
+        title="Inbox"
+        selector={(tasks) => tasks.filter((t) => t.lifecycle === "inbox")}
+        emptyTitle="Inbox zero."
+      />,
+    );
+
+  it("in list mode, says where the examples the list leaves out are", () => {
+    renderInboxOnly();
+    expect(screen.getByTestId("welcome-card")).toHaveTextContent(
+      "One is here; one more is in Focus.",
+    );
+    expect(screen.getByRole("link", { name: "Focus" })).toHaveAttribute("href", "/focus");
+  });
+
+  it("in board mode, where every example is on screen, leaves the line out", () => {
+    useStore.setState({ viewMode: "board" });
+    renderInboxOnly();
+    expect(screen.getByTestId("welcome-card")).not.toHaveTextContent(/is here|more is in/);
+    expect(screen.queryByRole("link", { name: "Focus" })).toBeNull();
+  });
+});
+
 describe("TaskView failed first load", () => {
   it("shows the load error, not the empty state, when the pull failed with no cache", () => {
     serverReady = true;

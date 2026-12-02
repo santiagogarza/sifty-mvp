@@ -73,9 +73,35 @@ describe("DecisionsInbox", () => {
     expect(screen.getByRole("button", { name: /^2026/ })).toBeInTheDocument();
     expect(cards[1]).toHaveTextContent("Is there a deadline?");
     // The first card is active and focusable; the rest are reachable by key.
-    expect(cards[0]).toHaveAttribute("aria-selected", "true");
+    expect(cards[0]).toHaveAttribute("aria-current", "true");
     expect(cards[0]).toHaveAttribute("tabindex", "0");
     expect(cards[1]).toHaveAttribute("tabindex", "-1");
+  });
+
+  it("keys act on the card that holds focus, even from a chip or button inside it", async () => {
+    renderInbox();
+    const cards = screen.getAllByTestId("decision-card");
+    const letSiftyDecide = screen.getAllByRole("button", { name: "Let Sifty decide" });
+    letSiftyDecide[1]!.focus();
+    await waitFor(() => expect(cards[1]).toHaveAttribute("aria-current", "true"));
+    expect(letSiftyDecide[1]).toHaveFocus();
+    fireEvent.keyDown(letSiftyDecide[1]!, { key: "d" });
+    await waitFor(() => expect(dismiss).toHaveBeenCalledWith("dec_old"));
+  });
+
+  it("is a plain list whose cards are named by their question and whose options are tab stops", async () => {
+    renderInbox();
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(screen.queryByRole("option")).toBeNull();
+    const items = screen.getAllByRole("listitem");
+    expect(items[0]).toHaveAccessibleName("Taxes Which year?");
+
+    items[0]!.focus();
+    await userEvent.tab(); // task title link
+    await userEvent.tab();
+    expect(screen.getByRole("button", { name: /^2025/ })).toHaveFocus();
+    await userEvent.tab();
+    expect(screen.getByRole("button", { name: /^2026/ })).toHaveFocus();
   });
 
   it("tapping an option answers with it", async () => {
@@ -93,28 +119,28 @@ describe("DecisionsInbox", () => {
 
   it("j/k move the active card, Enter focuses its answer field, Esc returns to the card", async () => {
     renderInbox();
-    const list = screen.getByRole("listbox", { name: "Decisions" });
+    const list = screen.getByRole("list", { name: "Decisions" });
     const cards = screen.getAllByTestId("decision-card");
     list.focus();
     fireEvent.keyDown(list, { key: "j" });
-    await waitFor(() => expect(cards[1]).toHaveAttribute("aria-selected", "true"));
+    await waitFor(() => expect(cards[1]).toHaveAttribute("aria-current", "true"));
     expect(document.activeElement).toBe(cards[1]);
     fireEvent.keyDown(list, { key: "k" });
-    await waitFor(() => expect(cards[0]).toHaveAttribute("aria-selected", "true"));
+    await waitFor(() => expect(cards[0]).toHaveAttribute("aria-current", "true"));
 
     fireEvent.keyDown(list, { key: "Enter" });
     const inputs = screen.getAllByLabelText("Your answer");
     expect(document.activeElement).toBe(inputs[0]);
     // Keys typed in the field are never navigation.
     fireEvent.keyDown(inputs[0]!, { key: "j" });
-    expect(cards[0]).toHaveAttribute("aria-selected", "true");
+    expect(cards[0]).toHaveAttribute("aria-current", "true");
     fireEvent.keyDown(inputs[0]!, { key: "Escape" });
     expect(document.activeElement).toBe(cards[0]);
   });
 
   it("number keys pick an option and d dismisses the active card", async () => {
     renderInbox();
-    const list = screen.getByRole("listbox", { name: "Decisions" });
+    const list = screen.getByRole("list", { name: "Decisions" });
     list.focus();
     fireEvent.keyDown(list, { key: "2" });
     expect(answer).toHaveBeenCalledWith("dec_new", { text: null, option: "2026" });
@@ -124,7 +150,7 @@ describe("DecisionsInbox", () => {
 
     fireEvent.keyDown(list, { key: "j" });
     await waitFor(() =>
-      expect(screen.getAllByTestId("decision-card")[1]).toHaveAttribute("aria-selected", "true"),
+      expect(screen.getAllByTestId("decision-card")[1]).toHaveAttribute("aria-current", "true"),
     );
     fireEvent.keyDown(list, { key: "d" });
     expect(dismiss).toHaveBeenCalledWith("dec_old");
@@ -139,7 +165,7 @@ describe("DecisionsInbox", () => {
   it("a deep-linked decision starts active", () => {
     renderInbox("dec_old");
     const cards = screen.getAllByTestId("decision-card");
-    expect(cards[1]).toHaveAttribute("aria-selected", "true");
+    expect(cards[1]).toHaveAttribute("aria-current", "true");
   });
 
   it("a memory proposal renders as 'Remember this?' with Remember / Not this, and 1 confirms it", async () => {

@@ -31,7 +31,8 @@ export function TopBar({
       className={cn(
         "sticky top-0 z-20",
         "flex items-center justify-between gap-3 px-4 sm:px-6 md:px-8",
-        "h-14 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur",
+        // Home-screen installs draw under a translucent status bar.
+        "h-[calc(3.5rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur",
       )}
     >
       <div className="flex min-w-0 items-baseline gap-3">
@@ -41,7 +42,7 @@ export function TopBar({
           </h1>
         ) : null}
         {subtitle ? (
-          <span className="hidden sm:inline-block truncate text-[13px] text-[var(--fg-subtle)]">
+          <span className="hidden @xl:inline-block truncate text-[13px] text-[var(--fg-subtle)]">
             {subtitle}
           </span>
         ) : null}
@@ -58,7 +59,7 @@ export function TopBar({
         <button
           type="button"
           onClick={onCommand}
-          className="flex h-9 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-[13px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] transition-colors"
+          className="flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-[13px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] transition-colors"
           aria-label="Open command palette"
         >
           <Search size={13} />

@@ -106,6 +106,14 @@ describe("WelcomeCard", () => {
     expect(openCapture).toHaveBeenCalledTimes(1);
   });
 
+  it("says where the examples it doesn't list are, with a link", () => {
+    render(<WelcomeCard here={[examples[0]!]} />);
+    const card = screen.getByTestId("welcome-card");
+    expect(card).toHaveTextContent("Three example tasks, already sifted.");
+    expect(card).toHaveTextContent("One is here; two more are in your Inbox.");
+    expect(screen.getByRole("link", { name: "Inbox" })).toHaveAttribute("href", "/inbox");
+  });
+
   it("Remove the examples deletes every example task and the card goes away", async () => {
     const user = userEvent.setup();
     render(<WelcomeCard />);
