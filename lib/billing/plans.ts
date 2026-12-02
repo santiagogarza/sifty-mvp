@@ -1,5 +1,5 @@
 import { FREE_SIFTS_PER_DAY, TRIAL_DAYS } from "@/lib/entitlements/entitlements";
-import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { DEFAULT_LOCALE, type Locale, localeDirection } from "@/lib/i18n/config";
 import { formatterFor } from "@/lib/i18n/translate";
 
 /**
@@ -72,12 +72,20 @@ export const FREE_PRICE: Price = { cadence: "monthly", amountCents: 0, currency:
 export function formatPrice(price: Price, locale: Locale = DEFAULT_LOCALE): string {
   const amount = price.amountCents / 100;
   const digits = Number.isInteger(amount) ? 0 : 2;
-  return formatterFor(locale).number(amount, {
+  const currency = price.currency.toUpperCase();
+  const text = formatterFor(locale).number(amount, {
     style: "currency",
-    currency: price.currency.toUpperCase(),
+    currency,
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   });
+  if (localeDirection(locale) !== "rtl") return text;
+  // In a right-to-left line the bidi algorithm splits a Latin symbol such
+  // as "US$" (it renders "$US"); an isolate keeps it whole.
+  const symbol = new Intl.NumberFormat(locale, { style: "currency", currency })
+    .formatToParts(0)
+    .find((part) => part.type === "currency")?.value;
+  return symbol ? text.replace(symbol, `\u2066${symbol}\u2069`) : text;
 }
 
 /** Whole-percent saving of paying yearly versus twelve monthly payments. */

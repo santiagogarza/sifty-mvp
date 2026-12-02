@@ -30,9 +30,10 @@ describe("plan catalog", () => {
     expect(plain(formatPrice(PRO_PRICES.monthly, "pt-BR"))).toBe("US$ 10");
     expect(formatPrice(PRO_PRICES.monthly, "zh-CN")).toBe("US$10");
     expect(plain(formatPrice(PRO_PRICES.monthly, "bn"))).toBe("১০ US$");
-    // Arabic: the amount carries a right-to-left mark, so the symbol stays
-    // attached on the reading side instead of drifting in an RTL line.
-    expect(plain(formatPrice(PRO_PRICES.yearly, "ar"))).toBe("\u200f96 US$");
+    // Right-to-left: the Latin symbol is isolated so it stays "US$" instead
+    // of splitting into "$US" around the number.
+    expect(plain(formatPrice(PRO_PRICES.yearly, "ar"))).toBe("\u200f96 \u2066US$\u2069");
+    expect(plain(formatPrice(PRO_PRICES.monthly, "ur"))).toBe("\u2066$\u206910");
   });
 
   it("derives the yearly saving from the two prices", () => {
