@@ -13,7 +13,8 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 vi.mock("@/lib/store/sync", () => ({
-  useServerSync: () => ({ ...sync, retry: vi.fn(async () => {}) }),
+  useServerSync: () => ({ unsentTasks: [], ...sync, retry: vi.fn(async () => {}) }),
+  useSyncStatus: () => ({ rejected: 0, unsentTasks: [] }),
 }));
 vi.mock("@/lib/ai/run-triage", () => ({
   resiftTask: vi.fn(),
