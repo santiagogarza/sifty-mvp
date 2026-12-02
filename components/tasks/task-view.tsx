@@ -46,7 +46,7 @@ export function TaskView({
   /** Rendered between the welcome card and the list, in list mode only. */
   aboveList?: React.ReactNode;
 }) {
-  const { openDetail, serverReady, syncError, retrySync } = useFrame();
+  const { openDetail, serverReady, syncError, workspaceUnknown, retrySync } = useFrame();
   const tasks = useStore((s) => s.tasks);
   const hydrated = useStore((s) => s.hydrated);
   const viewMode = useStore((s) => s.viewMode);
@@ -57,9 +57,10 @@ export function TaskView({
   // account never flashes "Inbox zero" before its starter tasks arrive.
   const ready = hydrated && (tasks.length > 0 || serverReady);
   const board = ready && viewMode === "board";
-  // A cached workspace still renders (the sync pill explains); only an empty
-  // cache would otherwise claim the user has no tasks.
-  const loadFailed = ready && tasks.length === 0 && syncError !== null;
+  // A cached workspace still renders (the sync pill explains). Without one,
+  // the error stays up even after a local capture, above whatever exists
+  // locally, so no view claims the workspace is empty.
+  const loadFailed = ready && workspaceUnknown;
 
   const header = (
     <PageHeader
@@ -91,35 +92,49 @@ export function TaskView({
       {ready && !board && !loadFailed ? aboveList : null}
       {!ready ? (
         <TaskListSkeleton />
-      ) : loadFailed ? (
+      ) : loadFailed && tasks.length === 0 ? (
         <LoadError
           testId="task-load-error"
           title="Couldn't load your tasks."
           error={syncError}
           onRetry={retrySync}
         />
-      ) : board ? (
-        <TaskBoard
-          onOpen={openDetail}
-          emptyState={
-            <TaskEmptyState
-              title="Nothing on the board yet."
-              description="Capture a task and it will land in the Inbox column."
-            />
-          }
-        />
       ) : (
-        <TaskList
-          tasks={visible}
-          onOpen={openDetail}
-          emptyState={
-            <TaskEmptyState
-              title={emptyTitle}
-              description={emptyDescription}
-              capture={emptyCapture}
+        <>
+          {loadFailed ? (
+            <div className="mb-4">
+              <LoadError
+                testId="task-load-error"
+                title="Couldn't load your tasks."
+                error={syncError}
+                onRetry={retrySync}
+              />
+            </div>
+          ) : null}
+          {board ? (
+            <TaskBoard
+              onOpen={openDetail}
+              emptyState={
+                <TaskEmptyState
+                  title="Nothing on the board yet."
+                  description="Capture a task and it will land in the Inbox column."
+                />
+              }
             />
-          }
-        />
+          ) : (
+            <TaskList
+              tasks={visible}
+              onOpen={openDetail}
+              emptyState={
+                <TaskEmptyState
+                  title={emptyTitle}
+                  description={emptyDescription}
+                  capture={emptyCapture}
+                />
+              }
+            />
+          )}
+        </>
       )}
     </>
   );

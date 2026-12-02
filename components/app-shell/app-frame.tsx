@@ -114,9 +114,27 @@ function AppFrameInner({
   const syncError = sync.hydrated ? sync.error : null;
   const retrySync = sync.retry;
 
+  // Latched, not derived from the cache: once the first pull fails on an
+  // empty cache, tasks captured locally must not make the views claim the
+  // workspace is loaded. Only a successful pull clears it.
+  const [workspaceUnknown, setWorkspaceUnknown] = React.useState(false);
+  React.useEffect(() => {
+    if (!sync.hydrated) return;
+    if (sync.error === null) setWorkspaceUnknown(false);
+    else if (useStore.getState().tasks.length === 0) setWorkspaceUnknown(true);
+  }, [sync.hydrated, sync.error]);
+
   const value = React.useMemo(
-    () => ({ openDetail, openCapture, openCommand, serverReady, syncError, retrySync }),
-    [openDetail, openCapture, openCommand, serverReady, syncError, retrySync],
+    () => ({
+      openDetail,
+      openCapture,
+      openCommand,
+      serverReady,
+      syncError,
+      workspaceUnknown,
+      retrySync,
+    }),
+    [openDetail, openCapture, openCommand, serverReady, syncError, workspaceUnknown, retrySync],
   );
 
   return (
@@ -255,6 +273,8 @@ interface FrameApi {
   serverReady: boolean;
   /** Why the latest settled pull failed; null when it succeeded. */
   syncError: string | null;
+  /** The first pull failed on an empty cache and no pull has succeeded since. */
+  workspaceUnknown: boolean;
   /** Re-runs the server pull; resolves once its result is reflected. */
   retrySync: () => Promise<void>;
 }

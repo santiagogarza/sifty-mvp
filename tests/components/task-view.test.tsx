@@ -11,7 +11,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
  */
 
 let serverReady = false;
-let syncError: string | null = null;
+let workspaceUnknown = false;
 const retrySync = vi.fn(async () => {});
 const openCapture = vi.fn();
 vi.mock("@/components/app-shell/app-frame", () => ({
@@ -22,8 +22,8 @@ vi.mock("@/components/app-shell/app-frame", () => ({
     get serverReady() {
       return serverReady;
     },
-    get syncError() {
-      return syncError;
+    get workspaceUnknown() {
+      return workspaceUnknown;
     },
     retrySync,
   }),
@@ -35,7 +35,7 @@ vi.mock("@/components/tasks/view-mode-toggle", () => ({ ViewModeToggle: () => nu
 
 beforeEach(() => {
   serverReady = false;
-  syncError = null;
+  workspaceUnknown = false;
   retrySync.mockClear();
   openCapture.mockClear();
   useStore.setState({ hydrated: true, tasks: [], labels: [], viewMode: "list" });
@@ -151,7 +151,7 @@ describe("TaskView welcome location line", () => {
 describe("TaskView failed first load", () => {
   it("shows the load error, not the empty state, when the pull failed with no cache", () => {
     serverReady = true;
-    syncError = "Failed to load workspace";
+    workspaceUnknown = true;
     renderInbox();
     expect(screen.getByRole("alert")).toHaveTextContent("Couldn't load your tasks.");
     expect(screen.queryByText("Inbox zero.")).toBeNull();
@@ -159,7 +159,7 @@ describe("TaskView failed first load", () => {
 
   it("shows the load error in board mode too", () => {
     serverReady = true;
-    syncError = "Failed to load workspace";
+    workspaceUnknown = true;
     useStore.setState({ viewMode: "board" });
     renderInbox();
     expect(screen.getByTestId("task-load-error")).toBeInTheDocument();
@@ -168,7 +168,7 @@ describe("TaskView failed first load", () => {
 
   it("re-runs the pull from Try again", async () => {
     serverReady = true;
-    syncError = "Failed to load workspace";
+    workspaceUnknown = true;
     renderInbox();
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: "Try again" }));
@@ -176,13 +176,21 @@ describe("TaskView failed first load", () => {
     expect(retrySync).toHaveBeenCalledTimes(1);
   });
 
-  it("keeps showing cached tasks when the pull failed", () => {
+  it("keeps showing cached tasks when the pull failed over a cache", () => {
     serverReady = true;
-    syncError = "Failed to load workspace";
     useStore.setState({ tasks: [cachedTask] });
     renderInbox();
     expect(screen.getByText("Cached task")).toBeInTheDocument();
     expect(screen.queryByTestId("task-load-error")).toBeNull();
+  });
+
+  it("keeps the error above a task captured locally after the failed load", () => {
+    serverReady = true;
+    workspaceUnknown = true;
+    useStore.setState({ tasks: [cachedTask] });
+    renderInbox();
+    expect(screen.getByTestId("task-load-error")).toBeInTheDocument();
+    expect(screen.getByText("Cached task")).toBeInTheDocument();
   });
 });
 
