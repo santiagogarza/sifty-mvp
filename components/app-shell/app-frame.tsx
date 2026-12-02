@@ -4,7 +4,9 @@ import { DecisionsSync } from "@/components/decisions/decisions-sync";
 import { CaptureDialog } from "@/components/tasks/capture-dialog";
 import { TaskDetailSheet } from "@/components/tasks/task-detail-sheet";
 import { Toaster } from "@/components/ui/toast";
+import { STATUS_VIEWS } from "@/lib/domain/status";
 import type { Lifecycle } from "@/lib/domain/types";
+import { useStore } from "@/lib/store/store";
 import { useServerSync } from "@/lib/store/sync";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import * as React from "react";
@@ -119,11 +121,16 @@ function AppFrameInner({
 
   return (
     <FrameContext.Provider value={value}>
+      <SkipLink pathname={pathname} />
       <div className="relative flex min-h-dvh">
         <Sidebar />
         {/* @container lets the board view size itself against the main pane
             (100cqw) instead of the viewport, which the sidebar offsets. */}
-        <main className="relative z-0 flex-1 flex flex-col min-w-0 pb-[80px] md:pb-0 @container">
+        <main
+          id={MAIN_ID}
+          tabIndex={-1}
+          className="relative z-0 flex-1 flex flex-col min-w-0 pb-[80px] md:pb-0 @container focus:outline-none"
+        >
           {notice}
           {children}
         </main>
@@ -151,6 +158,37 @@ function AppFrameInner({
       <DecisionsSync />
       <SyncNotice error={sync.hydrated ? sync.error : null} rejected={sync.rejected} />
     </FrameContext.Provider>
+  );
+}
+
+const MAIN_ID = "main-content";
+const TASK_VIEW_HREFS = ["/today", ...STATUS_VIEWS.map((v) => v.href)];
+
+/**
+ * First Tab stop on every app page. On a task view in list mode it lands
+ * on the list (where j/k/x work); elsewhere, and on the board, it says
+ * "content" and lands on the page content.
+ */
+function SkipLink({ pathname }: { pathname: string | null }) {
+  const hydrated = useStore((s) => s.hydrated);
+  const board = useStore((s) => s.viewMode === "board");
+  const toTasks = TASK_VIEW_HREFS.some((href) => pathname === href) && !(hydrated && board);
+  return (
+    <a
+      href={`#${MAIN_ID}`}
+      onClick={(e) => {
+        const main = document.getElementById(MAIN_ID);
+        if (!main) return;
+        e.preventDefault();
+        const list = main.querySelector<HTMLElement>('[role="listbox"]');
+        (list ?? main).focus();
+      }}
+      className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60]
+      focus:rounded-[var(--radius-md)] focus:border focus:border-[var(--border-strong)]
+      focus:bg-[var(--bg-elevated)] focus:px-3.5 focus:py-2 focus:text-[13px] focus:text-[var(--fg)] focus:shadow-sm"
+    >
+      {toTasks ? "Skip to tasks" : "Skip to content"}
+    </a>
   );
 }
 

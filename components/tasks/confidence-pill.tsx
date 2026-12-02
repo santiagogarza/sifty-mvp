@@ -43,10 +43,13 @@ export function ConfidencePill({
   task,
   compact = false,
   className,
+  tabIndex,
 }: {
   task: Pick<Task, "aiStatus" | "confidence" | "rationale">;
   compact?: boolean;
   className?: string;
+  /** -1 inside list rows, so a list stays one Tab stop. */
+  tabIndex?: number;
 }) {
   const band = confidenceBand(task);
   if (!band) return null;
@@ -62,6 +65,7 @@ export function ConfidencePill({
         <TooltipTrigger asChild>
           <button
             type="button"
+            tabIndex={tabIndex}
             data-testid="confidence-pill"
             data-band={band}
             aria-label={`Sifty confidence ${pct}%${low ? ", low" : ""}`}

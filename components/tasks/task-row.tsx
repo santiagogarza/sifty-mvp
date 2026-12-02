@@ -22,7 +22,9 @@ import { RepeatGlyph } from "./repeat-glyph";
  *    phones) so scanning a list feels like reading column-aligned text;
  *    the due date and repeat mark sit on the right.
  *  - Labels collapse to a single line and truncate gracefully.
- *  - The complete-button is a real <button> with a 32px hit target.
+ *  - The complete-button is a real <button> with a 32px hit target. It is
+ *    out of the Tab order so a list is one stop; `x` completes from the
+ *    keyboard instead.
  */
 export const TaskRow = React.forwardRef<
   HTMLDivElement,
@@ -114,6 +116,7 @@ export const TaskRow = React.forwardRef<
     >
       <button
         type="button"
+        tabIndex={-1}
         onClick={onComplete}
         aria-label={isDone ? "Mark as not done" : "Mark as done"}
         className={cn(
@@ -154,7 +157,7 @@ export const TaskRow = React.forwardRef<
             {task.title}
           </span>
           <AiStatusInline status={task.aiStatus} stage={task.siftStage} />
-          <ConfidencePill task={task} compact />
+          <ConfidencePill task={task} compact tabIndex={-1} />
         </div>
         {task.nextAction && !isDone ? (
           <div className="truncate text-[12px] text-[var(--fg-muted)] mt-0.5">

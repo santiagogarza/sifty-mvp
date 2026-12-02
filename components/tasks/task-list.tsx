@@ -176,6 +176,12 @@ export function TaskList({
       e.preventDefault();
       const t = tasks[activeIndex];
       if (t) openRow(t.id);
+    } else if (e.key === "x" && !e.repeat) {
+      // Same toggle as the row's circle, which is kept out of the Tab order.
+      const t = tasks[activeIndex];
+      if (!t) return;
+      e.preventDefault();
+      toggleCompleteWithUndo(t);
     }
   };
 
@@ -220,7 +226,9 @@ export function TaskList({
     <div
       ref={listRef}
       role="listbox"
-      tabIndex={0}
+      // One Tab stop for the whole list: the container until a row is
+      // active, then that row (roving tabindex).
+      tabIndex={activeIndex >= 0 ? -1 : 0}
       aria-label="Tasks"
       aria-multiselectable
       onKeyDown={onKeyDown}
@@ -424,6 +432,28 @@ export function snoozeTask(task: Task, preset: SnoozePreset): void {
       run: () => updateTask(task.id, { due: previousDue }, { editedFields: ["due"] }),
     },
   });
+}
+
+/**
+ * `x`: the keyboard twin of the row's circle. A single key is easy to
+ * mis-press, so it confirms with an undoable toast that puts the task back
+ * in the status it came from (the ghost alone is mouse-only and brief).
+ */
+export function toggleCompleteWithUndo(task: Task): void {
+  const { updateTask } = useStore.getState();
+  const previous = task.lifecycle;
+  const completing = previous !== "done";
+  updateTask(task.id, { lifecycle: completing ? "done" : "active" });
+  toast(`${completing ? "Completed" : "Reopened"} "${shortTitle(task.title)}"`, {
+    action: {
+      label: "Undo",
+      run: () => updateTask(task.id, { lifecycle: previous }),
+    },
+  });
+}
+
+function shortTitle(title: string): string {
+  return title.length > 48 ? `${title.slice(0, 47).trimEnd()}…` : title;
 }
 
 interface CompletionGhost {

@@ -435,3 +435,137 @@ describe("TaskList snooze keys", () => {
     expect(useStore.getState().tasks[0]!.due).toBe(resolveSnooze("next_week"));
   });
 });
+
+/** T12: the list is one Tab stop, and `x` completes the active row. */
+describe("TaskList keyboard completion and tab order", () => {
+  it("x completes the highlighted task and focus moves to its neighbor", async () => {
+    const user = userEvent.setup();
+    useStore.setState({ tasks: three, labels: [] });
+    const { rerenderWith } = renderList(three);
+
+    await user.keyboard("{ArrowDown}{ArrowDown}");
+    expect(row("Beta")).toHaveFocus();
+    await user.keyboard("x");
+    expect(useStore.getState().tasks.find((t) => t.id === "b")!.lifecycle).toBe("done");
+    expect(useStore.getState().tasks.filter((t) => t.lifecycle === "done")).toHaveLength(1);
+
+    rerenderWith(useStore.getState().tasks.filter((t) => t.lifecycle !== "done"));
+    await waitFor(() => expect(row("Gamma")).toHaveFocus());
+  });
+
+  it("x does nothing before a row is highlighted", async () => {
+    const user = userEvent.setup();
+    useStore.setState({ tasks: three, labels: [] });
+    renderList(three);
+    expect(screen.getByRole("listbox")).toHaveFocus();
+    await user.keyboard("x");
+    expect(useStore.getState().tasks.every((t) => t.lifecycle === "active")).toBe(true);
+  });
+
+  it("x on a done task reopens it, like the circle", async () => {
+    const user = userEvent.setup();
+    const done = [{ ...makeTask("a", "Alpha"), lifecycle: "done" as const }];
+    useStore.setState({ tasks: done, labels: [] });
+    renderList(done);
+    await user.keyboard("{ArrowDown}x");
+    expect(useStore.getState().tasks[0]!.lifecycle).toBe("active");
+  });
+
+  it("Tab leaves the list in one stop; the circles stay clickable but untabbable", async () => {
+    const user = userEvent.setup();
+    useStore.setState({ tasks: three, labels: [] });
+    render(
+      <>
+        <TaskList tasks={three} onOpen={vi.fn()} />
+        <button type="button">After</button>
+      </>,
+    );
+    const circles = screen.getAllByRole("button", { name: "Mark as done" });
+    expect(circles.every((c) => c.tabIndex === -1)).toBe(true);
+
+    expect(screen.getByRole("listbox")).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "After" })).toHaveFocus();
+
+    // Once a row is active, it (not the container) is the list's one stop.
+    await user.click(row("Beta"));
+    await user.tab();
+    expect(screen.getByRole("button", { name: "After" })).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(row("Beta")).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(document.body).toHaveFocus();
+
+    await user.click(circles[0]!);
+    expect(useStore.getState().tasks.find((t) => t.id === "a")!.lifecycle).toBe("done");
+  });
+
+  it("x confirms with a toast whose Undo puts the task back where it was", async () => {
+    const user = userEvent.setup();
+    const tasks = [
+      { ...makeTask("a", "Alpha"), lifecycle: "inbox" as const },
+      { ...makeTask("b", "Beta"), lifecycle: "waiting" as const },
+    ];
+    useStore.setState({ tasks, labels: [] });
+    render(
+      <>
+        <TaskList tasks={tasks} onOpen={vi.fn()} />
+        <Toaster />
+      </>,
+    );
+
+    await user.keyboard("{ArrowDown}{ArrowDown}x");
+    expect(useStore.getState().tasks.find((t) => t.id === "b")!.lifecycle).toBe("done");
+    expect(screen.getByText('Completed "Beta"')).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Undo" }));
+    expect(useStore.getState().tasks.find((t) => t.id === "b")!.lifecycle).toBe("waiting");
+    expect(useStore.getState().tasks.find((t) => t.id === "a")!.lifecycle).toBe("inbox");
+  });
+
+  it("x on a done task says Reopened, and Undo completes it again", async () => {
+    const user = userEvent.setup();
+    const done = [{ ...makeTask("a", "Alpha"), lifecycle: "done" as const }];
+    useStore.setState({ tasks: done, labels: [] });
+    render(
+      <>
+        <TaskList tasks={done} onOpen={vi.fn()} />
+        <Toaster />
+      </>,
+    );
+    await user.keyboard("{ArrowDown}x");
+    expect(screen.getByText('Reopened "Alpha"')).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Undo" }));
+    expect(useStore.getState().tasks[0]!.lifecycle).toBe("done");
+  });
+
+  it("an Inbox with low-confidence rows is still one Tab stop", async () => {
+    const user = userEvent.setup();
+    const unsure = (id: string, title: string): Task => ({
+      ...makeTask(id, title),
+      lifecycle: "inbox",
+      confidence: 0.4,
+    });
+    const inbox = [unsure("a", "Thing"), unsure("b", "Call"), makeTask("c", "Team offsite")];
+    useStore.setState({ tasks: inbox, labels: [] });
+    render(
+      <>
+        <TaskList tasks={inbox} onOpen={vi.fn()} />
+        <button type="button">After</button>
+      </>,
+    );
+    const pills = screen.getAllByTestId("confidence-pill");
+    expect(pills).toHaveLength(2);
+    expect(pills.every((p) => p.tabIndex === -1)).toBe(true);
+
+    expect(screen.getByRole("listbox")).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "After" })).toHaveFocus();
+
+    await user.click(row("Call"));
+    await user.tab();
+    expect(screen.getByRole("button", { name: "After" })).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(row("Call")).toHaveFocus();
+  });
+});

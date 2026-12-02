@@ -3,6 +3,7 @@ import { AppFrame } from "@/components/app-shell/app-frame";
 import { GlobalKeyboard, globalShortcutFor } from "@/components/app-shell/keyboard";
 import { SHORTCUT_GROUPS } from "@/components/app-shell/shortcuts";
 import { ShortcutsSheet } from "@/components/app-shell/shortcuts-sheet";
+import { useStore } from "@/lib/store/store";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -123,6 +124,62 @@ describe("AppFrame overlays", () => {
     await user.click(await screen.findByText("Go to Decisions"));
     expect(push).toHaveBeenCalledWith("/decisions");
   });
+
+  it("the first Tab stop is a skip link that lands on the task list", async () => {
+    window.matchMedia ??= ((query: string) =>
+      ({
+        matches: false,
+        media: query,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        addListener: () => {},
+        removeListener: () => {},
+        onchange: null,
+        dispatchEvent: () => false,
+      }) as MediaQueryList) as typeof window.matchMedia;
+    const user = userEvent.setup();
+    render(
+      <AppFrame>
+        <div role="listbox" aria-label="Tasks" tabIndex={-1} />
+      </AppFrame>,
+    );
+    await user.tab();
+    const skip = screen.getByRole("link", { name: "Skip to tasks" });
+    expect(skip).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("listbox", { name: "Tasks" })).toHaveFocus();
+  });
+
+  it("in board mode the skip link says content and lands on the page content", async () => {
+    window.matchMedia ??= ((query: string) =>
+      ({
+        matches: false,
+        media: query,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        addListener: () => {},
+        removeListener: () => {},
+        onchange: null,
+        dispatchEvent: () => false,
+      }) as MediaQueryList) as typeof window.matchMedia;
+    useStore.setState({ hydrated: true, viewMode: "board" });
+    try {
+      const user = userEvent.setup();
+      render(
+        <AppFrame>
+          <div>board</div>
+        </AppFrame>,
+      );
+      await user.tab();
+      const skip = screen.getByRole("link", { name: "Skip to content" });
+      expect(skip).toHaveFocus();
+      expect(screen.queryByRole("link", { name: "Skip to tasks" })).toBeNull();
+      await user.keyboard("{Enter}");
+      expect(screen.getByRole("main")).toHaveFocus();
+    } finally {
+      useStore.setState({ viewMode: "list" });
+    }
+  });
 });
 
 describe("GlobalKeyboard", () => {
@@ -154,6 +211,7 @@ describe("ShortcutsSheet", () => {
     expect(screen.getByText("Capture a task")).toBeInTheDocument();
     expect(screen.getByText("Command palette")).toBeInTheDocument();
     expect(screen.getByText("Show or hide this sheet")).toBeInTheDocument();
+    expect(screen.getByText("Complete the highlighted task (list view)")).toBeInTheDocument();
     for (const group of SHORTCUT_GROUPS) {
       for (const s of group.shortcuts) {
         expect(screen.getByText(s.description)).toBeInTheDocument();
