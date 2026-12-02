@@ -32,7 +32,7 @@
   },
   "language": {
     "title": "Langue",
-    "description": "La langue utilisée par Sifty dans ce navigateur."
+    "description": "La langue utilisée par Sifty sur vos appareils et dans vos e-mails."
   },
   "appearance": {
     "title": "Apparence",
@@ -44,6 +44,7 @@
   "model": {
     "title": "Modèle d’IA",
     "description": "Choisissez le compromis entre rapidité et profondeur. Chaque option définit un modèle principal et un modèle de secours chez un autre fournisseur, pour qu’une panne ne bloque jamais votre liste. Vos modifications ne sont jamais écrasées.",
+    "provider": "{provider, select, anthropic {Anthropic} openai {OpenAI} other {{provider}}}",
     "routes": "Tri : {fast} · Plan : {deep}",
     "options": {
       "recommended": {

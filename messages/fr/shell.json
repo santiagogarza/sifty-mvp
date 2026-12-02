@@ -44,6 +44,9 @@
     "description": "Parcourez la liste sans toucher à la souris.",
     "then": "puis",
     "or": "ou",
+    "keys": {
+      "click": "clic"
+    },
     "groups": {
       "capture": "Saisie",
       "navigate": "Navigation",
