@@ -8,6 +8,8 @@ import { Kbd } from "@/components/ui/kbd";
 import { watchSift } from "@/lib/ai/run-triage";
 import { TASK_LIMITS } from "@/lib/domain/limits";
 import { describeDay, parseNaturalDate, stripMatch } from "@/lib/domain/nl-date";
+import { statusLabel } from "@/lib/domain/status";
+import type { Lifecycle } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
 import { ArrowUpRight, CalendarDays, Sparkles, X } from "lucide-react";
 import * as React from "react";
@@ -38,9 +40,12 @@ import * as React from "react";
 export function CaptureDialog({
   open,
   onOpenChange,
+  lifecycle = "inbox",
 }: {
   open: boolean;
   onOpenChange: (v: boolean) => void;
+  /** Where the task lands. Anything but the Inbox is named in the title. */
+  lifecycle?: Lifecycle;
 }) {
   const { openDetail } = useFrame();
   const createTask = useStore((s) => s.createTask);
@@ -110,6 +115,7 @@ export function CaptureDialog({
       sourceContext: context.trim() || null,
       due: accepted?.due ?? null,
       title: accepted ? stripMatch(text, accepted) : null,
+      lifecycle,
     });
     clearDraft();
     onOpenChange(false);
@@ -133,7 +139,9 @@ export function CaptureDialog({
         <div className="flex items-center justify-between px-5 pt-4 pb-2">
           <div className="flex items-center gap-2">
             <Sparkles size={14} className="text-[var(--ai)]" />
-            <DialogTitle>Capture</DialogTitle>
+            <DialogTitle>
+              {lifecycle === "inbox" ? "Capture" : `Capture to ${statusLabel(lifecycle)}`}
+            </DialogTitle>
           </div>
           <DialogDescription className="hidden sm:block text-[12px]">
             Type the task as you'd say it. Sifty organizes it.

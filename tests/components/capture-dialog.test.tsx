@@ -300,3 +300,26 @@ describe("CaptureDialog labels", () => {
     expect(screen.getByRole("textbox", { name: "Context" })).toBeInTheDocument();
   });
 });
+
+describe("CaptureDialog target status", () => {
+  it("names a non-Inbox target in the title and files the task there", async () => {
+    const user = userEvent.setup();
+    render(<CaptureDialog open onOpenChange={() => {}} lifecycle="someday" />);
+    expect(screen.getByRole("dialog", { name: "Capture to Someday" })).toBeInTheDocument();
+
+    await user.type(screen.getByPlaceholderText(PLACEHOLDER), "Learn piano");
+    await user.click(screen.getByRole("button", { name: "Capture" }));
+    const tasks = useStore.getState().tasks;
+    expect(tasks).toHaveLength(1);
+    expect(tasks[0]?.lifecycle).toBe("someday");
+  });
+
+  it("defaults to the Inbox with the plain title", async () => {
+    const user = userEvent.setup();
+    renderCapture();
+    expect(screen.getByRole("dialog", { name: "Capture" })).toBeInTheDocument();
+    await user.type(screen.getByPlaceholderText(PLACEHOLDER), "Call the dentist");
+    await user.click(screen.getByRole("button", { name: "Capture" }));
+    expect(useStore.getState().tasks[0]?.lifecycle).toBe("inbox");
+  });
+});
