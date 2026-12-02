@@ -130,18 +130,21 @@ const SPOTLIGHT_MS = 1600;
  * Leaving the board for the full Done list, then pressing Back: the browser
  * restores the window's scroll but not the board's own sideways scroll, and
  * the spotlight would move it to the page's column, leaving the user looking
- * at empty space below short columns. The board's scroll is kept on the
- * history entry it left from, so only returning to that entry (Back or
- * Forward) brings it back; a fresh visit to the page gets a new entry.
+ * at empty space below short columns. The board's scroll is kept on its
+ * history entry and kept current as it scrolls, so returning to that entry
+ * (Back, Forward, reload) lands where the user left it; a fresh visit to the
+ * page gets a new entry and the spotlight.
  */
 const RETURN_KEY = "siftyBoardScrollLeft";
+/** Safari allows about 100 replaceState calls per 30 s; scroll saves are debounced. */
+const SAVE_SCROLL_MS = 150;
 
 function saveBoardReturn(scrollLeft: number) {
   window.history.replaceState({ ...window.history.state, [RETURN_KEY]: scrollLeft }, "");
 }
 
-/** The board scroll saved on this history entry, if the user is coming back to it. */
-export function takeBoardReturn(): number | null {
+/** The board scroll saved on this history entry, if the user has been here before. */
+export function savedBoardScroll(): number | null {
   const left = (window.history.state as Record<string, unknown> | null)?.[RETURN_KEY];
   return typeof left === "number" ? left : null;
 }
@@ -203,14 +206,12 @@ export function TaskBoard({
   const [outlined, setOutlined] = React.useState<BoardLifecycle | null>(null);
   const hasColumns = !tasks.every((t) => t.lifecycle === "dropped");
 
-  // Read once per mount: effects can run twice (Strict Mode), and the entry is consumed.
-  const back = React.useRef<{ left: number | null; spotlight?: BoardLifecycle } | null>(null);
   React.useEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller || !hasColumns) return;
-    back.current ??= { left: takeBoardReturn(), spotlight };
-    if (back.current.left != null && back.current.spotlight === spotlight) {
-      scroller.scrollLeft = back.current.left;
+    const saved = savedBoardScroll();
+    if (saved != null) {
+      scroller.scrollLeft = saved;
       return;
     }
     const column = spotlight
@@ -235,6 +236,26 @@ export function TaskBoard({
     const timer = window.setTimeout(() => setOutlined(null), SPOTLIGHT_MS);
     return () => window.clearTimeout(timer);
   }, [spotlight, hasColumns]);
+
+  React.useEffect(() => {
+    if (!scroller) return;
+    const entry = window.location.pathname + window.location.search;
+    let timer = 0;
+    const onScroll = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        // A late timer must not write onto the next page's entry.
+        if (window.location.pathname + window.location.search === entry) {
+          saveBoardReturn(scroller.scrollLeft);
+        }
+      }, SAVE_SCROLL_MS);
+    };
+    scroller.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      scroller.removeEventListener("scroll", onScroll);
+    };
+  }, [scroller]);
 
   // The first "over" fires right after pick-up for the card's own column;
   // skipping repeats keeps it from replacing the pick-up instructions.
