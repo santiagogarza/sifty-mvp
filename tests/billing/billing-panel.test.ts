@@ -126,6 +126,10 @@ describe("BillingPanel checkout errors", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Your session ended. Sign in again to upgrade.",
     );
+    expect(screen.getByRole("link", { name: "Sign in again" })).toHaveAttribute(
+      "href",
+      "/sign-in?next=%2Fsettings%2Fbilling",
+    );
     expect(screen.queryByText(/Try again in a minute/)).toBeNull();
   });
 });

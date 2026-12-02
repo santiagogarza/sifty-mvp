@@ -23,7 +23,7 @@ export function BillingPanel({
   subscriptionActive: boolean;
 }) {
   const [pending, setPending] = React.useState(false);
-  const [error, setError] = React.useState<string | null>(null);
+  const [error, setError] = React.useState<React.ReactNode>(null);
 
   async function startCheckout(cadence: "monthly" | "yearly") {
     setPending(true);
@@ -43,7 +43,18 @@ export function BillingPanel({
           return;
         }
         if (res.status === 401) {
-          setError("Your session ended. Sign in again to upgrade.");
+          setError(
+            <>
+              Your session ended.{" "}
+              <Link
+                href={`/sign-in?next=${encodeURIComponent("/settings/billing")}`}
+                className="underline underline-offset-4"
+              >
+                Sign in again
+              </Link>{" "}
+              to upgrade.
+            </>,
+          );
           setPending(false);
           return;
         }
