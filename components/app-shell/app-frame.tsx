@@ -114,9 +114,29 @@ function AppFrameInner({
   const syncError = sync.hydrated ? sync.error : null;
   const retrySync = sync.retry;
 
+  // Latched, not derived from the cache: once the first pull fails on an
+  // empty cache, tasks captured locally must not make the views claim the
+  // workspace is loaded. Only a successful pull clears it.
+  const [workspaceUnknown, setWorkspaceUnknown] = React.useState(false);
+  // Layout effect: set before paint, so views never flash their empty state
+  // for the frame between the failed pull and the latch.
+  React.useLayoutEffect(() => {
+    if (!sync.hydrated) return;
+    if (sync.error === null) setWorkspaceUnknown(false);
+    else if (useStore.getState().tasks.length === 0) setWorkspaceUnknown(true);
+  }, [sync.hydrated, sync.error]);
+
   const value = React.useMemo(
-    () => ({ openDetail, openCapture, openCommand, serverReady, syncError, retrySync }),
-    [openDetail, openCapture, openCommand, serverReady, syncError, retrySync],
+    () => ({
+      openDetail,
+      openCapture,
+      openCommand,
+      serverReady,
+      syncError,
+      workspaceUnknown,
+      retrySync,
+    }),
+    [openDetail, openCapture, openCommand, serverReady, syncError, workspaceUnknown, retrySync],
   );
 
   return (
@@ -156,13 +176,22 @@ function AppFrameInner({
       />
       <Toaster />
       <DecisionsSync />
-      <SyncNotice error={sync.hydrated ? sync.error : null} rejected={sync.rejected} />
+      <SyncNotice
+        error={sync.hydrated ? sync.error : null}
+        rejected={sync.rejected}
+        // Only task views render the Try again card; elsewhere the pill keeps Retry.
+        onRetry={workspaceUnknown && isTaskView(pathname) ? undefined : sync.retry}
+      />
     </FrameContext.Provider>
   );
 }
 
 const MAIN_ID = "main-content";
 const TASK_VIEW_HREFS = ["/today", ...STATUS_VIEWS.map((v) => v.href)];
+
+function isTaskView(pathname: string | null): boolean {
+  return TASK_VIEW_HREFS.some((href) => pathname === href);
+}
 
 /**
  * First Tab stop on every app page. On a task view in list mode it lands
@@ -197,7 +226,38 @@ function SkipLink({ pathname }: { pathname: string | null }) {
  * unreachable (transient, everything replays) or it refused a change
  * (terminal, kept on this device, retried on the next edit).
  */
-export function SyncNotice({ error, rejected }: { error: string | null; rejected: number }) {
+export function SyncNotice({
+  error,
+  rejected,
+  onRetry,
+}: {
+  error: string | null;
+  rejected: number;
+  onRetry?: () => Promise<void>;
+}) {
+  const [retrying, setRetrying] = React.useState(false);
+  const retryRef = React.useRef<HTMLButtonElement>(null);
+  const retry = async () => {
+    if (retrying || !onRetry) return;
+    // The pill unmounts once the pull succeeds; keep keyboard users in the
+    // task list rather than dropping focus to <body>.
+    const hadFocus = document.activeElement === retryRef.current;
+    setRetrying(true);
+    try {
+      await onRetry();
+    } finally {
+      setRetrying(false);
+    }
+    if (!hadFocus) return;
+    setTimeout(() => {
+      if (!retryRef.current?.isConnected) {
+        (
+          document.querySelector<HTMLElement>('[role="listbox"]') ??
+          document.querySelector<HTMLElement>("main")
+        )?.focus();
+      }
+    }, 0);
+  };
   const message = error
     ? "Can't reach Sifty. Saved on this device."
     : rejected > 0
@@ -211,6 +271,17 @@ export function SyncNotice({ error, rejected }: { error: string | null; rejected
       className="fixed bottom-[92px] md:bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40 w-max max-w-[calc(100vw-2rem)] rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur px-3.5 py-1.5 text-[12px] text-[var(--fg-muted)] shadow-sm"
     >
       {message}
+      {error && onRetry ? (
+        <button
+          ref={retryRef}
+          type="button"
+          onClick={retry}
+          aria-disabled={retrying}
+          className="ml-2 font-medium text-[var(--fg)] underline underline-offset-2 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] rounded-sm"
+        >
+          {retrying ? "Retrying…" : "Retry"}
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -223,6 +294,8 @@ interface FrameApi {
   serverReady: boolean;
   /** Why the latest settled pull failed; null when it succeeded. */
   syncError: string | null;
+  /** The first pull failed on an empty cache and no pull has succeeded since. */
+  workspaceUnknown: boolean;
   /** Re-runs the server pull; resolves once its result is reflected. */
   retrySync: () => Promise<void>;
 }

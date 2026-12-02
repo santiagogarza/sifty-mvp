@@ -49,6 +49,8 @@ import { type SyncHooks, registerSyncHooks, useStore } from "./store";
 const LEDGER_KEY = "sifty-sync-ledger-v1";
 const PATCH_DEBOUNCE_MS = 400;
 const AUTO_RESUME_LIMIT = 8;
+/** A pull GET that hangs this long (captive portal, dead link) fails. */
+export const PULL_TIMEOUT_MS = 10_000;
 
 type EntityKind = "tasks" | "memories" | "labels";
 
@@ -818,11 +820,43 @@ export function useServerSync(): ServerSyncState {
     };
   }, [pull]);
 
+  // A failed pull retries on its own when the network comes back or the
+  // user returns to the tab, so "will sync" stays true without a reload.
+  const failed = state.hydrated && state.error !== null;
+  React.useEffect(() => {
+    if (!failed) return;
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void pull();
+    };
+    const onOnline = () => void pull();
+    window.addEventListener("online", onOnline);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.removeEventListener("online", onOnline);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [failed, pull]);
+
   return { ...state, ...status, retry: pull };
 }
 
+// The deadline covers the wait for response headers only: a hung server
+// times out, but a slow link still gets to finish downloading the body.
+async function pullGet(path: string): Promise<Response> {
+  const controller = new AbortController();
+  const deadline = setTimeout(
+    () => controller.abort(new DOMException("The operation timed out.", "TimeoutError")),
+    PULL_TIMEOUT_MS,
+  );
+  try {
+    return await fetch(path, { credentials: "include", signal: controller.signal });
+  } finally {
+    clearTimeout(deadline);
+  }
+}
+
 async function pullAndReconcile(): Promise<PullResult> {
-  const meRes = await fetch("/api/auth/me", { credentials: "include" });
+  const meRes = await pullGet("/api/auth/me");
   if (meRes.status === 401) {
     pushesEnabled = false;
     return { authenticated: false, error: null };
@@ -850,9 +884,9 @@ async function pullAndReconcile(): Promise<PullResult> {
   pullInFlight = true;
   try {
     const [tasksRes, labelsRes, memsRes] = await Promise.all([
-      fetch("/api/tasks", { credentials: "include" }),
-      fetch("/api/labels", { credentials: "include" }),
-      fetch("/api/memories", { credentials: "include" }),
+      pullGet("/api/tasks"),
+      pullGet("/api/labels"),
+      pullGet("/api/memories"),
     ]);
     if (!tasksRes.ok || !labelsRes.ok || !memsRes.ok) {
       return { authenticated: true, error: "Failed to load workspace" };
