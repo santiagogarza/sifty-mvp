@@ -38,7 +38,7 @@ const opposite = (t: Theme): Theme => (t === "light" ? "dark" : "light");
  * Pages also scanned with Sifty's theme opposite to the OS scheme, so styles
  * keyed to `prefers-color-scheme` instead of `data-theme` can't slip through.
  */
-const MISMATCH_TARGETS = new Set(["today", "inbox", "settings", "decisions"]);
+const MISMATCH_TARGETS = new Set(["today", "inbox", "done", "settings", "decisions"]);
 
 type Data = "demo" | "starter" | "empty" | "loading" | "error";
 
@@ -238,17 +238,22 @@ for (const target of TARGETS) {
           await target.action?.(page, viewport);
           await settle(page);
 
+          // A redirect (e.g. the signed-out server bypassing auth into the app)
+          // would scan the wrong page and pass.
+          expect(new URL(page.url()).pathname, "no redirect").toBe(
+            new URL(path, "http://x").pathname,
+          );
           expect(
             await page.evaluate(() => document.documentElement.dataset.theme ?? null),
             "theme applied",
-          ).not.toBe(opposite(theme));
+          ).toBe(theme);
 
           const { violations } = await new AxeBuilder({ page })
             .withTags(TAGS)
             .exclude("nextjs-portal")
             .analyze();
           const severe = violations.filter((v) => FAILING_IMPACTS.has(v.impact ?? ""));
-          const { blocking, used, stale } = applyAllowlist(severe, where);
+          const { blocking, used, over, stale } = applyAllowlist(severe, where);
           for (const [e, nodes] of used) {
             test.info().annotations.push({
               type: "allowlisted",
@@ -268,8 +273,12 @@ for (const target of TARGETS) {
               contentType: "application/json",
             });
           }
+          const ceilings = over.map(
+            (e) =>
+              `${e.rule} (${e.task}) matched ${used.get(e)} nodes, over its maxNodes of ${e.maxNodes}: all of them block`,
+          );
           expect(
-            blocking.map(describeViolation),
+            [...ceilings, ...blocking.map(describeViolation)],
             `serious/critical axe violations on ${page.url()} (see tests/e2e/a11y/allowlist.ts)`,
           ).toEqual([]);
         } finally {
