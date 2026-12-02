@@ -1,131 +1,131 @@
 {
   "greeting": {
-    "late": "Late one",
-    "morning": "Good morning",
-    "afternoon": "Good afternoon",
-    "evening": "Good evening"
+    "late": "Доброй ночи",
+    "morning": "Доброе утро",
+    "afternoon": "Добрый день",
+    "evening": "Добрый вечер"
   },
   "views": {
     "today": {
-      "pageTitle": "Today",
-      "title": "What matters today",
-      "description": "Overdue, due today, and anything Sifty believes belongs in your top of mind.",
-      "emptyTitle": "Nothing pressing today.",
-      "emptyDescription": "When something needs your attention, it'll show up here. Until then, enjoy the quiet."
+      "pageTitle": "Сегодня",
+      "title": "Что важно сегодня",
+      "description": "Просроченное, задачи со сроком на сегодня и всё, что, по мнению Sifty, должно быть у вас на виду.",
+      "emptyTitle": "Сегодня ничего срочного.",
+      "emptyDescription": "Когда что-то потребует вашего внимания, оно появится здесь. А пока наслаждайтесь тишиной."
     },
     "focus": {
-      "description": "Work you've committed to, sorted by Sifty's read on what to do next. Sliding the priority moves things; letting AI re-triage rebalances.",
-      "emptyTitle": "Nothing in Focus.",
-      "emptyDescription": "Move tasks here from Inbox when you're ready to commit to them."
+      "description": "Задачи, которые вы взяли в работу, в порядке, который Sifty считает разумным. Двигайте приоритет — и задачи переставятся; повторная сортировка ИИ всё перебалансирует.",
+      "emptyTitle": "В Фокусе пусто.",
+      "emptyDescription": "Переносите сюда задачи из Входящих, когда будете готовы за них взяться."
     },
     "inbox": {
-      "description": "Newly captured tasks. Review, then move them into Focus, Waiting on, or Someday — or just leave them; Today will pull what matters.",
-      "emptyTitle": "Inbox zero.",
-      "emptyDescription": "Capture anything on your mind. Sifty will organize it before you next check."
+      "description": "Только что записанные задачи. Просмотрите их и перенесите в Фокус, Ожидание или «Когда-нибудь» — или просто оставьте: всё важное и так попадёт в «Сегодня».",
+      "emptyTitle": "Во Входящих пусто.",
+      "emptyDescription": "Записывайте всё, что крутится в голове. Sifty разберёт это до того, как вы заглянете снова."
     },
     "waiting": {
-      "description": "Things you've handed off — to a person, an agent, or a process. Move them back to Focus when the ball returns; Today will nudge you when a deadline arrives.",
-      "emptyTitle": "Nothing in flight."
+      "description": "То, что вы кому-то передали: человеку, агенту или процессу. Когда ход вернётся к вам, перенесите задачу обратно в Фокус; «Сегодня» напомнит, когда подойдёт срок.",
+      "emptyTitle": "Ничего не ждёт других."
     },
     "someday": {
-      "description": "A quiet shelf for ideas that aren't urgent. Revisit when the season is right.",
-      "emptyTitle": "Empty shelf."
+      "description": "Тихая полка для несрочных идей. Возвращайтесь к ним, когда придёт время.",
+      "emptyTitle": "Полка пуста."
     },
     "done": {
-      "description": "Finished work, newest first. Uncheck anything to send it back to Focus.",
-      "emptyTitle": "Nothing finished yet.",
-      "emptyDescription": "Completed tasks land here, so checking one off never loses it."
+      "description": "Завершённые задачи, сначала новые. Снимите отметку, чтобы вернуть задачу в Фокус.",
+      "emptyTitle": "Пока ничего не завершено.",
+      "emptyDescription": "Сюда попадают выполненные задачи, так что отмеченное никогда не потеряется."
     }
   },
   "board": {
-    "title": "Board",
-    "description": "Everything on the board, by status. Drag a card to move it.",
-    "emptyTitle": "Nothing on the board yet.",
-    "emptyDescription": "Capture a task and it will land in the Inbox column.",
-    "column": "{status} column",
-    "dropHere": "Drop here",
-    "moreCompleted": "+{count} more completed"
+    "title": "Доска",
+    "description": "Все задачи на доске по статусам. Перетащите карточку, чтобы переместить её.",
+    "emptyTitle": "На доске пока ничего нет.",
+    "emptyDescription": "Запишите задачу, и она появится в колонке «Входящие».",
+    "column": "Колонка «{status}»",
+    "dropHere": "Перетащите сюда",
+    "moreCompleted": "Ещё выполнено: {count}"
   },
   "viewMode": {
-    "group": "View mode",
-    "list": "List view",
-    "board": "Board view"
+    "group": "Вид",
+    "list": "Список",
+    "board": "Доска"
   },
   "empty": {
-    "capture": "Capture a task",
-    "orPress": "or press <key>C</key>"
+    "capture": "Записать задачу",
+    "orPress": "или нажмите <key>C</key>"
   },
   "welcome": {
-    "dismiss": "Dismiss welcome",
-    "eyebrow": "Welcome",
-    "title": "Three example tasks, already sifted.",
-    "body": "Capture anything in your own words — press <key>C</key>. Sifty sifts it into a clear title, the next step, priority, effort, labels, and subtasks. Every field stays editable, and the sheet shows why it decided what it did.",
-    "limits": "Capture is unlimited. Free accounts get {sifts, plural, one {# sift} other {# sifts}} a day; your first {days} days include unlimited sifting.",
-    "captureFirst": "Capture your first task",
-    "removeExamples": "Remove the examples"
+    "dismiss": "Скрыть приветствие",
+    "eyebrow": "Добро пожаловать",
+    "title": "Три примера задач — уже разобраны.",
+    "body": "Записывайте что угодно своими словами — нажмите <key>C</key>. Sifty превратит запись в понятный заголовок, следующий шаг, приоритет, трудоёмкость, метки и подзадачи. Любое поле можно изменить, а в карточке задачи видно, почему Sifty решил именно так.",
+    "limits": "Записывать можно без ограничений. В бесплатном тарифе — {sifts, plural, one {# разбор} few {# разбора} many {# разборов} other {# разбора}} в день; в первые {days} дней разбор не ограничен.",
+    "captureFirst": "Записать первую задачу",
+    "removeExamples": "Убрать примеры"
   },
   "list": {
-    "label": "Tasks",
+    "label": "Задачи",
     "bulk": {
-      "label": "Bulk actions",
-      "selected": "<n>{count}</n> selected",
-      "moveTo": "Move to {status}",
-      "moved": "Moved {count} to {status}",
-      "clear": "Clear"
+      "label": "Массовые действия",
+      "selected": "Выбрано: <n>{count}</n>",
+      "moveTo": "В «{status}»",
+      "moved": "Перемещено в «{status}»: {count}",
+      "clear": "Сбросить"
     },
     "snooze": {
-      "hint": "Snooze until",
-      "cancel": "· Esc to cancel",
-      "done": "Snoozed until {date}"
+      "hint": "Отложить до",
+      "cancel": "· Esc — отмена",
+      "done": "Отложено до {date}"
     }
   },
   "row": {
-    "markDone": "Mark as done",
-    "markNotDone": "Mark as not done"
+    "markDone": "Отметить как выполненную",
+    "markNotDone": "Снять отметку о выполнении"
   },
   "plan": {
-    "eyebrow": "Daily plan",
-    "running": "Sifty is planning your day…",
-    "stale": "The last plan did not finish. Re-plan to try again.",
-    "failed": "Planning failed — try again.",
-    "idle": "Sifty can re-rank Today against everything on your list.",
-    "replan": "Re-plan today",
-    "planning": "Planning…",
-    "more": "and {count} more",
+    "eyebrow": "План на день",
+    "running": "Sifty планирует ваш день…",
+    "stale": "Прошлый план не был завершён. Перепланируйте, чтобы попробовать снова.",
+    "failed": "Не удалось составить план — попробуйте ещё раз.",
+    "idle": "Sifty может заново расставить приоритеты в «Сегодня» с учётом всего списка.",
+    "replan": "Перепланировать день",
+    "planning": "Планирование…",
+    "more": "и ещё {count}",
     "move": {
-      "moved_in": "Moved into Today",
-      "moved_out": "Moved out of Today",
-      "rescored": "Re-ranked",
+      "moved_in": "Добавлено в «Сегодня»",
+      "moved_out": "Убрано из «Сегодня»",
+      "rescored": "Приоритет пересчитан",
       "withReason": "{move}: {reason}"
     },
-    "planned": "Planned {time} · {moves, plural, =0 {nothing moved} one {# move} other {# moves}} · {considered, plural, one {# open task} other {# open tasks}} considered",
-    "attempted": "Attempted {time}",
+    "planned": "Спланировано: {time} · {moves, plural, =0 {без перемещений} one {# перемещение} few {# перемещения} many {# перемещений} other {# перемещения}} · {considered, plural, one {учтена # открытая задача} few {учтены # открытые задачи} many {учтено # открытых задач} other {учтено # открытой задачи}}",
+    "attempted": "Попытка: {time}",
     "errors": {
-      "couldNotStart": "Planning could not start — try again.",
-      "offline": "Can't reach Sifty — try again in a moment.",
-      "proFeature": "Daily planning is part of Sifty Pro. Upgrade to have Sifty plan your day.",
-      "fairUseCap": "You've hit today's fair-use limit for sifting. It resets tomorrow."
+      "couldNotStart": "Не удалось начать планирование — попробуйте ещё раз.",
+      "offline": "Нет связи с Sifty — попробуйте чуть позже.",
+      "proFeature": "План на день входит в Sifty Pro. Перейдите на Pro, и Sifty будет планировать ваш день.",
+      "fairUseCap": "Вы достигли дневного лимита добросовестного использования. Он обновится завтра."
     }
   },
   "ai": {
-    "organizing": "Organizing",
-    "failed": "Couldn't organize",
-    "thinking": "Sifty is organizing this…",
+    "organizing": "Разбор",
+    "failed": "Не удалось разобрать",
+    "thinking": "Sifty разбирает задачу…",
     "stageRunning": "{stage}…",
-    "stageStep": "{stage} (step {step} of {total})",
+    "stageStep": "{stage} (шаг {step} из {total})",
     "stages": {
-      "enrich": "Enriching",
-      "prioritize": "Prioritizing",
-      "triage": "Triaging",
-      "subtasks": "Breaking down",
-      "plan": "Planning"
+      "enrich": "Уточнение",
+      "prioritize": "Приоритизация",
+      "triage": "Сортировка",
+      "subtasks": "Разбивка на шаги",
+      "plan": "Планирование"
     }
   },
   "confidence": {
-    "unsure": "Unsure",
-    "sifted": "Sifted · {pct}%",
-    "aria": "Sifty confidence {pct}%",
-    "ariaLow": "Sifty confidence {pct}%, low",
-    "tooltip": "Confidence: {pct}%"
+    "unsure": "Не уверен",
+    "sifted": "Разобрано · {pct}%",
+    "aria": "Уверенность Sifty: {pct}%",
+    "ariaLow": "Уверенность Sifty: {pct}%, низкая",
+    "tooltip": "Уверенность: {pct}%"
   }
 }

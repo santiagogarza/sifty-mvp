@@ -1,29 +1,29 @@
 {
   "starterTasks": {
     "venue": {
-      "sourceText": "reply to dana about the venue deposit before friday, she needs a yes/no",
-      "title": "Reply to Dana about the venue deposit",
-      "description": "She needs a yes/no before Friday.",
-      "nextAction": "Check the budget line, then send Dana a one-line answer.",
-      "rationale": "Explicit deadline (Friday) and someone is blocked on the answer, so it is urgent and important. Quick: one decision and one short reply."
+      "sourceText": "ответить дане про залог за площадку до пятницы, ей нужно да/нет",
+      "title": "Ответить Дане про залог за площадку",
+      "description": "Ей нужен ответ «да» или «нет» до пятницы.",
+      "nextAction": "Свериться со статьёй бюджета и ответить Дане одной строкой.",
+      "rationale": "Есть явный срок (пятница), и кто-то ждёт ответа, поэтому задача срочная и важная. Быстрая: одно решение и короткий ответ."
     },
     "reading": {
-      "sourceText": "plan the q4 reading list — three books, one per month, mix fiction and work",
-      "title": "Plan the Q4 reading list",
-      "description": "Three books, one per month; mix fiction and work.",
-      "nextAction": "Write down six candidates, then pick three.",
-      "rationale": "Important to you but not time-bound — a schedule-it task, not a today task. Broken into the three steps the capture already implies.",
+      "sourceText": "составить список чтения на 4 квартал — три книги, по одной в месяц, художка и по работе",
+      "title": "Составить список чтения на 4 квартал",
+      "description": "Три книги, по одной в месяц; вперемешку художественные и рабочие.",
+      "nextAction": "Выписать шесть кандидатов и выбрать из них три.",
+      "rationale": "Важно для вас, но без срока — такую задачу стоит запланировать, а не делать сегодня. Разбита на три шага, которые уже подразумевает запись.",
       "subtasks": {
-        "list": "List six candidates",
-        "pick": "Pick one per month",
-        "order": "Order or reserve the first one"
+        "list": "Выписать шесть кандидатов",
+        "pick": "Выбрать по книге на месяц",
+        "order": "Заказать или забронировать первую"
       }
     },
     "dentist": {
-      "sourceText": "dentist",
-      "title": "Dentist",
-      "clarifyingQuestion": "Book an appointment, or prepare for one that's already booked?",
-      "rationale": "One word, no verb. Rather than guess, Sifty asks one question — answer it and the task gets sifted again."
+      "sourceText": "стоматолог",
+      "title": "Стоматолог",
+      "clarifyingQuestion": "Записаться на приём или подготовиться к уже назначенному?",
+      "rationale": "Одно слово, без глагола. Чтобы не гадать, Sifty задаёт один вопрос — ответьте, и задача будет разобрана заново."
     }
   },
   "labels": {

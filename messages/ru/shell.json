@@ -1,81 +1,78 @@
 {
   "nav": {
-    "today": "Today",
-    "decisions": "Decisions",
-    "memory": "Memory",
-    "settings": "Settings",
-    "billing": "Billing",
-    "waitingOnYou": "Waiting on you",
-    "more": "More",
-    "tipLabel": "Tip",
-    "tipTooltip": "Pro tip: press / to open the command palette and c to capture.",
-    "tipBody": "Press <key>c</key> anywhere to capture. Press <key>/</key> to search and navigate."
+    "today": "Сегодня",
+    "decisions": "Решения",
+    "memory": "Память",
+    "settings": "Настройки",
+    "billing": "Оплата",
+    "waitingOnYou": "Ждёт вашего ответа",
+    "more": "Ещё",
+    "tipLabel": "Совет",
+    "tipTooltip": "Совет: нажмите /, чтобы открыть палитру команд, и c, чтобы записать задачу.",
+    "tipBody": "Нажмите <key>c</key> где угодно, чтобы записать задачу. Нажмите <key>/</key> для поиска и навигации."
   },
   "topBar": {
-    "openCommandPalette": "Open command palette",
-    "searchAndJump": "Search & jump",
-    "capture": "Capture",
-    "captureTask": "Capture task",
-    "decisionsWaiting": "{count, plural, =0 {Decisions} other {Decisions, # waiting}}"
+    "openCommandPalette": "Открыть палитру команд",
+    "searchAndJump": "Поиск и переход",
+    "capture": "Записать",
+    "captureTask": "Записать задачу",
+    "decisionsWaiting": "{count, plural, =0 {Решения} one {Решения, ждёт # вопрос} few {Решения, ждут # вопроса} many {Решения, ждут # вопросов} other {Решения, ждут # вопроса}}"
   },
   "sync": {
-    "offline": "Can't reach Sifty — changes are saved locally and will sync.",
-    "rejected": "{count, plural, one {One change} other {# changes}} couldn't sync to your account — kept on this device."
+    "offline": "Нет связи с Sifty — изменения сохранены на устройстве и синхронизируются позже.",
+    "rejected": "Не удалось синхронизировать с аккаунтом {count, plural, =1 {одно изменение} one {# изменение} few {# изменения} many {# изменений} other {# изменения}} — всё сохранено на этом устройстве."
   },
   "palette": {
-    "title": "Command palette",
-    "description": "Search the app, jump to a task, or run a command.",
-    "placeholder": "Search or run a command…",
-    "empty": "Nothing matches “{query}”.",
+    "title": "Палитра команд",
+    "description": "Ищите по приложению, переходите к задаче или выполняйте команду.",
+    "placeholder": "Поиск или команда…",
+    "empty": "По запросу «{query}» ничего не найдено.",
     "groups": {
-      "task": "Tasks",
-      "navigate": "Navigate",
-      "system": "System"
+      "task": "Задачи",
+      "navigate": "Переход",
+      "system": "Система"
     },
-    "goTo": "Go to {view}",
-    "captureNew": "Capture new task",
-    "switchToList": "Switch to list view",
-    "switchToBoard": "Switch to board view",
-    "toggleTheme": "Toggle theme",
-    "shortcuts": "Keyboard shortcuts"
+    "goTo": "Перейти: {view}",
+    "captureNew": "Записать новую задачу",
+    "switchToList": "Показать списком",
+    "switchToBoard": "Показать доской",
+    "toggleTheme": "Сменить тему",
+    "shortcuts": "Сочетания клавиш"
   },
   "shortcuts": {
-    "title": "Shortcuts",
-    "description": "Work the list without touching the mouse.",
-    "then": "then",
-    "or": "or",
-    "keys": {
-      "click": "клик"
-    },
+    "title": "Сочетания клавиш",
+    "description": "Работайте со списком, не касаясь мыши.",
+    "then": "затем",
+    "or": "или",
     "groups": {
-      "capture": "Capture",
-      "navigate": "Navigate",
-      "tasks": "Tasks",
-      "decisions": "Decisions",
-      "help": "Help"
+      "capture": "Запись",
+      "navigate": "Переход",
+      "tasks": "Задачи",
+      "decisions": "Решения",
+      "help": "Справка"
     },
     "items": {
-      "capture": "Capture a task",
-      "submitCapture": "Submit the capture",
-      "closeCapture": "Close capture (your draft is kept)",
-      "commandPalette": "Command palette",
-      "moveDown": "Move down the list",
-      "moveUp": "Move up the list",
-      "openTask": "Open the highlighted task",
-      "closeOverlay": "Close the open overlay or clear a selection",
-      "snoozeTomorrow": "Snooze until tomorrow",
-      "snoozeNextWeek": "Snooze until next week",
-      "selectRange": "Select a range of tasks",
-      "duplicate": "Duplicate the open task",
-      "answerQuestion": "Type an answer to the highlighted question",
-      "pickAnswer": "Pick a suggested answer",
-      "letSiftyDecide": "Let Sifty decide",
-      "toggleSheet": "Show or hide this sheet"
+      "capture": "Записать задачу",
+      "submitCapture": "Сохранить запись",
+      "closeCapture": "Закрыть запись (черновик сохранится)",
+      "commandPalette": "Палитра команд",
+      "moveDown": "Вниз по списку",
+      "moveUp": "Вверх по списку",
+      "openTask": "Открыть выделенную задачу",
+      "closeOverlay": "Закрыть открытое окно или снять выделение",
+      "snoozeTomorrow": "Отложить до завтра",
+      "snoozeNextWeek": "Отложить до следующей недели",
+      "selectRange": "Выделить несколько задач подряд",
+      "duplicate": "Дублировать открытую задачу",
+      "answerQuestion": "Ответить на выделенный вопрос",
+      "pickAnswer": "Выбрать предложенный ответ",
+      "letSiftyDecide": "Пусть решит Sifty",
+      "toggleSheet": "Показать или скрыть эту шпаргалку"
     }
   },
   "notFound": {
-    "title": "This corner is empty.",
-    "body": "Maybe the link is old, or the task moved on. Either way, your inbox is over here.",
-    "back": "Back to Today"
+    "title": "Здесь пусто.",
+    "body": "Возможно, ссылка устарела или задача переехала. Так или иначе, ваши Входящие — вот здесь.",
+    "back": "Вернуться к «Сегодня»"
   }
 }

@@ -1,66 +1,66 @@
 {
-  "notSignedIn": "Not signed in",
-  "notFound": "Not found",
-  "invalidInput": "Invalid input",
-  "invalidBody": "Invalid body",
-  "taskIdTaken": "Task id is not available",
-  "memoryIdTaken": "Memory id is not available",
-  "taskNotSynced": "Task not found on the server yet. Try again in a moment.",
-  "aiNotConfigured": "AI is not configured on this server. Check the AI_TRANSPORT settings.",
-  "briefFailed": "Brief generation failed — try again.",
-  "siftCouldNotStart": "Sifting could not start — try again.",
+  "notSignedIn": "Вход не выполнен",
+  "notFound": "Не найдено",
+  "invalidInput": "Некорректные данные",
+  "invalidBody": "Некорректное тело запроса",
+  "taskIdTaken": "Такой ID задачи уже занят",
+  "memoryIdTaken": "Такой ID заметки уже занят",
+  "taskNotSynced": "Задача ещё не дошла до сервера. Повторите через пару секунд.",
+  "aiNotConfigured": "ИИ на этом сервере не настроен. Проверьте параметры AI_TRANSPORT.",
+  "briefFailed": "Не удалось подготовить бриф — попробуйте ещё раз.",
+  "siftCouldNotStart": "Не удалось начать разбор — попробуйте ещё раз.",
   "rateLimited": {
-    "attempts": "Too many attempts. Try again in a minute.",
-    "checkout": "Too many checkout requests. Try again in a moment.",
-    "portal": "Too many portal requests. Try again in a moment.",
-    "export": "Too many export requests. Try again in a minute.",
-    "ai": "Too many AI requests. Slow down a bit."
+    "attempts": "Слишком много попыток. Повторите через минуту.",
+    "checkout": "Слишком много запросов на оплату. Повторите чуть позже.",
+    "portal": "Слишком много запросов к порталу оплаты. Повторите чуть позже.",
+    "export": "Слишком много запросов на экспорт. Повторите через минуту.",
+    "ai": "Слишком много запросов к ИИ. Сбавьте темп."
   },
   "invite": {
-    "required": "Enter an invite code.",
-    "failed": "Could not redeem the code right now.",
-    "malformed": "That doesn't look like a Sifty invite code. Codes start with sifty- and have 20 characters.",
-    "unknown": "We don't recognize that invite code. Check it for typos.",
-    "revoked": "That invite code has been revoked.",
-    "expired": "That invite code has expired.",
-    "exhausted": "That invite code has already been used the maximum number of times.",
-    "already_redeemed": "You've already redeemed this code."
+    "required": "Введите код приглашения.",
+    "failed": "Сейчас не удаётся активировать код.",
+    "malformed": "Это не похоже на код приглашения Sifty. Коды начинаются с sifty- и состоят из 20 символов.",
+    "unknown": "Такой код приглашения нам неизвестен. Проверьте, нет ли опечаток.",
+    "revoked": "Этот код приглашения отозван.",
+    "expired": "Срок действия этого кода приглашения истёк.",
+    "exhausted": "Этот код приглашения уже использован максимальное число раз.",
+    "already_redeemed": "Вы уже активировали этот код."
   },
   "decision": {
-    "alreadyResolved": "Already resolved",
-    "answerEmpty": "Answer is empty",
-    "memoryProposal": "A memory proposal is confirmed with Remember or dismissed.",
-    "otherAccount": "This link belongs to another account"
+    "alreadyResolved": "Уже решено",
+    "answerEmpty": "Пустой ответ",
+    "memoryProposal": "Предложение для памяти можно только запомнить или отклонить.",
+    "otherAccount": "Эта ссылка относится к другому аккаунту"
   },
-  "invalidLink": "Invalid or expired link",
+  "invalidLink": "Ссылка недействительна или устарела",
   "push": {
-    "notConfigured": "Push notifications are not configured on this server.",
-    "invalidSubscription": "Invalid subscription",
-    "httpsOnly": "Push endpoints must be https",
-    "tooManyDevices": "Too many devices. Turn notifications off on one you no longer use.",
-    "noSubscriptions": "This account has no push subscriptions.",
-    "unavailable": "Push is not configured."
+    "notConfigured": "Push-уведомления на этом сервере не настроены.",
+    "invalidSubscription": "Некорректная подписка",
+    "httpsOnly": "Адрес push-подписки должен использовать https",
+    "tooManyDevices": "Слишком много устройств. Отключите уведомления на том, которым больше не пользуетесь.",
+    "noSubscriptions": "У этого аккаунта нет push-подписок.",
+    "unavailable": "Push-уведомления не настроены."
   },
   "billing": {
-    "alreadySubscribed": "You already have an active subscription. Manage it from the billing portal.",
-    "noCustomer": "No Stripe customer for this account. Start a checkout first."
+    "alreadySubscribed": "У вас уже есть активная подписка. Управляйте ею в портале оплаты.",
+    "noCustomer": "Для этого аккаунта нет клиента Stripe. Сначала оформите оплату."
   },
   "account": {
-    "deleteBypass": "Account deletion is not available with SIFTY_DISABLE_AUTH.",
-    "emailMismatch": "The email you typed does not match this account.",
-    "billingCancelFailed": "Couldn't cancel billing for this account. Nothing was deleted; try again."
+    "deleteBypass": "Удаление аккаунта недоступно при SIFTY_DISABLE_AUTH.",
+    "emailMismatch": "Введённый email не совпадает с адресом этого аккаунта.",
+    "billingCancelFailed": "Не удалось отменить оплату для этого аккаунта. Ничего не удалено — попробуйте ещё раз."
   },
   "plan": {
-    "proOnly": "Daily planning is part of Sifty Pro. Upgrade to have Sifty plan your day.",
-    "running": "A plan is already running.",
-    "alreadyToday": "Already planned today.",
-    "couldNotStart": "Planning could not start — try again."
+    "proOnly": "План на день входит в Sifty Pro. Перейдите на Pro, и Sifty будет планировать ваш день.",
+    "running": "План уже составляется.",
+    "alreadyToday": "План на сегодня уже составлен.",
+    "couldNotStart": "Не удалось начать планирование — попробуйте ещё раз."
   },
-  "workflowStartFailed": "Workflow could not be started on this deployment.",
-  "botDetected": "Automated requests are not allowed here.",
+  "workflowStartFailed": "Не удалось запустить workflow в этом развёртывании.",
+  "botDetected": "Автоматические запросы здесь запрещены.",
   "preferences": {
-    "unknownTimeZone": "Unknown time zone",
-    "quietHoursIncomplete": "Quiet hours need both a start and an end",
-    "quietHoursSame": "Quiet hours cannot start and end at the same hour"
+    "unknownTimeZone": "Неизвестный часовой пояс",
+    "quietHoursIncomplete": "Для тихих часов нужны и начало, и конец",
+    "quietHoursSame": "Тихие часы не могут начинаться и заканчиваться в один и тот же час"
   }
 }

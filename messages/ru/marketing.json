@@ -1,279 +1,279 @@
 {
   "site": {
-    "title": "Sifty — write it down, Sifty does the rest",
-    "description": "Capture a task in a second. Sifty fills in the details, prioritizes it, breaks it down, and gets most of it done before you come back."
+    "title": "Sifty — запишите, остальное сделает Sifty",
+    "description": "Запишите задачу за секунду. Sifty добавит подробности, расставит приоритеты, разобьёт на шаги и сделает большую часть работы к вашему возвращению."
   },
-  "rollingOut": "rolling out",
+  "rollingOut": "скоро",
   "header": {
-    "skipToContent": "Skip to content",
-    "navLabel": "Site",
-    "pricing": "Pricing",
-    "signIn": "Sign in",
-    "startFree": "Start free"
+    "skipToContent": "Перейти к содержимому",
+    "navLabel": "Сайт",
+    "pricing": "Цены",
+    "signIn": "Войти",
+    "startFree": "Начать бесплатно"
   },
   "footer": {
-    "navLabel": "Footer",
-    "pricing": "Pricing",
-    "privacy": "Privacy",
-    "terms": "Terms",
-    "signIn": "Sign in",
-    "support": "Support",
-    "copyright": "© {year} {entity}. Sifty is in early access.",
-    "contact": "Questions or a problem? Email <email>{address}</email>. A person reads every message."
+    "navLabel": "Нижнее меню",
+    "pricing": "Цены",
+    "privacy": "Конфиденциальность",
+    "terms": "Условия",
+    "signIn": "Войти",
+    "support": "Поддержка",
+    "copyright": "© {year} {entity}. Sifty в раннем доступе.",
+    "contact": "Есть вопрос или проблема? Пишите на <email>{address}</email>. Каждое письмо читает живой человек."
   },
   "landing": {
-    "eyebrow": "Early access",
-    "headline": "Write it down.<br></br>Sifty does the rest.",
-    "lede": "Capture a task in a second. Sifty fills in the details, decides what matters, breaks the work down, and gets most of it done or drafted before you come back. Nothing forgotten, and less of it left for you to do.",
-    "startFree": "Start free",
-    "seePricing": "See pricing",
-    "trialNote": "{days}-day Pro trial, no card. The free plan stays free.",
+    "eyebrow": "Ранний доступ",
+    "headline": "Запишите.<br></br>Остальное сделает Sifty.",
+    "lede": "Запишите задачу за секунду. Sifty добавит подробности, решит, что важно, разобьёт работу на шаги и к вашему возвращению сделает или подготовит большую её часть. Ничего не забыто, и вам остаётся меньше дел.",
+    "startFree": "Начать бесплатно",
+    "seePricing": "Посмотреть цены",
+    "trialNote": "{days, plural, one {# день} few {# дня} many {# дней} other {# дня}} Pro бесплатно, без карты. Бесплатный тариф останется бесплатным.",
     "how": {
-      "heading": "Three steps, two of them not yours.",
+      "heading": "Три шага, и два из них — не ваши.",
       "capture": {
-        "title": "Capture",
-        "body": "One keystroke, type the thought, move on. No fields, no folders, no decisions at capture time."
+        "title": "Запись",
+        "body": "Одно нажатие, пара слов — и дальше по делам. Никаких полей, папок и решений в момент записи."
       },
       "sift": {
-        "title": "Sift",
-        "body": "Sifty fills in the details, sets a priority, picks labels and a due date, and breaks the work into steps. Every field is editable, and it explains its reasoning."
+        "title": "Разбор",
+        "body": "Sifty добавляет подробности, задаёт приоритет, подбирает метки и срок и разбивает работу на шаги. Любое поле можно изменить, а свои решения Sifty объясняет."
       },
       "do": {
-        "title": "Do",
-        "body": "Next: Sifty does the work it can — research, drafts, bookings — and leaves you a decision instead of a chore. Nothing is sent without your approval."
+        "title": "Дело",
+        "body": "Дальше: Sifty сделает то, что может сам, — поиск информации, черновики, бронирования — и оставит вам решение вместо рутины. Без вашего одобрения ничего не отправляется."
       }
     },
     "honest": {
-      "heading": "Where Sifty is today",
-      "body": "Sifty is new and built by a tiny team. Here is exactly what works now and what is being built next, so you can decide with your eyes open.",
-      "worksToday": "Works today",
-      "comingNext": "Coming next",
+      "heading": "Что Sifty умеет уже сейчас",
+      "body": "Sifty — новый продукт, его делает совсем небольшая команда. Вот честный список того, что уже работает и что появится дальше, — чтобы вы решали с открытыми глазами.",
+      "worksToday": "Работает уже сейчас",
+      "comingNext": "Скоро",
       "today": {
-        "capture": "Capture from anywhere with a keystroke, on phone or laptop",
-        "sifting": "AI sifting: details, priority, labels, due dates, subtasks, and the reasoning behind them",
-        "views": "Today, Inbox, Focus, Waiting on, Someday, and Done views",
-        "memory": "A memory of your preferences that sifting learns from",
-        "sync": "Sync across devices; edits made offline replay when you are back",
-        "brief": "A ready-to-paste brief when you want to hand a task to an AI agent"
+        "capture": "Запись одним нажатием откуда угодно — с телефона или ноутбука",
+        "sifting": "Разбор с помощью ИИ: подробности, приоритет, метки, сроки, подзадачи и объяснение решений",
+        "views": "Списки «Сегодня», «Входящие», «Фокус», «Ожидание», «Когда-нибудь» и «Готово»",
+        "memory": "Память о ваших предпочтениях, на которой учится разбор",
+        "sync": "Синхронизация между устройствами; правки, сделанные офлайн, применятся, когда вы снова будете в сети",
+        "brief": "Готовый бриф, если хотите передать задачу ИИ-агенту"
       },
       "next": {
-        "reminders": "Reminders by push and email",
-        "execution": "Autonomous execution: drafts, research, and bookings done for you, waiting for approval",
-        "connectors": "Connectors to your email, calendar, and tools"
+        "reminders": "Напоминания push-уведомлениями и по почте",
+        "execution": "Автономное выполнение: черновики, поиск информации и бронирования делаются за вас и ждут одобрения",
+        "connectors": "Интеграции с почтой, календарём и вашими инструментами"
       },
-      "planNote": "Free includes {count, plural, one {# sift} other {# sifts}} a day forever. Pro removes the cap and, as autonomous execution rolls out, includes a monthly budget for it."
+      "planNote": "Бесплатный тариф навсегда включает {count, plural, one {# разбор} few {# разбора} many {# разборов} other {# разбора}} в день. Pro снимает ограничение, а с запуском автономного выполнения будет включать ежемесячный бюджет на него."
     },
     "cta": {
-      "heading": "Try it on your real list.",
-      "body": "Paste in the five things rattling around your head. See what Sifty makes of them before you decide anything."
+      "heading": "Попробуйте на своём настоящем списке.",
+      "body": "Вставьте пять дел, которые не выходят у вас из головы. Посмотрите, что из них сделает Sifty, прежде чем что-то решать."
     }
   },
   "illustration": {
-    "label": "Example: a rough note on the left becomes a prioritized, broken-down task on the right",
-    "youType": "You type",
-    "toCapture": "<key>c</key> to capture",
-    "moveOn": "and move on",
-    "rawNote": "landlord about the kitchen leak before friday, he never answers email",
-    "siftyFillsIn": "Sifty fills in",
-    "sifted": "sifted",
-    "title": "Call the landlord about the kitchen leak",
-    "urgent": "Urgent",
-    "home": "Home",
-    "due": "Due Fri",
-    "step1": "Find the landlord's phone number in last lease email",
-    "step2": "Draft what to say: leak since Tue, photos attached",
-    "step3": "Call Thu 9am, before he leaves for the day",
-    "why": "Why urgent: active water damage and a hard deadline. Phone over email because you said he never answers."
+    "label": "Пример: черновая заметка слева превращается справа в задачу с приоритетом и шагами",
+    "youType": "Вы пишете",
+    "toCapture": "<key>c</key> — записать",
+    "moveOn": "и занимаетесь своими делами",
+    "rawNote": "хозяину квартиры про протечку на кухне до пятницы, он никогда не отвечает на почту",
+    "siftyFillsIn": "Sifty дополняет",
+    "sifted": "разобрано",
+    "title": "Позвонить хозяину квартиры насчёт протечки на кухне",
+    "urgent": "Срочно",
+    "home": "Дом",
+    "due": "Срок: пт",
+    "step1": "Найти телефон хозяина в последнем письме по договору аренды",
+    "step2": "Набросать, что сказать: течёт со вторника, фото приложены",
+    "step3": "Позвонить в чт в 9:00, пока он не ушёл",
+    "why": "Почему срочно: вода продолжает портить кухню, и есть жёсткий срок. Звонок вместо письма, потому что, по вашим словам, на почту он не отвечает."
   },
   "pricing": {
-    "metaTitle": "Pricing",
-    "metaDescription": "Sifty is free to capture, organize, and sync, with {count, plural, one {# AI sift} other {# AI sifts}} a day. Pro removes the cap and adds autonomous execution.",
-    "eyebrow": "Pricing",
-    "headline": "Free to capture. Pay when Sifty does the work.",
-    "lede": "Every new account starts with {days} days of Pro, no card. Prices are in USD and may change before launch; your current plan is always shown in Settings.",
-    "invite": "Have an invite code? <link>Redeem it here</link>.",
-    "faqHeading": "Questions",
+    "metaTitle": "Цены",
+    "metaDescription": "В Sifty бесплатно можно записывать, организовывать и синхронизировать задачи, плюс {count, plural, one {# разбор} few {# разбора} many {# разборов} other {# разбора}} с помощью ИИ в день. Pro снимает ограничение и добавляет автономное выполнение.",
+    "eyebrow": "Цены",
+    "headline": "Записывать — бесплатно. Платите, когда работу делает Sifty.",
+    "lede": "Каждый новый аккаунт получает {days, plural, one {# день} few {# дня} many {# дней} other {# дня}} Pro без карты. Цены указаны в долларах США и могут измениться до запуска; ваш текущий тариф всегда виден в настройках.",
+    "invite": "Есть код приглашения? <link>Активируйте его здесь</link>.",
+    "faqHeading": "Вопросы",
     "faq": {
       "sift": {
-        "q": "What is a sift?",
-        "a": "One pass of Sifty's AI over a task: it fills in details, sets priority and labels, picks a due date, breaks the work into steps, and explains why. Re-running on the same task counts as another sift."
+        "q": "Что такое разбор?",
+        "a": "Один проход ИИ Sifty по задаче: он добавляет подробности, задаёт приоритет и метки, подбирает срок, разбивает работу на шаги и объясняет почему. Повторный запуск для той же задачи считается ещё одним разбором."
       },
       "trialEnds": {
-        "q": "What happens when my trial ends?",
-        "a": "Your account becomes a Free account. Everything you captured stays, sync keeps working, and you get {count, plural, one {# sift} other {# sifts}} a day. Nothing is deleted and you are never charged without choosing a plan."
+        "q": "Что будет, когда пробный период закончится?",
+        "a": "Аккаунт перейдёт на бесплатный тариф. Всё записанное останется, синхронизация продолжит работать, и у вас будет {count, plural, one {# разбор} few {# разбора} many {# разборов} other {# разбора}} в день. Ничего не удаляется, и мы ничего не списываем, пока вы сами не выберете тариф."
       },
       "cancel": {
-        "q": "Can I cancel?",
-        "a": "Yes, from Settings → Billing at any time. You keep Pro until the end of the period you paid for, then move to Free."
+        "q": "Можно ли отменить подписку?",
+        "a": "Да, в любой момент в разделе «Настройки → Оплата». Pro сохранится до конца оплаченного периода, а затем аккаунт перейдёт на бесплатный тариф."
       },
       "rollingOut": {
-        "q": "What does “rolling out” mean?",
-        "a": "Those features are being built now and will switch on for Pro accounts as they ship. We list them so you know what you are paying toward, not to charge you for them before they exist."
+        "q": "Что значит «скоро»?",
+        "a": "Эти функции сейчас в разработке и включатся для аккаунтов Pro по мере готовности. Мы показываем их, чтобы вы знали, за что платите, а не чтобы брать деньги за то, чего ещё нет."
       }
     }
   },
   "plans": {
-    "forever": "forever",
-    "perMonth": "per month",
-    "yearly": "or {price} a year (save {percent}%)",
-    "startFree": "Start free",
-    "startTrial": "Start {days}-day Pro trial",
+    "forever": "навсегда",
+    "perMonth": "в месяц",
+    "yearly": "или {price} в год (экономия {percent}%)",
+    "startFree": "Начать бесплатно",
+    "startTrial": "{days, plural, one {# день} few {# дня} many {# дней} other {# дня}} Pro бесплатно",
     "free": {
-      "tagline": "Capture everything. Sift a little every day.",
-      "footnote": "{count, plural, one {# sift} other {# sifts}} a day. Everything you capture is always yours.",
+      "tagline": "Записывайте всё. Понемногу разбирайте каждый день.",
+      "footnote": "{count, plural, one {# разбор} few {# разбора} many {# разборов} other {# разбора}} в день. Всё, что вы записали, всегда принадлежит вам.",
       "features": {
-        "unlimitedTasks": "Unlimited tasks, labels, and memories",
-        "capture": "Capture from anywhere with one keystroke",
-        "sync": "Sync across devices, offline edits replay",
-        "dailySifts": "{count, plural, one {# sift} other {# sifts}} a day",
-        "reminders": "Reminders"
+        "unlimitedTasks": "Неограниченное число задач, меток и заметок",
+        "capture": "Запись одним нажатием откуда угодно",
+        "sync": "Синхронизация между устройствами, офлайн-правки применяются позже",
+        "dailySifts": "{count, plural, one {# разбор} few {# разбора} many {# разборов} other {# разбора}} в день",
+        "reminders": "Напоминания"
       }
     },
     "pro": {
-      "tagline": "Everything in Free, plus Sifty does the work.",
-      "footnote": "No card for the trial. After it ends you drop to Free unless you choose to pay. Cancel anytime.",
+      "tagline": "Всё из бесплатного тарифа, а работу делает Sifty.",
+      "footnote": "Для пробного периода карта не нужна. После него вы перейдёте на бесплатный тариф, если сами не решите платить. Отменить можно в любой момент.",
       "features": {
-        "unlimitedSifting": "Unlimited sifting",
-        "betterModels": "Higher-quality models",
-        "executionBudget": "Monthly budget for autonomous execution",
-        "connectors": "Connectors to email, calendar, and tools"
+        "unlimitedSifting": "Безлимитный разбор",
+        "betterModels": "Более сильные модели",
+        "executionBudget": "Ежемесячный бюджет на автономное выполнение",
+        "connectors": "Интеграции с почтой, календарём и инструментами"
       }
     }
   },
   "legal": {
-    "eyebrow": "Legal",
-    "updated": "Last updated <time>{date}</time>",
-    "draft": "<strong>Draft.</strong> This document is a plain-language starting point awaiting review by {entity}. It describes how Sifty actually works today, but it has not yet been reviewed by a lawyer and may change before launch.",
-    "translation": "This translation is provided for convenience. If it differs from the English version, the English version prevails."
+    "eyebrow": "Правовая информация",
+    "updated": "Последнее обновление: <time>{date}</time>",
+    "draft": "<strong>Черновик.</strong> Этот документ — изложение простым языком, которое ещё ждёт проверки со стороны {entity}. Он описывает, как Sifty работает сегодня, но пока не проверен юристом и может измениться до запуска.",
+    "translation": "Этот перевод предоставлен для удобства. При расхождениях с английской версией преимущественную силу имеет английская версия."
   },
   "privacy": {
-    "title": "Privacy policy",
-    "metaDescription": "How {entity} collects, uses, and protects your data when you use Sifty.",
+    "title": "Политика конфиденциальности",
+    "metaDescription": "Как {entity} собирает, использует и защищает ваши данные, когда вы пользуетесь Sifty.",
     "who": {
-      "title": "Who we are",
-      "body": "Sifty is operated by {entity} (“we”, “us”). This policy explains what we collect when you use Sifty, why, who processes it on our behalf, and the choices you have. Questions go to <email>{address}</email>."
+      "title": "Кто мы",
+      "body": "Sifty управляет {entity} («мы»). В этой политике рассказано, какие данные мы собираем, когда вы пользуетесь Sifty, зачем, кто обрабатывает их по нашему поручению и какой у вас есть выбор. Вопросы присылайте на <email>{address}</email>."
     },
     "collect": {
-      "title": "What we collect",
-      "account": "<strong>Account data:</strong> your email address, a display name, and a salted hash of your password. We never store the password itself.",
-      "content": "<strong>Your content:</strong> the tasks you capture, everything Sifty fills in (titles, details, priorities, labels, subtasks, reasoning), your edits, and the memories you ask Sifty to keep.",
-      "usage": "<strong>Usage records:</strong> which AI runs happened, when, with which model, and roughly what they cost, so we can enforce plan limits and understand costs.",
-      "billing": "<strong>Billing data:</strong> if you subscribe, Stripe handles your card. We store only Stripe’s customer and subscription identifiers and the status of your subscription.",
-      "technical": "<strong>Technical data:</strong> request logs (IP address, browser, timestamps) and error reports needed to keep the service running.",
-      "noSelling": "We do not buy data about you, and we do not run advertising or third-party trackers."
+      "title": "Что мы собираем",
+      "account": "<strong>Данные аккаунта:</strong> ваш адрес электронной почты, отображаемое имя и хеш пароля с солью. Сам пароль мы никогда не храним.",
+      "content": "<strong>Ваш контент:</strong> записанные вами задачи, всё, что добавляет Sifty (названия, подробности, приоритеты, метки, подзадачи, обоснования), ваши правки и заметки, которые вы просите Sifty запомнить.",
+      "usage": "<strong>Данные об использовании:</strong> какие запуски ИИ были, когда, с какой моделью и примерно во сколько они обошлись — чтобы соблюдать лимиты тарифов и понимать расходы.",
+      "billing": "<strong>Платёжные данные:</strong> если вы оформляете подписку, карту обрабатывает Stripe. Мы храним только идентификаторы клиента и подписки в Stripe и статус подписки.",
+      "technical": "<strong>Технические данные:</strong> журналы запросов (IP-адрес, браузер, время) и отчёты об ошибках, необходимые для работы сервиса.",
+      "noSelling": "Мы не покупаем данные о вас, не показываем рекламу и не используем сторонние трекеры."
     },
     "use": {
-      "title": "How we use it",
-      "provide": "To provide Sifty: store and sync your tasks, sift them with AI, and remind you.",
-      "account": "To run your account: sign you in, bill you if you subscribe, and answer support.",
-      "health": "To keep the service healthy: rate limiting, abuse prevention, and fixing errors.",
-      "noTraining": "We do not use your tasks or memories to train AI models, and our AI providers are contractually prohibited from doing so with the requests we send."
+      "title": "Как мы их используем",
+      "provide": "Чтобы Sifty работал: хранить и синхронизировать ваши задачи, разбирать их с помощью ИИ и напоминать о них.",
+      "account": "Чтобы обслуживать ваш аккаунт: обеспечивать вход, выставлять счета, если вы подписаны, и отвечать в поддержке.",
+      "health": "Чтобы сервис работал стабильно: ограничивать частоту запросов, предотвращать злоупотребления и исправлять ошибки.",
+      "noTraining": "Мы не используем ваши задачи и заметки для обучения моделей ИИ, а нашим ИИ-провайдерам это запрещено договором в отношении отправляемых нами запросов."
     },
     "ai": {
-      "title": "AI processing",
-      "sifting": "When Sifty sifts a task, the text of that task, relevant memories, and your settings are sent to an AI model provider through Vercel AI Gateway to produce the result. Only the content needed for that task is sent. Sifted output is stored with the task so you can review, edit, or discard it.",
-      "execution": "Autonomous execution (where Sifty performs work for you through connected tools) is being built. When it launches, it will be off by default, each connection will be opt-in, and this policy will be updated before anything runs on your behalf."
+      "title": "Обработка с помощью ИИ",
+      "sifting": "Когда Sifty разбирает задачу, текст этой задачи, подходящие заметки из памяти и ваши настройки отправляются провайдеру модели ИИ через Vercel AI Gateway. Отправляется только то, что нужно для этой задачи. Результат разбора хранится вместе с задачей, чтобы вы могли его просмотреть, изменить или отбросить.",
+      "execution": "Автономное выполнение (когда Sifty делает работу за вас через подключённые инструменты) пока в разработке. При запуске оно будет выключено по умолчанию, каждое подключение будет включаться только с вашего согласия, а эта политика обновится до того, как что-либо будет выполняться от вашего имени."
     },
     "processors": {
-      "title": "Who processes your data",
-      "intro": "We use a small number of service providers. Each only receives what it needs for its purpose and is bound by a data-processing agreement.",
-      "provider": "Provider",
-      "purpose": "Purpose",
-      "location": "Location",
+      "title": "Кто обрабатывает ваши данные",
+      "intro": "Мы пользуемся услугами небольшого числа поставщиков. Каждый получает только то, что нужно для его задачи, и связан соглашением об обработке данных.",
+      "provider": "Поставщик",
+      "purpose": "Назначение",
+      "location": "Расположение",
       "purposes": {
-        "vercel": "Hosting, serverless compute, and request logs",
-        "neon": "Postgres database storing your account and tasks",
-        "stripe": "Payments and subscription billing",
-        "resend": "Transactional email (verification, receipts)",
-        "aiGateway": "Routes task text to AI model providers for sifting",
-        "sentry": "Error monitoring and crash reports"
+        "vercel": "Хостинг, серверные вычисления и журналы запросов",
+        "neon": "База данных Postgres с вашим аккаунтом и задачами",
+        "stripe": "Платежи и оплата подписки",
+        "resend": "Служебные письма (подтверждения, чеки)",
+        "aiGateway": "Передаёт текст задач провайдерам моделей ИИ для разбора",
+        "sentry": "Мониторинг ошибок и отчёты о сбоях"
       },
       "regions": {
-        "US": "US"
+        "US": "США"
       },
-      "transfer": "Sifty is hosted in the United States. If you use it from elsewhere, your data is transferred to and processed there."
+      "transfer": "Sifty размещён в США. Если вы пользуетесь им из другой страны, ваши данные передаются и обрабатываются там."
     },
     "cookies": {
-      "title": "Cookies and local storage",
-      "body": "Sifty sets one cookie, <code>sifty_session</code>, to keep you signed in. It is strictly necessary, so no consent banner is shown. We use your browser’s local storage to remember your theme and to keep a copy of your tasks so the app works offline. There are no analytics or advertising cookies."
+      "title": "Файлы cookie и локальное хранилище",
+      "body": "Sifty устанавливает один файл cookie — <code>sifty_session</code>, чтобы вы оставались в аккаунте. Он строго необходим, поэтому баннер согласия не показывается. Локальное хранилище браузера мы используем, чтобы запомнить вашу тему и хранить копию задач для работы офлайн. Аналитических и рекламных cookie нет."
     },
     "retention": {
-      "title": "How long we keep it",
-      "body": "Your content stays as long as your account exists. When you delete a task it is removed from your views and purged from our database. Request logs and error reports are kept for a short period (currently up to 30 days) and then discarded. If you delete your account we remove your data within 30 days, except records we must keep for tax or accounting."
+      "title": "Сколько мы храним данные",
+      "body": "Ваш контент хранится, пока существует аккаунт. Удалённая задача исчезает из ваших списков и стирается из нашей базы данных. Журналы запросов и отчёты об ошибках хранятся недолго (сейчас до 30 дней), а затем удаляются. Если вы удалите аккаунт, мы удалим ваши данные в течение 30 дней, кроме записей, которые обязаны хранить для налогового или бухгалтерского учёта."
     },
     "rights": {
-      "title": "Your choices and rights",
-      "body": "You can edit or delete any task or memory from inside Sifty. To export your data or delete your account, email <email>{address}</email> from your account address and we will do it within 30 days; in-app export and deletion are on the way. Depending on where you live you may also have rights to access, correct, port, or object to processing of your data. Email us and we will help."
+      "title": "Ваш выбор и права",
+      "body": "Любую задачу или заметку можно изменить или удалить прямо в Sifty. Чтобы экспортировать данные или удалить аккаунт, напишите на <email>{address}</email> с адреса вашего аккаунта, и мы сделаем это в течение 30 дней; экспорт и удаление в самом приложении скоро появятся. В зависимости от места проживания у вас также могут быть права на доступ к данным, их исправление, перенос или возражение против их обработки. Напишите нам, и мы поможем."
     },
     "security": {
-      "title": "Security",
-      "body": "Data is encrypted in transit and at rest by our hosting and database providers. Passwords are hashed with bcrypt. Access to production systems is limited to the people who operate Sifty. If you find a vulnerability, see our <link>security.txt</link> for how to report it."
+      "title": "Безопасность",
+      "body": "Наши провайдеры хостинга и базы данных шифруют данные при передаче и хранении. Пароли хешируются с помощью bcrypt. Доступ к рабочим системам есть только у людей, которые обслуживают Sifty. Если вы нашли уязвимость, порядок сообщения о ней описан в нашем <link>security.txt</link>."
     },
     "children": {
-      "title": "Children",
-      "body": "Sifty is not directed to children under 16 and we do not knowingly collect their data."
+      "title": "Дети",
+      "body": "Sifty не предназначен для детей младше 16 лет, и мы сознательно не собираем их данные."
     },
     "changes": {
-      "title": "Changes",
-      "body": "When this policy changes in a way that matters, we will update the date at the top and, for significant changes, tell you by email or in the app before they take effect."
+      "title": "Изменения",
+      "body": "Когда эта политика существенно меняется, мы обновляем дату вверху, а о значимых изменениях сообщаем по почте или в приложении до того, как они вступят в силу."
     }
   },
   "terms": {
-    "title": "Terms of service",
-    "metaDescription": "The terms under which {entity} provides Sifty.",
+    "title": "Условия использования",
+    "metaDescription": "Условия, на которых {entity} предоставляет Sifty.",
     "agreement": {
-      "title": "The agreement",
-      "body": "These terms are a contract between you and {entity} (“we”, “us”) covering your use of Sifty, the website, and the apps. By creating an account you agree to them. If you are using Sifty for an organization, you confirm you can bind that organization."
+      "title": "Соглашение",
+      "body": "Эти условия — договор между вами и {entity} («мы») об использовании Sifty, сайта и приложений. Создавая аккаунт, вы их принимаете. Если вы пользуетесь Sifty от имени организации, вы подтверждаете, что вправе принимать обязательства от её имени."
     },
     "service": {
-      "title": "What Sifty is",
-      "body": "Sifty is a task tool that uses AI to organize, prioritize, and break down what you capture, and, as those features ship, to carry out work on your behalf. It is in early access: features change, some are labeled “rolling out” before they exist, and occasional downtime or bugs are likely. We will be straightforward about what works."
+      "title": "Что такое Sifty",
+      "body": "Sifty — инструмент для задач, который с помощью ИИ упорядочивает, расставляет по приоритетам и разбивает на шаги то, что вы записываете, а по мере появления новых функций — выполняет работу от вашего имени. Он находится в раннем доступе: функции меняются, некоторые помечены «скоро» ещё до появления, возможны перебои и ошибки. Мы будем честно говорить, что работает."
     },
     "account": {
-      "title": "Your account",
-      "body": "You need an account to use Sifty. Keep your password private and tell us right away if you think someone else is using your account. You are responsible for activity under it. You must be at least 16 years old."
+      "title": "Ваш аккаунт",
+      "body": "Чтобы пользоваться Sifty, нужен аккаунт. Не сообщайте никому свой пароль и сразу сообщите нам, если подозреваете, что вашим аккаунтом пользуется кто-то другой. Вы отвечаете за действия в своём аккаунте. Вам должно быть не меньше 16 лет."
     },
     "content": {
-      "title": "Your content",
-      "body": "You own what you put into Sifty and what Sifty produces from it. You give us only the permission we need to store, process, sync, and display that content to run the service for you, including sending task text to AI providers as described in the <link>privacy policy</link>. We do not use your content to train AI models."
+      "title": "Ваш контент",
+      "body": "Вам принадлежит всё, что вы добавляете в Sifty и что Sifty создаёт на его основе. Вы даёте нам только те права, которые нужны, чтобы хранить, обрабатывать, синхронизировать и показывать этот контент для работы сервиса, включая отправку текста задач ИИ-провайдерам, как описано в <link>политике конфиденциальности</link>. Мы не используем ваш контент для обучения моделей ИИ."
     },
     "ai": {
-      "title": "AI output and autonomous actions",
-      "body": "AI output can be wrong. Priorities, due dates, summaries, and drafts are suggestions; check anything that matters before you rely on it. When autonomous execution launches, Sifty will only act through tools you explicitly connect and, by default, will prepare work for your approval rather than send or submit anything itself. You remain responsible for what you approve."
+      "title": "Результаты ИИ и автономные действия",
+      "body": "ИИ может ошибаться. Приоритеты, сроки, сводки и черновики — это предложения; проверяйте всё важное, прежде чем на это полагаться. Когда появится автономное выполнение, Sifty будет действовать только через инструменты, которые вы явно подключили, и по умолчанию будет готовить работу на ваше одобрение, а не отправлять что-либо сам. Ответственность за то, что вы одобряете, остаётся за вами."
     },
     "acceptable": {
-      "title": "Acceptable use",
-      "intro": "You agree not to:",
-      "law": "break the law, or use Sifty to harass, defraud, or harm anyone;",
-      "interfere": "probe, overload, or interfere with the service or other people’s accounts;",
-      "resell": "resell access, scrape the service, or build a competing product from our output;",
-      "rights": "upload content you have no right to share.",
-      "research": "Security research is welcome; see our security.txt for how to report findings."
+      "title": "Допустимое использование",
+      "intro": "Вы обязуетесь не:",
+      "law": "нарушать закон или использовать Sifty, чтобы кого-либо преследовать, обманывать или причинять вред;",
+      "interfere": "зондировать или перегружать сервис, вмешиваться в его работу или в чужие аккаунты;",
+      "resell": "перепродавать доступ, собирать данные сервиса автоматически или создавать конкурирующий продукт на основе наших результатов;",
+      "rights": "загружать контент, которым вы не вправе делиться.",
+      "research": "Исследования безопасности приветствуются; как сообщить о находках, описано в нашем security.txt."
     },
     "plans": {
-      "title": "Plans, trials, and payment",
-      "body": "New accounts get a Pro trial with no card required. When it ends you move to the Free plan unless you subscribe. Paid plans are billed in advance through Stripe, monthly or yearly, and renew automatically until you cancel in Settings → Billing. Cancelling keeps Pro until the end of the period you paid for. We do not offer refunds for partial periods except where the law requires it. Prices may change; we will tell you at least 30 days before a change affects a renewal. Invite codes grant the access stated when issued and may be revoked if misused."
+      "title": "Тарифы, пробный период и оплата",
+      "body": "Новые аккаунты получают пробный период Pro без карты. После его окончания вы переходите на бесплатный тариф, если не оформите подписку. Платные тарифы оплачиваются заранее через Stripe — помесячно или за год — и продлеваются автоматически, пока вы не отмените подписку в разделе «Настройки → Оплата». После отмены Pro сохраняется до конца оплаченного периода. Мы не возвращаем деньги за неполные периоды, кроме случаев, когда этого требует закон. Цены могут меняться; мы предупредим вас не менее чем за 30 дней до того, как изменение коснётся продления. Коды приглашения дают доступ, указанный при выдаче, и могут быть отозваны при злоупотреблении."
     },
     "termination": {
-      "title": "Ending the relationship",
-      "body": "You can stop using Sifty and ask us to delete your account at any time by emailing <email>{address}</email>. We may suspend or close accounts that break these terms, with notice where practical. If we shut Sifty down, we will give you at least 30 days’ notice and a way to export your data."
+      "title": "Прекращение использования",
+      "body": "Вы можете в любой момент перестать пользоваться Sifty и попросить удалить аккаунт, написав на <email>{address}</email>. Мы можем приостановить или закрыть аккаунты, нарушающие эти условия, по возможности предварительно уведомив владельца. Если мы закроем Sifty, мы предупредим вас не менее чем за 30 дней и дадим возможность экспортировать данные."
     },
     "warranty": {
-      "title": "Warranty and liability",
-      "body": "Sifty is provided “as is”. To the extent the law allows, we disclaim implied warranties, and our total liability to you for any claim related to Sifty is limited to the amount you paid us in the twelve months before the claim. We are not liable for indirect or consequential losses, including lost data or missed deadlines. Nothing here limits liability that cannot be limited by law."
+      "title": "Гарантии и ответственность",
+      "body": "Sifty предоставляется «как есть». В пределах, допустимых законом, мы отказываемся от подразумеваемых гарантий, а наша совокупная ответственность перед вами по любым претензиям, связанным с Sifty, ограничена суммой, которую вы заплатили нам за двенадцать месяцев до претензии. Мы не несём ответственности за косвенные убытки, включая потерю данных или пропущенные сроки. Ничто здесь не ограничивает ответственность, которую нельзя ограничить по закону."
     },
     "law": {
-      "title": "Governing law",
-      "body": "These terms are governed by the laws of the State of Delaware, United States, and disputes will be resolved in its courts, unless the law where you live gives you other rights.",
-      "reviewNote": "[Review note: confirm governing law matches {entity}’s state of incorporation.]"
+      "title": "Применимое право",
+      "body": "Эти условия регулируются законодательством штата Делавэр (США), а споры рассматриваются в его судах, если законы страны вашего проживания не дают вам иных прав.",
+      "reviewNote": "[Примечание для проверки: убедиться, что применимое право соответствует штату регистрации {entity}.]"
     },
     "changes": {
-      "title": "Changes to these terms",
-      "body": "We may update these terms. The date at the top shows the current version. For material changes we will notify you by email or in the app before they take effect; continuing to use Sifty after that means you accept them."
+      "title": "Изменение условий",
+      "body": "Мы можем обновлять эти условия. Дата вверху указывает актуальную версию. О существенных изменениях мы сообщим по почте или в приложении до того, как они вступят в силу; продолжая пользоваться Sifty после этого, вы их принимаете."
     }
   },
   "og": {
-    "line1": "Write it down.",
-    "line2": "Sifty does the rest."
+    "line1": "Запишите.",
+    "line2": "Остальное сделает Sifty."
   }
 }
