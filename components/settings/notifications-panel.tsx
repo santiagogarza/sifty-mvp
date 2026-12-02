@@ -613,13 +613,17 @@ function pushDetail(
     : "Reminders as system notifications, even when Sifty is closed.";
 }
 
-// The sticky top bar is 56px; below md a fixed bottom nav covers the last ~96px.
+// Measures the live app chrome: the sticky top bar grows with the safe-area inset on
+// installed iPhones, and the fixed bottom nav only shows below md.
 function inViewport(el: HTMLElement | null): boolean {
   if (!el || typeof window === "undefined") return false;
   const rect = el.getBoundingClientRect();
-  const wide = window.matchMedia?.("(min-width: 768px)").matches ?? true;
-  const bottom = window.innerHeight - (wide ? 0 : 96);
-  return rect.top >= 56 && rect.bottom <= bottom;
+  const top = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+  const nav = Array.from(document.querySelectorAll("nav")).find(
+    (n) => getComputedStyle(n).position === "fixed" && n.getClientRects().length > 0,
+  );
+  const bottom = nav ? nav.getBoundingClientRect().top : window.innerHeight;
+  return rect.top >= top && rect.bottom <= bottom;
 }
 
 /** The first save is triggered from the banner above Channels, so it reports there. */

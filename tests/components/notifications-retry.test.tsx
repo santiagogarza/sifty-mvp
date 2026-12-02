@@ -149,6 +149,10 @@ describe("NotificationsPanel", () => {
     };
 
     it("scrolls the footer line into view when no error is on screen", async () => {
+      vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({
+        top: 2000,
+        bottom: 2015,
+      } as DOMRect);
       await failMorningPlan();
       await waitFor(() => expect(scrollIntoView).toHaveBeenCalledWith({ block: "nearest" }));
     });
@@ -162,6 +166,35 @@ describe("NotificationsPanel", () => {
       });
       await failMorningPlan();
       expect(scrollIntoView).not.toHaveBeenCalled();
+    });
+
+    it("leaves the page alone when only the footer line is visible", async () => {
+      vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
+        this: HTMLElement,
+      ) {
+        const footer = this.textContent === "Couldn't save. Try again.";
+        return { top: footer ? 600 : -500, bottom: footer ? 615 : -485 } as DOMRect;
+      });
+      await failMorningPlan();
+      expect(scrollIntoView).not.toHaveBeenCalled();
+    });
+
+    it("scrolls when the alert sits behind a tall sticky header", async () => {
+      const header = document.createElement("header");
+      document.body.prepend(header);
+      vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
+        this: HTMLElement,
+      ) {
+        if (this === header) return { top: 0, bottom: 106 } as DOMRect;
+        const alert = this.getAttribute("role") === "alert";
+        return { top: alert ? 75 : 2000, bottom: alert ? 93 : 2015 } as DOMRect;
+      });
+      try {
+        await failMorningPlan();
+        await waitFor(() => expect(scrollIntoView).toHaveBeenCalledWith({ block: "nearest" }));
+      } finally {
+        header.remove();
+      }
     });
 
     it("never scrolls for a Channels error", async () => {
