@@ -115,7 +115,6 @@ function MemoryList({ memories }: { memories: Memory[] }) {
             className={cn(
               "group rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)]",
               "px-3.5 py-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-3 transition-colors",
-              m.pinned && "border-[var(--accent)]/40",
             )}
           >
             <div className="flex flex-1 min-w-0 items-start gap-3">
@@ -134,18 +133,17 @@ function MemoryList({ memories }: { memories: Memory[] }) {
               />
             </div>
             <div className="flex items-center justify-end gap-1 shrink-0 -mb-1 sm:mb-0">
-              <Badge
-                tone={m.kind === "preference" ? "ember" : m.kind === "fact" ? "mist" : "neutral"}
-              >
-                {m.kind}
-              </Badge>
+              {m.pinned ? (
+                <span className="mr-1 text-[11.5px] text-[var(--fg-muted)]">Pinned</span>
+              ) : null}
+              <Badge tone={m.kind === "fact" ? "mist" : "neutral"}>{m.kind}</Badge>
               <button
                 type="button"
                 onClick={() => update(m.id, { pinned: !m.pinned })}
                 className={cn(
                   "size-7 inline-flex items-center justify-center rounded-[var(--radius-sm)]",
                   "text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]",
-                  m.pinned && "text-[var(--accent)]",
+                  m.pinned && "text-[var(--fg)]",
                 )}
                 aria-label={m.pinned ? "Unpin" : "Pin"}
               >

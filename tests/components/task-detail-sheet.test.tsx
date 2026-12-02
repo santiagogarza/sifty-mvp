@@ -367,3 +367,26 @@ describe("TaskDetailSheet answered elsewhere and brief errors", () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe("TaskDetailSheet calm colors", () => {
+  it("sliders turn warm exactly where the priority pill calls the axis urgent or important", () => {
+    useStore.setState({ tasks: [{ ...task, urgency: 0.65, importance: 0.6 }] });
+    const { rerender } = render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    for (const name of [/Urgency/, /Importance/]) {
+      expect(screen.getByRole("slider", { name }).className).toContain("accent-[var(--accent)]");
+    }
+    useStore.setState({ tasks: [{ ...task, urgency: 0.59, importance: 0.54 }] });
+    rerender(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    for (const name of [/Urgency/, /Importance/]) {
+      expect(screen.getByRole("slider", { name }).className).toContain("accent-[var(--fg-muted)]");
+    }
+  });
+
+  it("the Sifty asks panel uses the AI hue, not the urgent accent", () => {
+    useStore.setState({ tasks: [{ ...task, clarifyingQuestion: "Which week?" }] });
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    const panel = screen.getByTestId("clarifying-question");
+    expect(panel.className).toContain("bg-[var(--ai-soft)]");
+    expect(panel.className).not.toContain("accent");
+  });
+});

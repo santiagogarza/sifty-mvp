@@ -18,6 +18,7 @@ import {
   normalizeAssigneeName,
 } from "@/lib/domain/assignee";
 import { DECISION_LIMITS, LABEL_LIMITS, TASK_LIMITS } from "@/lib/domain/limits";
+import { IMPORTANT_AT, URGENT_AT } from "@/lib/domain/priority";
 import { SNOOZE_LABELS, resolveSnooze, toLocalIsoDate } from "@/lib/domain/snooze";
 import { STATUSES_IN_ORDER, STATUS_META, statusLabel } from "@/lib/domain/status";
 import {
@@ -106,6 +107,9 @@ export function TaskDetailSheet({
       <SheetContent
         aria-describedby={undefined}
         tabIndex={-1}
+        // The panel only takes focus so screen readers land inside it; the
+        // global :focus-visible ring on it read as a warm "urgent" edge.
+        style={{ outline: "none" }}
         onOpenAutoFocus={(e) => {
           e.preventDefault();
           const active = document.activeElement;
@@ -839,12 +843,12 @@ function ClarifyingQuestion({ task }: { task: Task }) {
   return (
     <div
       data-testid="clarifying-question"
-      className="mt-4 rounded-[var(--radius-md)] border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-3.5 py-3"
+      className="mt-4 rounded-[var(--radius-md)] border border-[var(--ai)]/30 bg-[var(--ai-soft)] px-3.5 py-3"
     >
       <div className="flex items-start gap-2">
-        <Sparkles size={13} className="text-[var(--accent)] mt-0.5" />
+        <Sparkles size={13} className="text-[var(--ai)] mt-0.5" />
         <div className="flex-1 min-w-0">
-          <div className="text-eyebrow mb-1 !text-[var(--accent-text)]">Sifty asks</div>
+          <div className="text-eyebrow mb-1 !text-[var(--ai-text)]">Sifty asks</div>
           <p className="text-[13.5px] leading-[1.5] text-[var(--fg)]">{task.clarifyingQuestion}</p>
           {answeredElsewhere ? (
             <p role="status" className="mt-2 text-[12.5px] leading-[1.5] text-[var(--fg-muted)]">
@@ -1198,11 +1202,13 @@ function PriorityEditors({ task }: { task: Task }) {
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <Slider
         label="Urgency"
+        warm={task.urgency >= URGENT_AT}
         value={task.urgency}
         onChange={(v) => updateTask(task.id, { urgency: v }, { editedFields: ["urgency"] })}
       />
       <Slider
         label="Importance"
+        warm={task.importance >= IMPORTANT_AT}
         value={task.importance}
         onChange={(v) => updateTask(task.id, { importance: v }, { editedFields: ["importance"] })}
       />
@@ -1213,10 +1219,13 @@ function PriorityEditors({ task }: { task: Task }) {
 function Slider({
   label,
   value,
+  warm,
   onChange,
 }: {
   label: string;
   value: number;
+  /** Past the urgent/important threshold for this axis. */
+  warm: boolean;
   onChange: (v: number) => void;
 }) {
   return (
@@ -1233,7 +1242,8 @@ function Slider({
         max={100}
         value={Math.round(value * 100)}
         onChange={(e) => onChange(Number(e.target.value) / 100)}
-        className="w-full accent-[var(--accent)]"
+        // Warm only past the same line that makes the priority pill say so.
+        className={cn("w-full", warm ? "accent-[var(--accent)]" : "accent-[var(--fg-muted)]")}
       />
     </label>
   );

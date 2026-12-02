@@ -73,10 +73,10 @@ export function ConfidencePill({
               "inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 text-[11px] leading-[18px]",
               "transition-colors duration-150 ease-[var(--ease-product)]",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
-              // Amber (the "Sifty asks" hue), not the rose used for overdue:
-              // this is a nudge to look, not a problem.
+              // The AI hue (same as "Sifty asks"), not ember or rose: low
+              // confidence is a nudge to look, not something urgent.
               low
-                ? "border-[var(--accent)]/50 bg-[var(--accent-soft)]/60 text-[var(--accent-text)] hover:bg-[var(--accent-soft)]"
+                ? "border-[var(--ai)]/50 bg-[var(--ai-soft)]/60 text-[var(--ai-text)] hover:bg-[var(--ai-soft)]"
                 : "border-transparent text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg-muted)]",
               className,
             )}

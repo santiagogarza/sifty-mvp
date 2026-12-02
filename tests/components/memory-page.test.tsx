@@ -60,4 +60,12 @@ describe("/memory load states", () => {
     render(<MemoryPage />);
     expect(screen.getByText(/No memories yet/)).toBeInTheDocument();
   });
+
+  it("a pinned memory says so in words, and preference is not ember", () => {
+    useStore.setState({ memories: [memory] });
+    frame = { serverReady: true, syncError: null };
+    render(<MemoryPage />);
+    expect(screen.getByText("Pinned")).toBeInTheDocument();
+    expect(screen.getByText("preference").className).not.toMatch(/ember|accent/);
+  });
 });
