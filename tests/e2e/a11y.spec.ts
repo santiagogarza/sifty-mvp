@@ -144,14 +144,14 @@ async function settle(page: Page): Promise<void> {
   await page.evaluate(async () => {
     const frame = () => new Promise((r) => requestAnimationFrame(() => r(null)));
     // Rows mount (and start fading in) a few frames after hydration, so wait
-    // for a quiet stretch rather than the animations running right now.
+    // for a quiet stretch (~0.5 s) rather than the animations running right now.
     let quiet = 0;
-    for (let i = 0; i < 100 && quiet < 10; i++) {
+    for (let i = 0; i < 300 && quiet < 30; i++) {
       const running = document
         .getAnimations()
         .filter(
           (a) =>
-            a.playState === "running" &&
+            (a.playState === "running" || a.pending) &&
             a.effect?.getTiming().iterations !== Number.POSITIVE_INFINITY,
         );
       if (running.length) {
