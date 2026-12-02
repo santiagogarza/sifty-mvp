@@ -4,7 +4,7 @@ import { useFrame } from "@/components/app-shell/app-frame";
 import { isEditableTarget } from "@/components/app-shell/keyboard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input, Textarea } from "@/components/ui/input";
+import { AutoGrowTextarea, Input, Textarea } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { toast } from "@/components/ui/toast";
@@ -258,14 +258,28 @@ function DetailBody({
             {isDone ? <Check size={12} className="text-white" strokeWidth={3} /> : null}
           </button>
 
-          <input
+          {/* Wraps instead of scrolling sideways, so a long title reads in full
+              on a phone. A title is one line of meaning: Enter never adds a
+              newline, and pasted newlines become spaces. */}
+          <AutoGrowTextarea
             value={task.title}
             maxLength={TASK_LIMITS.title}
-            onChange={(e) =>
-              updateTask(task.id, { title: e.target.value }, { editedFields: ["title"] })
-            }
+            onChange={(e) => {
+              const el = e.target;
+              const raw = el.value;
+              const title = raw.replace(/\s*\n+\s*/g, " ");
+              updateTask(task.id, { title }, { editedFields: ["title"] });
+              if (title !== raw) {
+                // Keep the caret where the paste ended, not at the end.
+                const caret = raw.slice(0, el.selectionStart).replace(/\s*\n+\s*/g, " ").length;
+                requestAnimationFrame(() => el.setSelectionRange(caret, caret));
+              }
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") e.preventDefault();
+            }}
             className={cn(
-              "flex-1 bg-transparent text-[20px] leading-[1.25] font-medium tracking-[-0.015em]",
+              "flex-1 min-w-0 bg-transparent text-[20px] leading-[1.25] font-medium tracking-[-0.015em]",
               "border-0 focus:outline-none placeholder:text-[var(--fg-subtle)]",
               isDone && "line-through text-[var(--fg-subtle)]",
             )}

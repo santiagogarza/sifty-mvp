@@ -390,3 +390,30 @@ describe("TaskDetailSheet calm colors", () => {
     expect(panel.className).not.toContain("accent");
   });
 });
+
+describe("TaskDetailSheet title", () => {
+  it("is a wrapping field where Enter adds no newline and pasted newlines become spaces", async () => {
+    const user = userEvent.setup();
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    const title = screen.getByRole("textbox", { name: "Task title" });
+    expect(title.tagName).toBe("TEXTAREA");
+
+    await user.click(title);
+    await user.keyboard("{End}{Enter}");
+    expect(useStore.getState().tasks[0]!.title).toBe("Weekly review");
+
+    await user.paste(" and\nplan");
+    expect(useStore.getState().tasks[0]!.title).toBe("Weekly review and plan");
+  });
+
+  it("a multi-line paste in the middle keeps the caret after the pasted text", async () => {
+    const user = userEvent.setup();
+    render(<TaskDetailSheet taskId="task_src" onClose={vi.fn()} />);
+    const title = screen.getByRole("textbox", { name: "Task title" }) as HTMLTextAreaElement;
+    await user.click(title);
+    title.setSelectionRange(6, 6);
+    await user.paste(" and\nmonthly");
+    expect(useStore.getState().tasks[0]!.title).toBe("Weekly and monthly review");
+    await waitFor(() => expect(title.selectionStart).toBe("Weekly and monthly".length));
+  });
+});
