@@ -136,6 +136,18 @@ describe("syncAccountLocale", () => {
     expect(laptop.get("NEXT_LOCALE")?.value).toBe("es");
   });
 
+  it("marks an inferred language as picked when the same one is picked", async () => {
+    const user = await makeUser("same-pick@example.com");
+    await getTestRepos().users.setLocale(user.id, "es", false);
+    await setLocale("es");
+    const saved = (await getTestRepos().users.getById(user.id))!;
+    expect(await syncAccountLocale(saved)).toEqual({ clearPick: "es" });
+    expect(await getTestRepos().users.getById(user.id)).toMatchObject({
+      locale: "es",
+      localePicked: true,
+    });
+  });
+
   it("saves each pick on one page, even when it changes twice", async () => {
     const user = await makeUser("repeat@example.com");
     const keys: string[] = [];

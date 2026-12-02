@@ -119,7 +119,9 @@ async function getBypassSession(): Promise<Session> {
     // poison every bypass request this instance serves.
     bootstrap.catch(() => bypassBootstraps.delete(repos));
   }
-  const user = await bootstrap;
+  const bootstrapped = await bootstrap;
+  // Re-read so later writes (language, creator flag) show up like a real session.
+  const user = (await repos.users.getById(bootstrapped.id)) ?? bootstrapped;
   const entitlement = await repos.entitlements.get(user.id);
   return { user, entitlement, sessionId: null };
 }

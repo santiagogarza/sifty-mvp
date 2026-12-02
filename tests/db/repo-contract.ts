@@ -129,6 +129,7 @@ export function describeRepoContract(getRepos: () => Repos): void {
       await repos.users.setLocale(u.id, "es", false);
       expect(await repos.users.getById(u.id)).toMatchObject({ locale: "es", localePicked: false });
       await repos.users.setLocale(u.id, "ar", true);
+      expect(await repos.users.getById(u.id)).toMatchObject({ localePicked: true });
       expect(await repos.users.getByEmail("locale@example.com")).toMatchObject({
         locale: "ar",
         localePicked: true,
