@@ -92,3 +92,73 @@ describe("TaskView first load", () => {
     expect(screen.getByText("Cached task")).toBeInTheDocument();
   });
 });
+
+describe("TaskView welcome location line", () => {
+  const exampleTask = (id: string, lifecycle: "inbox" | "active") => ({
+    id,
+    sourceText: id,
+    sourceContext: null,
+    title: id,
+    description: null,
+    nextAction: null,
+    lifecycle,
+    aiStatus: "ready" as const,
+    aiError: null,
+    aiAttempts: 1,
+    urgency: 0.4,
+    importance: 0.6,
+    priorityBucket: "schedule" as const,
+    effort: "small" as const,
+    due: null,
+    delegationCandidate: "self" as const,
+    assigneeName: null,
+    confidence: 0.8,
+    clarifyingQuestion: null,
+    rationale: null,
+    agentBrief: null,
+    siftId: null,
+    siftStage: null,
+    plan: null,
+    recurrence: null,
+    seriesId: null,
+    siftedWithAssumptions: false,
+    labelIds: ["label_ex"],
+    subtasks: [],
+    editedFields: [],
+    createdAt: "2026-07-01T10:00:00.000Z",
+    updatedAt: "2026-07-01T10:00:00.000Z",
+    completedAt: null,
+  });
+
+  beforeEach(() => {
+    useStore.setState({
+      welcomeDismissed: false,
+      labels: [{ id: "label_ex", name: "Example", tone: "mist" }],
+      tasks: [exampleTask("ex_inbox", "inbox"), exampleTask("ex_focus", "active")],
+    });
+  });
+
+  const renderInboxOnly = () =>
+    render(
+      <TaskView
+        title="Inbox"
+        selector={(tasks) => tasks.filter((t) => t.lifecycle === "inbox")}
+        emptyTitle="Inbox zero."
+      />,
+    );
+
+  it("in list mode, says where the examples the list leaves out are", () => {
+    renderInboxOnly();
+    expect(screen.getByTestId("welcome-card")).toHaveTextContent(
+      "One is here; one more is in Focus.",
+    );
+    expect(screen.getByRole("link", { name: "Focus" })).toHaveAttribute("href", "/focus");
+  });
+
+  it("in board mode, where every example is on screen, leaves the line out", () => {
+    useStore.setState({ viewMode: "board" });
+    renderInboxOnly();
+    expect(screen.getByTestId("welcome-card")).not.toHaveTextContent(/is here|more is in/);
+    expect(screen.queryByRole("link", { name: "Focus" })).toBeNull();
+  });
+});

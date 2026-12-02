@@ -15,24 +15,26 @@ export interface CopyPart {
 
 export interface ExampleCopy {
   heading: string;
-  /** Empty when every open example is already in the list below the card. */
+  /** Empty when every example is already in the list below the card. */
   location: CopyPart[];
 }
 
 interface Place {
   key: string;
-  label: string;
   href: string;
-  /** Words before the linked label, e.g. "in your". */
+  /** Words before the link in a sentence, e.g. "in your"; empty for states like "done". */
   lead: string;
+  /** Link text as it reads mid-sentence, which can differ from the nav label. */
+  phrase: string;
 }
 
 const PLACES: readonly Place[] = [
-  { key: "today", label: "Today", href: "/today", lead: "on" },
-  { key: "inbox", label: "Inbox", href: "/inbox", lead: "in your" },
-  { key: "active", label: "Focus", href: "/focus", lead: "in" },
-  { key: "waiting", label: "Waiting on", href: "/waiting", lead: "in" },
-  { key: "someday", label: "Someday", href: "/someday", lead: "in" },
+  { key: "today", href: "/today", lead: "on", phrase: "Today" },
+  { key: "inbox", href: "/inbox", lead: "in your", phrase: "Inbox" },
+  { key: "active", href: "/focus", lead: "in", phrase: "Focus" },
+  { key: "waiting", href: "/waiting", lead: "", phrase: "waiting on someone" },
+  { key: "someday", href: "/someday", lead: "saved for", phrase: "Someday" },
+  { key: "done", href: "/done", lead: "", phrase: "done" },
 ];
 
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
@@ -45,8 +47,8 @@ function capitalize(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-function isOpen(t: Task): boolean {
-  return t.lifecycle !== "done" && t.lifecycle !== "dropped";
+function isLive(t: Task): boolean {
+  return t.lifecycle !== "dropped";
 }
 
 function placeOf(t: Task, now: Date): string {
@@ -60,8 +62,8 @@ export function exampleCopy(args: {
   now?: Date;
 }): ExampleCopy {
   const now = args.now ?? new Date();
-  const open = args.examples.filter(isOpen);
-  const total = open.length;
+  const live = args.examples.filter(isLive);
+  const total = live.length;
   const heading =
     total === 0
       ? "Example tasks, already sifted."
@@ -70,8 +72,8 @@ export function exampleCopy(args: {
   if (!args.here || total === 0) return { heading, location: [] };
 
   const hereIds = new Set(args.here.map((t) => t.id));
-  const hereCount = open.filter((t) => hereIds.has(t.id)).length;
-  const elsewhere = open.filter((t) => !hereIds.has(t.id));
+  const hereCount = live.filter((t) => hereIds.has(t.id)).length;
+  const elsewhere = live.filter((t) => !hereIds.has(t.id));
   if (elsewhere.length === 0) return { heading, location: [] };
 
   const groups = PLACES.map((place) => ({
@@ -84,9 +86,9 @@ export function exampleCopy(args: {
     hereCount > 0 ? `${capitalize(word(hereCount))} ${hereCount === 1 ? "is" : "are"} here; ` : "";
   groups.forEach(({ place, count }, i) => {
     if (i > 0) pending += i === groups.length - 1 ? " and " : ", ";
+    let subject = word(count);
     if (i === 0) {
-      const verb = count === 1 ? "is" : "are";
-      const subject =
+      subject =
         hereCount > 0
           ? `${word(count)} more`
           : count === total && total > 1
@@ -94,11 +96,9 @@ export function exampleCopy(args: {
               ? "Both"
               : `All ${word(count)}`
             : capitalize(word(count));
-      pending += `${subject} ${verb} ${place.lead} `;
-    } else {
-      pending += `${word(count)} ${place.lead} `;
     }
-    parts.push({ text: pending }, { text: place.label, href: place.href });
+    pending += `${subject} ${count === 1 ? "is" : "are"} ${place.lead ? `${place.lead} ` : ""}`;
+    parts.push({ text: pending }, { text: place.phrase, href: place.href });
     pending = "";
   });
   parts.push({ text: "." });

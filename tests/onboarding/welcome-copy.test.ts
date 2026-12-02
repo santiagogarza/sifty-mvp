@@ -73,19 +73,23 @@ describe("exampleCopy", () => {
     expect(links(copy.location)).toEqual([["Today", "/today"]]);
   });
 
-  it("counts only what's left after the user deletes or completes examples", () => {
+  it("counts what's left after deletes, and says where completed examples went", () => {
     const done = { ...dentist, lifecycle: "done" as const, completedAt: NOW.toISOString() };
     const remaining = [dana, reading, done];
     const copy = exampleCopy({ examples: remaining, here: selectTodayTasks(remaining), now: NOW });
-    expect(copy.heading).toBe("Two example tasks, already sifted.");
-    expect(sentence(copy.location)).toBe("One is here; one more is in your Inbox.");
+    expect(copy.heading).toBe("Three example tasks, already sifted.");
+    expect(sentence(copy.location)).toBe("One is here; one more is in your Inbox and one is done.");
+    expect(links(copy.location)).toEqual([
+      ["Inbox", "/inbox"],
+      ["done", "/done"],
+    ]);
 
     const one = exampleCopy({ examples: [reading], here: selectTodayTasks([reading]), now: NOW });
     expect(one.heading).toBe("One example task, already sifted.");
     expect(sentence(one.location)).toBe("One is in your Inbox.");
   });
 
-  it("says nothing about location when every open example is already listed", () => {
+  it("says nothing about location when every example is already listed", () => {
     const inboxOnly = [reading, dentist];
     const copy = exampleCopy({ examples: inboxOnly, here: selectInboxTasks(inboxOnly), now: NOW });
     expect(copy.location).toEqual([]);
@@ -94,7 +98,7 @@ describe("exampleCopy", () => {
   it("names every place when none are here", () => {
     const notToday = { ...dana, priorityBucket: "schedule" as const, urgency: 0.4 };
     const copy = exampleCopy({ examples: [notToday, reading, dentist], here: [], now: NOW });
-    expect(sentence(copy.location)).toBe("Two are in your Inbox and one in Focus.");
+    expect(sentence(copy.location)).toBe("Two are in your Inbox and one is in Focus.");
     expect(links(copy.location)).toEqual([
       ["Inbox", "/inbox"],
       ["Focus", "/focus"],
@@ -102,16 +106,58 @@ describe("exampleCopy", () => {
 
     const allInbox = exampleCopy({ examples: [reading, dentist], here: [], now: NOW });
     expect(sentence(allInbox.location)).toBe("Both are in your Inbox.");
-    const allThree = starters.map((t) => ({ ...t, lifecycle: "someday" as const }));
-    expect(sentence(exampleCopy({ examples: allThree, here: [], now: NOW }).location)).toBe(
-      "All three are in Someday.",
+  });
+
+  it("joins three or more places with commas and a final 'and'", () => {
+    const waiting = makeTask("w", { lifecycle: "waiting" });
+    const someday = makeTask("s", { lifecycle: "someday" });
+    const done = makeTask("d", { lifecycle: "done" });
+    const copy = exampleCopy({ examples: [reading, waiting, someday, done], here: [], now: NOW });
+    expect(copy.heading).toBe("Four example tasks, already sifted.");
+    expect(sentence(copy.location)).toBe(
+      "One is in your Inbox, one is waiting on someone, one is saved for Someday and one is done.",
+    );
+    expect(links(copy.location)).toEqual([
+      ["Inbox", "/inbox"],
+      ["waiting on someone", "/waiting"],
+      ["Someday", "/someday"],
+      ["done", "/done"],
+    ]);
+  });
+
+  it("here, plus more than one other place", () => {
+    const waiting = makeTask("w", { lifecycle: "waiting" });
+    const someday = makeTask("s", { lifecycle: "someday" });
+    const examples = [dana, waiting, someday];
+    const copy = exampleCopy({ examples, here: selectTodayTasks(examples), now: NOW });
+    expect(sentence(copy.location)).toBe(
+      "One is here; one more is waiting on someone and one is saved for Someday.",
     );
   });
 
-  it("drops the location line on the board, and the count once all examples are done", () => {
+  it("reads naturally for a single Waiting on, Someday, or Done group", () => {
+    const only = (lifecycle: "waiting" | "someday" | "done", n: number) =>
+      sentence(
+        exampleCopy({
+          examples: Array.from({ length: n }, (_, i) =>
+            makeTask(`${lifecycle}${i}`, { lifecycle }),
+          ),
+          here: [],
+          now: NOW,
+        }).location,
+      );
+    expect(only("waiting", 1)).toBe("One is waiting on someone.");
+    expect(only("waiting", 2)).toBe("Both are waiting on someone.");
+    expect(only("someday", 1)).toBe("One is saved for Someday.");
+    expect(only("someday", 3)).toBe("All three are saved for Someday.");
+    expect(only("done", 1)).toBe("One is done.");
+    expect(only("done", 2)).toBe("Both are done.");
+  });
+
+  it("drops the location line on the board, and the count once examples are dropped", () => {
     expect(exampleCopy({ examples: starters, now: NOW }).location).toEqual([]);
-    const allDone = starters.map((t) => ({ ...t, lifecycle: "done" as const }));
-    const copy = exampleCopy({ examples: allDone, here: [], now: NOW });
+    const allDropped = starters.map((t) => ({ ...t, lifecycle: "dropped" as const }));
+    const copy = exampleCopy({ examples: allDropped, here: [], now: NOW });
     expect(copy.heading).toBe("Example tasks, already sifted.");
     expect(copy.location).toEqual([]);
   });
