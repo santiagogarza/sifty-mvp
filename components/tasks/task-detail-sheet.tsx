@@ -17,7 +17,7 @@ import {
   delegationValueMuted,
   normalizeAssigneeName,
 } from "@/lib/domain/assignee";
-import { LABEL_LIMITS, TASK_LIMITS } from "@/lib/domain/limits";
+import { DECISION_LIMITS, LABEL_LIMITS, TASK_LIMITS } from "@/lib/domain/limits";
 import { SNOOZE_LABELS, resolveSnooze, toLocalIsoDate } from "@/lib/domain/snooze";
 import { STATUSES_IN_ORDER, STATUS_META, statusLabel } from "@/lib/domain/status";
 import {
@@ -768,6 +768,9 @@ function ClarifyingQuestion({ task }: { task: Task }) {
   const [busy, setBusy] = React.useState(false);
   // Inline, not a toast: the sheet covers the toast region.
   const [replyError, setReplyError] = React.useState<string | null>(null);
+  // Answered elsewhere (another tab, an email link): the question is closed,
+  // so offering the form again would only start a stray re-sift.
+  const [answeredElsewhere, setAnsweredElsewhere] = React.useState(false);
   // A missing decision means "legacy task" only once a fetch made for this
   // question — started after it was shown, and successful — says so. A
   // fetch that failed, or that was already in flight, proves nothing, and
@@ -798,7 +801,8 @@ function ClarifyingQuestion({ task }: { task: Task }) {
       const result = await answerDecision(decision.id, { text, option: input.option ?? null });
       setBusy(false);
       if (!result.ok) {
-        setReplyError(result.error);
+        if (result.gone) setAnsweredElsewhere(true);
+        else setReplyError(result.error);
         return;
       }
       setAnswer("");
@@ -842,57 +846,66 @@ function ClarifyingQuestion({ task }: { task: Task }) {
         <div className="flex-1 min-w-0">
           <div className="text-eyebrow mb-1 !text-[var(--accent-text)]">Sifty asks</div>
           <p className="text-[13.5px] leading-[1.5] text-[var(--fg)]">{task.clarifyingQuestion}</p>
-          {options.length ? (
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {options.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  disabled={busy || !checked}
-                  onClick={() => void reply({ option })}
-                  className="inline-flex h-7 items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 text-[12.5px] text-[var(--fg)] hover:bg-[var(--surface-hover)] disabled:opacity-50"
-                >
-                  {option}
-                </button>
-              ))}
-            </div>
-          ) : null}
-          <form
-            className="mt-2 flex items-center gap-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void reply({ text: answer });
-            }}
-          >
-            <Input
-              value={answer}
-              placeholder={options.length ? "Or answer in your own words…" : "Answer briefly…"}
-              aria-label="Your answer"
-              onChange={(e) => setAnswer(e.target.value)}
-              className="h-8 text-[13px] bg-[var(--bg)]"
-            />
-            <Button
-              size="sm"
-              variant="primary"
-              type="submit"
-              disabled={busy || !checked || !answer.trim()}
-            >
-              Reply
-            </Button>
-          </form>
-          {replyError ? (
-            <p role="alert" className="mt-2 text-[12.5px] leading-[1.5] text-[var(--warn)]">
-              {replyError}
+          {answeredElsewhere ? (
+            <p role="status" className="mt-2 text-[12.5px] leading-[1.5] text-[var(--fg-muted)]">
+              That question was already answered. Sifty is working with that answer.
             </p>
-          ) : null}
-          <button
-            type="button"
-            onClick={() => void letSiftyDecide()}
-            disabled={busy || !checked}
-            className="mt-2 text-[12px] text-[var(--fg-muted)] hover:text-[var(--fg)] underline-offset-2 hover:underline"
-          >
-            Let Sifty decide
-          </button>
+          ) : (
+            <>
+              {options.length ? (
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {options.map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      disabled={busy || !checked}
+                      onClick={() => void reply({ option })}
+                      className="inline-flex h-7 items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 text-[12.5px] text-[var(--fg)] hover:bg-[var(--surface-hover)] disabled:opacity-50"
+                    >
+                      {option}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+              <form
+                className="mt-2 flex items-center gap-2"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void reply({ text: answer });
+                }}
+              >
+                <Input
+                  value={answer}
+                  placeholder={options.length ? "Or answer in your own words…" : "Answer briefly…"}
+                  aria-label="Your answer"
+                  maxLength={DECISION_LIMITS.answerText}
+                  onChange={(e) => setAnswer(e.target.value)}
+                  className="h-8 text-[13px] bg-[var(--bg)]"
+                />
+                <Button
+                  size="sm"
+                  variant="primary"
+                  type="submit"
+                  disabled={busy || !checked || !answer.trim()}
+                >
+                  Reply
+                </Button>
+              </form>
+              {replyError ? (
+                <p role="alert" className="mt-2 text-[12.5px] leading-[1.5] text-[var(--warn)]">
+                  {replyError}
+                </p>
+              ) : null}
+              <button
+                type="button"
+                onClick={() => void letSiftyDecide()}
+                disabled={busy || !checked}
+                className="mt-2 text-[12px] text-[var(--fg-muted)] hover:text-[var(--fg)] underline-offset-2 hover:underline"
+              >
+                Let Sifty decide
+              </button>
+            </>
+          )}
         </div>
       </div>
     </div>

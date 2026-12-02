@@ -31,8 +31,17 @@ describe("decisions client errors", () => {
       .answer("dec_1", { text: "Yes", option: null });
     expect(result).toEqual({
       ok: false,
+      gone: false,
       error: "Couldn't send that answer. It's still here, so try again.",
     });
+  });
+
+  it("answer: a 409 says it was already answered and marks it gone", async () => {
+    fetchMock.mockImplementationOnce(() => json(409, { error: "Already resolved" }));
+    const result = await useDecisionsStore
+      .getState()
+      .answer("dec_1", { text: "Yes", option: null });
+    expect(result).toEqual({ ok: false, gone: true, error: "That question was already answered." });
   });
 
   it("dismiss: a network failure and a bare status both read plainly", async () => {

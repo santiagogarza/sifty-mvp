@@ -49,7 +49,7 @@ interface DecisionsState {
   answer: (
     id: string,
     answer: Pick<DecisionAnswer, "text" | "option">,
-  ) => Promise<{ ok: true; mode: string } | { ok: false; error: string }>;
+  ) => Promise<{ ok: true; mode: string } | { ok: false; error: string; gone?: boolean }>;
   dismiss: (id: string) => Promise<{ ok: true } | { ok: false; error: string }>;
 }
 
@@ -135,10 +135,14 @@ export const useDecisionsStore = create<DecisionsState>()((set, get) => ({
     } | null;
     if (!res.ok) {
       // 409: someone (another tab, a link) got there first — drop it locally.
-      if (res.status === 409 || res.status === 404) removeLocally(set, get, id);
+      const gone = res.status === 409 || res.status === 404;
+      if (gone) removeLocally(set, get, id);
       return {
         ok: false,
-        error: friendlyError(body, "Couldn't send that answer. It's still here, so try again."),
+        gone,
+        error: gone
+          ? "That question was already answered."
+          : friendlyError(body, "Couldn't send that answer. It's still here, so try again."),
       };
     }
     removeLocally(set, get, id);

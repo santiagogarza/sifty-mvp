@@ -17,7 +17,19 @@ describe("friendlyError", () => {
   });
 
   it("keeps a server message that already reads as a sentence", () => {
-    expect(friendlyError({ error: "Already resolved" }, FALLBACK)).toBe("Already resolved");
+    expect(friendlyError({ error: "Brief generation failed — try again." }, FALLBACK)).toBe(
+      "Brief generation failed — try again.",
+    );
+  });
+
+  it("rewrites terse route messages", () => {
+    expect(friendlyError({ error: "Already resolved" }, FALLBACK)).toBe(
+      "That question was already answered.",
+    );
+    expect(friendlyError({ error: "Not signed in" }, FALLBACK)).toMatch(/signed out/);
+    for (const raw of ["Invalid input", "Not found", "Invalid body"]) {
+      expect(friendlyError({ error: raw }, FALLBACK)).toBe(FALLBACK);
+    }
   });
 
   it("falls back for bare codes, status strings, HTML, and nothing at all", () => {
