@@ -1,4 +1,13 @@
 {
-  "status": "in-progress",
-  "identical": []
+  "status": "complete",
+  "identical": [
+    "account.admin.eyebrow",
+    "account.notifications.recent.channel.push",
+    "auth.form.displayNamePlaceholder",
+    "marketing.header.navLabel",
+    "marketing.landing.how.capture.title",
+    "taskDetail.effort.hint.quick",
+    "taskDetail.effort.hint.small",
+    "taskDetail.sheet.fields.status"
+  ]
 }

@@ -1,29 +1,29 @@
 {
   "starterTasks": {
     "venue": {
-      "sourceText": "reply to dana about the venue deposit before friday, she needs a yes/no",
-      "title": "Reply to Dana about the venue deposit",
-      "description": "She needs a yes/no before Friday.",
-      "nextAction": "Check the budget line, then send Dana a one-line answer.",
-      "rationale": "Explicit deadline (Friday) and someone is blocked on the answer, so it is urgent and important. Quick: one decision and one short reply."
+      "sourceText": "responder a dana sobre o sinal do espaço do evento antes de sexta, ela precisa de um sim ou não",
+      "title": "Responder à Dana sobre o sinal do espaço",
+      "description": "Ela precisa de um sim ou não antes de sexta.",
+      "nextAction": "Conferir a linha do orçamento e mandar uma resposta de uma linha para a Dana.",
+      "rationale": "Prazo explícito (sexta) e tem alguém esperando a resposta, então é urgente e importante. Rápida: uma decisão e uma resposta curta."
     },
     "reading": {
-      "sourceText": "plan the q4 reading list — three books, one per month, mix fiction and work",
-      "title": "Plan the Q4 reading list",
-      "description": "Three books, one per month; mix fiction and work.",
-      "nextAction": "Write down six candidates, then pick three.",
-      "rationale": "Important to you but not time-bound — a schedule-it task, not a today task. Broken into the three steps the capture already implies.",
+      "sourceText": "planejar a lista de leitura do 4º tri — três livros, um por mês, misturar ficção e trabalho",
+      "title": "Planejar a lista de leitura do 4º trimestre",
+      "description": "Três livros, um por mês; misturar ficção e trabalho.",
+      "nextAction": "Anotar seis opções e escolher três.",
+      "rationale": "Importante para você, mas sem data marcada — é para agendar, não para hoje. Dividida nas três etapas que a própria captura já sugere.",
       "subtasks": {
-        "list": "List six candidates",
-        "pick": "Pick one per month",
-        "order": "Order or reserve the first one"
+        "list": "Listar seis opções",
+        "pick": "Escolher um por mês",
+        "order": "Comprar ou reservar o primeiro"
       }
     },
     "dentist": {
-      "sourceText": "dentist",
-      "title": "Dentist",
-      "clarifyingQuestion": "Book an appointment, or prepare for one that's already booked?",
-      "rationale": "One word, no verb. Rather than guess, Sifty asks one question — answer it and the task gets sifted again."
+      "sourceText": "dentista",
+      "title": "Dentista",
+      "clarifyingQuestion": "Marcar uma consulta ou se preparar para uma que já está marcada?",
+      "rationale": "Uma palavra, nenhum verbo. Em vez de chutar, o Sifty faz uma pergunta — responda e a tarefa é analisada de novo."
     }
   },
   "labels": {

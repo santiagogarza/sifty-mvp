@@ -1,87 +1,87 @@
 {
   "actions": {
-    "back": "Back",
-    "cancel": "Cancel",
-    "close": "Close",
-    "confirm": "Confirm",
-    "continue": "Continue",
-    "delete": "Delete",
-    "dismiss": "Dismiss",
-    "edit": "Edit",
-    "retry": "Try again",
-    "save": "Save",
-    "undo": "Undo"
+    "back": "Voltar",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "confirm": "Confirmar",
+    "continue": "Continuar",
+    "delete": "Excluir",
+    "dismiss": "Dispensar",
+    "edit": "Editar",
+    "retry": "Tentar de novo",
+    "save": "Salvar",
+    "undo": "Desfazer"
   },
   "states": {
-    "loading": "Loading…",
-    "saving": "Saving…",
-    "saved": "Saved"
+    "loading": "Carregando…",
+    "saving": "Salvando…",
+    "saved": "Salvo"
   },
   "status": {
     "inbox": {
-      "label": "Inbox",
-      "short": "Inbox",
-      "description": "New — not yet sorted"
+      "label": "Caixa de entrada",
+      "short": "Entrada",
+      "description": "Novas — ainda não organizadas"
     },
     "active": {
-      "label": "Focus",
-      "short": "Focus",
-      "description": "Committed — working on it"
+      "label": "Foco",
+      "short": "Foco",
+      "description": "Assumidas — em andamento"
     },
     "waiting": {
-      "label": "Waiting on",
-      "short": "Waiting on",
-      "description": "Handed off — the ball is with someone else"
+      "label": "Aguardando",
+      "short": "Aguardando",
+      "description": "Repassadas — a bola está com outra pessoa"
     },
     "someday": {
-      "label": "Someday",
-      "short": "Someday",
-      "description": "Not now, maybe later"
+      "label": "Algum dia",
+      "short": "Algum dia",
+      "description": "Agora não, talvez mais tarde"
     },
     "done": {
-      "label": "Done",
-      "short": "Done",
-      "description": "Finished"
+      "label": "Concluído",
+      "short": "Concluído",
+      "description": "Finalizadas"
     },
     "dropped": {
-      "label": "Dropped",
-      "short": "Dropped",
-      "description": "Let go — kept for reference"
+      "label": "Descartado",
+      "short": "Descartado",
+      "description": "Deixadas de lado — guardadas para consulta"
     }
   },
   "tiers": {
     "label": {
-      "creator": "Creator",
+      "creator": "Criador",
       "comped": "Pro",
       "pro": "Pro",
-      "trialing": "Pro trial",
-      "free": "Free"
+      "trialing": "Teste do Pro",
+      "free": "Grátis"
     },
     "summary": {
-      "creator": "Creator — unlimited",
-      "comped": "Pro via invite code",
-      "compedUntil": "Pro via invite code — until {date}",
-      "pro": "Sifty Pro — subscription active",
-      "trialing": "Pro trial",
-      "trialingUntil": "Pro trial — ends {date}",
-      "free": "Free — {count, plural, one {# sift} other {# sifts}} a day"
+      "creator": "Criador — ilimitado",
+      "comped": "Pro por código de convite",
+      "compedUntil": "Pro por código de convite — até {date}",
+      "pro": "Sifty Pro — assinatura ativa",
+      "trialing": "Teste do Pro",
+      "trialingUntil": "Teste do Pro — termina em {date}",
+      "free": "Grátis — {count, plural, one {# análise} many {# análises} other {# análises}} por dia"
     }
   },
   "dates": {
-    "today": "Today",
-    "tomorrow": "Tomorrow",
-    "yesterday": "Yesterday",
-    "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
-    "justNow": "just now",
-    "minutesAgo": "{count}m ago",
-    "hoursAgo": "{count}h ago"
+    "today": "Hoje",
+    "tomorrow": "Amanhã",
+    "yesterday": "Ontem",
+    "daysAgo": "{count, plural, one {há # dia} many {há # dias} other {há # dias}}",
+    "justNow": "agora mesmo",
+    "minutesAgo": "há {count} min",
+    "hoursAgo": "há {count} h"
   },
   "snooze": {
-    "tomorrow": "Tomorrow",
-    "next_week": "Next week"
+    "tomorrow": "Amanhã",
+    "next_week": "Próxima semana"
   },
   "language": {
-    "label": "Language",
-    "change": "Change language (current: {language})"
+    "label": "Idioma",
+    "change": "Mudar idioma (atual: {language})"
   }
 }
