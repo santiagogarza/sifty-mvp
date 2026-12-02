@@ -31,6 +31,8 @@ export function TopBar({
       className={cn(
         "sticky top-0 z-20",
         "flex items-center justify-between gap-3 px-4 sm:px-6 md:px-8",
+        // Background and rule run into the right safe area; the controls stay clear of it.
+        "md:-mr-[env(safe-area-inset-right)] md:pr-[calc(2rem+env(safe-area-inset-right))]",
         // Home-screen installs draw under a translucent status bar.
         "h-[calc(3.5rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur",
       )}
