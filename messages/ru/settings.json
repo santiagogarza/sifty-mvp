@@ -1,97 +1,96 @@
 {
-  "title": "Settings",
-  "description": "A small set of controls. The rest of Sifty stays out of your way.",
+  "title": "Настройки",
+  "description": "Немного настроек. Всё остальное в Sifty просто не мешает вам работать.",
   "account": {
-    "title": "Account",
-    "descriptionBypass": "Running with SIFTY_DISABLE_AUTH=1 — sign-in is bypassed for local development.",
-    "description": "Capture, organize, and sync are free for everyone. Sifting with AI is where plans differ.",
-    "siftsUnlimited": "{count, plural, one {# sift} other {# sifts}} today — unlimited",
-    "siftsFree": "{used} of {cap} free sifts used today",
-    "siftsFairUse": "{count, plural, one {# sift} other {# sifts}} today — unlimited, fair-use cap {cap}/day",
-    "billing": "Billing",
-    "notifications": "Notifications",
-    "aiCosts": "AI costs",
-    "signOut": "Sign out",
-    "signingOut": "Signing out…"
+    "title": "Аккаунт",
+    "descriptionBypass": "Запущено с SIFTY_DISABLE_AUTH=1 — вход отключён для локальной разработки.",
+    "description": "Запись, организация и синхронизация бесплатны для всех. Тарифы отличаются только разбором с помощью ИИ.",
+    "siftsUnlimited": "Сегодня {count, plural, one {# разбор} few {# разбора} many {# разборов} other {# разбора}} — без ограничений",
+    "siftsFree": "Сегодня использовано бесплатных разборов: {used} из {cap}",
+    "siftsFairUse": "Сегодня {count, plural, one {# разбор} few {# разбора} many {# разборов} other {# разбора}} — без ограничений, лимит добросовестного использования {cap} в день",
+    "billing": "Оплата",
+    "notifications": "Уведомления",
+    "aiCosts": "Расходы на ИИ",
+    "signOut": "Выйти",
+    "signingOut": "Выходим…"
   },
   "sessions": {
-    "title": "Sessions",
-    "description": "Every device signed in to this account. Signing out elsewhere takes effect immediately.",
-    "loading": "Loading sessions…",
-    "thisDevice": "This device",
-    "lastActive": "Last active {when}",
-    "signOut": "Sign out",
-    "signingOut": "Signing out…",
-    "signOutOthers": "{count, plural, one {Sign out # other device} other {Sign out # other devices}}",
-    "unknownDevice": "Unknown device",
-    "browser": "Browser",
-    "browserOnOs": "{browser} on {os}",
-    "justNow": "just now",
-    "minutesAgo": "{count} min ago",
-    "hoursAgo": "{count} h ago"
+    "title": "Сеансы",
+    "description": "Все устройства, на которых выполнен вход в этот аккаунт. Выход на другом устройстве срабатывает сразу.",
+    "loading": "Загружаем сеансы…",
+    "thisDevice": "Это устройство",
+    "lastActive": "Активность: {when}",
+    "signOut": "Выйти",
+    "signingOut": "Выходим…",
+    "signOutOthers": "{count, plural, one {Выйти на # другом устройстве} few {Выйти на # других устройствах} many {Выйти на # других устройствах} other {Выйти на # других устройствах}}",
+    "unknownDevice": "Неизвестное устройство",
+    "browser": "Браузер",
+    "browserOnOs": "{browser}, {os}",
+    "justNow": "только что",
+    "minutesAgo": "{count} мин назад",
+    "hoursAgo": "{count} ч назад"
   },
   "language": {
-    "title": "Language",
-    "description": "The language Sifty uses on this browser."
+    "title": "Язык",
+    "description": "Язык интерфейса Sifty в этом браузере."
   },
   "appearance": {
-    "title": "Appearance",
-    "description": "Sifty looks best in the dark, but it's your call.",
-    "system": "System",
-    "light": "Light",
-    "dark": "Dark"
+    "title": "Оформление",
+    "description": "Sifty лучше всего смотрится в тёмной теме, но выбор за вами.",
+    "system": "Как в системе",
+    "light": "Светлая",
+    "dark": "Тёмная"
   },
   "model": {
-    "title": "AI model",
-    "description": "Pick the trade-off between speed and depth. Each choice sets a primary model and a fallback from another provider, so an outage never stalls your list. Edits you make are protected from being overwritten.",
-    "provider": "{provider, select, anthropic {Anthropic} openai {OpenAI} other {{provider}}}",
-    "routes": "Sift: {fast} · Plan: {deep}",
+    "title": "Модель ИИ",
+    "description": "Выберите баланс между скоростью и глубиной. Для каждого варианта задаются основная модель и резервная от другого провайдера, так что сбой у одного не остановит ваш список. Ваши правки защищены от перезаписи.",
+    "routes": "Разбор: {fast} · План: {deep}",
     "options": {
       "recommended": {
-        "label": "Recommended",
-        "description": "Claude Haiku for everyday sifting, Claude Sonnet when a task needs a plan."
+        "label": "Рекомендуемый",
+        "description": "Claude Haiku для повседневного разбора, Claude Sonnet — когда задаче нужен план."
       },
       "quality": {
-        "label": "Best quality",
-        "description": "Claude Sonnet for everything. Slower and pricier; worth it for high-stakes lists."
+        "label": "Лучшее качество",
+        "description": "Claude Sonnet для всего. Медленнее и дороже, но оправдано для ответственных списков."
       },
       "fast": {
-        "label": "Fastest",
-        "description": "Claude Haiku for everything, including planning. Best for capture-heavy days."
+        "label": "Самый быстрый",
+        "description": "Claude Haiku для всего, включая планирование. Лучший выбор для дней, когда записей много."
       },
       "openai": {
-        "label": "Prefer OpenAI",
-        "description": "GPT-5 mini and GPT-5 first, with Claude as the fallback."
+        "label": "Сначала OpenAI",
+        "description": "Сначала GPT-5 mini и GPT-5, Claude — в резерве."
       }
     }
   },
   "behavior": {
-    "title": "AI behavior",
-    "description": "Provider keys and the transport (AI Gateway or direct) are set in the server environment. Sifty never asks for a key in the browser.",
-    "promptVersion": "Prompt version",
-    "triageModel": "Triage model",
-    "minDelay": "Min visible delay",
-    "editedProtected": "Edited fields protected",
-    "yes": "Yes"
+    "title": "Поведение ИИ",
+    "description": "Ключи провайдеров и транспорт (AI Gateway или напрямую) задаются в окружении сервера. Sifty никогда не запрашивает ключ в браузере.",
+    "promptVersion": "Версия промпта",
+    "triageModel": "Модель сортировки",
+    "minDelay": "Мин. видимая задержка",
+    "editedProtected": "Изменённые поля защищены",
+    "yes": "Да"
   },
   "data": {
-    "title": "Data",
-    "description": "Tasks, labels, and memories sync to your account. This browser also keeps a local cache for instant loads — resetting it does not delete synced data.",
-    "export": "Export your data",
-    "resetCache": "Reset local cache",
-    "resetConfirm": "Reset this browser's local Sifty cache? Synced data is unaffected.",
-    "exportNote": "The export is a JSON file with your tasks, labels, memories, and AI runs."
+    "title": "Данные",
+    "description": "Задачи, метки и заметки синхронизируются с вашим аккаунтом. Браузер также хранит локальный кэш для мгновенной загрузки — его сброс не удаляет синхронизированные данные.",
+    "export": "Экспортировать данные",
+    "resetCache": "Сбросить локальный кэш",
+    "resetConfirm": "Сбросить локальный кэш Sifty в этом браузере? Синхронизированные данные не пострадают.",
+    "exportNote": "Экспорт — это JSON-файл с вашими задачами, метками, заметками и запусками ИИ."
   },
   "deleteAccount": {
-    "title": "Delete account",
-    "description": "Permanently deletes your account, every task, label, memory, and AI run, and cancels any subscription. There is no undo — export first if you want a copy.",
-    "open": "Delete account…",
-    "dialogTitle": "Delete your account?",
-    "dialogBody": "This removes everything in Sifty for <hl>{email}</hl> and cancels any subscription. It cannot be undone.",
-    "confirmLabel": "Type your email to confirm",
-    "keep": "Keep account",
-    "deleting": "Deleting…",
-    "confirm": "Delete everything",
-    "error": "Couldn't delete the account."
+    "title": "Удаление аккаунта",
+    "description": "Безвозвратно удаляет аккаунт, все задачи, метки, заметки и запуски ИИ, а также отменяет подписку. Отменить это нельзя — если нужна копия, сначала сделайте экспорт.",
+    "open": "Удалить аккаунт…",
+    "dialogTitle": "Удалить аккаунт?",
+    "dialogBody": "Всё, что есть в Sifty для <hl>{email}</hl>, будет удалено, а подписка — отменена. Отменить это нельзя.",
+    "confirmLabel": "Введите свой email для подтверждения",
+    "keep": "Оставить аккаунт",
+    "deleting": "Удаляем…",
+    "confirm": "Удалить всё",
+    "error": "Не удалось удалить аккаунт."
   }
 }

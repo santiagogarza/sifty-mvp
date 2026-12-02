@@ -1,17 +1,17 @@
 {
-  "title": "Memory",
-  "eyebrow": "Sifty's memory of you",
-  "heading": "What Sifty assumes",
-  "description": "Pinned notes are included in AI context when triaging. Anything here is editable. Sifty never saves a memory on its own — you write it, or confirm what it noticed in Decisions.",
-  "placeholder": "A preference, a fact, or a piece of context Sifty should remember…",
-  "add": "Add memory",
-  "empty": "No memories yet.",
+  "title": "Память",
+  "eyebrow": "Что Sifty знает о вас",
+  "heading": "Из чего исходит Sifty",
+  "description": "Закреплённые заметки попадают в контекст ИИ при разборе. Здесь всё можно изменить. Sifty никогда не запоминает ничего сам — вы пишете заметку или подтверждаете замеченное в разделе «Решения».",
+  "placeholder": "Предпочтение, факт или контекст, который Sifty стоит запомнить…",
+  "add": "Добавить заметку",
+  "empty": "Заметок пока нет.",
   "kind": {
-    "preference": "preference",
-    "fact": "fact",
-    "context": "context"
+    "preference": "предпочтение",
+    "fact": "факт",
+    "context": "контекст"
   },
-  "pin": "Pin",
-  "unpin": "Unpin",
-  "delete": "Delete memory"
+  "pin": "Закрепить",
+  "unpin": "Открепить",
+  "delete": "Удалить заметку"
 }

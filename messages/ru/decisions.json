@@ -1,66 +1,66 @@
 {
-  "title": "Decisions",
-  "eyebrow": "Waiting on you",
-  "description": "Questions Sifty could not answer on its own, and things it noticed, in one place.",
+  "title": "Решения",
+  "eyebrow": "Ждёт вашего ответа",
+  "description": "Вопросы, на которые Sifty не смог ответить сам, и то, что он заметил, — в одном месте.",
   "waiting": {
-    "both": "{questions, plural, one {One question} other {# questions}} Sifty could not answer on its own, and {proposals, plural, one {one thing Sifty noticed about you} other {# things Sifty noticed about you}}. One tap each.",
-    "questions": "{questions, plural, one {One question} other {# questions}} Sifty could not answer on its own. One tap each, or let it decide.",
-    "proposals": "{proposals, plural, one {One thing Sifty noticed about you} other {# things Sifty noticed about you}}. Remember it, or not."
+    "both": "{questions, plural, =1 {Один вопрос, на который} one {# вопрос, на который} few {# вопроса, на которые} many {# вопросов, на которые} other {# вопроса, на которые}} Sifty не смог ответить сам, и {proposals, plural, =1 {одно наблюдение о вас} one {# наблюдение о вас} few {# наблюдения о вас} many {# наблюдений о вас} other {# наблюдения о вас}}. На каждый пункт — одно нажатие.",
+    "questions": "{questions, plural, =1 {Один вопрос, на который} one {# вопрос, на который} few {# вопроса, на которые} many {# вопросов, на которые} other {# вопроса, на которые}} Sifty не смог ответить сам. Ответьте одним нажатием или доверьте решение ему.",
+    "proposals": "{proposals, plural, =1 {Одно наблюдение Sifty о вас} one {# наблюдение Sifty о вас} few {# наблюдения Sifty о вас} many {# наблюдений Sifty о вас} other {# наблюдения Sifty о вас}}. Запомнить или нет — решать вам."
   },
-  "loadError": "Could not load decisions — {error}",
+  "loadError": "Не удалось загрузить решения — {error}",
   "link": {
-    "answered": "Answered — Sifty is re-sifting with your reply.",
-    "dismissed": "Dismissed — Sifty kept its own read.",
-    "used": "That question was already answered.",
-    "gone": "That question is no longer open.",
-    "busy": "Too many taps in a minute — the question is still open below.",
-    "expired": "That link expired. Anything still open is listed here.",
-    "invalid": "That link is not valid. Anything still open is listed here."
+    "answered": "Ответ принят — Sifty заново разбирает задачу с учётом ответа.",
+    "dismissed": "Вопрос пропущен — Sifty оставил свой вариант.",
+    "used": "На этот вопрос уже ответили.",
+    "gone": "Этот вопрос уже закрыт.",
+    "busy": "Слишком много нажатий за минуту — вопрос по-прежнему открыт ниже.",
+    "expired": "Срок действия ссылки истёк. Все открытые вопросы — ниже.",
+    "invalid": "Ссылка недействительна. Все открытые вопросы — ниже."
   },
   "inbox": {
-    "listLabel": "Decisions",
-    "noticedTitle": "Something Sifty noticed",
-    "untitledTask": "A task",
-    "rememberThis": "Remember this?",
-    "rationale": "From: “{rationale}”",
-    "remember": "Remember",
-    "notThis": "Not this",
-    "fallbackQuestion": "Sifty needs your input.",
-    "suggestedAnswers": "Suggested answers",
-    "placeholderOr": "Or type an answer…",
-    "placeholder": "Type an answer…",
-    "answerLabel": "Your answer",
-    "answer": "Answer",
-    "letSiftyDecide": "Let Sifty decide",
+    "listLabel": "Решения",
+    "noticedTitle": "Sifty кое-что заметил",
+    "untitledTask": "Задача",
+    "rememberThis": "Запомнить?",
+    "rationale": "Из: «{rationale}»",
+    "remember": "Запомнить",
+    "notThis": "Не то",
+    "fallbackQuestion": "Sifty нужен ваш ответ.",
+    "suggestedAnswers": "Варианты ответа",
+    "placeholderOr": "Или напишите свой ответ…",
+    "placeholder": "Напишите ответ…",
+    "answerLabel": "Ваш ответ",
+    "answer": "Ответить",
+    "letSiftyDecide": "Пусть решит Sifty",
     "toast": {
-      "remembered": "Remembered — Sifty will use it from the next sift on.",
-      "resifting": "Answered — Sifty is re-sifting “{title}”",
-      "answered": "Answered",
-      "noted": "Noted — Sifty won't suggest that again.",
-      "keptRead": "Sifty kept its own read of “{title}”. Re-sift the task anytime.",
-      "answerFailed": "Couldn’t send that answer. Try again.",
-      "dismissFailed": "Couldn’t skip that question. Try again."
+      "remembered": "Запомнено — Sifty учтёт это со следующего разбора.",
+      "resifting": "Ответ принят — Sifty заново разбирает «{title}»",
+      "answered": "Ответ принят",
+      "noted": "Понятно — Sifty больше не будет это предлагать.",
+      "keptRead": "Sifty оставил свой вариант для «{title}». Задачу можно разобрать заново в любой момент.",
+      "answerFailed": "Не удалось отправить ответ. Попробуйте ещё раз.",
+      "dismissFailed": "Не удалось пропустить вопрос. Попробуйте ещё раз."
     },
     "keys": {
-      "move": "move",
-      "answer": "type an answer",
-      "pick": "pick an option",
-      "decide": "let Sifty decide"
+      "move": "перейти",
+      "answer": "написать ответ",
+      "pick": "выбрать вариант",
+      "decide": "пусть решит Sifty"
     }
   },
   "empty": {
-    "title": "Nothing waiting on you.",
-    "subtitle": "Sifty only interrupts when a guess would be worse than a question.",
-    "questions": "<hl>Clarifying questions</hl> — when a sift is unsure what you meant, one short question shows up here instead of a wrong guess.",
-    "memory": "<hl>Memory suggestions</hl> — preferences Sifty notices in your edits, for you to keep or drop.",
-    "approvals": "<hl>Approvals</hl> — drafts and actions an agent prepared, waiting for your go-ahead."
+    "title": "Ничего не ждёт вашего ответа.",
+    "subtitle": "Sifty отвлекает вас, только когда догадка была бы хуже вопроса.",
+    "questions": "<hl>Уточняющие вопросы</hl> — если при разборе непонятно, что вы имели в виду, здесь появится один короткий вопрос вместо неверной догадки.",
+    "memory": "<hl>Предложения для памяти</hl> — предпочтения, которые Sifty замечает в ваших правках; оставить их или нет, решаете вы.",
+    "approvals": "<hl>Одобрения</hl> — черновики и действия, подготовленные агентом и ждущие вашего согласия."
   },
   "linkPage": {
     "title": "{label} — Sifty",
-    "answerLabel": "Answer “{option}”",
-    "dismissLabel": "Let Sifty decide",
-    "answerQuestion": "Send this answer to Sifty?",
-    "dismissQuestion": "Skip this question and keep Sifty’s own read of the task?",
-    "openInstead": "Open in Sifty instead"
+    "answerLabel": "Ответить «{option}»",
+    "dismissLabel": "Пусть решит Sifty",
+    "answerQuestion": "Отправить этот ответ в Sifty?",
+    "dismissQuestion": "Пропустить вопрос и оставить вариант Sifty?",
+    "openInstead": "Открыть в Sifty"
   }
 }
