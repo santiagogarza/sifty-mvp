@@ -66,11 +66,11 @@ export function BottomNav({ onCapture }: { onCapture: () => void }) {
           const Icon = item.icon;
           const active = pathname?.startsWith(item.href);
           return (
-            <li key={item.href} className="flex justify-center">
+            <li key={item.href} className="flex min-w-0 justify-center">
               <Link
                 href={item.href}
                 className={cn(
-                  "flex flex-col items-center gap-1 px-3 py-1.5 rounded-[var(--radius-sm)]",
+                  "flex max-w-full flex-col items-center gap-1 px-1.5 py-1.5 rounded-[var(--radius-sm)]",
                   "text-[10.5px]",
                   active ? "text-[var(--fg)]" : "text-[var(--fg-subtle)]",
                 )}
@@ -83,7 +83,9 @@ export function BottomNav({ onCapture }: { onCapture: () => void }) {
                     </span>
                   ) : null}
                 </span>
-                <span className="leading-none">{item.label}</span>
+                <span className="max-w-full text-center leading-tight [overflow-wrap:anywhere]">
+                  {item.label}
+                </span>
               </Link>
             </li>
           );

@@ -44,6 +44,7 @@ export const NAMESPACES = [
   "errors",
   "marketing",
   "memory",
+  "onboarding",
   "settings",
   "shell",
   "taskDetail",

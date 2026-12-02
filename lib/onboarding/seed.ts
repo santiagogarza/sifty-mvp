@@ -1,5 +1,7 @@
 import type { Repos } from "@/lib/db/repos";
 import { seedDefaultLabels } from "@/lib/demo/seed-demo";
+import type { Locale } from "@/lib/i18n/config";
+import { recipientLocale } from "@/lib/i18n/server";
 import { id as makeId } from "@/lib/utils/ids";
 import { EXAMPLE_LABEL_NAME, starterTasks } from "./starter-tasks";
 
@@ -10,7 +12,11 @@ import { EXAMPLE_LABEL_NAME, starterTasks } from "./starter-tasks";
  * Independent of `SIFTY_DEMO_SEED`, which replaces this with the full demo
  * workspace for local demos only.
  */
-export async function seedStarterWorkspaceIfEmpty(repos: Repos, userId: string): Promise<boolean> {
+export async function seedStarterWorkspaceIfEmpty(
+  repos: Repos,
+  userId: string,
+  locale?: Locale,
+): Promise<boolean> {
   const labelIdsByName = await seedDefaultLabels(repos, userId);
 
   const [tasks, memories] = await Promise.all([
@@ -26,7 +32,7 @@ export async function seedStarterWorkspaceIfEmpty(repos: Repos, userId: string):
   });
   labelIdsByName.set(example.name, example.id);
 
-  for (const starter of starterTasks()) {
+  for (const starter of starterTasks(locale ?? (await recipientLocale({ userId })))) {
     const created = await repos.tasks.create(userId, {
       sourceText: starter.sourceText,
       sourceContext: starter.sourceContext,

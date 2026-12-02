@@ -1,5 +1,7 @@
 import { isoDaysFromNow } from "@/lib/demo/demo-data";
 import type { Subtask, Task } from "@/lib/domain/types";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { translatorFor } from "@/lib/i18n/server";
 import { id } from "@/lib/utils/ids";
 
 /**
@@ -10,6 +12,8 @@ import { id } from "@/lib/utils/ids";
  * visible rationale — including one deliberately ambiguous capture so the
  * "Sifty asks" path is seen before it happens to the user's own task. Each
  * carries the `Example` label so they are recognizable and removable.
+ * Task copy is seeded in the account's language; label names stay English
+ * because the welcome card finds the examples by that label's name.
  */
 
 export const EXAMPLE_LABEL_NAME = "Example";
@@ -37,7 +41,8 @@ export interface StarterTask {
   };
 }
 
-export function starterTasks(): StarterTask[] {
+export function starterTasks(locale: Locale = DEFAULT_LOCALE): StarterTask[] {
+  const t = translatorFor(locale, "onboarding");
   const subtask = (title: string, order: number): Subtask => ({
     id: id("st"),
     title,
@@ -47,13 +52,13 @@ export function starterTasks(): StarterTask[] {
 
   return [
     {
-      sourceText: "reply to dana about the venue deposit before friday, she needs a yes/no",
+      sourceText: t("starterTasks.venue.sourceText"),
       sourceContext: null,
       labelNames: [EXAMPLE_LABEL_NAME, "Admin"],
       patch: {
-        title: "Reply to Dana about the venue deposit",
-        description: "She needs a yes/no before Friday.",
-        nextAction: "Check the budget line, then send Dana a one-line answer.",
+        title: t("starterTasks.venue.title"),
+        description: t("starterTasks.venue.description"),
+        nextAction: t("starterTasks.venue.nextAction"),
         lifecycle: "active",
         aiStatus: "ready",
         aiAttempts: 1,
@@ -67,19 +72,18 @@ export function starterTasks(): StarterTask[] {
         delegationCandidate: "self",
         confidence: 0.86,
         clarifyingQuestion: null,
-        rationale:
-          "Explicit deadline (Friday) and someone is blocked on the answer, so it is urgent and important. Quick: one decision and one short reply.",
+        rationale: t("starterTasks.venue.rationale"),
         subtasks: [],
       },
     },
     {
-      sourceText: "plan the q4 reading list — three books, one per month, mix fiction and work",
+      sourceText: t("starterTasks.reading.sourceText"),
       sourceContext: null,
       labelNames: [EXAMPLE_LABEL_NAME, "Personal"],
       patch: {
-        title: "Plan the Q4 reading list",
-        description: "Three books, one per month; mix fiction and work.",
-        nextAction: "Write down six candidates, then pick three.",
+        title: t("starterTasks.reading.title"),
+        description: t("starterTasks.reading.description"),
+        nextAction: t("starterTasks.reading.nextAction"),
         lifecycle: "inbox",
         aiStatus: "ready",
         aiAttempts: 1,
@@ -90,21 +94,20 @@ export function starterTasks(): StarterTask[] {
         delegationCandidate: "self",
         confidence: 0.79,
         clarifyingQuestion: null,
-        rationale:
-          "Important to you but not time-bound — a schedule-it task, not a today task. Broken into the three steps the capture already implies.",
+        rationale: t("starterTasks.reading.rationale"),
         subtasks: [
-          subtask("List six candidates", 0),
-          subtask("Pick one per month", 1),
-          subtask("Order or reserve the first one", 2),
+          subtask(t("starterTasks.reading.subtasks.list"), 0),
+          subtask(t("starterTasks.reading.subtasks.pick"), 1),
+          subtask(t("starterTasks.reading.subtasks.order"), 2),
         ],
       },
     },
     {
-      sourceText: "dentist",
+      sourceText: t("starterTasks.dentist.sourceText"),
       sourceContext: null,
       labelNames: [EXAMPLE_LABEL_NAME, "Personal"],
       patch: {
-        title: "Dentist",
+        title: t("starterTasks.dentist.title"),
         description: null,
         nextAction: null,
         lifecycle: "inbox",
@@ -116,9 +119,8 @@ export function starterTasks(): StarterTask[] {
         due: null,
         delegationCandidate: "unsure",
         confidence: 0.42,
-        clarifyingQuestion: "Book an appointment, or prepare for one that's already booked?",
-        rationale:
-          "One word, no verb. Rather than guess, Sifty asks one question — answer it and the task gets sifted again.",
+        clarifyingQuestion: t("starterTasks.dentist.clarifyingQuestion"),
+        rationale: t("starterTasks.dentist.rationale"),
         subtasks: [],
       },
     },

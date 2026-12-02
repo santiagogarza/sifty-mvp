@@ -1,4 +1,5 @@
 import { CREATOR_EMAIL } from "@/lib/auth/session-shared";
+import { DEFAULT_LOCALE, LOCALES, LOCALE_QUERY_PARAM, type Locale } from "@/lib/i18n/config";
 
 /**
  * Public-site configuration: names, URLs, and contacts the marketing and
@@ -54,20 +55,46 @@ export const PROCESSORS: Processor[] = [
 ];
 
 /**
+ * The URL that always renders `path` in `locale`. English is the bare path;
+ * other languages add `?lang=`, which the middleware turns into the locale
+ * cookie, so a shared or crawled link opens in the language it names.
+ */
+export function localizedPath(path: string, locale: Locale): string {
+  return locale === DEFAULT_LOCALE ? path : `${path}?${LOCALE_QUERY_PARAM}=${locale}`;
+}
+
+/** `canonical` plus hreflang alternates for every locale and `x-default`. */
+export function localeAlternates(path: string, locale: Locale) {
+  const languages = Object.fromEntries(LOCALES.map((l) => [l, localizedPath(path, l)])) as Record<
+    Locale | "x-default",
+    string
+  >;
+  languages["x-default"] = path;
+  return { canonical: localizedPath(path, locale), languages };
+}
+
+/**
  * Metadata for a public page. Next replaces (not merges) a child's
  * `openGraph`/`twitter` objects, so each page must restate the shared
  * fields or share cards lose the image and site name.
  */
-export function pageMetadata(input: { title: string; description: string; path: string }) {
+export function pageMetadata(input: {
+  title: string;
+  description: string;
+  path: string;
+  locale: Locale;
+}) {
   const ogTitle = `${input.title} — ${SITE_NAME}`;
+  const alternates = localeAlternates(input.path, input.locale);
   return {
     title: input.title,
     description: input.description,
-    alternates: { canonical: input.path },
+    alternates,
     openGraph: {
       type: "website" as const,
       siteName: SITE_NAME,
-      url: input.path,
+      locale: input.locale,
+      url: alternates.canonical,
       title: ogTitle,
       description: input.description,
       images: [{ url: "/opengraph-image", width: 1200, height: 630 }],

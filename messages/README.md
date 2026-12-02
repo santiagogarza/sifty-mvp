@@ -69,9 +69,7 @@ Shared helpers (use these instead of the English-only originals):
 | --- | --- |
 | `STATUS_META[s].label` / `statusLabel(s)` | `useTranslations("common.status")` → `t(\`${s}.label\`)`, or `.short` in tight spots (nav, board column headers) |
 | `STATUS_META[s].description` | `t(\`${s}.description\`)` from the same namespace |
-| `formatRelativeDay`, `formatTimeAgo`, `formatExactTime` (`lib/utils/dates`) | `useDateCopy()` from `lib/i18n/use-date-copy` |
-| `SNOOZE_LABELS[preset]` | `useDateCopy().snooze(preset)` |
-| `tierLabel`, `tierSummary` (`lib/entitlements`) | `useTierCopy()` from `lib/i18n/use-tier-copy` |
+
 
 ## Rules
 

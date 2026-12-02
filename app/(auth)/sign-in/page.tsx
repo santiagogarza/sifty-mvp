@@ -1,11 +1,16 @@
 import { AuthForm } from "@/components/auth/auth-form";
 import { isGoogleAuthEnabled } from "@/lib/auth/auth";
-import { getTranslations } from "next-intl/server";
+import type { Locale } from "@/lib/i18n/config";
+import { localeAlternates } from "@/lib/site/config";
+import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 
 export async function generateMetadata() {
   const t = await getTranslations("auth.signIn");
-  return { title: { absolute: t("metaTitle") } };
+  return {
+    title: { absolute: t("metaTitle") },
+    alternates: localeAlternates("/sign-in", (await getLocale()) as Locale),
+  };
 }
 
 const ERROR_KEYS = [

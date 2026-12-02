@@ -2,16 +2,21 @@ import { SiftIllustration } from "@/components/marketing/sift-illustration";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { getSession } from "@/lib/auth/session";
 import { FREE_SIFTS_PER_DAY, PRO_TRIAL_DAYS } from "@/lib/billing/plans";
+import type { Locale } from "@/lib/i18n/config";
+import { localeAlternates } from "@/lib/site/config";
 import { cn } from "@/lib/utils/cn";
 import { Check, ListChecks, PenLine, Sparkles } from "lucide-react";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("marketing.site");
-  return { title: { absolute: t("title") }, alternates: { canonical: "/" } };
+  return {
+    title: { absolute: t("title") },
+    alternates: localeAlternates("/", (await getLocale()) as Locale),
+  };
 }
 
 // Must be dynamic: a prerender has no cookies and would bake the signed-out

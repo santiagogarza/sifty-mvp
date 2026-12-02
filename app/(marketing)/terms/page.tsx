@@ -1,7 +1,8 @@
 import { LegalPage, Section } from "@/components/marketing/legal-page";
+import type { Locale } from "@/lib/i18n/config";
 import { LEGAL_ENTITY, getSupportEmail, pageMetadata } from "@/lib/site/config";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -10,6 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t("title"),
     description: t("metaDescription", { entity: LEGAL_ENTITY }),
     path: "/terms",
+    locale: (await getLocale()) as Locale,
   });
 }
 

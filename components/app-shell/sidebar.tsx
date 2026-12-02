@@ -81,7 +81,7 @@ export function Sidebar() {
                 )}
               >
                 <Icon size={14} className="opacity-80" />
-                <span className="flex-1">{item.label}</span>
+                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{item.label}</span>
                 {item.count !== undefined ? <NavCount value={item.count} live={hydrated} /> : null}
               </Link>
             );
@@ -106,7 +106,7 @@ export function Sidebar() {
             )}
           >
             <MessageCircleQuestion size={14} className="opacity-80" />
-            <span className="flex-1">{t("decisions")}</span>
+            <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{t("decisions")}</span>
             <DecisionCount value={openDecisions} />
           </Link>
         </div>

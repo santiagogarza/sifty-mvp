@@ -1,4 +1,4 @@
-import { describeSnooze, presetForKey, resolveSnooze } from "@/lib/domain/snooze";
+import { presetForKey, resolveSnooze } from "@/lib/domain/snooze";
 import { describe, expect, it } from "vitest";
 
 /**
@@ -54,12 +54,7 @@ describe("resolveSnooze", () => {
   });
 });
 
-describe("describeSnooze / presetForKey", () => {
-  it("describes the resolved day with weekday and date", () => {
-    expect(describeSnooze("tomorrow", local(2026, 10, 14))).toMatch(/Thu/);
-    expect(describeSnooze("next_week", local(2026, 10, 14))).toMatch(/Mon/);
-  });
-
+describe("presetForKey", () => {
   it("maps the list keys", () => {
     expect(presetForKey("t")).toBe("tomorrow");
     expect(presetForKey("w")).toBe("next_week");

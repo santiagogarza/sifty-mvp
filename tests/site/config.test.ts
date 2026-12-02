@@ -2,11 +2,13 @@ import { GET as securityTxtRoute } from "@/app/.well-known/security.txt/route";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { CREATOR_EMAIL } from "@/lib/auth/session-shared";
+import { LOCALES } from "@/lib/i18n/config";
 import {
   LEGAL_ENTITY,
   PROCESSORS,
   getSiteUrl,
   getSupportEmail,
+  localeAlternates,
   pageMetadata,
 } from "@/lib/site/config";
 import { buildSecurityTxt } from "@/lib/site/security-txt";
@@ -63,12 +65,39 @@ describe("legal constants", () => {
 
 describe("pageMetadata", () => {
   it("restates the share-card fields Next would otherwise drop", () => {
-    const meta = pageMetadata({ title: "Pricing", description: "Plans.", path: "/pricing" });
+    const meta = pageMetadata({
+      title: "Pricing",
+      description: "Plans.",
+      path: "/pricing",
+      locale: "en",
+    });
     expect(meta.alternates.canonical).toBe("/pricing");
     expect(meta.openGraph.title).toBe("Pricing — Sifty");
     expect(meta.openGraph.siteName).toBe("Sifty");
     expect(meta.openGraph.images[0]?.url).toBe("/opengraph-image");
     expect(meta.twitter.images).toContain("/opengraph-image");
+  });
+});
+
+describe("hreflang alternates", () => {
+  it("lists every locale plus x-default, with English on the bare path", () => {
+    const { canonical, languages } = localeAlternates("/pricing", "ar");
+    expect(canonical).toBe("/pricing?lang=ar");
+    expect(Object.keys(languages)).toEqual([...LOCALES, "x-default"]);
+    expect(languages.en).toBe("/pricing");
+    expect(languages["zh-CN"]).toBe("/pricing?lang=zh-CN");
+    expect(languages["x-default"]).toBe("/pricing");
+  });
+
+  it("puts the page's own locale on the share card", () => {
+    const meta = pageMetadata({
+      title: "Precios",
+      description: "Planes.",
+      path: "/pricing",
+      locale: "es",
+    });
+    expect(meta.openGraph.locale).toBe("es");
+    expect(meta.openGraph.url).toBe("/pricing?lang=es");
   });
 });
 

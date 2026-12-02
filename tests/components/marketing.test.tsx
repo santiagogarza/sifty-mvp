@@ -3,8 +3,13 @@ import { LegalPage } from "@/components/marketing/legal-page";
 import { PricingCards } from "@/components/marketing/pricing-cards";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { cleanup, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderWithIntl } from "../helpers/intl";
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: vi.fn(), push: vi.fn(), replace: vi.fn() }),
+}));
+vi.mock("@/lib/i18n/actions", () => ({ setLocale: vi.fn(async () => {}) }));
 
 afterEach(cleanup);
 

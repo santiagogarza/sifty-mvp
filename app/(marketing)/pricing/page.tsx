@@ -1,8 +1,9 @@
 import { PricingCards } from "@/components/marketing/pricing-cards";
 import { FREE_SIFTS_PER_DAY, PRO_TRIAL_DAYS } from "@/lib/billing/plans";
+import type { Locale } from "@/lib/i18n/config";
 import { pageMetadata } from "@/lib/site/config";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -11,6 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t("metaTitle"),
     description: t("metaDescription", { count: FREE_SIFTS_PER_DAY }),
     path: "/pricing",
+    locale: (await getLocale()) as Locale,
   });
 }
 

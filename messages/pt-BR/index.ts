@@ -7,6 +7,7 @@ import emails from "./emails.json";
 import errors from "./errors.json";
 import marketing from "./marketing.json";
 import memory from "./memory.json";
+import onboarding from "./onboarding.json";
 import settings from "./settings.json";
 import shell from "./shell.json";
 import taskDetail from "./taskDetail.json";
@@ -21,6 +22,7 @@ export default {
   errors,
   marketing,
   memory,
+  onboarding,
   settings,
   shell,
   taskDetail,

@@ -88,7 +88,7 @@ export interface WeeklyReview {
   locale?: Locale;
   name: string;
   weekKey: string;
-  /** Local date range label, e.g. "Oct 5 – Oct 11". */
+  /** Local date range label, e.g. "Oct 5 – 11". */
   rangeLabel: string;
   completed: DigestTask[];
   completedCount: number;
