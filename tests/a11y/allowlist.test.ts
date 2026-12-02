@@ -65,6 +65,20 @@ describe("applyAllowlist", () => {
     expect(blocking).toEqual([v]);
   });
 
+  it("an entry over its ceiling does not uncover another entry's nodes", () => {
+    const capped = entry({ task: "SP-1", maxNodes: 1, match: /class="a"/ });
+    const other = entry({ task: "SP-2", maxNodes: 1, match: /class="b"/ });
+    const a1 = node('<p class="a">1</p>');
+    const a2 = node('<p class="a">2</p>');
+    const b = node('<p class="b">3</p>');
+    const { blocking, over } = applyAllowlist([violation("color-contrast", a1, a2, b)], where, [
+      capped,
+      other,
+    ]);
+    expect(over).toEqual([capped]);
+    expect(blocking).toEqual([violation("color-contrast", a1, a2)]);
+  });
+
   it("allows exactly maxNodes", () => {
     const v = violation("color-contrast", node("<p>a</p>"), node("<p>b</p>"));
     expect(applyAllowlist([v], where, [entry({ maxNodes: 2 })]).blocking).toEqual([]);
