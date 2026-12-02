@@ -50,6 +50,8 @@ Add rows for any other term you find yourself translating twice. See
 | shortcuts | atajos (de teclado) | |
 | board / list view | tablero / vista de lista | |
 | label | etiqueta | |
+| starter labels: Example / Personal / Work / Writing / Admin / Errand | Ejemplo / Personal / Trabajo / Escritura / Trámites / Recados | Seeded label names. "Personal" is identical (allowlisted). |
+| click (shortcut key) | clic | |
 | invite code | código de invitación | |
 | redeem | canjear | |
 | trial | prueba (prueba de Pro) | Free Pro period. |
