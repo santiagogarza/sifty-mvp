@@ -1,131 +1,131 @@
 {
   "greeting": {
-    "late": "Late one",
-    "morning": "Good morning",
-    "afternoon": "Good afternoon",
-    "evening": "Good evening"
+    "late": "देर रात हो गई",
+    "morning": "सुप्रभात",
+    "afternoon": "शुभ दोपहर",
+    "evening": "शुभ संध्या"
   },
   "views": {
     "today": {
-      "pageTitle": "Today",
-      "title": "What matters today",
-      "description": "Overdue, due today, and anything Sifty believes belongs in your top of mind.",
-      "emptyTitle": "Nothing pressing today.",
-      "emptyDescription": "When something needs your attention, it'll show up here. Until then, enjoy the quiet."
+      "pageTitle": "आज",
+      "title": "आज क्या ज़रूरी है",
+      "description": "जिनकी डेडलाइन निकल गई, जो आज तक करने हैं, और वह सब जो Sifty के हिसाब से आपके ध्यान में सबसे ऊपर होना चाहिए।",
+      "emptyTitle": "आज कुछ भी जल्दी का नहीं है।",
+      "emptyDescription": "जब किसी चीज़ पर आपका ध्यान चाहिए होगा, वह यहाँ दिखेगी। तब तक सुकून का आनंद लें।"
     },
     "focus": {
-      "description": "Work you've committed to, sorted by Sifty's read on what to do next. Sliding the priority moves things; letting AI re-triage rebalances.",
-      "emptyTitle": "Nothing in Focus.",
-      "emptyDescription": "Move tasks here from Inbox when you're ready to commit to them."
+      "description": "वह काम जिसे करने का आपने फ़ैसला किया है, Sifty के हिसाब से अगला क्या करें उस क्रम में। प्राथमिकता खिसकाने से क्रम बदलता है; AI से फिर से छँटवाने पर सब कुछ संतुलित हो जाता है।",
+      "emptyTitle": "फ़ोकस में कुछ नहीं है।",
+      "emptyDescription": "जब आप किसी टास्क को करने के लिए तैयार हों, उसे इनबॉक्स से यहाँ ले आएँ।"
     },
     "inbox": {
-      "description": "Newly captured tasks. Review, then move them into Focus, Waiting on, or Someday — or just leave them; Today will pull what matters.",
-      "emptyTitle": "Inbox zero.",
-      "emptyDescription": "Capture anything on your mind. Sifty will organize it before you next check."
+      "description": "नए कैप्चर किए गए टास्क। इन्हें देखें, फिर फ़ोकस, इंतज़ार में या किसी दिन में भेजें — या यहीं छोड़ दें; जो ज़रूरी है, आज में अपने-आप आ जाएगा।",
+      "emptyTitle": "इनबॉक्स खाली है।",
+      "emptyDescription": "मन में जो भी है, कैप्चर कर लें। अगली बार देखने से पहले Sifty उसे व्यवस्थित कर देगा।"
     },
     "waiting": {
-      "description": "Things you've handed off — to a person, an agent, or a process. Move them back to Focus when the ball returns; Today will nudge you when a deadline arrives.",
-      "emptyTitle": "Nothing in flight."
+      "description": "वह काम जो आपने किसी और को सौंप दिया है — किसी व्यक्ति, एजेंट या प्रक्रिया को। बारी लौटने पर उसे वापस फ़ोकस में ले आएँ; डेडलाइन आने पर आज में आपको याद दिलाया जाएगा।",
+      "emptyTitle": "अभी कुछ भी किसी और के पास नहीं है।"
     },
     "someday": {
-      "description": "A quiet shelf for ideas that aren't urgent. Revisit when the season is right.",
-      "emptyTitle": "Empty shelf."
+      "description": "उन विचारों के लिए एक शांत जगह जो अभी ज़रूरी नहीं हैं। सही समय आने पर इन्हें फिर देखें।",
+      "emptyTitle": "यहाँ अभी कुछ नहीं है।"
     },
     "done": {
-      "description": "Finished work, newest first. Uncheck anything to send it back to Focus.",
-      "emptyTitle": "Nothing finished yet.",
-      "emptyDescription": "Completed tasks land here, so checking one off never loses it."
+      "description": "पूरा हुआ काम, सबसे नया सबसे ऊपर। किसी को वापस फ़ोकस में भेजने के लिए उसका निशान हटा दें।",
+      "emptyTitle": "अभी तक कुछ पूरा नहीं हुआ।",
+      "emptyDescription": "पूरे हुए टास्क यहाँ आ जाते हैं, इसलिए किसी पर निशान लगाने से वह कभी खोता नहीं।"
     }
   },
   "board": {
-    "title": "Board",
-    "description": "Everything on the board, by status. Drag a card to move it.",
-    "emptyTitle": "Nothing on the board yet.",
-    "emptyDescription": "Capture a task and it will land in the Inbox column.",
-    "column": "{status} column",
-    "dropHere": "Drop here",
-    "moreCompleted": "+{count} more completed"
+    "title": "बोर्ड",
+    "description": "बोर्ड पर सब कुछ, स्टेटस के हिसाब से। किसी कार्ड को खींचकर दूसरी जगह ले जाएँ।",
+    "emptyTitle": "बोर्ड पर अभी कुछ नहीं है।",
+    "emptyDescription": "कोई टास्क कैप्चर करें, वह इनबॉक्स कॉलम में आ जाएगा।",
+    "column": "{status} कॉलम",
+    "dropHere": "यहाँ छोड़ें",
+    "moreCompleted": "+{count} और पूरे हुए"
   },
   "viewMode": {
-    "group": "View mode",
-    "list": "List view",
-    "board": "Board view"
+    "group": "व्यू मोड",
+    "list": "सूची व्यू",
+    "board": "बोर्ड व्यू"
   },
   "empty": {
-    "capture": "Capture a task",
-    "orPress": "or press <key>C</key>"
+    "capture": "टास्क कैप्चर करें",
+    "orPress": "या <key>C</key> दबाएँ"
   },
   "welcome": {
-    "dismiss": "Dismiss welcome",
-    "eyebrow": "Welcome",
-    "title": "Three example tasks, already sifted.",
-    "body": "Capture anything in your own words — press <key>C</key>. Sifty sifts it into a clear title, the next step, priority, effort, labels, and subtasks. Every field stays editable, and the sheet shows why it decided what it did.",
-    "limits": "Capture is unlimited. Free accounts get {sifts, plural, one {# sift} other {# sifts}} a day; your first {days} days include unlimited sifting.",
-    "captureFirst": "Capture your first task",
-    "removeExamples": "Remove the examples"
+    "dismiss": "स्वागत संदेश हटाएँ",
+    "eyebrow": "स्वागत है",
+    "title": "तीन उदाहरण टास्क, पहले से छाँटे हुए।",
+    "body": "कुछ भी अपने शब्दों में कैप्चर करें — <key>C</key> दबाएँ। Sifty उसे छाँटकर साफ़ शीर्षक, अगला कदम, प्राथमिकता, मेहनत, लेबल और सब-टास्क बना देता है। हर फ़ील्ड बदली जा सकती है, और शीट में दिखता है कि उसने ऐसा क्यों तय किया।",
+    "limits": "कैप्चर असीमित है। फ़्री खातों को रोज़ {sifts, plural, one {# छँटाई मिलती है} other {# छँटाई मिलती हैं}}; शुरुआती {days} दिनों में छँटाई असीमित है।",
+    "captureFirst": "अपना पहला टास्क कैप्चर करें",
+    "removeExamples": "उदाहरण हटाएँ"
   },
   "list": {
-    "label": "Tasks",
+    "label": "टास्क",
     "bulk": {
-      "label": "Bulk actions",
-      "selected": "<n>{count}</n> selected",
-      "moveTo": "Move to {status}",
-      "moved": "Moved {count} to {status}",
-      "clear": "Clear"
+      "label": "एक साथ कई पर कार्रवाई",
+      "selected": "<n>{count}</n> चुने गए",
+      "moveTo": "यहाँ भेजें: {status}",
+      "moved": "{count} को यहाँ भेजा गया: {status}",
+      "clear": "चुनाव हटाएँ"
     },
     "snooze": {
-      "hint": "Snooze until",
-      "cancel": "· Esc to cancel",
-      "done": "Snoozed until {date}"
+      "hint": "कब तक टालें",
+      "cancel": "· रद्द करने के लिए Esc",
+      "done": "{date} तक टाला गया"
     }
   },
   "row": {
-    "markDone": "Mark as done",
-    "markNotDone": "Mark as not done"
+    "markDone": "पूरा हुआ मार्क करें",
+    "markNotDone": "अधूरा मार्क करें"
   },
   "plan": {
-    "eyebrow": "Daily plan",
-    "running": "Sifty is planning your day…",
-    "stale": "The last plan did not finish. Re-plan to try again.",
-    "failed": "Planning failed — try again.",
-    "idle": "Sifty can re-rank Today against everything on your list.",
-    "replan": "Re-plan today",
-    "planning": "Planning…",
-    "more": "and {count} more",
+    "eyebrow": "दिन की योजना",
+    "running": "Sifty आपके दिन की योजना बना रहा है…",
+    "stale": "पिछली योजना पूरी नहीं हुई। फिर से कोशिश करने के लिए दोबारा योजना बनाएँ।",
+    "failed": "योजना नहीं बन पाई — फिर से कोशिश करें।",
+    "idle": "Sifty आपकी पूरी सूची को देखकर आज के टास्क का क्रम फिर से तय कर सकता है।",
+    "replan": "आज की योजना फिर से बनाएँ",
+    "planning": "योजना बन रही है…",
+    "more": "और {count} अन्य",
     "move": {
-      "moved_in": "Moved into Today",
-      "moved_out": "Moved out of Today",
-      "rescored": "Re-ranked",
+      "moved_in": "आज में जोड़ा गया",
+      "moved_out": "आज से हटाया गया",
+      "rescored": "क्रम बदला गया",
       "withReason": "{move}: {reason}"
     },
-    "planned": "Planned {time} · {moves, plural, =0 {nothing moved} one {# move} other {# moves}} · {considered, plural, one {# open task} other {# open tasks}} considered",
-    "attempted": "Attempted {time}",
+    "planned": "{time} पर योजना बनी · {moves, plural, =0 {कुछ नहीं बदला} one {# बदलाव} other {# बदलाव}} · {considered, plural, one {# खुले टास्क} other {# खुले टास्क}} पर विचार किया गया",
+    "attempted": "{time} पर कोशिश की गई",
     "errors": {
-      "couldNotStart": "Planning could not start — try again.",
-      "offline": "Can't reach Sifty — try again in a moment.",
-      "proFeature": "Daily planning is part of Sifty Pro. Upgrade to have Sifty plan your day.",
-      "fairUseCap": "You've hit today's fair-use limit for sifting. It resets tomorrow."
+      "couldNotStart": "योजना शुरू नहीं हो पाई — फिर से कोशिश करें।",
+      "offline": "Sifty से कनेक्ट नहीं हो पा रहा — थोड़ी देर में फिर से कोशिश करें।",
+      "proFeature": "दिन की योजना Sifty Pro का हिस्सा है। Sifty से अपने दिन की योजना बनवाने के लिए अपग्रेड करें।",
+      "fairUseCap": "आप छँटाई की आज की उचित-उपयोग सीमा तक पहुँच गए हैं। कल यह फिर से शुरू होगी।"
     }
   },
   "ai": {
-    "organizing": "Organizing",
-    "failed": "Couldn't organize",
-    "thinking": "Sifty is organizing this…",
+    "organizing": "व्यवस्थित हो रहा है",
+    "failed": "व्यवस्थित नहीं हो सका",
+    "thinking": "Sifty इसे व्यवस्थित कर रहा है…",
     "stageRunning": "{stage}…",
-    "stageStep": "{stage} (step {step} of {total})",
+    "stageStep": "{stage} (चरण {step}/{total})",
     "stages": {
-      "enrich": "Enriching",
-      "prioritize": "Prioritizing",
-      "triage": "Triaging",
-      "subtasks": "Breaking down",
-      "plan": "Planning"
+      "enrich": "विवरण जोड़ रहा है",
+      "prioritize": "प्राथमिकता तय कर रहा है",
+      "triage": "छाँट रहा है",
+      "subtasks": "छोटे कदमों में बाँट रहा है",
+      "plan": "योजना बना रहा है"
     }
   },
   "confidence": {
-    "unsure": "Unsure",
-    "sifted": "Sifted · {pct}%",
-    "aria": "Sifty confidence {pct}%",
-    "ariaLow": "Sifty confidence {pct}%, low",
-    "tooltip": "Confidence: {pct}%"
+    "unsure": "पक्का नहीं",
+    "sifted": "छाँटा गया · {pct}%",
+    "aria": "Sifty का भरोसा {pct}%",
+    "ariaLow": "Sifty का भरोसा {pct}%, कम",
+    "tooltip": "भरोसा: {pct}%"
   }
 }

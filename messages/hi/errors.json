@@ -1,66 +1,66 @@
 {
-  "notSignedIn": "Not signed in",
-  "notFound": "Not found",
-  "invalidInput": "Invalid input",
-  "invalidBody": "Invalid body",
-  "taskIdTaken": "Task id is not available",
-  "memoryIdTaken": "Memory id is not available",
-  "taskNotSynced": "Task not found on the server yet. Try again in a moment.",
-  "aiNotConfigured": "AI is not configured on this server. Check the AI_TRANSPORT settings.",
-  "briefFailed": "Brief generation failed — try again.",
-  "siftCouldNotStart": "Sifting could not start — try again.",
+  "notSignedIn": "साइन इन नहीं है",
+  "notFound": "नहीं मिला",
+  "invalidInput": "इनपुट सही नहीं है",
+  "invalidBody": "अनुरोध का डेटा सही नहीं है",
+  "taskIdTaken": "यह टास्क ID उपलब्ध नहीं है",
+  "memoryIdTaken": "यह मेमोरी ID उपलब्ध नहीं है",
+  "taskNotSynced": "यह टास्क अभी सर्वर पर नहीं मिला। थोड़ी देर में फिर से कोशिश करें।",
+  "aiNotConfigured": "इस सर्वर पर AI कॉन्फ़िगर नहीं है। AI_TRANSPORT सेटिंग्स जाँचें।",
+  "briefFailed": "ब्रीफ़ नहीं बन सका — फिर से कोशिश करें।",
+  "siftCouldNotStart": "छँटाई शुरू नहीं हो सकी — फिर से कोशिश करें।",
   "rateLimited": {
-    "attempts": "Too many attempts. Try again in a minute.",
-    "checkout": "Too many checkout requests. Try again in a moment.",
-    "portal": "Too many portal requests. Try again in a moment.",
-    "export": "Too many export requests. Try again in a minute.",
-    "ai": "Too many AI requests. Slow down a bit."
+    "attempts": "बहुत ज़्यादा कोशिशें। एक मिनट बाद फिर से कोशिश करें।",
+    "checkout": "चेकआउट के बहुत ज़्यादा अनुरोध। थोड़ी देर में फिर से कोशिश करें।",
+    "portal": "पोर्टल के बहुत ज़्यादा अनुरोध। थोड़ी देर में फिर से कोशिश करें।",
+    "export": "एक्सपोर्ट के बहुत ज़्यादा अनुरोध। एक मिनट बाद फिर से कोशिश करें।",
+    "ai": "AI के बहुत ज़्यादा अनुरोध। थोड़ा धीरे चलें।"
   },
   "invite": {
-    "required": "Enter an invite code.",
-    "failed": "Could not redeem the code right now.",
-    "malformed": "That doesn't look like a Sifty invite code. Codes start with sifty- and have 20 characters.",
-    "unknown": "We don't recognize that invite code. Check it for typos.",
-    "revoked": "That invite code has been revoked.",
-    "expired": "That invite code has expired.",
-    "exhausted": "That invite code has already been used the maximum number of times.",
-    "already_redeemed": "You've already redeemed this code."
+    "required": "इनवाइट कोड डालें।",
+    "failed": "अभी कोड रिडीम नहीं हो सका।",
+    "malformed": "यह Sifty इनवाइट कोड जैसा नहीं लगता। कोड sifty- से शुरू होते हैं और उनमें 20 अक्षर होते हैं।",
+    "unknown": "हम इस इनवाइट कोड को नहीं पहचानते। देख लें कि कहीं टाइपिंग में गलती तो नहीं।",
+    "revoked": "यह इनवाइट कोड रद्द कर दिया गया है।",
+    "expired": "इस इनवाइट कोड की समय-सीमा खत्म हो गई है।",
+    "exhausted": "यह इनवाइट कोड पहले ही अधिकतम बार इस्तेमाल हो चुका है।",
+    "already_redeemed": "आप यह कोड पहले ही रिडीम कर चुके हैं।"
   },
   "decision": {
-    "alreadyResolved": "Already resolved",
-    "answerEmpty": "Answer is empty",
-    "memoryProposal": "A memory proposal is confirmed with Remember or dismissed.",
-    "otherAccount": "This link belongs to another account"
+    "alreadyResolved": "पहले ही निपटाया जा चुका है",
+    "answerEmpty": "जवाब खाली है",
+    "memoryProposal": "मेमोरी के सुझाव को “याद रखें” से पुष्टि किया जाता है या खारिज किया जाता है।",
+    "otherAccount": "यह लिंक किसी दूसरे खाते का है"
   },
-  "invalidLink": "Invalid or expired link",
+  "invalidLink": "लिंक गलत है या उसकी समय-सीमा खत्म हो गई है",
   "push": {
-    "notConfigured": "Push notifications are not configured on this server.",
-    "invalidSubscription": "Invalid subscription",
-    "httpsOnly": "Push endpoints must be https",
-    "tooManyDevices": "Too many devices. Turn notifications off on one you no longer use.",
-    "noSubscriptions": "This account has no push subscriptions.",
-    "unavailable": "Push is not configured."
+    "notConfigured": "इस सर्वर पर पुश नोटिफ़िकेशन कॉन्फ़िगर नहीं हैं।",
+    "invalidSubscription": "सब्सक्रिप्शन सही नहीं है",
+    "httpsOnly": "पुश एंडपॉइंट https होने चाहिए",
+    "tooManyDevices": "बहुत ज़्यादा डिवाइस हैं। जो डिवाइस अब इस्तेमाल नहीं करते, उस पर नोटिफ़िकेशन बंद करें।",
+    "noSubscriptions": "इस खाते में कोई पुश सब्सक्रिप्शन नहीं है।",
+    "unavailable": "पुश कॉन्फ़िगर नहीं है।"
   },
   "billing": {
-    "alreadySubscribed": "You already have an active subscription. Manage it from the billing portal.",
-    "noCustomer": "No Stripe customer for this account. Start a checkout first."
+    "alreadySubscribed": "आपका सब्सक्रिप्शन पहले से चालू है। इसे बिलिंग पोर्टल से मैनेज करें।",
+    "noCustomer": "इस खाते के लिए कोई Stripe ग्राहक नहीं है। पहले चेकआउट शुरू करें।"
   },
   "account": {
-    "deleteBypass": "Account deletion is not available with SIFTY_DISABLE_AUTH.",
-    "emailMismatch": "The email you typed does not match this account.",
-    "billingCancelFailed": "Couldn't cancel billing for this account. Nothing was deleted; try again."
+    "deleteBypass": "SIFTY_DISABLE_AUTH के साथ खाता हटाना उपलब्ध नहीं है।",
+    "emailMismatch": "आपका लिखा ईमेल इस खाते से मेल नहीं खाता।",
+    "billingCancelFailed": "इस खाते की बिलिंग रद्द नहीं हो सकी। कुछ भी हटाया नहीं गया; फिर से कोशिश करें।"
   },
   "plan": {
-    "proOnly": "Daily planning is part of Sifty Pro. Upgrade to have Sifty plan your day.",
-    "running": "A plan is already running.",
-    "alreadyToday": "Already planned today.",
-    "couldNotStart": "Planning could not start — try again."
+    "proOnly": "दिन की योजना Sifty Pro का हिस्सा है। Sifty से अपने दिन की योजना बनवाने के लिए अपग्रेड करें।",
+    "running": "एक योजना पहले से बन रही है।",
+    "alreadyToday": "आज की योजना पहले ही बन चुकी है।",
+    "couldNotStart": "योजना शुरू नहीं हो पाई — फिर से कोशिश करें।"
   },
-  "workflowStartFailed": "Workflow could not be started on this deployment.",
-  "botDetected": "Automated requests are not allowed here.",
+  "workflowStartFailed": "इस डिप्लॉयमेंट पर वर्कफ़्लो शुरू नहीं हो सका।",
+  "botDetected": "यहाँ ऑटोमेटेड अनुरोधों की अनुमति नहीं है।",
   "preferences": {
-    "unknownTimeZone": "Unknown time zone",
-    "quietHoursIncomplete": "Quiet hours need both a start and an end",
-    "quietHoursSame": "Quiet hours cannot start and end at the same hour"
+    "unknownTimeZone": "अज्ञात टाइम ज़ोन",
+    "quietHoursIncomplete": "शांत समय की शुरुआत और अंत दोनों चाहिए",
+    "quietHoursSame": "शांत समय एक ही घंटे पर शुरू और खत्म नहीं हो सकता"
   }
 }

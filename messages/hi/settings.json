@@ -1,97 +1,96 @@
 {
-  "title": "Settings",
-  "description": "A small set of controls. The rest of Sifty stays out of your way.",
+  "title": "सेटिंग्स",
+  "description": "कुछ गिनी-चुनी सेटिंग्स। बाकी Sifty आपके रास्ते में नहीं आता।",
   "account": {
-    "title": "Account",
-    "descriptionBypass": "Running with SIFTY_DISABLE_AUTH=1 — sign-in is bypassed for local development.",
-    "description": "Capture, organize, and sync are free for everyone. Sifting with AI is where plans differ.",
-    "siftsUnlimited": "{count, plural, one {# sift} other {# sifts}} today — unlimited",
-    "siftsFree": "{used} of {cap} free sifts used today",
-    "siftsFairUse": "{count, plural, one {# sift} other {# sifts}} today — unlimited, fair-use cap {cap}/day",
-    "billing": "Billing",
-    "notifications": "Notifications",
-    "aiCosts": "AI costs",
-    "signOut": "Sign out",
-    "signingOut": "Signing out…"
+    "title": "खाता",
+    "descriptionBypass": "SIFTY_DISABLE_AUTH=1 के साथ चल रहा है — लोकल डेवलपमेंट के लिए साइन इन छोड़ दिया गया है।",
+    "description": "कैप्चर, व्यवस्थित करना और सिंक सभी के लिए फ़्री हैं। प्लान का फ़र्क AI से छँटाई में है।",
+    "siftsUnlimited": "आज {count, plural, one {# छँटाई} other {# छँटाई}} — असीमित",
+    "siftsFree": "आज {cap} में से {used} फ़्री छँटाई इस्तेमाल हुईं",
+    "siftsFairUse": "आज {count, plural, one {# छँटाई} other {# छँटाई}} — असीमित, उचित-उपयोग सीमा {cap}/दिन",
+    "billing": "बिलिंग",
+    "notifications": "नोटिफ़िकेशन",
+    "aiCosts": "AI का खर्च",
+    "signOut": "साइन आउट",
+    "signingOut": "साइन आउट हो रहा है…"
   },
   "sessions": {
-    "title": "Sessions",
-    "description": "Every device signed in to this account. Signing out elsewhere takes effect immediately.",
-    "loading": "Loading sessions…",
-    "thisDevice": "This device",
-    "lastActive": "Last active {when}",
-    "signOut": "Sign out",
-    "signingOut": "Signing out…",
-    "signOutOthers": "{count, plural, one {Sign out # other device} other {Sign out # other devices}}",
-    "unknownDevice": "Unknown device",
-    "browser": "Browser",
-    "browserOnOs": "{browser} on {os}",
-    "justNow": "just now",
-    "minutesAgo": "{count} min ago",
-    "hoursAgo": "{count} h ago"
+    "title": "सेशन",
+    "description": "इस खाते में साइन इन किए गए सभी डिवाइस। दूसरे डिवाइस से साइन आउट करना तुरंत लागू होता है।",
+    "loading": "सेशन लोड हो रहे हैं…",
+    "thisDevice": "यह डिवाइस",
+    "lastActive": "आखिरी बार सक्रिय: {when}",
+    "signOut": "साइन आउट",
+    "signingOut": "साइन आउट हो रहा है…",
+    "signOutOthers": "{count, plural, one {# दूसरे डिवाइस से साइन आउट करें} other {# दूसरे डिवाइस से साइन आउट करें}}",
+    "unknownDevice": "अनजान डिवाइस",
+    "browser": "ब्राउज़र",
+    "browserOnOs": "{os} पर {browser}",
+    "justNow": "अभी-अभी",
+    "minutesAgo": "{count} मिनट पहले",
+    "hoursAgo": "{count} घंटे पहले"
   },
   "language": {
-    "title": "Language",
-    "description": "The language Sifty uses on this browser."
+    "title": "भाषा",
+    "description": "इस ब्राउज़र पर Sifty किस भाषा में दिखे।"
   },
   "appearance": {
-    "title": "Appearance",
-    "description": "Sifty looks best in the dark, but it's your call.",
-    "system": "System",
-    "light": "Light",
-    "dark": "Dark"
+    "title": "रूप-रंग",
+    "description": "Sifty डार्क मोड में सबसे अच्छा दिखता है, पर फ़ैसला आपका है।",
+    "system": "सिस्टम",
+    "light": "लाइट",
+    "dark": "डार्क"
   },
   "model": {
-    "title": "AI model",
-    "description": "Pick the trade-off between speed and depth. Each choice sets a primary model and a fallback from another provider, so an outage never stalls your list. Edits you make are protected from being overwritten.",
-    "provider": "{provider, select, anthropic {Anthropic} openai {OpenAI} other {{provider}}}",
-    "routes": "Sift: {fast} · Plan: {deep}",
+    "title": "AI मॉडल",
+    "description": "रफ़्तार और गहराई के बीच संतुलन चुनें। हर विकल्प एक मुख्य मॉडल और किसी दूसरी कंपनी का बैकअप मॉडल तय करता है, ताकि किसी आउटेज से आपकी सूची कभी न अटके। आपके किए बदलाव कभी ओवरराइट नहीं होते।",
+    "routes": "छँटाई: {fast} · योजना: {deep}",
     "options": {
       "recommended": {
-        "label": "Recommended",
-        "description": "Claude Haiku for everyday sifting, Claude Sonnet when a task needs a plan."
+        "label": "सुझाया गया",
+        "description": "रोज़ की छँटाई के लिए Claude Haiku, और जब किसी टास्क को योजना चाहिए तब Claude Sonnet।"
       },
       "quality": {
-        "label": "Best quality",
-        "description": "Claude Sonnet for everything. Slower and pricier; worth it for high-stakes lists."
+        "label": "सबसे अच्छी क्वालिटी",
+        "description": "हर काम के लिए Claude Sonnet। धीमा और महँगा; अहम सूचियों के लिए फ़ायदेमंद।"
       },
       "fast": {
-        "label": "Fastest",
-        "description": "Claude Haiku for everything, including planning. Best for capture-heavy days."
+        "label": "सबसे तेज़",
+        "description": "योजना समेत हर काम के लिए Claude Haiku। ज़्यादा कैप्चर वाले दिनों के लिए सबसे अच्छा।"
       },
       "openai": {
-        "label": "Prefer OpenAI",
-        "description": "GPT-5 mini and GPT-5 first, with Claude as the fallback."
+        "label": "OpenAI को प्राथमिकता",
+        "description": "पहले GPT-5 mini और GPT-5, बैकअप के तौर पर Claude।"
       }
     }
   },
   "behavior": {
-    "title": "AI behavior",
-    "description": "Provider keys and the transport (AI Gateway or direct) are set in the server environment. Sifty never asks for a key in the browser.",
-    "promptVersion": "Prompt version",
-    "triageModel": "Triage model",
-    "minDelay": "Min visible delay",
-    "editedProtected": "Edited fields protected",
-    "yes": "Yes"
+    "title": "AI का व्यवहार",
+    "description": "प्रोवाइडर की कुंजियाँ और ट्रांसपोर्ट (AI Gateway या डायरेक्ट) सर्वर एनवायरनमेंट में सेट होते हैं। Sifty ब्राउज़र में कभी कोई कुंजी नहीं माँगता।",
+    "promptVersion": "प्रॉम्प्ट वर्ज़न",
+    "triageModel": "छँटाई मॉडल",
+    "minDelay": "दिखने में न्यूनतम देरी",
+    "editedProtected": "बदली गई फ़ील्ड सुरक्षित",
+    "yes": "हाँ"
   },
   "data": {
-    "title": "Data",
-    "description": "Tasks, labels, and memories sync to your account. This browser also keeps a local cache for instant loads — resetting it does not delete synced data.",
-    "export": "Export your data",
-    "resetCache": "Reset local cache",
-    "resetConfirm": "Reset this browser's local Sifty cache? Synced data is unaffected.",
-    "exportNote": "The export is a JSON file with your tasks, labels, memories, and AI runs."
+    "title": "डेटा",
+    "description": "टास्क, लेबल और मेमोरी आपके खाते में सिंक होते हैं। तुरंत लोड होने के लिए यह ब्राउज़र एक लोकल कैश भी रखता है — इसे रीसेट करने से सिंक हुआ डेटा नहीं हटता।",
+    "export": "अपना डेटा एक्सपोर्ट करें",
+    "resetCache": "लोकल कैश रीसेट करें",
+    "resetConfirm": "इस ब्राउज़र का लोकल Sifty कैश रीसेट करें? सिंक हुए डेटा पर कोई असर नहीं पड़ेगा।",
+    "exportNote": "एक्सपोर्ट एक JSON फ़ाइल है, जिसमें आपके टास्क, लेबल, मेमोरी और AI रन होते हैं।"
   },
   "deleteAccount": {
-    "title": "Delete account",
-    "description": "Permanently deletes your account, every task, label, memory, and AI run, and cancels any subscription. There is no undo — export first if you want a copy.",
-    "open": "Delete account…",
-    "dialogTitle": "Delete your account?",
-    "dialogBody": "This removes everything in Sifty for <hl>{email}</hl> and cancels any subscription. It cannot be undone.",
-    "confirmLabel": "Type your email to confirm",
-    "keep": "Keep account",
-    "deleting": "Deleting…",
-    "confirm": "Delete everything",
-    "error": "Couldn't delete the account."
+    "title": "खाता हटाएँ",
+    "description": "आपका खाता, हर टास्क, लेबल, मेमोरी और AI रन हमेशा के लिए हटा देता है, और कोई भी सब्सक्रिप्शन रद्द कर देता है। इसे वापस नहीं लिया जा सकता — कॉपी चाहिए तो पहले एक्सपोर्ट कर लें।",
+    "open": "खाता हटाएँ…",
+    "dialogTitle": "अपना खाता हटाएँ?",
+    "dialogBody": "इससे <hl>{email}</hl> का Sifty में सब कुछ हट जाएगा और कोई भी सब्सक्रिप्शन रद्द हो जाएगा। इसे वापस नहीं लिया जा सकता।",
+    "confirmLabel": "पुष्टि के लिए अपना ईमेल लिखें",
+    "keep": "खाता रखें",
+    "deleting": "हटाया जा रहा है…",
+    "confirm": "सब कुछ हटाएँ",
+    "error": "खाता हटाया नहीं जा सका।"
   }
 }

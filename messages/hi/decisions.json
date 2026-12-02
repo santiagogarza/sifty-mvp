@@ -1,66 +1,66 @@
 {
-  "title": "Decisions",
-  "eyebrow": "Waiting on you",
-  "description": "Questions Sifty could not answer on its own, and things it noticed, in one place.",
+  "title": "फ़ैसले",
+  "eyebrow": "आपके इंतज़ार में",
+  "description": "वे सवाल जिनका जवाब Sifty खुद नहीं दे सका, और वे बातें जो उसने गौर कीं — सब एक जगह।",
   "waiting": {
-    "both": "{questions, plural, one {One question} other {# questions}} Sifty could not answer on its own, and {proposals, plural, one {one thing Sifty noticed about you} other {# things Sifty noticed about you}}. One tap each.",
-    "questions": "{questions, plural, one {One question} other {# questions}} Sifty could not answer on its own. One tap each, or let it decide.",
-    "proposals": "{proposals, plural, one {One thing Sifty noticed about you} other {# things Sifty noticed about you}}. Remember it, or not."
+    "both": "{questions, plural, one {एक सवाल, जिसका} other {# सवाल, जिनका}} जवाब Sifty खुद नहीं दे सका, और {proposals, plural, one {एक बात जो Sifty ने आपके बारे में गौर की} other {# बातें जो Sifty ने आपके बारे में गौर कीं}}। हर एक के लिए बस एक टैप।",
+    "questions": "{questions, plural, one {एक सवाल, जिसका} other {# सवाल, जिनका}} जवाब Sifty खुद नहीं दे सका। हर एक के लिए बस एक टैप, या उसे ही तय करने दें।",
+    "proposals": "{proposals, plural, one {एक बात जो Sifty ने आपके बारे में गौर की} other {# बातें जो Sifty ने आपके बारे में गौर कीं}}। याद रखवाएँ, या नहीं।"
   },
-  "loadError": "Could not load decisions — {error}",
+  "loadError": "फ़ैसले लोड नहीं हो सके — {error}",
   "link": {
-    "answered": "Answered — Sifty is re-sifting with your reply.",
-    "dismissed": "Dismissed — Sifty kept its own read.",
-    "used": "That question was already answered.",
-    "gone": "That question is no longer open.",
-    "busy": "Too many taps in a minute — the question is still open below.",
-    "expired": "That link expired. Anything still open is listed here.",
-    "invalid": "That link is not valid. Anything still open is listed here."
+    "answered": "जवाब मिल गया — Sifty आपके जवाब के साथ फिर से छाँट रहा है।",
+    "dismissed": "खारिज किया — Sifty ने अपनी समझ बनाए रखी।",
+    "used": "इस सवाल का जवाब पहले ही दिया जा चुका है।",
+    "gone": "यह सवाल अब खुला नहीं है।",
+    "busy": "एक मिनट में बहुत ज़्यादा टैप — सवाल नीचे अभी भी खुला है।",
+    "expired": "इस लिंक की समय-सीमा खत्म हो गई। जो भी अभी खुला है, वह यहाँ दिख रहा है।",
+    "invalid": "यह लिंक सही नहीं है। जो भी अभी खुला है, वह यहाँ दिख रहा है।"
   },
   "inbox": {
-    "listLabel": "Decisions",
-    "noticedTitle": "Something Sifty noticed",
-    "untitledTask": "A task",
-    "rememberThis": "Remember this?",
-    "rationale": "From: “{rationale}”",
-    "remember": "Remember",
-    "notThis": "Not this",
-    "fallbackQuestion": "Sifty needs your input.",
-    "suggestedAnswers": "Suggested answers",
-    "placeholderOr": "Or type an answer…",
-    "placeholder": "Type an answer…",
-    "answerLabel": "Your answer",
-    "answer": "Answer",
-    "letSiftyDecide": "Let Sifty decide",
+    "listLabel": "फ़ैसले",
+    "noticedTitle": "Sifty ने कुछ गौर किया",
+    "untitledTask": "एक टास्क",
+    "rememberThis": "इसे याद रखें?",
+    "rationale": "स्रोत: “{rationale}”",
+    "remember": "याद रखें",
+    "notThis": "यह नहीं",
+    "fallbackQuestion": "Sifty को आपकी राय चाहिए।",
+    "suggestedAnswers": "सुझाए गए जवाब",
+    "placeholderOr": "या जवाब लिखें…",
+    "placeholder": "जवाब लिखें…",
+    "answerLabel": "आपका जवाब",
+    "answer": "जवाब दें",
+    "letSiftyDecide": "Sifty को तय करने दें",
     "toast": {
-      "remembered": "Remembered — Sifty will use it from the next sift on.",
-      "resifting": "Answered — Sifty is re-sifting “{title}”",
-      "answered": "Answered",
-      "noted": "Noted — Sifty won't suggest that again.",
-      "keptRead": "Sifty kept its own read of “{title}”. Re-sift the task anytime.",
-      "answerFailed": "Couldn’t send that answer. Try again.",
-      "dismissFailed": "Couldn’t skip that question. Try again."
+      "remembered": "याद रख लिया — Sifty अगली छँटाई से इसका इस्तेमाल करेगा।",
+      "resifting": "जवाब मिल गया — Sifty “{title}” को फिर से छाँट रहा है",
+      "answered": "जवाब दिया गया",
+      "noted": "नोट कर लिया — Sifty यह दोबारा नहीं सुझाएगा।",
+      "keptRead": "Sifty ने “{title}” के बारे में अपनी समझ बनाए रखी। टास्क को कभी भी फिर से छाँटें।",
+      "answerFailed": "जवाब नहीं भेजा जा सका। फिर से कोशिश करें।",
+      "dismissFailed": "सवाल छोड़ा नहीं जा सका। फिर से कोशिश करें।"
     },
     "keys": {
-      "move": "move",
-      "answer": "type an answer",
-      "pick": "pick an option",
-      "decide": "let Sifty decide"
+      "move": "ऊपर-नीचे जाएँ",
+      "answer": "जवाब लिखें",
+      "pick": "विकल्प चुनें",
+      "decide": "Sifty को तय करने दें"
     }
   },
   "empty": {
-    "title": "Nothing waiting on you.",
-    "subtitle": "Sifty only interrupts when a guess would be worse than a question.",
-    "questions": "<hl>Clarifying questions</hl> — when a sift is unsure what you meant, one short question shows up here instead of a wrong guess.",
-    "memory": "<hl>Memory suggestions</hl> — preferences Sifty notices in your edits, for you to keep or drop.",
-    "approvals": "<hl>Approvals</hl> — drafts and actions an agent prepared, waiting for your go-ahead."
+    "title": "आपके इंतज़ार में कुछ नहीं है।",
+    "subtitle": "Sifty तभी टोकता है जब अंदाज़ा लगाने से बेहतर सवाल पूछना हो।",
+    "questions": "<hl>स्पष्ट करने वाले सवाल</hl> — जब छँटाई के दौरान पक्का न हो कि आपका क्या मतलब था, तो गलत अंदाज़े की जगह यहाँ एक छोटा-सा सवाल आता है।",
+    "memory": "<hl>मेमोरी के सुझाव</hl> — आपके बदलावों से Sifty जो पसंद समझता है, उन्हें आप रखें या हटाएँ।",
+    "approvals": "<hl>मंज़ूरियाँ</hl> — एजेंट के तैयार किए ड्राफ़्ट और कार्रवाइयाँ, जो आपकी हरी झंडी का इंतज़ार कर रही हैं।"
   },
   "linkPage": {
     "title": "{label} — Sifty",
-    "answerLabel": "Answer “{option}”",
-    "dismissLabel": "Let Sifty decide",
-    "answerQuestion": "Send this answer to Sifty?",
-    "dismissQuestion": "Skip this question and keep Sifty’s own read of the task?",
-    "openInstead": "Open in Sifty instead"
+    "answerLabel": "जवाब “{option}”",
+    "dismissLabel": "Sifty को तय करने दें",
+    "answerQuestion": "यह जवाब Sifty को भेजें?",
+    "dismissQuestion": "यह सवाल छोड़ दें और टास्क के बारे में Sifty की अपनी समझ रहने दें?",
+    "openInstead": "इसके बजाय Sifty में खोलें"
   }
 }
