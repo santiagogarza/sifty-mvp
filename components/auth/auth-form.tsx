@@ -181,19 +181,6 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
               ? "Create account"
               : "Sign in"}
         </Button>
-        {mode === "sign-up" ? (
-          <p className="text-[12px] leading-[1.5] text-[var(--fg-muted)]">
-            By creating an account you agree to the{" "}
-            <Link href="/terms" className="underline underline-offset-2 hover:text-[var(--fg)]">
-              Terms
-            </Link>{" "}
-            and{" "}
-            <Link href="/privacy" className="underline underline-offset-2 hover:text-[var(--fg)]">
-              Privacy Policy
-            </Link>
-            .
-          </p>
-        ) : null}
       </form>
 
       {mode === "sign-in" ? (
@@ -208,7 +195,26 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
           {pending === "magic" ? "Sending link…" : "Email me a sign-in link instead"}
         </Button>
       ) : null}
+
+      {mode === "sign-up" ? <TermsNotice /> : null}
     </div>
+  );
+}
+
+function TermsNotice() {
+  const link = "underline underline-offset-2 hover:text-[var(--fg)]";
+  return (
+    <p data-testid="auth-terms" className="text-[12px] leading-[1.5] text-[var(--fg-muted)]">
+      By continuing, you agree to the{" "}
+      <Link href="/terms" target="_blank" rel="noopener noreferrer" className={link}>
+        Terms<span className="sr-only"> (opens in a new tab)</span>
+      </Link>{" "}
+      and{" "}
+      <Link href="/privacy" target="_blank" rel="noopener noreferrer" className={link}>
+        Privacy Policy<span className="sr-only"> (opens in a new tab)</span>
+      </Link>
+      .
+    </p>
   );
 }
 
