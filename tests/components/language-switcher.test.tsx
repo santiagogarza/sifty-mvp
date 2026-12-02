@@ -8,8 +8,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderWithIntl } from "../helpers/intl";
 
 const refresh = vi.fn();
+const replace = vi.fn();
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({ refresh, push: vi.fn(), replace: vi.fn() }),
+  useRouter: () => ({ refresh, push: vi.fn(), replace }),
   usePathname: () => "/",
 }));
 const setLocale = vi.fn(async (_locale: string) => {});
@@ -50,6 +51,19 @@ describe("LanguageSwitcher", () => {
     await user.click(screen.getByTestId("language-option-ar"));
     await waitFor(() => expect(refresh).toHaveBeenCalledTimes(1));
     expect(setLocale).toHaveBeenCalledWith("ar");
+  });
+
+  it("drops a ?lang= from the address so the new choice isn't overridden", async () => {
+    window.history.replaceState(null, "", "/pricing?lang=en&plan=pro#faq");
+    const user = userEvent.setup();
+    renderWithIntl(<LanguageSwitcher />);
+    await user.click(screen.getByTestId("language-switcher"));
+    await user.click(screen.getByTestId("language-option-es"));
+    await waitFor(() =>
+      expect(replace).toHaveBeenCalledWith("/pricing?plan=pro#faq", { scroll: false }),
+    );
+    expect(refresh).not.toHaveBeenCalled();
+    window.history.replaceState(null, "", "/");
   });
 
   it("is reachable from the marketing footer", () => {
