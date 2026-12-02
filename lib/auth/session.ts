@@ -4,7 +4,7 @@ import { isDemoSeedEnabled, seedDemoWorkspaceIfEmpty } from "@/lib/demo/seed-dem
 import type { UserProfile } from "@/lib/domain/types";
 import { TRIAL_DAYS, creatorSnapshot, withResolvedTier } from "@/lib/entitlements/entitlements";
 import { demoFlagEnabled } from "@/lib/env/production-guards";
-import { seedStarterWorkspaceIfEmpty } from "@/lib/onboarding/seed";
+import { VISITOR_TIME_ZONE_HEADER, seedStarterWorkspaceIfEmpty } from "@/lib/onboarding/seed";
 import { getSessionCookie } from "better-auth/cookies";
 import { headers } from "next/headers";
 import { AUTH_COOKIE_PREFIX, type Auth, getAuth } from "./auth";
@@ -164,7 +164,8 @@ async function bootstrapBypassUser(repos: Repos): Promise<UserProfile> {
   if (isDemoSeedEnabled()) {
     await seedDemoWorkspaceIfEmpty(repos, user.id);
   } else {
-    await seedStarterWorkspaceIfEmpty(repos, user.id);
+    const timeZone = (await resolveHeaders())?.get(VISITOR_TIME_ZONE_HEADER);
+    await seedStarterWorkspaceIfEmpty(repos, user.id, { timeZone });
   }
 
   return user;

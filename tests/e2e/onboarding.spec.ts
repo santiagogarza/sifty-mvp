@@ -15,7 +15,8 @@ test.describe.configure({ mode: "serial" });
 test("a new account sees three sifted examples, learns the free cap, and can remove them", async ({
   page,
 }) => {
-  await page.goto("/inbox", { waitUntil: "networkidle" });
+  // Sign-up lands on Today, so that is the first screen checked.
+  await page.goto("/today", { waitUntil: "networkidle" });
   const res = await page.request.get("/api/tasks");
   const { tasks } = (await res.json()) as { tasks: Array<{ title: string }> };
   const titles = tasks.map((t) => t.title).sort();
@@ -25,6 +26,15 @@ test("a new account sees three sifted examples, learns the free cap, and can rem
   );
   page.on("dialog", (d) => d.accept());
 
+  // Today opens with an example on it, calm: no warm "Urgent" pill.
+  const today = page.getByRole("listbox", { name: "Tasks" });
+  await expect(today.getByText("Reply to Dana about the venue deposit")).toBeVisible();
+  await expect(page.getByText("Nothing pressing today.")).toHaveCount(0);
+  await expect(today.getByTestId("priority-pill").first()).toBeAttached();
+  await expect(page.getByTestId("priority-pill").filter({ hasText: /Urgent/ })).toHaveCount(0);
+  await expect(page.locator('[data-testid="priority-pill"][data-bucket="do_now"]')).toHaveCount(0);
+
+  await page.goto("/inbox", { waitUntil: "networkidle" });
   const welcome = page.getByTestId("welcome-card");
   await expect(welcome).toBeVisible();
   await expect(welcome).toContainText("Sifty sifts it into a clear title");
@@ -36,7 +46,7 @@ test("a new account sees three sifted examples, learns the free cap, and can rem
   // The ambiguous example is flagged as low confidence in the list.
   await expect(list.getByTestId("confidence-pill")).toHaveAttribute("data-band", "low");
 
-  // The dated example is important, not urgent: it waits in Focus.
+  // Planned for today, it also sits in Focus with the work in progress.
   await page.goto("/focus", { waitUntil: "networkidle" });
   await expect(page.getByText("Reply to Dana about the venue deposit")).toBeVisible();
 

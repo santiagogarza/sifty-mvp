@@ -37,7 +37,11 @@ export interface StarterTask {
   };
 }
 
-export function starterTasks(): StarterTask[] {
+/**
+ * `today` is the user's calendar day (`YYYY-MM-DD`): the dated example is
+ * planned for it so the first screen, Today, is not empty.
+ */
+export function starterTasks(today: string = isoDaysFromNow(0)): StarterTask[] {
   const subtask = (title: string, order: number): Subtask => ({
     id: id("st"),
     title,
@@ -57,19 +61,18 @@ export function starterTasks(): StarterTask[] {
         lifecycle: "active",
         aiStatus: "ready",
         aiAttempts: 1,
-        // Important, not urgent: a first run should open calm, not on a
-        // warm "Urgent + important" chip. It waits in Focus with its date.
+        // Important, not urgent, so the first screen shows no warm "Urgent"
+        // pill. It is on Today because it is planned for today, not because
+        // of its priority.
         urgency: 0.4,
         importance: 0.7,
         effort: "quick",
-        // Two days out, never "today": the seed runs on the server, whose
-        // calendar day can differ from the user's.
-        due: isoDaysFromNow(2),
+        due: today,
         delegationCandidate: "self",
         confidence: 0.86,
         clarifyingQuestion: null,
         rationale:
-          "Someone is waiting on the answer, so it is important; Friday leaves room, so it is not urgent yet. Quick: one decision and one short reply.",
+          "Someone is waiting on the answer, so it is important; Friday leaves room, so it is not urgent yet. One short reply today keeps it that way.",
         subtasks: [],
       },
     },
