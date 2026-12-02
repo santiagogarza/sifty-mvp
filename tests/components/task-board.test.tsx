@@ -1,8 +1,12 @@
 // @vitest-environment jsdom
-import { TaskBoard } from "@/components/tasks/task-board";
+import {
+  BOARD_KEYBOARD_INSTRUCTIONS,
+  TaskBoard,
+  adjacentBoardColumn,
+} from "@/components/tasks/task-board";
 import type { Task } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /** Board cards mirror the list: a low-confidence task is flagged even with no other meta. */
@@ -123,5 +127,41 @@ describe("TaskBoard done cards (T13)", () => {
       (el) => el.textContent === "Yesterday",
     )!;
     expect(lateChip.className).toContain("--warn");
+  });
+});
+
+describe("TaskBoard keyboard", () => {
+  it("arrows step one column at a time and stop at the ends", () => {
+    expect(adjacentBoardColumn("inbox", "right")).toBe("active");
+    expect(adjacentBoardColumn("someday", "right")).toBe("done");
+    expect(adjacentBoardColumn("done", "right")).toBeNull();
+    expect(adjacentBoardColumn("active", "left")).toBe("inbox");
+    expect(adjacentBoardColumn("inbox", "left")).toBeNull();
+  });
+
+  it("describes the keys that actually work", () => {
+    render(<TaskBoard onOpen={vi.fn()} />);
+    const card = screen.getByText("Card low").closest("[aria-roledescription]")!;
+    const describedBy = card.getAttribute("aria-describedby")!;
+    expect(document.getElementById(describedBy)).toHaveTextContent(BOARD_KEYBOARD_INSTRUCTIONS);
+  });
+
+  it("Enter opens the task", () => {
+    const onOpen = vi.fn();
+    render(<TaskBoard onOpen={onOpen} />);
+    const card = screen.getByText("Card low").closest<HTMLElement>("[aria-roledescription]")!;
+    card.focus();
+    fireEvent.keyDown(card, { key: "Enter", code: "Enter" });
+    expect(onOpen).toHaveBeenCalledWith("low");
+  });
+
+  it("Space picks the card up instead of opening it", () => {
+    const onOpen = vi.fn();
+    render(<TaskBoard onOpen={onOpen} />);
+    const card = screen.getByText("Card low").closest<HTMLElement>("[aria-roledescription]")!;
+    card.focus();
+    fireEvent.keyDown(card, { key: " ", code: "Space" });
+    expect(onOpen).not.toHaveBeenCalled();
+    expect(screen.getByRole("status", { hidden: true })).toHaveTextContent("Picked up Card low");
   });
 });

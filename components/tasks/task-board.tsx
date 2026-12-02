@@ -3,16 +3,25 @@
 import { Badge } from "@/components/ui/badge";
 import { statusLabel } from "@/lib/domain/status";
 import type { Label, Task } from "@/lib/domain/types";
-import { type BoardColumn, type BoardLifecycle, selectBoardColumns } from "@/lib/store/selectors";
+import {
+  BOARD_LIFECYCLES,
+  type BoardColumn,
+  type BoardLifecycle,
+  selectBoardColumns,
+} from "@/lib/store/selectors";
 import { useStore } from "@/lib/store/store";
 import { cn } from "@/lib/utils/cn";
 import { formatRelativeDay, isOverdue, isToday } from "@/lib/utils/dates";
 import {
+  type Announcements,
   type CollisionDetection,
   DndContext,
   type DragEndEvent,
   DragOverlay,
   type DragStartEvent,
+  KeyboardCode,
+  type KeyboardCoordinateGetter,
+  KeyboardSensor,
   MouseSensor,
   TouchSensor,
   pointerWithin,
@@ -40,6 +49,8 @@ import { RepeatGlyph } from "./repeat-glyph";
  *    board can scroll horizontally without picking cards up.
  *  - The floating card is a DragOverlay clone; the source card dims in
  *    place, which keeps columns from reflowing mid-drag.
+ *  - Keyboard: Space picks a card up, Left/Right jump it a whole column,
+ *    Space drops, Escape cancels. Enter always opens the detail sheet.
  */
 
 const COLUMN_DOTS: Record<BoardLifecycle, string> = {
@@ -69,6 +80,44 @@ const collisionDetection: CollisionDetection = (args) => {
   return within.length > 0 ? within : rectIntersection(args);
 };
 
+/** The column one step left or right of `from`, or null at either end. */
+export function adjacentBoardColumn(
+  from: BoardLifecycle,
+  direction: "left" | "right",
+): BoardLifecycle | null {
+  const index = BOARD_LIFECYCLES.indexOf(from) + (direction === "right" ? 1 : -1);
+  return BOARD_LIFECYCLES[index] ?? null;
+}
+
+const CARD_INSET = 6;
+
+// Left/Right place the card just inside the neighbouring column so the
+// rect-intersection fallback lands on it; Up/Down do nothing because
+// in-column order is derived, not manual.
+const columnCoordinates: KeyboardCoordinateGetter = (event, { context }) => {
+  const direction =
+    event.code === KeyboardCode.Right ? "right" : event.code === KeyboardCode.Left ? "left" : null;
+  if (!direction) return undefined;
+  event.preventDefault();
+  const from = (context.over?.id ?? context.active?.data.current?.lifecycle) as
+    | BoardLifecycle
+    | undefined;
+  if (!from) return undefined;
+  const to = adjacentBoardColumn(from, direction);
+  const rect = to ? context.droppableRects.get(to) : undefined;
+  if (!rect) return undefined;
+  return { x: rect.left + CARD_INSET, y: rect.top + CARD_INSET };
+};
+
+export const BOARD_KEYBOARD_INSTRUCTIONS =
+  "Press Enter to open this task. To move it to another column, press Space, use the left and right arrow keys, then press Space again to drop it. Press Escape to cancel.";
+
+function columnName(id: unknown): string {
+  return BOARD_LIFECYCLES.includes(id as BoardLifecycle)
+    ? statusLabel(id as BoardLifecycle)
+    : "no column";
+}
+
 export function TaskBoard({
   onOpen,
   emptyState,
@@ -89,7 +138,37 @@ export function TaskBoard({
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
     useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 8 } }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: columnCoordinates,
+      keyboardCodes: {
+        start: [KeyboardCode.Space],
+        cancel: [KeyboardCode.Esc],
+        end: [KeyboardCode.Space, KeyboardCode.Enter],
+      },
+    }),
   );
+
+  // The first "over" fires right after pick-up for the card's own column;
+  // skipping repeats keeps it from replacing the pick-up instructions.
+  const lastOver = React.useRef<unknown>(null);
+  const titleOf = (id: unknown) => tasks.find((t) => t.id === id)?.title ?? "Task";
+  const announcements: Announcements = {
+    onDragStart: ({ active }) => {
+      lastOver.current = active.data.current?.lifecycle;
+      return `Picked up ${titleOf(active.id)} in ${columnName(active.data.current?.lifecycle)}. Use the left and right arrow keys to change columns, Space to drop, Escape to cancel.`;
+    },
+    onDragOver: ({ active, over }) => {
+      if (!over || over.id === lastOver.current) return undefined;
+      lastOver.current = over.id;
+      return `${titleOf(active.id)} is over ${columnName(over.id)}.`;
+    },
+    onDragEnd: ({ active, over }) =>
+      over
+        ? `${titleOf(active.id)} moved to ${columnName(over.id)}.`
+        : `${titleOf(active.id)} was not moved.`,
+    onDragCancel: ({ active }) =>
+      `Move cancelled. ${titleOf(active.id)} stays in ${columnName(active.data.current?.lifecycle)}.`,
+  };
 
   const onDragStart = (e: DragStartEvent) => setActiveId(String(e.active.id));
 
@@ -110,6 +189,10 @@ export function TaskBoard({
     <DndContext
       sensors={sensors}
       collisionDetection={collisionDetection}
+      accessibility={{
+        announcements,
+        screenReaderInstructions: { draggable: BOARD_KEYBOARD_INSTRUCTIONS },
+      }}
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
       onDragCancel={() => setActiveId(null)}
@@ -217,7 +300,10 @@ function BoardCard({
   labelMap: Map<string, Label>;
   onOpen: (id: string) => void;
 }) {
-  const { setNodeRef, listeners, attributes, isDragging } = useDraggable({ id: task.id });
+  const { setNodeRef, listeners, attributes, isDragging } = useDraggable({
+    id: task.id,
+    data: { lifecycle: task.lifecycle },
+  });
 
   return (
     <div
@@ -226,10 +312,15 @@ function BoardCard({
       {...attributes}
       onClick={() => onOpen(task.id)}
       onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
+        // Mid-drag keys belong to the keyboard sensor (Enter drops there);
+        // keys on focusable pills inside the card stay with the pill.
+        if (isDragging || e.target !== e.currentTarget) return;
+        if (e.key === "Enter") {
           e.preventDefault();
           onOpen(task.id);
+          return;
         }
+        listeners?.onKeyDown?.(e);
       }}
       className={cn("animate-fade-in [touch-action:manipulation]", isDragging && "opacity-35")}
     >
