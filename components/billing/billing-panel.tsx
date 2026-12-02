@@ -3,8 +3,10 @@
 import { RedeemInviteForm } from "@/components/billing/redeem-invite-form";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { proPriceLabel } from "@/lib/billing/plans";
 import type { Entitlement } from "@/lib/domain/types";
 import { FREE_SIFTS_PER_DAY, tierLabel, tierSummary } from "@/lib/entitlements/entitlements";
+import Link from "next/link";
 import * as React from "react";
 
 export function BillingPanel({
@@ -109,14 +111,26 @@ export function BillingPanel({
             {upgradeCopy(entitlement)}
           </p>
           {canCheckout ? (
-            <div className="flex gap-2 mt-4">
-              <Button variant="primary" disabled={pending} onClick={() => startCheckout("monthly")}>
-                Upgrade — Monthly
-              </Button>
-              <Button variant="ghost" disabled={pending} onClick={() => startCheckout("yearly")}>
-                Upgrade — Yearly
-              </Button>
-            </div>
+            <>
+              <div className="flex flex-wrap gap-2 mt-4">
+                <Button
+                  variant="primary"
+                  disabled={pending}
+                  onClick={() => startCheckout("monthly")}
+                >
+                  Upgrade — {proPriceLabel("monthly")}
+                </Button>
+                <Button variant="ghost" disabled={pending} onClick={() => startCheckout("yearly")}>
+                  Upgrade — {proPriceLabel("yearly")}
+                </Button>
+              </div>
+              <Link
+                href="/pricing"
+                className="mt-2 inline-flex min-h-6 items-center text-[13px] text-[var(--fg-muted)] underline-offset-4 hover:text-[var(--fg)] hover:underline"
+              >
+                Compare plans
+              </Link>
+            </>
           ) : null}
           {hasSubscription ? (
             <Button variant="ghost" disabled={pending} onClick={openPortal} className="mt-3">

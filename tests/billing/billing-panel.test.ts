@@ -40,14 +40,18 @@ describe("BillingPanel", () => {
     renderPanel({ entitlement: ent("free", { siftsToday: 2 }) });
     expect(screen.getByText("Free")).toBeInTheDocument();
     expect(screen.getByText(/3 of 5 free sifts left today/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Upgrade — Monthly/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Upgrade — Yearly/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Upgrade — $10/month" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Upgrade — $96/year (save 20%)" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Compare plans" })).toHaveAttribute("href", "/pricing");
     expect(screen.queryByRole("button", { name: /Manage subscription/ })).toBeNull();
   });
 
   it("pro: no upgrade buttons, portal available", () => {
     renderPanel({ entitlement: ent("pro"), hasSubscription: true, subscriptionActive: true });
     expect(screen.queryByRole("button", { name: /Upgrade/ })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Compare plans" })).toBeNull();
     expect(screen.getByRole("button", { name: /Manage subscription/ })).toBeInTheDocument();
   });
 
@@ -62,7 +66,7 @@ describe("BillingPanel", () => {
     renderPanel({
       entitlement: ent("comped", { compedUntil: new Date(Date.now() + 864e5).toISOString() }),
     });
-    expect(screen.getByRole("button", { name: /Upgrade — Monthly/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Upgrade — $10/month" })).toBeInTheDocument();
   });
 
   it("creator: no billing section at all", () => {

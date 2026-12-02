@@ -1,4 +1,5 @@
 import type { Repos } from "@/lib/db/repos";
+import { openClarifyingQuestion } from "@/lib/decisions/service";
 import { demoFlagEnabled } from "@/lib/env/production-guards";
 import { id as makeId } from "@/lib/utils/ids";
 import { DEFAULT_LABELS, demoMemories, demoTasks, isoDaysAgo } from "./demo-data";
@@ -64,7 +65,23 @@ export async function seedDemoWorkspaceIfEmpty(repos: Repos, userId: string): Pr
       const labelIds = demo.labelNames
         .map((name) => labelIdsByName.get(name))
         .filter((id): id is string => !!id);
-      await repos.tasks.update(userId, created.id, { ...demo.patch, labelIds });
+      const question = demo.patch.clarifyingQuestion;
+      if (!question || !demo.questionOptions) {
+        await repos.tasks.update(userId, created.id, { ...demo.patch, labelIds });
+        return;
+      }
+      // The asking sift must own the task, as after a real sift, so an
+      // answer or "Let Sifty decide" takes the same path it would in use.
+      const siftId = makeId("sift");
+      await repos.tasks.update(userId, created.id, { ...demo.patch, labelIds, siftId });
+      await openClarifyingQuestion(repos, userId, {
+        id: makeId("decision"),
+        taskId: created.id,
+        siftId,
+        question,
+        options: demo.questionOptions,
+        confidence: demo.patch.confidence,
+      });
     }),
   );
 

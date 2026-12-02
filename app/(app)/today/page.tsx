@@ -4,16 +4,8 @@ import { PageShell } from "@/components/app-shell/page-shell";
 import { DailyPlanCard } from "@/components/tasks/daily-plan-card";
 import { TaskView } from "@/components/tasks/task-view";
 import { selectTodayTasks } from "@/lib/store/selectors";
+import { getTimeGreeting } from "@/lib/utils/dates";
 import * as React from "react";
-
-function getTimeGreeting(now: Date): string {
-  const hour = now.getHours();
-  if (hour < 5) return "Late one";
-  if (hour < 12) return "Good morning";
-  if (hour < 17) return "Good afternoon";
-  if (hour < 21) return "Good evening";
-  return "Late one";
-}
 
 function getDateLine(now: Date): string {
   return now.toLocaleDateString(undefined, {

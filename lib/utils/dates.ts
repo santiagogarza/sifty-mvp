@@ -156,3 +156,12 @@ export function formatExactTime(value: string | Date): string {
     minute: "2-digit",
   });
 }
+
+/** Today's eyebrow, by local hour: evening runs to midnight, then "Still up?" until 5. */
+export function getTimeGreeting(now: Date): string {
+  const hour = now.getHours();
+  if (hour < 5) return "Still up?";
+  if (hour < 12) return "Good morning";
+  if (hour < 17) return "Good afternoon";
+  return "Good evening";
+}

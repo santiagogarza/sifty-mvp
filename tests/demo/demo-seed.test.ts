@@ -54,6 +54,25 @@ describe("SIFTY_DEMO_SEED", () => {
     expect(done.every((t) => t.completedAt)).toBe(true);
   });
 
+  it("every seeded clarifying question is an open decision owned by the task's sift", async () => {
+    const repos = getTestRepos();
+    const userId = await signUp("demo-decisions@example.com");
+
+    const asking = (await repos.tasks.list(userId)).filter((t) => t.clarifyingQuestion);
+    const open = await repos.decisions.listOpen(userId, { limit: 50 });
+
+    expect(asking.length).toBeGreaterThan(0);
+    expect(open).toHaveLength(asking.length);
+    for (const task of asking) {
+      const decision = open.find((d) => d.taskId === task.id);
+      expect(decision?.kind).toBe("clarifying_question");
+      if (decision?.payload.kind !== "clarifying_question") throw new Error("wrong kind");
+      expect(decision.payload.question).toBe(task.clarifyingQuestion);
+      expect(decision.payload.options.length).toBeGreaterThan(1);
+      expect(decision.payload.siftId).toBe(task.siftId);
+    }
+  });
+
   it("never reseeds a workspace that already has data", async () => {
     const repos = getTestRepos();
     const userId = await signUp("demo2@example.com");

@@ -54,6 +54,11 @@ export interface SettingsAccount {
 
 export function SettingsClient({ account }: { account: SettingsAccount }) {
   const { theme, setTheme } = useTheme();
+  // The provider can read the stored theme before this subtree hydrates, so
+  // render the server's "system" until mounted.
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
+  const activeTheme = mounted ? theme : "system";
   const modelPreference = useStore((s) => s.modelPreference);
   const setModelPreference = useStore((s) => s.setModelPreference);
   const hydrated = useStore((s) => s.hydrated);
@@ -152,12 +157,13 @@ export function SettingsClient({ account }: { account: SettingsAccount }) {
             ] as const
           ).map((opt) => {
             const Icon = opt.icon;
-            const active = theme === opt.key;
+            const active = activeTheme === opt.key;
             return (
               <button
                 key={opt.key}
                 type="button"
                 onClick={() => setTheme(opt.key)}
+                aria-pressed={active}
                 className={cn(
                   "rounded-[var(--radius-md)] border px-3 py-3",
                   "flex flex-col items-start gap-2 text-left transition-colors",

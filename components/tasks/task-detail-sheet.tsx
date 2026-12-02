@@ -1343,8 +1343,20 @@ function SubtaskList({
   onAdd: (title: string) => void;
 }) {
   const [draft, setDraft] = React.useState("");
+  const listRef = React.useRef<HTMLDivElement>(null);
+  const addRef = React.useRef<HTMLInputElement>(null);
+  // After a keyboard removal the button unmounts and focus would fall back to
+  // the top of the sheet; keep it where the user was working instead.
+  const removeWithKeyboard = (index: number, id: string) => {
+    onRemove(id);
+    requestAnimationFrame(() => {
+      const buttons = listRef.current?.querySelectorAll<HTMLButtonElement>("[data-subtask-remove]");
+      const next = buttons?.[Math.min(index, (buttons?.length ?? 1) - 1)];
+      (next ?? addRef.current)?.focus();
+    });
+  };
   return (
-    <div className="flex flex-col gap-1">
+    <div ref={listRef} className="flex flex-col gap-1">
       {pending ? (
         <div className="flex flex-col gap-2.5 px-1.5 py-1" aria-hidden>
           <div className="flex items-center gap-2">
@@ -1357,7 +1369,7 @@ function SubtaskList({
           </div>
         </div>
       ) : null}
-      {subtasks.map((st) => (
+      {subtasks.map((st, index) => (
         <div
           key={st.id}
           className="group flex items-center gap-2 rounded-[var(--radius-sm)] px-1.5 py-1 hover:bg-[var(--surface-muted)]"
@@ -1383,9 +1395,21 @@ function SubtaskList({
           </span>
           <button
             type="button"
-            onClick={() => onRemove(st.id)}
-            className="opacity-0 group-hover:opacity-100 transition-opacity text-[var(--fg-subtle)] hover:text-[var(--warn)]"
-            aria-label="Remove subtask"
+            data-subtask-remove
+            onClick={(e) => {
+              // `detail` is 0 for a click synthesized from Enter or Space.
+              if (e.detail === 0) removeWithKeyboard(index, st.id);
+              else onRemove(st.id);
+            }}
+            className={cn(
+              "-my-1 -mr-1 size-6 shrink-0 inline-flex items-center justify-center rounded-[var(--radius-sm)]",
+              "text-[var(--fg-subtle)] hover:text-[var(--warn)] transition-opacity",
+              // Hover reveals it on desktop; touch has no hover, and
+              // keyboard focus must never land on something invisible.
+              "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
+            )}
+            aria-label={`Remove subtask: ${st.title}`}
           >
             <Trash2 size={12} />
           </button>
@@ -1395,6 +1419,7 @@ function SubtaskList({
         <div className="flex items-center gap-2 mt-1">
           <ArrowRight size={12} className="text-[var(--fg-subtle)]" />
           <input
+            ref={addRef}
             value={draft}
             maxLength={TASK_LIMITS.subtaskTitle}
             onChange={(e) => setDraft(e.target.value)}
