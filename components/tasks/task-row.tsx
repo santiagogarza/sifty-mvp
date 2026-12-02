@@ -2,7 +2,6 @@
 
 import { Badge } from "@/components/ui/badge";
 import { assigneeDisplayValue } from "@/lib/domain/assignee";
-import { priorityPillLabel } from "@/lib/domain/priority";
 import { recurrenceTitle } from "@/lib/domain/recurrence";
 import type { Label, Lifecycle, Task } from "@/lib/domain/types";
 import { useStore } from "@/lib/store/store";
@@ -10,7 +9,7 @@ import { cn } from "@/lib/utils/cn";
 import { formatRelativeDay, isOverdue, isToday } from "@/lib/utils/dates";
 import { Check } from "lucide-react";
 import * as React from "react";
-import { AiStatusInline, aiStatusText } from "./ai-status";
+import { AiStatusInline } from "./ai-status";
 import { ConfidencePill, confidenceBand, confidencePercent } from "./confidence-pill";
 import { PriorityPill } from "./priority-pill";
 import { RepeatGlyph } from "./repeat-glyph";
@@ -85,19 +84,20 @@ export const TaskRow = React.forwardRef<
   };
 
   const isDone = task.lifecycle === "done";
-  const descriptionId = React.useId();
-  // The option is named by its title alone; everything else the row shows is
-  // aria-hidden below and read from this description instead, so the name
-  // still contains all of the row's visible (exposed) text (WCAG 2.5.3).
+  const id = React.useId();
+  const descriptionId = `${id}-description`;
+  // The option is named by the cells it shows, in order, so its name holds the
+  // row's visible text word for word (WCAG 2.5.3). Responsive-hidden badges sit
+  // inside always-rendered cells, which keeps them out of the name on phones.
+  const nameIds = [`${id}-priority`, `${id}-main`, `${id}-labels`, `${id}-meta`].join(" ");
+  // What the cells can't say on their own: done state, due wording, the
+  // confidence figure, labels and assignee hidden on phones, recurrence.
   const unsure = confidenceBand(task) === "low";
   const description = [
     ...(isDone
       ? ["Done"]
       : [
-          task.priorityBucket !== "unset" ? priorityPillLabel(task.priorityBucket) : null,
           dueLabel ? (overdue ? `Overdue, ${dueLabel}` : `Due ${dueLabel}`) : null,
-          task.nextAction,
-          aiStatusText(task.aiStatus, task.siftStage),
           unsure ? `Unsure, Sifty confidence ${confidencePercent(task.confidence)}%` : null,
         ]),
     taskLabels.length > 0 ? `Labels: ${taskLabels.map((l) => l.name).join(", ")}` : null,
@@ -111,7 +111,7 @@ export const TaskRow = React.forwardRef<
     <div
       ref={ref}
       role="option"
-      aria-label={task.title}
+      aria-labelledby={nameIds}
       aria-describedby={description ? descriptionId : undefined}
       aria-selected={selected}
       data-selected={selected || undefined}
@@ -143,13 +143,9 @@ export const TaskRow = React.forwardRef<
         selected && "bg-[var(--surface-hover)] shadow-[inset_2px_0_0_var(--accent)]",
       )}
     >
-      {/* Hidden from the a11y tree: an option's children are presentational, so the
-          option's own name stays the whole of its exposed text (WCAG 2.5.3). The
-          circle stays clickable, and `x` completes from the keyboard. */}
       <button
         type="button"
         tabIndex={-1}
-        aria-hidden
         onClick={onComplete}
         aria-label={isDone ? `Mark "${task.title}" as not done` : `Mark "${task.title}" as done`}
         className={cn(
@@ -176,12 +172,11 @@ export const TaskRow = React.forwardRef<
           {description}
         </span>
       ) : null}
-
       {/* An unranked task renders no pill; the empty cell keeps the title column aligned.
           On phones the cell fits the widest one-word label ("Important"), so
           every title starts at the same x whatever the word. */}
       <span
-        aria-hidden
+        id={`${id}-priority`}
         data-testid="priority-cell"
         className="flex min-w-18 items-center sm:min-w-[6px]"
       >
@@ -193,8 +188,9 @@ export const TaskRow = React.forwardRef<
           className={isDone ? "grayscale" : undefined}
         />
       </span>
-
-      <div className="min-w-0">
+      {/* Spaces between pieces: flex and grid drop them from layout, but axe
+          joins visible text without them and then can't match the name. */}{" "}
+      <div id={`${id}-main`} className="min-w-0">
         <div className="flex min-w-0 items-baseline gap-2">
           <span
             className={cn(
@@ -205,40 +201,40 @@ export const TaskRow = React.forwardRef<
             )}
           >
             {task.title}
-          </span>
-          <span aria-hidden className="contents">
-            <AiStatusInline status={task.aiStatus} stage={task.siftStage} />
-            <ConfidencePill task={task} compact tabIndex={-1} />
-          </span>
-        </div>
+          </span>{" "}
+          <AiStatusInline status={task.aiStatus} stage={task.siftStage} />{" "}
+          <ConfidencePill task={task} compact tabIndex={-1} />
+        </div>{" "}
         {task.nextAction && !isDone ? (
-          <div aria-hidden className="truncate text-[12px] text-[var(--fg-muted)] mt-0.5">
+          <div className="truncate text-[12px] text-[var(--fg-muted)] mt-0.5">
             {task.nextAction}
           </div>
         ) : null}
-      </div>
-
-      <div
-        aria-hidden
-        className="hidden sm:flex items-center gap-1.5 max-w-[220px] overflow-hidden"
-      >
-        {taskLabels.slice(0, 2).map((label) => (
-          <Badge key={label.id} tone={label.tone}>
-            {label.name}
-          </Badge>
-        ))}
-        {taskLabels.length > 2 ? (
-          <span className="text-[11px] text-[var(--fg-subtle)]">+{taskLabels.length - 2}</span>
-        ) : null}
-      </div>
-
-      <div aria-hidden className="flex items-center gap-2 justify-end">
+      </div>{" "}
+      <span id={`${id}-labels`} className="contents">
+        <div className="hidden sm:flex items-center gap-1.5 max-w-[220px] overflow-hidden">
+          {taskLabels.slice(0, 2).map((label) => (
+            <React.Fragment key={label.id}>
+              <Badge tone={label.tone}>{label.name}</Badge>{" "}
+            </React.Fragment>
+          ))}
+          {taskLabels.length > 2 ? (
+            <span className="text-[11px] text-[var(--fg-subtle)]">+{taskLabels.length - 2}</span>
+          ) : null}
+        </div>
+      </span>{" "}
+      <div id={`${id}-meta`} className="flex items-center gap-2 justify-end">
         {assignee ? (
           <Badge tone="neutral" variant="outline" className="hidden sm:inline-flex max-w-[120px]">
             <span className="truncate">{assignee}</span>
           </Badge>
+        ) : null}{" "}
+        {/* An icon with no visible words: in the name it would split the row's text. */}
+        {task.recurrence ? (
+          <span aria-hidden className="contents">
+            <RepeatGlyph rule={task.recurrence} />
+          </span>
         ) : null}
-        {task.recurrence ? <RepeatGlyph rule={task.recurrence} /> : null}
         {dueLabel ? (
           <Badge tone={dueTone} variant={dueTone === "neutral" ? "outline" : "soft"}>
             {dueLabel}
