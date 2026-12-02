@@ -22,3 +22,30 @@ test("capture keeps its actions on screen on a landscape phone", async ({ page }
   });
   await page.keyboard.press("Escape");
 });
+
+test("sidebar and top bar run into the side safe areas on a notched landscape phone", async ({
+  page,
+  context,
+}) => {
+  const cdp = await context.newCDPSession(page);
+  await cdp.send("Emulation.setSafeAreaInsetsOverride", {
+    insets: { top: 0, left: 47, right: 47, bottom: 21 },
+  });
+  await gotoApp(page, "/today");
+
+  const sidebar = await page.locator("aside").first().boundingBox();
+  expect(sidebar?.x).toBe(0);
+
+  const header = page.locator("main > header");
+  const headerBox = await header.boundingBox();
+  expect(headerBox).not.toBeNull();
+  expect((headerBox?.x ?? 0) + (headerBox?.width ?? 0)).toBe(844);
+
+  const capture = await header.getByRole("button", { name: "Capture task" }).boundingBox();
+  expect((capture?.x ?? 0) + (capture?.width ?? 0)).toBeLessThanOrEqual(844 - 47);
+
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(0);
+});
