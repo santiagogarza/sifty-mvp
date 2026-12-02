@@ -6,6 +6,7 @@ import { TaskDetailSheet } from "@/components/tasks/task-detail-sheet";
 import { Toaster } from "@/components/ui/toast";
 import { STATUS_VIEWS } from "@/lib/domain/status";
 import type { Lifecycle } from "@/lib/domain/types";
+import { useStore } from "@/lib/store/store";
 import { useServerSync } from "@/lib/store/sync";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import * as React from "react";
@@ -164,11 +165,14 @@ const MAIN_ID = "main-content";
 const TASK_VIEW_HREFS = ["/today", ...STATUS_VIEWS.map((v) => v.href)];
 
 /**
- * First Tab stop on every app page. On a task view it lands on the list
- * (where j/k/x work); elsewhere, and on the board, on the page content.
+ * First Tab stop on every app page. On a task view in list mode it lands
+ * on the list (where j/k/x work); elsewhere, and on the board, it says
+ * "content" and lands on the page content.
  */
 function SkipLink({ pathname }: { pathname: string | null }) {
-  const onTaskView = TASK_VIEW_HREFS.some((href) => pathname === href);
+  const hydrated = useStore((s) => s.hydrated);
+  const board = useStore((s) => s.viewMode === "board");
+  const toTasks = TASK_VIEW_HREFS.some((href) => pathname === href) && !(hydrated && board);
   return (
     <a
       href={`#${MAIN_ID}`}
@@ -183,7 +187,7 @@ function SkipLink({ pathname }: { pathname: string | null }) {
       focus:rounded-[var(--radius-md)] focus:border focus:border-[var(--border-strong)]
       focus:bg-[var(--bg-elevated)] focus:px-3.5 focus:py-2 focus:text-[13px] focus:text-[var(--fg)] focus:shadow-sm"
     >
-      {onTaskView ? "Skip to tasks" : "Skip to content"}
+      {toTasks ? "Skip to tasks" : "Skip to content"}
     </a>
   );
 }

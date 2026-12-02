@@ -158,7 +158,7 @@ export const TaskRow = React.forwardRef<
             {task.title}
           </span>
           <AiStatusInline status={task.aiStatus} stage={task.siftStage} />
-          <ConfidencePill task={task} compact />
+          <ConfidencePill task={task} compact tabIndex={-1} />
         </div>
         {task.nextAction && !isDone ? (
           <div className="truncate text-[12px] text-[var(--fg-muted)] mt-0.5">

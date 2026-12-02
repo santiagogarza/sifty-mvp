@@ -56,7 +56,6 @@ export function TaskList({
   autoFocus?: boolean;
 }) {
   const labels = useStore((s) => s.labels);
-  const updateTask = useStore((s) => s.updateTask);
   const [activeIndex, setActiveIndex] = React.useState<number>(-1);
   const listRef = React.useRef<HTMLDivElement>(null);
   const rowRefs = React.useRef<(HTMLDivElement | null)[]>([]);
@@ -179,7 +178,7 @@ export function TaskList({
       const t = tasks[activeIndex];
       if (!t) return;
       e.preventDefault();
-      updateTask(t.id, { lifecycle: t.lifecycle === "done" ? "active" : "done" });
+      toggleCompleteWithUndo(t);
     }
   };
 
@@ -430,6 +429,28 @@ export function snoozeTask(task: Task, preset: SnoozePreset): void {
       run: () => updateTask(task.id, { due: previousDue }, { editedFields: ["due"] }),
     },
   });
+}
+
+/**
+ * `x`: the keyboard twin of the row's circle. A single key is easy to
+ * mis-press, so it confirms with an undoable toast that puts the task back
+ * in the status it came from (the ghost alone is mouse-only and brief).
+ */
+export function toggleCompleteWithUndo(task: Task): void {
+  const { updateTask } = useStore.getState();
+  const previous = task.lifecycle;
+  const completing = previous !== "done";
+  updateTask(task.id, { lifecycle: completing ? "done" : "active" });
+  toast(`${completing ? "Completed" : "Reopened"} "${shortTitle(task.title)}"`, {
+    action: {
+      label: "Undo",
+      run: () => updateTask(task.id, { lifecycle: previous }),
+    },
+  });
+}
+
+function shortTitle(title: string): string {
+  return title.length > 48 ? `${title.slice(0, 47).trimEnd()}…` : title;
 }
 
 interface CompletionGhost {
