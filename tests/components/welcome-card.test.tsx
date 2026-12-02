@@ -102,6 +102,10 @@ describe("WelcomeCard", () => {
     expect(card).toHaveTextContent(/Free accounts get 5 sifts a day/);
     expect(card).toHaveTextContent(/first 30 days/);
 
+    // Which hint shows is CSS (`pointer: fine` vs coarse); both are in the markup.
+    expect(screen.getByText("C").closest("span.pointer-fine\\:inline")).not.toBeNull();
+    expect(screen.getByText("tap +")).toHaveClass("pointer-fine:hidden");
+
     await user.click(screen.getByRole("button", { name: "Capture your first task" }));
     expect(openCapture).toHaveBeenCalledTimes(1);
   });

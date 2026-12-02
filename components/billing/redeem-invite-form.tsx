@@ -130,7 +130,7 @@ export function RedeemInviteForm({
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? "invite-code-error" : undefined}
         />
-        <Button type="submit" variant="primary" disabled={pending}>
+        <Button type="submit" variant="secondary" disabled={pending}>
           {pending ? "Redeeming…" : "Redeem"}
         </Button>
       </div>

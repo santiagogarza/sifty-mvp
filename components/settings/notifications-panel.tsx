@@ -1,8 +1,10 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import type { NotificationPreferencesInput } from "@/lib/db/repos/types";
-import { DEFAULT_PREFERENCES, type ResolvedPreferences } from "@/lib/notifications/preferences";
+import { DEFAULT_PREFERENCES } from "@/lib/notifications/preferences";
+import type { PreferencesView } from "@/lib/notifications/preferences-view";
 import {
   PushPermissionDeniedError,
   getCurrentSubscription,
@@ -16,24 +18,7 @@ import { cn } from "@/lib/utils/cn";
 import { Bell, BellOff, Check, Mail } from "lucide-react";
 import * as React from "react";
 
-interface PreferencesResponse {
-  preferences: ResolvedPreferences;
-  pushConfigured: boolean;
-  pushSubscriptions: Array<{
-    id: string;
-    endpoint: string;
-    userAgent: string | null;
-    createdAt: string;
-    lastUsedAt: string | null;
-  }>;
-  recentSends: Array<{
-    kind: string;
-    channel: string;
-    periodKey: string;
-    status: string;
-    sentAt: string | null;
-  }>;
-}
+type PreferencesResponse = PreferencesView;
 
 type SaveState = "idle" | "saving" | "saved" | "error";
 type SaveSection = "channels" | "schedule";
@@ -60,15 +45,21 @@ export function NotificationsPanel({
   email,
   vapidPublicKey,
   unsubscribed,
+  initialData = null,
 }: {
   email: string;
   /** Null when the server has no VAPID keys: push is hidden. */
   vapidPublicKey: string | null;
   unsubscribed: string | null;
+  /** Read by the page on the server; null falls back to fetching on mount. */
+  initialData?: PreferencesResponse | null;
 }) {
-  const [data, setData] = React.useState<PreferencesResponse | null>(null);
-  const [prefs, setPrefs] = React.useState<NotificationPreferencesInput | null>(null);
-  const [saved, setSaved] = React.useState(false);
+  const initial = initialData ? splitPreferences(initialData) : null;
+  const [data, setData] = React.useState<PreferencesResponse | null>(initialData);
+  const [prefs, setPrefs] = React.useState<NotificationPreferencesInput | null>(
+    initial?.prefs ?? null,
+  );
+  const [saved, setSaved] = React.useState(initial?.saved ?? false);
   const [saveState, setSaveState] = React.useState<SaveState>("idle");
   const [loadError, setLoadError] = React.useState(false);
   /** Which section's heading carries the save-failure message. */
@@ -77,28 +68,34 @@ export function NotificationsPanel({
   const [pushMessage, setPushMessage] = React.useState<string | null>(null);
   const [thisDeviceSubscribed, setThisDeviceSubscribed] = React.useState(false);
   /** What the server holds; a rejected autosave rolls the controls back to it. */
-  const lastSaved = React.useRef<NotificationPreferencesInput | null>(null);
-  const detectedZone = React.useMemo(() => {
-    try {
-      return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-    } catch {
-      return "UTC";
-    }
-  }, []);
-  const zones = React.useMemo(() => timeZoneOptions(detectedZone), [detectedZone]);
-  const support = React.useMemo(() => pushSupport(), []);
+  const lastSaved = React.useRef<NotificationPreferencesInput | null>(
+    initial?.saved ? initial.prefs : null,
+  );
+  // The browser's zone, push support, and zone list differ from the
+  // server's, so they wait for mount to keep the server render hydratable.
+  const [mounted, setMounted] = React.useState(false);
+  const detectedZone = React.useMemo(() => (mounted ? browserTimeZone() : null), [mounted]);
+  const currentZone = prefs?.timezone ?? null;
+  const zones = React.useMemo(
+    () => (detectedZone ? timeZoneOptions(detectedZone) : currentZone ? [currentZone] : []),
+    [detectedZone, currentZone],
+  );
+  const support = React.useMemo(() => (mounted ? pushSupport() : null), [mounted]);
+  // A never-saved account holds the server's placeholder zone until mount
+  // swaps in the browser's; showing it first would flash "UTC".
+  const zonePending = !saved && !mounted;
 
   const load = React.useCallback(async () => {
     const res = await fetch("/api/notifications/preferences", { credentials: "include" });
     if (!res.ok) throw new Error("Couldn't load notification settings.");
     const json = (await res.json()) as PreferencesResponse;
     setData(json);
-    const { saved: wasSaved, updatedAt: _u, ...rest } = json.preferences;
-    setSaved(wasSaved);
-    lastSaved.current = wasSaved ? rest : null;
+    const next = splitPreferences(json);
+    setSaved(next.saved);
+    lastSaved.current = next.saved ? next.prefs : null;
     // A fresh account gets the browser's zone pre-filled, not UTC.
-    setPrefs(wasSaved ? rest : { ...rest, timezone: detectedZone });
-  }, [detectedZone]);
+    setPrefs(next.saved ? next.prefs : { ...next.prefs, timezone: browserTimeZone() });
+  }, []);
 
   const tryLoad = React.useCallback(() => {
     setLoadError(false);
@@ -108,12 +105,20 @@ export function NotificationsPanel({
     });
   }, [load]);
 
+  const hasInitialData = initialData !== null;
   React.useEffect(() => {
-    tryLoad();
+    setMounted(true);
+    if (hasInitialData) {
+      setPrefs((current) =>
+        current && !lastSaved.current ? { ...current, timezone: browserTimeZone() } : current,
+      );
+    } else {
+      tryLoad();
+    }
     getCurrentSubscription()
       .then((s) => setThisDeviceSubscribed(!!s))
       .catch(() => undefined);
-  }, [tryLoad]);
+  }, [tryLoad, hasInitialData]);
 
   const save = React.useCallback(async (next: NotificationPreferencesInput) => {
     setSaveState("saving");
@@ -261,7 +266,9 @@ export function NotificationsPanel({
       );
     }
     return (
-      <div className="mt-6 text-[13px] text-[var(--fg-muted)]">Loading notification settings…</div>
+      <div className="mt-6">
+        <PanelSkeleton />
+      </div>
     );
   }
 
@@ -294,7 +301,7 @@ export function NotificationsPanel({
               variant="primary"
               size="sm"
               onClick={() => void save(prefs)}
-              disabled={saveState === "saving"}
+              disabled={zonePending || saveState === "saving"}
               data-testid="turn-on-reminders"
             >
               <Bell size={13} />
@@ -328,7 +335,7 @@ export function NotificationsPanel({
             title="Notifications on this device"
             detail={pushDetail(support, thisDeviceSubscribed, data.pushSubscriptions.length)}
             control={
-              support.ok ? (
+              support?.ok ? (
                 thisDeviceSubscribed ? (
                   <div className="flex items-center gap-1.5">
                     <Button variant="ghost" size="sm" onClick={sendTest} disabled={pushBusy}>
@@ -356,10 +363,10 @@ export function NotificationsPanel({
           <Row
             icon={BellOff}
             title="Notifications"
-            detail="Not set up on this server yet (VAPID keys missing). Email still works."
+            detail="Device notifications aren't available yet. Email still works."
           />
         )}
-        {showIosHint ? (
+        {mounted && showIosHint ? (
           <p className="mt-2 text-[12.5px] leading-[1.5] text-[var(--fg-muted)]">
             On iPhone and iPad, notifications only reach installed apps: tap{" "}
             <span className="text-[var(--fg)]">Share</span> →{" "}
@@ -384,17 +391,22 @@ export function NotificationsPanel({
             <div className="flex items-center gap-2">
               <select
                 aria-label="Time zone"
-                value={prefs.timezone}
+                value={zonePending ? "" : prefs.timezone}
                 onChange={(e) => update({ timezone: e.target.value })}
+                disabled={zonePending}
                 className={selectClass}
               >
-                {zones.map((z) => (
-                  <option key={z} value={z}>
-                    {z.replace(/_/g, " ")}
-                  </option>
-                ))}
+                {zonePending ? (
+                  <option value="">Detecting…</option>
+                ) : (
+                  zones.map((z) => (
+                    <option key={z} value={z}>
+                      {z.replace(/_/g, " ")}
+                    </option>
+                  ))
+                )}
               </select>
-              {prefs.timezone !== detectedZone ? (
+              {detectedZone && prefs.timezone !== detectedZone ? (
                 <Button variant="link" size="sm" onClick={() => update({ timezone: detectedZone })}>
                   Use {detectedZone.replace(/_/g, " ")}
                 </Button>
@@ -552,11 +564,11 @@ const selectClass =
   "h-8 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-2 text-[13px] text-[var(--fg)] disabled:opacity-40";
 
 function pushDetail(
-  support: ReturnType<typeof pushSupport>,
+  support: ReturnType<typeof pushSupport> | null,
   thisDevice: boolean,
   total: number,
 ): string {
-  if (!support.ok) {
+  if (support && !support.ok) {
     switch (support.reason) {
       case "ios_not_installed":
         return "Add Sifty to your Home Screen first — see below.";
@@ -763,4 +775,35 @@ function Notice({ tone, children }: { tone: "ok" | "warn" | "info"; children: Re
       {children}
     </div>
   );
+}
+
+/** Roughly the Channels and Schedule cards, so the page doesn't jump when they arrive. */
+function PanelSkeleton() {
+  return (
+    <div className="max-w-2xl">
+      <span className="sr-only">Loading notification settings…</span>
+      <Skeleton className="h-3 w-20" />
+      <Skeleton className="mt-3 h-3 w-[60%]" />
+      <Skeleton className="mt-4 h-[124px] w-full rounded-[var(--radius-md)]" />
+      <Skeleton className="mt-8 h-3 w-20" />
+      <Skeleton className="mt-3 h-3 w-[70%]" />
+      <Skeleton className="mt-4 h-[372px] w-full rounded-[var(--radius-md)]" />
+    </div>
+  );
+}
+
+function splitPreferences(view: PreferencesResponse): {
+  prefs: NotificationPreferencesInput;
+  saved: boolean;
+} {
+  const { saved, updatedAt: _u, ...prefs } = view.preferences;
+  return { prefs, saved };
+}
+
+function browserTimeZone(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  } catch {
+    return "UTC";
+  }
 }

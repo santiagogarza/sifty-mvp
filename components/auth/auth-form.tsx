@@ -183,13 +183,24 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
             autoComplete={mode === "sign-up" ? "new-password" : "current-password"}
             required
             aria-invalid={passwordInvalid || undefined}
-            aria-describedby={passwordInvalid ? "auth-error" : undefined}
+            aria-describedby={
+              [
+                passwordInvalid && "auth-error",
+                mode === "sign-up" && !passwordInvalid && "auth-password-hint",
+              ]
+                .filter(Boolean)
+                .join(" ") || undefined
+            }
             minLength={mode === "sign-up" ? 8 : undefined}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className="mt-1.5"
-            placeholder={mode === "sign-up" ? "At least 8 characters" : ""}
           />
+          {mode === "sign-up" ? (
+            <p id="auth-password-hint" className="mt-1.5 text-[12px] text-[var(--fg-muted)]">
+              At least 8 characters
+            </p>
+          ) : null}
         </div>
         {error ? (
           <div

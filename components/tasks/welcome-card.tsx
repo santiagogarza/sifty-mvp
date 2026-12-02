@@ -102,9 +102,13 @@ export function WelcomeCard({ here }: { here?: readonly Task[] }) {
         </p>
       ) : null}
       <p className="mt-1.5 max-w-prose text-[13.5px] leading-[1.55] text-[var(--fg-muted)]">
-        Capture anything in your own words — press <Kbd>C</Kbd>. Sifty sifts it into a clear title,
-        the next step, priority, effort, labels, and subtasks. Every field stays editable, and the
-        sheet shows why it decided what it did.
+        Capture anything in your own words —{" "}
+        <span className="hidden pointer-fine:inline">
+          press <Kbd>C</Kbd>
+        </span>
+        <span className="pointer-fine:hidden">tap +</span>. Sifty sifts it into a clear title, the
+        next step, priority, effort, labels, and subtasks. Every field stays editable, and the sheet
+        shows why it decided what it did.
       </p>
       <p className="mt-1.5 max-w-prose text-[13px] leading-[1.55] text-[var(--fg-muted)]">
         Capture is unlimited. Free accounts get {FREE_SIFTS_PER_DAY} sifts a day; your first{" "}

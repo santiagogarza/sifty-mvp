@@ -44,12 +44,17 @@ describe("seedStarterWorkspaceIfEmpty", () => {
       expect(task.confidence).toBeGreaterThan(0);
       expect(task.priorityBucket).not.toBe("unset");
     }
-    // One lands in Today (by priority, not by date — the server's calendar
-    // day may not be the user's), one has subtasks, one asks a question.
+    // A first run opens calm: none of the examples is urgent, so none is on
+    // Today by priority, and the dated one is never the server's "today"
+    // (which may not be the user's). It waits in Focus. One has subtasks,
+    // one asks a question.
     const dated = tasks.find((t) => t.lifecycle === "active" && t.due)!;
     expect(dated).toBeTruthy();
-    expect(dated.priorityBucket).toBe("do_now");
-    expect(isTodayTask(dated)).toBe(true);
+    expect(dated.priorityBucket).toBe("schedule");
+    expect(
+      tasks.some((t) => t.priorityBucket === "do_now" || t.priorityBucket === "delegate"),
+    ).toBe(false);
+    expect(tasks.some((t) => isTodayTask(t))).toBe(false);
     expect(isOverdue(dated.due)).toBe(false);
     expect(isToday(dated.due)).toBe(false);
     expect(tasks.some((t) => t.subtasks.length === 3)).toBe(true);
