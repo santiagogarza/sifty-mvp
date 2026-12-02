@@ -259,17 +259,10 @@ function DetailBody({
             {isDone ? <Check size={12} className="text-white" strokeWidth={3} /> : null}
           </button>
 
-          <input
+          <TitleField
             value={task.title}
-            maxLength={TASK_LIMITS.title}
-            onChange={(e) =>
-              updateTask(task.id, { title: e.target.value }, { editedFields: ["title"] })
-            }
-            className={cn(
-              "flex-1 bg-transparent text-[20px] leading-[1.25] font-medium tracking-[-0.015em]",
-              "border-0 focus:outline-none placeholder:text-[var(--fg-subtle)]",
-              isDone && "line-through text-[var(--fg-subtle)]",
-            )}
+            onChange={(title) => updateTask(task.id, { title }, { editedFields: ["title"] })}
+            done={isDone}
             placeholder={t("sheet.titlePlaceholder")}
           />
         </div>
@@ -485,6 +478,57 @@ function DetailBody({
 }
 
 /** True for a moment after triage lands, driving the staggered settle-in. */
+/**
+ * The title, one logical line. On phones it wraps and grows so a long title
+ * (or a longer translation) stays readable; from `sm` up it scrolls inside a
+ * single row like a plain input. Line breaks never reach the title.
+ */
+function TitleField({
+  value,
+  onChange,
+  done,
+  placeholder,
+}: {
+  value: string;
+  onChange: (title: string) => void;
+  done: boolean;
+  placeholder: string;
+}) {
+  const ref = React.useRef<HTMLTextAreaElement>(null);
+  const fit = React.useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight}px`;
+  }, []);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: refit whenever the text changes
+  React.useLayoutEffect(fit, [fit, value]);
+  React.useEffect(() => {
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [fit]);
+
+  return (
+    <textarea
+      ref={ref}
+      rows={1}
+      value={value}
+      maxLength={TASK_LIMITS.title}
+      onChange={(e) => onChange(e.target.value.replace(/[\r\n]+/g, " "))}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") e.preventDefault();
+      }}
+      className={cn(
+        "min-w-0 flex-1 resize-none overflow-hidden bg-transparent text-[20px] leading-[1.25] font-medium tracking-[-0.015em]",
+        "sm:whitespace-pre",
+        "border-0 focus:outline-none placeholder:text-[var(--fg-subtle)]",
+        done && "line-through text-[var(--fg-subtle)]",
+      )}
+      placeholder={placeholder}
+    />
+  );
+}
+
 function useJustFilled(aiStatus: Task["aiStatus"]): boolean {
   const prevRef = React.useRef(aiStatus);
   const [justFilled, setJustFilled] = React.useState(false);
