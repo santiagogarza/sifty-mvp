@@ -47,9 +47,10 @@ const PUBLIC_ROUTES = [
 
 /**
  * Known, deferred axe findings (listed in the mobile QA PR):
- * - nested-interactive: task rows are listbox options that contain their own
- *   buttons (complete, confidence). Fixing it means moving the list to a
- *   grid pattern, which is a design change rather than a QA fix.
+ * - nested-interactive: task rows (listbox options) and board cards (dnd-kit
+ *   role="button") contain their own buttons (complete, confidence). Fixing
+ *   it means a grid pattern or moving row actions out, which is a design
+ *   change rather than a QA fix.
  */
 const DEFERRED_AXE_RULES = ["nested-interactive"];
 
@@ -208,6 +209,22 @@ test.describe("touch targets and input sizing", () => {
       expect(await smallFonts(page)).toEqual([]);
     });
   }
+
+  test("the board view offers 44px targets and passes axe", async ({ page }) => {
+    await open(page, "/inbox");
+    await page.getByRole("button", { name: "Board view" }).click();
+    await expect(page.getByRole("button", { name: "Board view" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(await smallTargets(page)).toEqual([]);
+    await settleAnimations(page);
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .disableRules(DEFERRED_AXE_RULES)
+      .analyze();
+    expect(violations.map((v) => v.id)).toEqual([]);
+  });
 
   test("capture, palette, task sheet and shortcuts overlays", async ({ page }) => {
     const title = `Mobile targets ${Date.now()}`;
