@@ -52,6 +52,7 @@ function MemoryList({ memories }: { memories: Memory[] }) {
     <div className="flex flex-col gap-6">
       <div className="surface-card p-3">
         <Textarea
+          aria-label="New memory"
           value={draft}
           maxLength={MEMORY_LIMITS.text}
           onChange={(e) => setDraft(e.target.value)}
@@ -81,8 +82,9 @@ function MemoryList({ memories }: { memories: Memory[] }) {
               m.pinned && "border-[var(--accent)]/40",
             )}
           >
-            <Brain size={14} className="text-[var(--ai)] mt-0.5" />
+            <Brain size={14} className="text-[var(--ai)] mt-0.5 pointer-coarse:mt-3.5" />
             <textarea
+              aria-label="Memory"
               value={m.text}
               maxLength={MEMORY_LIMITS.text}
               onChange={(e) => update(m.id, { text: e.target.value })}
@@ -91,7 +93,7 @@ function MemoryList({ memories }: { memories: Memory[] }) {
                 // blank row around (or try to sync one).
                 if (!m.text.trim()) remove(m.id);
               }}
-              className="flex-1 bg-transparent text-[13.5px] leading-[1.5] text-[var(--fg)] focus:outline-none resize-none"
+              className="flex-1 bg-transparent text-[13.5px] leading-[1.5] text-[var(--fg)] focus:outline-none resize-none pointer-coarse:min-h-11 pointer-coarse:py-2.5 pointer-coarse:text-[16px]"
               rows={Math.min(5, Math.max(1, m.text.split("\n").length))}
             />
             <div className="flex items-center gap-1 shrink-0">
@@ -104,7 +106,7 @@ function MemoryList({ memories }: { memories: Memory[] }) {
                 type="button"
                 onClick={() => update(m.id, { pinned: !m.pinned })}
                 className={cn(
-                  "size-7 inline-flex items-center justify-center rounded-[var(--radius-sm)]",
+                  "size-7 inline-flex items-center justify-center rounded-[var(--radius-sm)] pointer-coarse:size-11",
                   "text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]",
                   m.pinned && "text-[var(--accent)]",
                 )}
@@ -115,7 +117,7 @@ function MemoryList({ memories }: { memories: Memory[] }) {
               <button
                 type="button"
                 onClick={() => remove(m.id)}
-                className="size-7 inline-flex items-center justify-center rounded-[var(--radius-sm)] text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--warn)]"
+                className="size-7 inline-flex items-center justify-center rounded-[var(--radius-sm)] text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--warn)] pointer-coarse:size-11"
                 aria-label="Delete memory"
               >
                 <Trash2 size={12} />

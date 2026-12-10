@@ -503,7 +503,7 @@ export function NotificationsPanel({
 }
 
 const selectClass =
-  "h-8 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-2 text-[13px] text-[var(--fg)] disabled:opacity-40";
+  "h-8 min-w-0 max-w-full rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-2 text-[13px] text-[var(--fg)] disabled:opacity-40 pointer-coarse:h-11 pointer-coarse:text-[16px]";
 
 function pushDetail(
   support: ReturnType<typeof pushSupport>,
@@ -588,7 +588,7 @@ function Switch({
       aria-label={label}
       onClick={() => onChange(!checked)}
       className={cn(
-        "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors",
+        "touch-hit relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
         checked
           ? "border-[var(--accent)] bg-[var(--accent)]"

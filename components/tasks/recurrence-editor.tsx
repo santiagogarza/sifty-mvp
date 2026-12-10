@@ -61,7 +61,7 @@ export function RecurrenceRow({ task }: { task: Task }) {
           data-testid="recurrence-row"
           className={cn(
             "flex w-full items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)]",
-            "px-3 py-2 text-left text-[13px] transition-colors hover:bg-[var(--surface-hover)]",
+            "px-3 py-2 text-left text-[13px] transition-colors hover:bg-[var(--surface-hover)] pointer-coarse:min-h-11",
           )}
         >
           <Repeat
@@ -252,7 +252,7 @@ function DayOfMonthInput({ value, onChange }: { value: number; onChange: (n: num
       }}
       onBlur={() => setDraft(String(value))}
       aria-label="Day of month"
-      className="w-16 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-2 py-1 text-[13px] text-num text-[var(--fg)]"
+      className="w-16 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-2 py-1 text-[13px] text-num text-[var(--fg)] pointer-coarse:min-h-11 pointer-coarse:text-[16px]"
     />
   );
 }
@@ -273,7 +273,7 @@ function OptionButton({
       aria-checked={selected}
       onClick={onClick}
       className={cn(
-        "flex items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-[13px] hover:bg-[var(--surface-hover)]",
+        "flex items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-[13px] hover:bg-[var(--surface-hover)] pointer-coarse:min-h-11",
         selected && "bg-[var(--surface-hover)]",
       )}
     >
@@ -301,7 +301,7 @@ function ModeOption({
       aria-checked={selected}
       onClick={onClick}
       className={cn(
-        "flex w-full items-start gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left hover:bg-[var(--surface-hover)]",
+        "flex w-full items-start gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left hover:bg-[var(--surface-hover)] pointer-coarse:min-h-11",
         selected && "bg-[var(--surface-hover)]",
       )}
     >
@@ -330,7 +330,7 @@ function ScopeOption({
       aria-checked={selected}
       onClick={onClick}
       className={cn(
-        "rounded-[var(--radius-sm)] px-2 py-1 text-[12.5px] transition-colors",
+        "rounded-[var(--radius-sm)] px-2 py-1 text-[12.5px] transition-colors pointer-coarse:min-h-11",
         selected
           ? "bg-[var(--bg-elevated)] text-[var(--fg)] shadow-sm"
           : "text-[var(--fg-muted)] hover:text-[var(--fg)]",

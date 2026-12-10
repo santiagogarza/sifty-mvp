@@ -56,7 +56,7 @@ export function Sidebar() {
         border-r border-[var(--border)] bg-[var(--bg-sunken)]/50
         relative z-10"
       >
-        <Link href="/today" className="flex items-center gap-2 px-2.5">
+        <Link href="/today" className="flex items-center gap-2 px-2.5 pointer-coarse:min-h-11">
           <SiftyMark />
           <span className="text-[15px] font-medium tracking-[-0.01em]">Sifty</span>
         </Link>
@@ -70,7 +70,7 @@ export function Sidebar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "group flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2 py-1.5",
+                  "group flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2 py-1.5 pointer-coarse:min-h-11",
                   "text-[13.5px] text-[var(--fg-muted)]",
                   "transition-colors duration-150 ease-[var(--ease-product)]",
                   "hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]",
@@ -95,7 +95,7 @@ export function Sidebar() {
             href="/decisions"
             data-testid="nav-decisions"
             className={cn(
-              "group flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2 py-1.5",
+              "group flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2 py-1.5 pointer-coarse:min-h-11",
               "text-[13.5px] text-[var(--fg-muted)]",
               "transition-colors duration-150 ease-[var(--ease-product)]",
               "hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]",
@@ -114,7 +114,7 @@ export function Sidebar() {
             <Link
               href="/memory"
               className={cn(
-                "flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2 py-1.5 text-[13.5px]",
+                "flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2 py-1.5 pointer-coarse:min-h-11 text-[13.5px]",
                 "text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]",
                 pathname === "/memory" && "bg-[var(--surface-muted)] text-[var(--fg)]",
               )}
@@ -125,7 +125,7 @@ export function Sidebar() {
             <Link
               href="/settings"
               className={cn(
-                "flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2 py-1.5 text-[13.5px]",
+                "flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2 py-1.5 pointer-coarse:min-h-11 text-[13.5px]",
                 "text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]",
                 pathname === "/settings" && "bg-[var(--surface-muted)] text-[var(--fg)]",
               )}

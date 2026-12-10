@@ -59,7 +59,7 @@ function ModeButton({
       aria-pressed={active}
       onClick={() => onSelect(mode)}
       className={cn(
-        "flex size-6 items-center justify-center rounded-[5px]",
+        "flex size-6 items-center justify-center rounded-[5px] pointer-coarse:size-11",
         "transition-colors duration-150 ease-[var(--ease-product)]",
         active
           ? "bg-[var(--surface-muted)] text-[var(--fg)] shadow-[inset_0_0_0_1px_var(--border-strong)]"

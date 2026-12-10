@@ -26,14 +26,14 @@ export function SiteFooter() {
             <Link
               key={l.href}
               href={l.href}
-              className="text-[var(--fg-muted)] hover:text-[var(--fg)] rounded-[4px]"
+              className="inline-flex items-center text-[var(--fg-muted)] hover:text-[var(--fg)] rounded-[4px] pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:justify-center"
             >
               {l.label}
             </Link>
           ))}
           <a
             href={`mailto:${support}`}
-            className="text-[var(--fg-muted)] hover:text-[var(--fg)] rounded-[4px]"
+            className="inline-flex items-center text-[var(--fg-muted)] hover:text-[var(--fg)] rounded-[4px] pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:justify-center"
           >
             Support
           </a>

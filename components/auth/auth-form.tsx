@@ -138,14 +138,14 @@ export function AuthForm({ mode, next, googleEnabled }: AuthFormProps) {
           </div>
         ) : null}
         <div>
-          <div className="flex items-baseline justify-between">
+          <div className="flex items-center justify-between">
             <label htmlFor="auth-password" className="text-[13px] text-[var(--fg-muted)]">
               Password
             </label>
             {mode === "sign-in" ? (
               <Link
                 href="/forgot-password"
-                className="text-[12px] text-[var(--fg-muted)] hover:text-[var(--fg)]"
+                className="inline-flex items-center text-[12px] text-[var(--fg-muted)] hover:text-[var(--fg)] pointer-coarse:min-h-11"
               >
                 Forgot password?
               </Link>

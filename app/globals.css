@@ -272,6 +272,21 @@ html:has([data-fixed-bottom]) {
   }
 }
 
+/* Grows a small control's touch target to 44×44 on touch screens with an
+   invisible ::after, without changing how it looks or flows. Only for
+   statically positioned controls (it makes the element relative). */
+@utility touch-hit {
+  @media (pointer: coarse) {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: min(0px, calc((100% - 44px) / 2));
+    }
+  }
+}
+
 /* Dialog placement against the *visible* viewport (--app-vv* come from
    ViewportSync), so an on-screen keyboard never hides a dialog's footer.
    In the components layer so a utility on the dialog still wins. */
