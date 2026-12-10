@@ -20,6 +20,7 @@ import {
   type Task,
   type TaskEditableField,
 } from "@/lib/domain/types";
+import { type ReviewSnapshot, clampReviewStep, snapshotTasks } from "@/lib/review/session";
 import { id } from "@/lib/utils/ids";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
@@ -67,6 +68,15 @@ export interface SyncHooks {
 /** How task pages render: linear list, or the kanban board. */
 export type TaskViewMode = "list" | "board";
 
+/** An in-progress weekly review on this device (`/review`). */
+export interface ReviewProgress {
+  /** Current step, 1-based. */
+  step: number;
+  startedAt: string;
+  /** Every task's status when the review started; the wrap-up diffs against it. */
+  snapshot: ReviewSnapshot;
+}
+
 let syncHooks: SyncHooks | null = null;
 
 export function registerSyncHooks(hooks: SyncHooks | null): void {
@@ -99,8 +109,15 @@ interface SiftyState {
    * recurring task's next instance belongs even when the push lands late.
    */
   completedFrom: Record<string, Lifecycle>;
+  /** Weekly review in progress, persisted so a reload resumes it; null when none. */
+  review: ReviewProgress | null;
 
   setHydrated: (v: boolean) => void;
+  /** Begin a review at step 1, snapshotting every task's current status. */
+  startReview: () => void;
+  setReviewStep: (step: number) => void;
+  /** Forget the review in progress ("Done reviewing", "Start over"). */
+  clearReview: () => void;
   setModelPreference: (preference: ModelPreference) => void;
   setViewMode: (mode: TaskViewMode) => void;
   dismissWelcome: () => void;
@@ -243,8 +260,20 @@ export const useStore = create<SiftyState>()(
         welcomeDismissed: false,
         instanceScope: {},
         completedFrom: {},
+        review: null,
 
         setHydrated: (v) => set({ hydrated: v }),
+        startReview: () =>
+          set((s) => ({
+            review: {
+              step: 1,
+              startedAt: new Date().toISOString(),
+              snapshot: snapshotTasks(s.tasks),
+            },
+          })),
+        setReviewStep: (step) =>
+          set((s) => (s.review ? { review: { ...s.review, step: clampReviewStep(step) } } : {})),
+        clearReview: () => set({ review: null }),
         setModelPreference: (preference) => set({ modelPreference: preference }),
         setViewMode: (mode) => set({ viewMode: mode }),
         dismissWelcome: () => set({ welcomeDismissed: true }),
@@ -633,6 +662,7 @@ export const useStore = create<SiftyState>()(
         modelPreference: s.modelPreference,
         viewMode: s.viewMode,
         welcomeDismissed: s.welcomeDismissed,
+        review: s.review,
       }),
       migrate: (persisted, version) => {
         const state = persisted as Partial<SiftyState>;
