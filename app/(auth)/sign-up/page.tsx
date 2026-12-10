@@ -23,7 +23,7 @@ export default async function SignUpPage({
         Already have an account?{" "}
         <Link
           href={params.next ? `/sign-in?next=${encodeURIComponent(params.next)}` : "/sign-in"}
-          className="text-[var(--accent)] hover:underline"
+          className="text-[var(--accent)] underline underline-offset-2 hover:opacity-80"
         >
           Sign in
         </Link>
