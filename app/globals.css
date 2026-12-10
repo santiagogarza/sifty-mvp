@@ -260,6 +260,34 @@ body::before {
   border-radius: 4px;
 }
 
+/* Focus and in-page scrolling keep targets clear of the sticky top bar and,
+   on phones, of the fixed bottom nav (hidden while the keyboard is up). */
+html:has([data-fixed-bottom]) {
+  scroll-padding-top: calc(3.5rem + env(safe-area-inset-top));
+}
+
+@media (max-width: 47.99rem) {
+  html:has([data-fixed-bottom]):not([data-keyboard]) {
+    scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Dialog placement against the *visible* viewport (--app-vv* come from
+   ViewportSync), so an on-screen keyboard never hides a dialog's footer.
+   In the components layer so a utility on the dialog still wins. */
+@layer components {
+  .dialog-top {
+    --dialog-offset: min(14dvh, calc(var(--app-vvh, 100dvh) * 0.14));
+    top: calc(var(--app-vv-top, 0px) + var(--dialog-offset));
+    max-height: calc(var(--app-vvh, 100dvh) - var(--dialog-offset) - 12px);
+  }
+
+  .dialog-center {
+    top: calc(var(--app-vv-top, 0px) + var(--app-vvh, 100dvh) / 2);
+    max-height: calc(var(--app-vvh, 100dvh) - 24px);
+  }
+}
+
 button,
 [role="button"] {
   cursor: default;

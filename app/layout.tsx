@@ -1,3 +1,4 @@
+import { ViewportSync } from "@/components/app-shell/viewport-sync";
 import { Analytics } from "@/components/observability/analytics";
 import { SentryClient } from "@/components/observability/sentry-client";
 import { BOTID_PROTECTED_ROUTES } from "@/lib/abuse/botid-routes";
@@ -46,6 +47,10 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  // The on-screen keyboard shrinks the layout instead of covering it, so
+  // fixed bars and dvh-sized panels stay above it (Chrome/Android; iOS is
+  // handled by ViewportSync).
+  interactiveWidget: "resizes-content",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -62,6 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-dvh">
         {children}
+        <ViewportSync />
         <SentryClient />
         <Analytics />
       </body>

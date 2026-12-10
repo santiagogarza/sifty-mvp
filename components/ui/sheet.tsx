@@ -42,8 +42,12 @@ export const SheetContent = React.forwardRef<
         ref={ref}
         className={cn(
           "fixed z-50",
-          "left-0 right-0 bottom-0 max-h-[88dvh] rounded-t-[var(--radius-xl)]",
+          // Mobile: a bottom sheet that rides above the on-screen keyboard
+          // and never grows past the visible viewport.
+          "left-0 right-0 bottom-[var(--app-kb,0px)] max-h-[min(88dvh,calc(var(--app-vvh,100dvh)-12px))] rounded-t-[var(--radius-xl)]",
+          "pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]",
           "sm:left-auto sm:bottom-0 sm:top-0 sm:right-0 sm:max-h-none sm:rounded-t-none sm:rounded-l-[var(--radius-xl)]",
+          "sm:pl-0 sm:pt-[env(safe-area-inset-top)]",
           "sm:w-[min(560px,90vw)]",
           "border-t sm:border-t-0 sm:border-l border-[var(--border-strong)]",
           "bg-[var(--bg-elevated)]",

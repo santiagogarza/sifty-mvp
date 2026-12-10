@@ -112,11 +112,11 @@ function AppFrameInner({
 
   return (
     <FrameContext.Provider value={value}>
-      <div className="relative flex min-h-dvh">
+      <div className="relative flex min-h-dvh pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
         <Sidebar />
         {/* @container lets the board view size itself against the main pane
             (100cqw) instead of the viewport, which the sidebar offsets. */}
-        <main className="relative z-0 flex-1 flex flex-col min-w-0 pb-[80px] md:pb-0 @container">
+        <main className="relative z-0 flex-1 flex flex-col min-w-0 pb-[calc(80px+env(safe-area-inset-bottom))] md:pb-0 @container">
           {notice}
           {children}
         </main>
@@ -159,7 +159,7 @@ function SyncNotice({ error, rejected }: { error: string | null; rejected: numbe
     <div
       role="status"
       data-testid="sync-notice"
-      className="fixed bottom-[92px] md:bottom-4 left-1/2 -translate-x-1/2 z-40 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur px-3.5 py-1.5 text-[12px] text-[var(--fg-muted)] shadow-sm"
+      className="fixed bottom-[calc(92px+env(safe-area-inset-bottom))] md:bottom-4 left-1/2 -translate-x-1/2 z-40 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur px-3.5 py-1.5 text-[12px] text-[var(--fg-muted)] shadow-sm"
     >
       {message}
     </div>

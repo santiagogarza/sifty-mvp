@@ -38,10 +38,15 @@ export function BottomNav({ onCapture }: { onCapture: () => void }) {
   ] as const;
 
   return (
+    // Hidden while the on-screen keyboard is up: it would otherwise sit on
+    // top of the keyboard and cover the field being typed in.
     <nav
-      className="md:hidden fixed bottom-0 inset-x-0 z-30
+      aria-label="Primary"
+      data-fixed-bottom
+      className="md:hidden fixed bottom-0 inset-x-0 z-30 in-data-[keyboard=open]:hidden
       border-t border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur
-      pb-[max(env(safe-area-inset-bottom),8px)] pt-2"
+      pb-[max(env(safe-area-inset-bottom),8px)] pt-2
+      pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"
     >
       <ul className="grid grid-cols-5 items-end px-2">
         {items.map((item, i) => {
@@ -68,7 +73,7 @@ export function BottomNav({ onCapture }: { onCapture: () => void }) {
               <Link
                 href={item.href}
                 className={cn(
-                  "flex flex-col items-center gap-1 px-3 py-1.5 rounded-[var(--radius-sm)]",
+                  "flex min-h-11 min-w-11 flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-[var(--radius-sm)]",
                   "text-[10.5px]",
                   active ? "text-[var(--fg)]" : "text-[var(--fg-subtle)]",
                 )}

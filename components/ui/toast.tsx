@@ -75,9 +75,10 @@ export function Toaster() {
       className={cn(
         "pointer-events-none fixed z-40 flex flex-col items-center gap-2",
         // Clear of the bottom nav and of the sync notice's slot (it sits
-        // 92px up and may wrap to two lines), so Undo is never painted over.
-        "bottom-[172px] left-1/2 -translate-x-1/2",
-        "md:bottom-4 md:left-auto md:right-4 md:translate-x-0 md:items-end",
+        // 92px up and may wrap to two lines), so Undo is never painted over;
+        // and above the on-screen keyboard when one is up.
+        "bottom-[calc(172px+env(safe-area-inset-bottom)+var(--app-kb,0px))] inset-x-4",
+        "md:bottom-4 md:left-auto md:right-4 md:items-end",
       )}
     >
       {toasts.map((t) => (
@@ -87,7 +88,7 @@ export function Toaster() {
           data-testid="toast"
           className={cn(
             "pointer-events-auto flex items-center gap-3 rounded-full border border-[var(--border)]",
-            "bg-[var(--bg-elevated)]/95 backdrop-blur pl-4 pr-1.5 py-1.5 shadow-sm",
+            "bg-[var(--bg-elevated)]/95 backdrop-blur pl-4 pr-1.5 py-1.5 shadow-sm pointer-coarse:py-0.5",
             "text-[12.5px] text-[var(--fg)] animate-fade-in",
           )}
         >
@@ -99,7 +100,7 @@ export function Toaster() {
                 t.action?.run();
                 dismissToast(t.id);
               }}
-              className="rounded-full px-2.5 py-1 text-[12.5px] font-medium text-[var(--accent)] hover:bg-[var(--accent-soft)]"
+              className="shrink-0 rounded-full px-2.5 py-1 text-[12.5px] font-medium text-[var(--accent)] hover:bg-[var(--accent-soft)] pointer-coarse:min-h-11 pointer-coarse:px-3.5"
             >
               {t.action.label}
             </button>
@@ -108,7 +109,7 @@ export function Toaster() {
             type="button"
             onClick={() => dismissToast(t.id)}
             aria-label="Dismiss"
-            className="rounded-full p-1 text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"
+            className="inline-flex shrink-0 items-center justify-center rounded-full p-1 text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)] pointer-coarse:size-11"
           >
             <X size={12} />
           </button>
