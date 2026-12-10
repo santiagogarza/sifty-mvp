@@ -83,6 +83,14 @@ describe("middleware", () => {
     expect(location.searchParams.get("next")).toBe("/decisions?focus=dec_1");
   });
 
+  it("gates the weekly review and returns there after sign-in", async () => {
+    const res = await middleware(new NextRequest("http://localhost/review"));
+    expect(res.status).toBe(307);
+    const location = new URL(res.headers.get("location") ?? "", "http://localhost");
+    expect(location.pathname).toBe("/sign-in");
+    expect(location.searchParams.get("next")).toBe("/review");
+  });
+
   it("leaves the public site pages open to signed-out visitors", async () => {
     for (const path of ["/", "/pricing", "/privacy", "/terms"]) {
       const res = await middleware(new NextRequest(`http://localhost${path}`));
