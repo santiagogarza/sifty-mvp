@@ -31,6 +31,7 @@ export function TaskView({
   emptyDescription,
   rightSlot,
   aboveList,
+  section,
 }: {
   eyebrow?: string;
   title: string;
@@ -41,6 +42,13 @@ export function TaskView({
   rightSlot?: React.ReactNode;
   /** Rendered between the welcome card and the list, in list mode only. */
   aboveList?: React.ReactNode;
+  /**
+   * Render as one section of a larger page (the weekly review): `header`
+   * replaces the page header, the list never switches to the board, the
+   * welcome card stays out, and the empty state is one muted line
+   * (`emptyTitle`). `title` names the list for assistive tech.
+   */
+  section?: { header: React.ReactNode; autoFocus: boolean };
 }) {
   const { openDetail, serverReady } = useFrame();
   const tasks = useStore((s) => s.tasks);
@@ -52,6 +60,26 @@ export function TaskView({
   // Local cache first; an empty cache waits for the first pull so a new
   // account never flashes "Inbox zero" before its starter tasks arrive.
   const ready = hydrated && (tasks.length > 0 || serverReady);
+
+  if (section) {
+    return (
+      <>
+        {section.header}
+        {!ready ? (
+          <TaskListSkeleton />
+        ) : (
+          <TaskList
+            tasks={visible}
+            onOpen={openDetail}
+            label={title}
+            autoFocus={section.autoFocus}
+            emptyState={<p className="py-2 text-[13.5px] text-[var(--fg-muted)]">{emptyTitle}</p>}
+          />
+        )}
+      </>
+    );
+  }
+
   const board = ready && viewMode === "board";
 
   const header = (
@@ -105,7 +133,7 @@ export function TaskView({
   );
 }
 
-function TaskListSkeleton() {
+export function TaskListSkeleton() {
   return (
     <div className="flex flex-col">
       {[0, 1, 2, 3].map((i) => (

@@ -44,10 +44,13 @@ export function TaskList({
   emptyState,
   onOpen,
   autoFocus = true,
+  label = "Tasks",
 }: {
   tasks: Task[];
   emptyState?: React.ReactNode;
   onOpen: (id: string) => void;
+  /** Accessible name of the listbox; distinct per list when a page has several. */
+  label?: string;
   /**
    * Focus the listbox once tasks exist so j/k work immediately. On by
    * default for page-level lists; turn off for embedded lists (e.g. the
@@ -218,7 +221,7 @@ export function TaskList({
       ref={listRef}
       role="listbox"
       tabIndex={0}
-      aria-label="Tasks"
+      aria-label={label}
       aria-multiselectable
       onKeyDown={onKeyDown}
       onPointerDown={(e) => {

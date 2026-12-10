@@ -5,10 +5,11 @@ import { STATUS_ICONS } from "@/components/tasks/status-icon";
 import { Tooltip, TooltipProvider } from "@/components/ui/tooltip";
 import { STATUS_VIEWS } from "@/lib/domain/status";
 import type { Lifecycle } from "@/lib/domain/types";
+import { REVIEW_STRINGS } from "@/lib/review/strings";
 import { type TaskCounts, useTaskCounts } from "@/lib/store/selectors";
 import { useStore } from "@/lib/store/store";
 import { cn } from "@/lib/utils/cn";
-import { Brain, MessageCircleQuestion, Settings, Sun } from "lucide-react";
+import { Brain, CalendarCheck, MessageCircleQuestion, Settings, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as React from "react";
@@ -47,6 +48,7 @@ export function Sidebar() {
         count: countKey ? counts[countKey] : undefined,
       };
     }),
+    { label: REVIEW_STRINGS.nav.label, href: "/review", icon: CalendarCheck },
   ];
 
   return (

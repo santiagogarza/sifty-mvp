@@ -41,6 +41,7 @@ const PROTECTED_PREFIXES = [
   "/inbox",
   "/waiting",
   "/someday",
+  "/review",
   "/done",
   "/decisions",
   "/memory",

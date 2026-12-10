@@ -3,7 +3,11 @@
 import { PageShell } from "@/components/app-shell/page-shell";
 import { DailyPlanCard } from "@/components/tasks/daily-plan-card";
 import { TaskView } from "@/components/tasks/task-view";
+import { buttonVariants } from "@/components/ui/button-variants";
+import { REVIEW_STRINGS } from "@/lib/review/strings";
 import { selectTodayTasks } from "@/lib/store/selectors";
+import { CalendarCheck } from "lucide-react";
+import Link from "next/link";
 import * as React from "react";
 
 function getTimeGreeting(now: Date): string {
@@ -44,6 +48,13 @@ export default function TodayPage() {
         emptyDescription="When something needs your attention, it'll show up here. Until then, enjoy the quiet."
         aboveList={<DailyPlanCard />}
       />
+      {/* Phones have no sidebar and Review has no bottom-nav slot. */}
+      <div className="md:hidden mt-8 mb-2 flex justify-center">
+        <Link href="/review" className={buttonVariants({ variant: "link", size: "lg" })}>
+          <CalendarCheck size={14} />
+          {REVIEW_STRINGS.nav.todayLink}
+        </Link>
+      </div>
     </PageShell>
   );
 }

@@ -6,11 +6,13 @@ import { STATUS_ICONS } from "@/components/tasks/status-icon";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Kbd } from "@/components/ui/kbd";
 import { STATUS_VIEWS } from "@/lib/domain/status";
+import { REVIEW_STRINGS } from "@/lib/review/strings";
 import { useStore } from "@/lib/store/store";
 import { cn } from "@/lib/utils/cn";
 import {
   ArrowRight,
   Brain,
+  CalendarCheck,
   Columns3,
   CreditCard,
   Keyboard,
@@ -82,6 +84,13 @@ export function CommandPalette({
           run: () => router.push(view.href),
         };
       }),
+      {
+        id: "start-review",
+        group: "navigate",
+        label: REVIEW_STRINGS.nav.command,
+        icon: <CalendarCheck size={14} />,
+        run: () => router.push("/review"),
+      },
       {
         id: "go-decisions",
         group: "navigate",
