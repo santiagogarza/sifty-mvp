@@ -268,7 +268,7 @@ function BoardCardContent({
   return (
     <div
       className={cn(
-        "surface-card rounded-[var(--radius-md)] px-2.5 py-2",
+        "surface-card rounded-[var(--radius-md)] px-2.5 py-2 pointer-coarse:min-h-11",
         "transition-shadow duration-150 ease-[var(--ease-product)]",
         overlay
           ? "shadow-lg border-[var(--border-strong)] scale-[1.02]"

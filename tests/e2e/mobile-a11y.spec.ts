@@ -211,8 +211,15 @@ test.describe("touch targets and input sizing", () => {
   }
 
   test("the board view offers 44px targets and passes axe", async ({ page }) => {
+    // A ready task with no pills or due date makes the shortest card.
+    const title = `Plain card ${Date.now()}`;
+    const created = await page.request.post("/api/tasks", {
+      data: { sourceText: title, aiStatus: "ready" },
+    });
+    expect(created.status()).toBe(201);
     await open(page, "/inbox");
     await page.getByRole("button", { name: "Board view" }).click();
+    await expect(page.getByRole("button", { name: new RegExp(title) })).toBeVisible();
     await expect(page.getByRole("button", { name: "Board view" })).toHaveAttribute(
       "aria-pressed",
       "true",
