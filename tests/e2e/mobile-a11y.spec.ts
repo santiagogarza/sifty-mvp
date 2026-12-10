@@ -1,0 +1,418 @@
+import AxeBuilder from "@axe-core/playwright";
+import { type Locator, type Page, expect, test } from "@playwright/test";
+import { gotoApp } from "./helpers";
+
+/**
+ * Mobile accessibility guardrails, run with touch emulation (iPhone 13
+ * metrics, coarse pointer) by the `mobile` Playwright project.
+ *
+ * - every visible control offers a 44×44 px touch target
+ * - text fields render at 16px or more, so iOS Safari doesn't zoom on focus
+ * - no horizontal overflow from 320px to 430px wide
+ * - with the on-screen keyboard up, the focused field and its submit button
+ *   stay visible and uncovered
+ * - axe finds no WCAG 2.2 A/AA violations
+ *
+ * The keyboard is simulated the way `interactive-widget=resizes-content`
+ * models it: the viewport loses the keyboard's height while a field is
+ * focused.
+ */
+
+const PORTRAIT = { width: 390, height: 844 };
+/** iOS keyboard height at 390pt wide, suggestion bar included. */
+const KEYBOARD = 346;
+
+const APP_ROUTES = [
+  "/today",
+  "/inbox",
+  "/focus",
+  "/waiting",
+  "/someday",
+  "/done",
+  "/decisions",
+  "/memory",
+  "/settings",
+  "/settings/billing",
+  "/settings/notifications",
+  "/redeem",
+];
+const PUBLIC_ROUTES = [
+  "/sign-in",
+  "/sign-up",
+  "/forgot-password",
+  "/pricing",
+  "/privacy",
+  "/terms",
+];
+
+/**
+ * Known, deferred axe findings (listed in the mobile QA PR):
+ * - nested-interactive: task rows are listbox options that contain their own
+ *   buttons (complete, confidence). Fixing it means moving the list to a
+ *   grid pattern, which is a design change rather than a QA fix.
+ */
+const DEFERRED_AXE_RULES = ["nested-interactive"];
+
+async function open(page: Page, path: string) {
+  if (APP_ROUTES.includes(path)) await gotoApp(page, path);
+  else await page.goto(path, { waitUntil: "networkidle" });
+  // The dev-only Next.js overlay button is not part of the product.
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll("nextjs-portal")) el.remove();
+  });
+}
+
+async function seedTask(page: Page, title: string) {
+  await gotoApp(page, "/inbox");
+  await page.keyboard.press("c");
+  await page.getByPlaceholder("What do you need to do?").fill(title);
+  await page.keyboard.press("ControlOrMeta+Enter");
+  // A capture opens the new task's sheet; close it before going on.
+  const dialog = page.getByRole("dialog");
+  await expect(page).toHaveURL(/[?&]task=/, { timeout: 30_000 });
+  await expect(page.getByTestId("task-detail-body")).toBeVisible();
+  // On a cold dev server the sheet can still be settling when Escape lands.
+  await expect(async () => {
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0, { timeout: 2_000 });
+  }).toPass({ timeout: 20_000 });
+  await expect(page.getByRole("option", { name: new RegExp(title) })).toBeVisible();
+}
+
+async function openTask(page: Page, title: string) {
+  await page.getByRole("option", { name: new RegExp(title) }).click();
+  const sheet = page.getByRole("dialog");
+  await expect(sheet).toBeVisible({ timeout: 30_000 });
+  // Let the slide-in finish before measuring.
+  await page.waitForTimeout(400);
+  return sheet;
+}
+
+/**
+ * Visible controls whose touch target (box plus any absolutely positioned
+ * ::before/::after hit area) is under 44×44. Links inside running text are
+ * exempt (WCAG 2.5.5 inline exception).
+ */
+async function smallTargets(page: Page, scope = "body") {
+  return page.evaluate((scopeSel) => {
+    const root = document.querySelector(scopeSel) ?? document.body;
+    const sel =
+      'a[href], button, input:not([type="hidden"]):not([type="range"]), select, textarea, [role="button"], [role="switch"], [role="checkbox"], [role="radio"], [role="option"], [role="tab"]';
+    const out: string[] = [];
+    for (const el of root.querySelectorAll<HTMLElement>(sel)) {
+      const r = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      if (r.width === 0 || r.height === 0 || cs.visibility === "hidden") continue;
+      // Visually hidden until focused (skip links).
+      if (r.width <= 1 && r.height <= 1) continue;
+      if (Number(cs.opacity) === 0 || el.closest("[inert]")) continue;
+      if (el.closest("[aria-hidden='true']") && !el.closest("[role='dialog']")) continue;
+      if (el.tagName === "A" && cs.display === "inline") {
+        const own = (el.textContent ?? "").trim().length;
+        const around = (el.parentElement?.textContent ?? "").trim().length;
+        if (around > own + 8) continue;
+      }
+      let { left, top, right, bottom } = r;
+      for (const pseudo of ["::before", "::after"]) {
+        const ps = getComputedStyle(el, pseudo);
+        if (ps.content === "none" || ps.position !== "absolute") continue;
+        const px = (v: string) => (v.endsWith("px") ? Number.parseFloat(v) : 0);
+        left = Math.min(left, r.left + px(ps.left));
+        top = Math.min(top, r.top + px(ps.top));
+        right = Math.max(right, r.right - px(ps.right));
+        bottom = Math.max(bottom, r.bottom - px(ps.bottom));
+      }
+      const w = Math.round(right - left);
+      const h = Math.round(bottom - top);
+      if (w < 44 || h < 44) {
+        const name =
+          el.getAttribute("aria-label") ||
+          (el.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 40) ||
+          el.getAttribute("placeholder") ||
+          el.tagName.toLowerCase();
+        out.push(`${el.tagName.toLowerCase()} "${name}" ${w}x${h}`);
+      }
+    }
+    return out;
+  }, scope);
+}
+
+async function smallFonts(page: Page) {
+  return page.evaluate(() =>
+    [...document.querySelectorAll<HTMLInputElement>("input, textarea, select")]
+      .filter((el) => el.getBoundingClientRect().width > 0)
+      .filter((el) => !["checkbox", "radio", "range", "hidden"].includes(el.type))
+      .map((el) => ({
+        name: el.getAttribute("aria-label") || el.placeholder || el.id || el.tagName,
+        size: Number.parseFloat(getComputedStyle(el).fontSize),
+      }))
+      .filter((f) => f.size < 16)
+      .map((f) => `${f.name} ${f.size}px`),
+  );
+}
+
+async function horizontalOverflow(page: Page) {
+  return page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+}
+
+/** Asserts the element is inside the visible viewport and nothing is drawn over its center. */
+async function expectVisibleAndUncovered(page: Page, locator: Locator) {
+  await expect(locator).toBeVisible();
+  const box = await locator.boundingBox();
+  const viewport = page.viewportSize();
+  expect(box, "element has a box").not.toBeNull();
+  if (!box || !viewport) return;
+  expect(box.y, "top edge inside the viewport").toBeGreaterThanOrEqual(0);
+  expect(box.y + box.height, "bottom edge above the keyboard").toBeLessThanOrEqual(viewport.height);
+  const coveredBy = await locator.evaluate((el) => {
+    // The Next.js dev indicator is not part of the app.
+    for (const portal of document.querySelectorAll("nextjs-portal")) portal.remove();
+    const r = el.getBoundingClientRect();
+    const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    if (hit && (hit === el || el.contains(hit) || hit.contains(el))) return null;
+    return hit
+      ? `${hit.tagName.toLowerCase()} "${hit.textContent?.trim().slice(0, 40)}"`
+      : "nothing";
+  });
+  expect(coveredBy, "nothing covers the element").toBeNull();
+}
+
+/** Lets entrance animations finish so axe measures settled colors, not a fade-in. */
+async function settleAnimations(page: Page) {
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getComputedTiming().endTime !== Number.POSITIVE_INFINITY)
+        .map((a) => a.finished.catch(() => undefined)),
+    ),
+  );
+}
+
+/** Opens the simulated keyboard: the viewport loses its height while a field is focused. */
+async function openKeyboard(page: Page) {
+  await page.setViewportSize({ width: PORTRAIT.width, height: PORTRAIT.height - KEYBOARD });
+  // ViewportSync reacts on the next frame and re-checks after the keyboard settles.
+  await page.waitForTimeout(450);
+}
+
+test.use({ viewport: PORTRAIT });
+
+test.describe("touch targets and input sizing", () => {
+  for (const path of [...APP_ROUTES, ...PUBLIC_ROUTES]) {
+    test(`${path} offers 44px targets and 16px fields`, async ({ page }) => {
+      await open(page, path);
+      expect(await smallTargets(page)).toEqual([]);
+      expect(await smallFonts(page)).toEqual([]);
+    });
+  }
+
+  test("capture, palette, task sheet and shortcuts overlays", async ({ page }) => {
+    const title = `Mobile targets ${Date.now()}`;
+    await seedTask(page, title);
+
+    await page.getByRole("button", { name: "Capture task" }).last().click();
+    await expect(page.getByPlaceholder("What do you need to do?")).toBeVisible();
+    expect(await smallTargets(page, "[role='dialog']")).toEqual([]);
+    expect(await smallFonts(page)).toEqual([]);
+    await page.keyboard.press("Escape");
+
+    await page.getByRole("button", { name: "Open command palette" }).click();
+    await expect(page.getByPlaceholder("Search or run a command…")).toBeVisible();
+    expect(await smallTargets(page, "[role='dialog']")).toEqual([]);
+    expect(await smallFonts(page)).toEqual([]);
+    await page.keyboard.press("Escape");
+
+    await openTask(page, title);
+    expect(await smallTargets(page, "[role='dialog']")).toEqual([]);
+    expect(await smallFonts(page)).toEqual([]);
+    await page.keyboard.press("Escape");
+
+    await page.keyboard.press("?");
+    await expect(page.getByRole("dialog")).toBeVisible();
+    expect(await smallTargets(page, "[role='dialog']")).toEqual([]);
+  });
+});
+
+test.describe("no horizontal overflow", () => {
+  test.describe.configure({ timeout: 240_000 });
+  for (const width of [320, 375, 390, 430]) {
+    test(`every screen fits ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 812 });
+      for (const path of [...APP_ROUTES, ...PUBLIC_ROUTES]) {
+        await open(page, path);
+        expect(await horizontalOverflow(page), path).toBeLessThanOrEqual(0);
+      }
+    });
+  }
+
+  test("landscape phones keep every screen within the width", async ({ page }) => {
+    await page.setViewportSize({ width: 667, height: 375 });
+    for (const path of [...APP_ROUTES, ...PUBLIC_ROUTES]) {
+      await open(page, path);
+      expect(await horizontalOverflow(page), path).toBeLessThanOrEqual(0);
+    }
+  });
+});
+
+test.describe("landscape phone, which gets the sidebar layout", () => {
+  test.describe.configure({ timeout: 240_000 });
+  test.use({ viewport: { width: 844, height: 390 } });
+
+  for (const theme of ["dark", "light"] as const) {
+    test(`app screens keep 44px targets and pass axe (${theme})`, async ({ page }) => {
+      await page.addInitScript((t) => localStorage.setItem("sifty.theme", t), theme);
+      const failures: string[] = [];
+      for (const path of APP_ROUTES) {
+        await open(page, path);
+        for (const target of await smallTargets(page)) failures.push(`${path} target ${target}`);
+        await settleAnimations(page);
+        const { violations } = await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+          .disableRules(DEFERRED_AXE_RULES)
+          .analyze();
+        for (const v of violations) {
+          // The Capture button's visible "C" is a shortcut hint (exposed as
+          // aria-keyshortcuts), not part of its label.
+          const nodes = v.nodes.filter(
+            (n) =>
+              !(v.id === "label-content-name-mismatch" && n.html.includes('aria-keyshortcuts="c"')),
+          );
+          if (nodes.length) {
+            failures.push(`${path} ${v.id}: ${nodes.map((n) => n.target.join(" ")).join(", ")}`);
+          }
+        }
+      }
+      expect(failures).toEqual([]);
+    });
+  }
+});
+
+test.describe("on-screen keyboard", () => {
+  test("capture: the field and Capture button stay above the keyboard", async ({ page }) => {
+    await gotoApp(page, "/inbox");
+    await page.getByRole("button", { name: "Capture task" }).last().click();
+    const field = page.getByPlaceholder("What do you need to do?");
+    await field.fill("Book the car service before the long weekend");
+    await openKeyboard(page);
+
+    await expectVisibleAndUncovered(page, field);
+    await expectVisibleAndUncovered(page, page.getByRole("button", { name: /^Capture/ }).last());
+    await expect(page.locator("nav[aria-label='Primary']")).toBeHidden();
+  });
+
+  test("task sheet: a field low in the sheet scrolls into view above the keyboard", async ({
+    page,
+  }) => {
+    const title = `Keyboard sheet ${Date.now()}`;
+    await seedTask(page, title);
+    const sheet = await openTask(page, title);
+    const subtask = sheet.getByPlaceholder("Add a subtask");
+    await subtask.focus();
+    await openKeyboard(page);
+
+    await expectVisibleAndUncovered(page, subtask);
+    await expect(page.locator("nav[aria-label='Primary']")).toBeHidden();
+  });
+
+  test("memory: the new-memory field and Add button stay visible", async ({ page }) => {
+    await gotoApp(page, "/memory");
+    const field = page.getByRole("textbox", { name: "New memory" });
+    await field.fill("I prefer meetings after 10am");
+    await openKeyboard(page);
+
+    await expectVisibleAndUncovered(page, field);
+    await expectVisibleAndUncovered(page, page.getByRole("button", { name: "Add memory" }));
+  });
+
+  test("sign-in: the password field and Sign in button stay visible", async ({ page }) => {
+    await page.goto("/sign-in", { waitUntil: "networkidle" });
+    await page.getByLabel("Email").fill("someone@example.com");
+    const password = page.getByLabel("Password");
+    await password.focus();
+    await openKeyboard(page);
+
+    await expectVisibleAndUncovered(page, password);
+    await expectVisibleAndUncovered(
+      page,
+      page.getByRole("button", { name: "Sign in", exact: true }),
+    );
+  });
+
+  test("a focused field never sits under the bottom navigation", async ({ page }) => {
+    await gotoApp(page, "/settings/notifications");
+    const nav = page.locator("nav[aria-label='Primary']");
+    await expect(nav).toBeVisible();
+    const fields = page.locator("main input:visible, main select:visible, main textarea:visible");
+    const count = await fields.count();
+    expect(count).toBeGreaterThan(0);
+    const field = fields.last();
+    await field.focus();
+    await page.waitForTimeout(400);
+    const navTop = (await nav.boundingBox())?.y ?? Number.POSITIVE_INFINITY;
+    const box = await field.boundingBox();
+    expect(box && box.y + box.height).toBeLessThanOrEqual(navTop);
+  });
+});
+
+test.describe("axe at a mobile viewport", () => {
+  test.describe.configure({ timeout: 240_000 });
+  for (const theme of ["dark", "light"] as const) {
+    test(`app and public screens pass WCAG A/AA (${theme})`, async ({ page }) => {
+      await page.addInitScript((t) => localStorage.setItem("sifty.theme", t), theme);
+      const failures: string[] = [];
+      for (const path of [...APP_ROUTES, ...PUBLIC_ROUTES]) {
+        await open(page, path);
+        await settleAnimations(page);
+        const { violations } = await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+          .disableRules(DEFERRED_AXE_RULES)
+          .analyze();
+        for (const v of violations) {
+          failures.push(`${path} ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
+        }
+      }
+      expect(failures).toEqual([]);
+    });
+
+    test(`overlays pass WCAG A/AA (${theme})`, async ({ page }) => {
+      await page.addInitScript((t) => localStorage.setItem("sifty.theme", t), theme);
+      const title = `Axe overlay ${Date.now()}`;
+      await seedTask(page, title);
+      const failures: string[] = [];
+      const check = async (label: string) => {
+        await settleAnimations(page);
+        const { violations } = await new AxeBuilder({ page })
+          .include("[role='dialog']")
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+          .disableRules(DEFERRED_AXE_RULES)
+          .analyze();
+        for (const v of violations) {
+          failures.push(`${label} ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
+        }
+      };
+
+      await page.getByRole("button", { name: "Capture task" }).last().click();
+      await expect(page.getByPlaceholder("What do you need to do?")).toBeVisible();
+      await check("capture");
+      await page.keyboard.press("Escape");
+
+      await page.getByRole("button", { name: "Open command palette" }).click();
+      await expect(page.getByPlaceholder("Search or run a command…")).toBeVisible();
+      await check("palette");
+      await page.keyboard.press("Escape");
+
+      await openTask(page, title);
+      await check("task sheet");
+      await page.keyboard.press("Escape");
+
+      await page.keyboard.press("?");
+      await expect(page.getByRole("dialog")).toBeVisible();
+      await check("shortcuts");
+
+      expect(failures).toEqual([]);
+    });
+  }
+});

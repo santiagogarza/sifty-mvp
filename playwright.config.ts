@@ -42,10 +42,22 @@ export default defineConfig({
     },
     {
       name: "chromium",
-      testIgnore: /onboarding\.spec\.ts/,
+      testIgnore: [/onboarding\.spec\.ts/, /mobile-.*\.spec\.ts/],
       dependencies: ["onboarding"],
       use: {
         ...devices["Desktop Chrome"],
+        ...(executablePath ? { launchOptions: { executablePath } } : {}),
+      },
+    },
+    // Phone emulation (touch, coarse pointer, iPhone metrics) in Chromium,
+    // which is the only browser CI installs.
+    {
+      name: "mobile",
+      testMatch: /mobile-.*\.spec\.ts/,
+      dependencies: ["onboarding"],
+      use: {
+        ...devices["iPhone 13"],
+        browserName: "chromium",
         ...(executablePath ? { launchOptions: { executablePath } } : {}),
       },
     },
