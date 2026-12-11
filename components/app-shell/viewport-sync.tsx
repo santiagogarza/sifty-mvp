@@ -44,6 +44,10 @@ export function ViewportSync() {
     const vv = window.visualViewport;
     let width = window.innerWidth;
     let restingHeight = vv?.height ?? window.innerHeight;
+    // Set when a rotation happens with the keyboard up: the visible height
+    // then is the keyboard's, not the resting one. The keyboard is treated as
+    // still open until the visible area grows back by a keyboard's worth.
+    let keyboardOnRotation = false;
     let frame = 0;
     let settle: ReturnType<typeof setTimeout> | undefined;
 
@@ -80,15 +84,25 @@ export function ViewportSync() {
       frame = 0;
       const height = vv?.height ?? window.innerHeight;
       const top = vv?.offsetTop ?? 0;
+      const typing = textEntry(document.activeElement) !== null;
       if (window.innerWidth !== width) {
         // Rotation: the old resting height no longer applies.
         width = window.innerWidth;
+        keyboardOnRotation = typing && root.dataset.keyboard === "open";
         restingHeight = height;
       }
-      const typing = textEntry(document.activeElement) !== null;
-      if (!typing) restingHeight = height;
-      else restingHeight = Math.max(restingHeight, height);
-      const keyboard = typing && restingHeight - height > KEYBOARD_MIN_PX;
+      if (!typing) {
+        restingHeight = height;
+        keyboardOnRotation = false;
+      } else if (keyboardOnRotation) {
+        if (height - restingHeight > KEYBOARD_MIN_PX) {
+          keyboardOnRotation = false;
+          restingHeight = height;
+        }
+      } else {
+        restingHeight = Math.max(restingHeight, height);
+      }
+      const keyboard = typing && (keyboardOnRotation || restingHeight - height > KEYBOARD_MIN_PX);
 
       root.style.setProperty("--app-vvh", `${Math.round(height)}px`);
       root.style.setProperty("--app-vv-top", `${Math.round(top)}px`);
