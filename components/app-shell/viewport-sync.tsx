@@ -46,7 +46,8 @@ export function ViewportSync() {
     let restingHeight = vv?.height ?? window.innerHeight;
     // Set when a rotation happens with the keyboard up: the visible height
     // then is the keyboard's, not the resting one. The keyboard is treated as
-    // still open until the visible area grows back by a keyboard's worth.
+    // still open until the visible area grows by a keyboard's worth (it
+    // closed) or drops by one (a keyboard-less frame came first).
     let keyboardOnRotation = false;
     let frame = 0;
     let settle: ReturnType<typeof setTimeout> | undefined;
@@ -96,8 +97,13 @@ export function ViewportSync() {
         keyboardOnRotation = false;
       } else if (keyboardOnRotation) {
         if (height - restingHeight > KEYBOARD_MIN_PX) {
+          // The keyboard closed: the visible area is the resting height again.
           keyboardOnRotation = false;
           restingHeight = height;
+        } else if (restingHeight - height > KEYBOARD_MIN_PX) {
+          // The first frame after the rotation had no keyboard in it, and one
+          // has opened since; the normal rule applies from here.
+          keyboardOnRotation = false;
         }
       } else {
         restingHeight = Math.max(restingHeight, height);
