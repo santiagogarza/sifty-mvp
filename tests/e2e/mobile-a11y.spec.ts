@@ -54,9 +54,26 @@ const PUBLIC_ROUTES = [
  */
 const DEFERRED_AXE_RULES = ["nested-interactive"];
 
+/** Content that loads after hydration; measuring before it appears proves nothing. */
+const ROUTE_READY: Record<string, string> = {
+  "/memory": "textarea[aria-label='Memory']",
+  "/settings/notifications": "main select",
+};
+
+let memorySeeded = false;
+/** Tasks a test made through the API; removed afterwards so other specs' lists stay theirs. */
+const createdTaskIds: string[] = [];
+
 async function open(page: Page, path: string) {
+  // The Memory list is empty on a fresh server, so its rows would go unmeasured.
+  if (path === "/memory" && !memorySeeded) {
+    await seedMemory(page);
+    memorySeeded = true;
+  }
   if (APP_ROUTES.includes(path)) await gotoApp(page, path);
   else await page.goto(path, { waitUntil: "networkidle" });
+  const ready = ROUTE_READY[path];
+  if (ready) await expect(page.locator(ready).first()).toBeVisible({ timeout: 30_000 });
   // The dev-only Next.js overlay button is not part of the product.
   await page.evaluate(() => {
     for (const el of document.querySelectorAll("nextjs-portal")) el.remove();
@@ -78,6 +95,16 @@ async function seedTask(page: Page, title: string) {
     await expect(dialog).toHaveCount(0, { timeout: 2_000 });
   }).toPass({ timeout: 20_000 });
   await expect(page.getByRole("option", { name: new RegExp(title) })).toBeVisible();
+}
+
+/** A memory long enough to wrap onto several lines in a phone-width row. */
+const LONG_MEMORY =
+  "Prefers short written updates over meetings, and wants anything touching the quarterly budget flagged before Friday.";
+
+async function seedMemory(page: Page) {
+  const res = await page.request.post("/api/memories", { data: { text: LONG_MEMORY } });
+  expect(res.status()).toBe(201);
+  return ((await res.json()) as { memory: { id: string } }).memory.id;
 }
 
 async function openTask(page: Page, title: string) {
@@ -205,6 +232,10 @@ async function openKeyboard(page: Page) {
 test.use({ viewport: PORTRAIT });
 
 test.describe("touch targets and input sizing", () => {
+  test.afterEach(async ({ page }) => {
+    for (const id of createdTaskIds.splice(0)) await page.request.delete(`/api/tasks/${id}`);
+  });
+
   for (const path of [...APP_ROUTES, ...PUBLIC_ROUTES]) {
     test(`${path} offers 44px targets and 16px fields`, async ({ page }) => {
       await open(page, path);
@@ -220,6 +251,8 @@ test.describe("touch targets and input sizing", () => {
       data: { sourceText: title, aiStatus: "ready" },
     });
     expect(created.status()).toBe(201);
+    const { task } = (await created.json()) as { task: { id: string } };
+    createdTaskIds.push(task.id);
     await open(page, "/inbox");
     await expect(page.getByRole("option", { name: new RegExp(title) })).toBeVisible();
     const boardToggle = page.getByRole("button", { name: "Board view" });
@@ -233,6 +266,94 @@ test.describe("touch targets and input sizing", () => {
       .disableRules(DEFERRED_AXE_RULES)
       .analyze();
     expect(violations.map((v) => v.id)).toEqual([]);
+  });
+
+  test("memory rows show every line of a long memory and keep 44px actions", async ({ page }) => {
+    await open(page, "/memory");
+    const rows = page.getByRole("textbox", { name: "Memory", exact: true });
+    await expect(rows.first()).toBeVisible();
+    const clipped = await rows.evaluateAll((els) =>
+      els
+        .filter((el) => el.scrollHeight > el.clientHeight + 1)
+        .map((el) => `${el.clientHeight}<${el.scrollHeight}`),
+    );
+    expect(clipped).toEqual([]);
+    expect(await smallTargets(page)).toEqual([]);
+    for (const name of ["Pin", "Delete memory"]) {
+      const box = await page.getByRole("button", { name, exact: true }).first().boundingBox();
+      expect(box?.width).toBeGreaterThanOrEqual(44);
+      expect(box?.height).toBeGreaterThanOrEqual(44);
+    }
+  });
+
+  test("a decision card's answer field keeps a touch-sized height", async ({ page }) => {
+    // Mocked: a real decision on the shared bypass user would change what
+    // the decisions spec sees in its own inbox.
+    const now = new Date().toISOString();
+    await page.route("**/api/decisions", (route) =>
+      route.request().method() === "GET"
+        ? route.fulfill({
+            json: {
+              decisions: [
+                {
+                  id: "dec_mobile_a11y",
+                  kind: "clarifying_question",
+                  status: "open",
+                  taskId: "task_mobile_a11y",
+                  payload: {
+                    kind: "clarifying_question",
+                    question: "What outcome would mark this as done?",
+                    options: ["A decision", "Something sent", "Something built"],
+                    siftId: "sift_mobile_a11y",
+                    confidence: 0.4,
+                  },
+                  answer: null,
+                  resumeToken: "decision:dec_mobile_a11y",
+                  createdAt: now,
+                  updatedAt: now,
+                  resolvedAt: null,
+                  expiresAt: now,
+                },
+              ],
+              tasks: [
+                {
+                  id: "task_mobile_a11y",
+                  title: "Taxes",
+                  sourceText: "Taxes",
+                  lifecycle: "inbox",
+                },
+              ],
+              count: 1,
+            },
+          })
+        : route.continue(),
+    );
+    await open(page, "/decisions");
+    const answer = page.getByPlaceholder(/answer…/).first();
+    await expect(answer).toBeVisible();
+    const box = await answer.boundingBox();
+    expect(box?.height).toBeGreaterThanOrEqual(44);
+    expect(await smallTargets(page)).toEqual([]);
+  });
+
+  test("a subtask's remove button is visible without hover on touch", async ({ page }) => {
+    const title = `Subtask remove ${Date.now()}`;
+    const created = await page.request.post("/api/tasks", {
+      data: {
+        sourceText: title,
+        aiStatus: "ready",
+        subtasks: [{ id: "st-1", title: "Only step", done: false, order: 0 }],
+        editedFields: ["subtasks"],
+      },
+    });
+    expect(created.status()).toBe(201);
+    const { task } = (await created.json()) as { task: { id: string } };
+    createdTaskIds.push(task.id);
+    await open(page, "/inbox");
+    const sheet = await openTask(page, title);
+    const remove = sheet.getByRole("button", { name: "Remove subtask" }).first();
+    await expect(remove).toBeVisible();
+    await expect(remove).toHaveCSS("opacity", "1");
   });
 
   test("capture, palette, task sheet and shortcuts overlays", async ({ page }) => {
@@ -264,6 +385,17 @@ test.describe("touch targets and input sizing", () => {
 
 test.describe("no horizontal overflow", () => {
   test.describe.configure({ timeout: 240_000 });
+
+  test("notification selects stay inside a 320px screen", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await open(page, "/settings/notifications");
+    const rights = await page
+      .locator("main select")
+      .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().right)));
+    expect(rights.length).toBeGreaterThan(0);
+    for (const right of rights) expect(right).toBeLessThanOrEqual(320);
+  });
+
   for (const width of [320, 375, 390, 430]) {
     test(`every screen fits ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 812 });
@@ -368,12 +500,10 @@ test.describe("on-screen keyboard", () => {
   });
 
   test("a focused field never sits under the bottom navigation", async ({ page }) => {
-    await gotoApp(page, "/settings/notifications");
+    await open(page, "/settings/notifications");
     const nav = page.locator("nav[aria-label='Primary']");
     await expect(nav).toBeVisible();
     const fields = page.locator("main input:visible, main select:visible, main textarea:visible");
-    const count = await fields.count();
-    expect(count).toBeGreaterThan(0);
     const field = fields.last();
     await field.focus();
     await page.waitForTimeout(400);
