@@ -526,6 +526,28 @@ test.describe("on-screen keyboard", () => {
     const box = await field.boundingBox();
     expect(box && box.y + box.height).toBeLessThanOrEqual(navTop);
   });
+
+  test("rotating with the keyboard up keeps the nav hidden until the keyboard closes", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await gotoApp(page, "/memory");
+    const nav = page.locator("nav[aria-label='Primary']");
+    await page.getByRole("textbox", { name: "New memory" }).focus();
+    await page.setViewportSize({ width: 375, height: 407 });
+    await page.waitForTimeout(450);
+    await expect(nav).toBeHidden();
+
+    await page.setViewportSize({ width: 667, height: 175 });
+    await page.waitForTimeout(450);
+    await expect(page.locator("html")).toHaveAttribute("data-keyboard", "open");
+    await expect(nav).toBeHidden();
+
+    await page.setViewportSize({ width: 667, height: 375 });
+    await page.waitForTimeout(450);
+    expect(await page.locator("html").getAttribute("data-keyboard")).toBeNull();
+    await expect(nav).toBeVisible();
+  });
 });
 
 test.describe("axe at a mobile viewport", () => {
