@@ -60,16 +60,18 @@ const ROUTE_READY: Record<string, string> = {
   "/settings/notifications": "main select",
 };
 
-let memorySeeded = false;
-/** Tasks a test made through the API; removed afterwards so other specs' lists stay theirs. */
+/** Records made through the API; removed after each test so other specs' lists stay theirs. */
 const createdTaskIds: string[] = [];
+const createdMemoryIds: string[] = [];
+
+test.afterEach(async ({ page }) => {
+  for (const id of createdTaskIds.splice(0)) await page.request.delete(`/api/tasks/${id}`);
+  for (const id of createdMemoryIds.splice(0)) await page.request.delete(`/api/memories/${id}`);
+});
 
 async function open(page: Page, path: string) {
   // The Memory list is empty on a fresh server, so its rows would go unmeasured.
-  if (path === "/memory" && !memorySeeded) {
-    await seedMemory(page);
-    memorySeeded = true;
-  }
+  if (path === "/memory") await seedMemory(page);
   if (APP_ROUTES.includes(path)) await gotoApp(page, path);
   else await page.goto(path, { waitUntil: "networkidle" });
   const ready = ROUTE_READY[path];
@@ -95,6 +97,10 @@ async function seedTask(page: Page, title: string) {
     await expect(dialog).toHaveCount(0, { timeout: 2_000 });
   }).toPass({ timeout: 20_000 });
   await expect(page.getByRole("option", { name: new RegExp(title) })).toBeVisible();
+  const res = await page.request.get("/api/tasks");
+  const { tasks } = (await res.json()) as { tasks: Array<{ id: string; title: string }> };
+  const created = tasks.find((t) => t.title === title);
+  if (created) createdTaskIds.push(created.id);
 }
 
 /** A memory long enough to wrap onto several lines in a phone-width row. */
@@ -104,7 +110,8 @@ const LONG_MEMORY =
 async function seedMemory(page: Page) {
   const res = await page.request.post("/api/memories", { data: { text: LONG_MEMORY } });
   expect(res.status()).toBe(201);
-  return ((await res.json()) as { memory: { id: string } }).memory.id;
+  const { memory } = (await res.json()) as { memory: { id: string } };
+  createdMemoryIds.push(memory.id);
 }
 
 async function openTask(page: Page, title: string) {
@@ -232,10 +239,6 @@ async function openKeyboard(page: Page) {
 test.use({ viewport: PORTRAIT });
 
 test.describe("touch targets and input sizing", () => {
-  test.afterEach(async ({ page }) => {
-    for (const id of createdTaskIds.splice(0)) await page.request.delete(`/api/tasks/${id}`);
-  });
-
   for (const path of [...APP_ROUTES, ...PUBLIC_ROUTES]) {
     test(`${path} offers 44px targets and 16px fields`, async ({ page }) => {
       await open(page, path);
@@ -284,6 +287,18 @@ test.describe("touch targets and input sizing", () => {
       expect(box?.width).toBeGreaterThanOrEqual(44);
       expect(box?.height).toBeGreaterThanOrEqual(44);
     }
+  });
+
+  test("memory rows refit after rotating to portrait", async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await open(page, "/memory");
+    await expect(page.getByRole("textbox", { name: "Memory", exact: true }).first()).toBeVisible();
+    await page.setViewportSize(PORTRAIT);
+    await page.waitForTimeout(300);
+    const clipped = await page
+      .getByRole("textbox", { name: "Memory", exact: true })
+      .evaluateAll((els) => els.filter((el) => el.scrollHeight > el.clientHeight + 1).length);
+    expect(clipped).toBe(0);
   });
 
   test("a decision card's answer field keeps a touch-sized height", async ({ page }) => {
