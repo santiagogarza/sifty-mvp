@@ -36,7 +36,10 @@ export default async function RedeemPage({
         <RedeemInviteForm initialCode={code} autoSubmit={!!code} />
         <p className="text-[12.5px] text-[var(--fg-muted)] mt-4">
           You can also redeem later from{" "}
-          <Link href="/settings/billing" className="text-[var(--accent)] hover:underline">
+          <Link
+            href="/settings/billing"
+            className="text-[var(--accent)] underline underline-offset-2 hover:opacity-80"
+          >
             Settings → Billing
           </Link>
           .

@@ -44,7 +44,7 @@ export default async function SignInPage({
         New to Sifty?{" "}
         <Link
           href={params.next ? `/sign-up?next=${encodeURIComponent(params.next)}` : "/sign-up"}
-          className="text-[var(--accent)] hover:underline"
+          className="text-[var(--accent)] underline underline-offset-2 hover:opacity-80"
         >
           Create an account
         </Link>

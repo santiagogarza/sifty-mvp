@@ -123,7 +123,7 @@ export function CaptureDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent placement="top" className="overflow-hidden">
-        <div className="flex items-center justify-between px-5 pt-4 pb-2">
+        <div className="flex shrink-0 items-center justify-between px-5 pt-4 pb-1">
           <div className="flex items-center gap-2">
             <Sparkles size={14} className="text-[var(--ai)]" />
             <DialogTitle>Capture</DialogTitle>
@@ -133,7 +133,9 @@ export function CaptureDialog({
           </DialogDescription>
         </div>
 
-        <div className="px-5 pb-2">
+        {/* Scrolls on its own when the keyboard leaves little room, so the
+            footer and its Capture button stay in view. */}
+        <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-1 pb-2">
           <Textarea
             ref={textRef}
             placeholder="What do you need to do?"
@@ -170,7 +172,7 @@ export function CaptureDialog({
                   }}
                   aria-label="Remove due date"
                   title="Keep the date in the text instead"
-                  className="flex size-5 items-center justify-center rounded-full text-[var(--fg-subtle)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"
+                  className="touch-hit flex size-5 items-center justify-center rounded-full text-[var(--fg-subtle)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"
                 >
                   <X size={11} />
                 </button>
@@ -182,6 +184,7 @@ export function CaptureDialog({
             <div className="mt-2">
               <div className="text-eyebrow mb-1.5">Context</div>
               <Textarea
+                aria-label="Context"
                 placeholder="Anything Sifty should know — links, deadlines, who's involved."
                 value={context}
                 maxLength={TASK_LIMITS.sourceContext}
@@ -193,11 +196,11 @@ export function CaptureDialog({
           ) : null}
         </div>
 
-        <div className="flex items-center justify-between gap-2 border-t border-[var(--border)] px-5 py-3 bg-[var(--surface-muted)]">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-t border-[var(--border)] px-5 py-3 bg-[var(--surface-muted)]">
           <button
             type="button"
             onClick={() => setShowContext((v) => !v)}
-            className="text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors flex items-center gap-1.5"
+            className="text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors flex items-center gap-1.5 pointer-coarse:min-h-11"
           >
             <ArrowUpRight size={12} />
             {showContext ? "Hide context" : "Add context"}
@@ -210,7 +213,7 @@ export function CaptureDialog({
                   clearDraft();
                   onOpenChange(false);
                 }}
-                className="text-[12.5px] text-[var(--fg-subtle)] hover:text-[var(--fg)] transition-colors"
+                className="text-[12.5px] text-[var(--fg-subtle)] hover:text-[var(--fg)] transition-colors pointer-coarse:min-h-11 pointer-coarse:min-w-11"
               >
                 Discard
               </button>

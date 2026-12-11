@@ -57,7 +57,7 @@ export function PriorityPill({
               tone === "ember" && "border-transparent bg-[var(--accent-soft)] text-[var(--accent)]",
               tone === "mist" && "border-transparent bg-[var(--ai-soft)] text-[var(--ai)]",
               tone === "sage" &&
-                "border-transparent bg-[oklch(94%_0.02_160)] text-[var(--done)] dark:bg-[oklch(20%_0.02_160)]",
+                "border-transparent bg-[oklch(94%_0.02_160)] text-[var(--color-sage-600)] dark:bg-[oklch(20%_0.02_160)] dark:text-[var(--done)]",
               tone === "neutral" &&
                 "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--fg-muted)]",
               className,

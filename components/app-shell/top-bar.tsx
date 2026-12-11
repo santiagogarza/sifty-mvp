@@ -31,7 +31,7 @@ export function TopBar({
       className={cn(
         "sticky top-0 z-20",
         "flex items-center justify-between gap-3 px-4 sm:px-6 md:px-8",
-        "h-14 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur",
+        "box-content h-14 pt-[env(safe-area-inset-top)] border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur",
       )}
     >
       <div className="flex min-w-0 items-baseline gap-3">
@@ -58,8 +58,10 @@ export function TopBar({
         <button
           type="button"
           onClick={onCommand}
-          className="flex h-9 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-[13px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] transition-colors"
-          aria-label="Open command palette"
+          className="flex h-9 items-center justify-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-[13px] pointer-coarse:h-11 pointer-coarse:min-w-11 text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] transition-colors"
+          // Starts with the visible label so voice control ("click Search") works (WCAG 2.5.3).
+          aria-label="Search & jump: open command palette"
+          aria-keyshortcuts="/"
         >
           <Search size={13} />
           <span className="hidden md:inline">Search & jump</span>
@@ -73,6 +75,7 @@ export function TopBar({
           onClick={onCapture}
           className="hidden md:inline-flex"
           aria-label="Capture task"
+          aria-keyshortcuts="c"
         >
           <Plus size={14} strokeWidth={2.4} />
           Capture
@@ -91,7 +94,7 @@ function MobileDecisionsLink() {
     <Link
       href="/decisions"
       aria-label={count > 0 ? `Decisions, ${count} waiting` : "Decisions"}
-      className="md:hidden relative flex h-9 w-9 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] transition-colors"
+      className="md:hidden relative flex h-9 w-9 pointer-coarse:size-11 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] transition-colors"
     >
       <MessageCircleQuestion size={15} />
       <DecisionCount value={count} className="absolute -top-1.5 -right-1.5" />

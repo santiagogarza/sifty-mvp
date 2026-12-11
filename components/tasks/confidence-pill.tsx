@@ -64,9 +64,15 @@ export function ConfidencePill({
             type="button"
             data-testid="confidence-pill"
             data-band={band}
-            aria-label={`Sifty confidence ${pct}%${low ? ", low" : ""}`}
+            // The name starts with the visible text so voice control users
+            // can say what they see (WCAG 2.5.3).
+            aria-label={
+              compact
+                ? `${label}: Sifty confidence ${pct}%, low`
+                : `${label} confidence${low ? ", low" : ""}`
+            }
             className={cn(
-              "inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 text-[11px] leading-[18px]",
+              "touch-hit inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 text-[11px] leading-[18px] pointer-coarse:leading-[22px]",
               "transition-colors duration-150 ease-[var(--ease-product)]",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
               // Amber (the "Sifty asks" hue), not the rose used for overdue:

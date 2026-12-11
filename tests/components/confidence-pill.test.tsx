@@ -52,7 +52,7 @@ describe("ConfidencePill", () => {
     render(<ConfidencePill task={{ aiStatus: "ready", confidence: 0.38, rationale: null }} />);
     const pill = screen.getByTestId("confidence-pill");
     expect(pill).toHaveAttribute("data-band", "low");
-    expect(pill).toHaveAccessibleName("Sifty confidence 38%, low");
+    expect(pill).toHaveAccessibleName("Sifted · 38% confidence, low");
   });
 
   it("in compact form renders only for low confidence", () => {

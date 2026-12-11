@@ -34,8 +34,8 @@ export const DialogContent = React.forwardRef<
 >(function DialogContent({ className, children, placement = "top", ...props }, ref) {
   const placementClass =
     placement === "top"
-      ? "top-[14vh] left-1/2 -translate-x-1/2"
-      : "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2";
+      ? "dialog-top left-1/2 -translate-x-1/2"
+      : "dialog-center left-1/2 -translate-x-1/2 -translate-y-1/2";
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -43,6 +43,7 @@ export const DialogContent = React.forwardRef<
         ref={ref}
         className={cn(
           "fixed z-50 w-[min(640px,calc(100vw-32px))]",
+          "flex flex-col overflow-y-auto overscroll-contain",
           placementClass,
           "rounded-[var(--radius-xl)] border border-[var(--border-strong)] bg-[var(--bg-elevated)]",
           "shadow-[0_30px_60px_-15px_oklch(0%_0_0/0.5),0_0_0_1px_oklch(100%_0_0/0.02)_inset]",

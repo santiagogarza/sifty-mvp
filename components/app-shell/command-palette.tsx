@@ -200,21 +200,22 @@ export function CommandPalette({
           Search the app, jump to a task, or run a command.
         </DialogDescription>
 
-        <div className="flex items-center gap-2 border-b border-[var(--border)] px-3.5 py-3">
+        <div className="flex shrink-0 items-center gap-2 border-b border-[var(--border)] px-3.5 py-3">
           <Search size={14} className="text-[var(--fg-subtle)]" />
           <input
             value={query}
             placeholder="Search or run a command…"
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onKeyDown}
-            className="flex-1 bg-transparent text-[14px] text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:outline-none"
+            aria-label="Search or run a command"
+            className="flex-1 bg-transparent text-[14px] text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:outline-none pointer-coarse:min-h-11 pointer-coarse:text-[16px]"
           />
           <span className="hidden sm:flex items-center gap-1 text-[11px] text-[var(--fg-subtle)]">
             <Kbd>esc</Kbd>
           </span>
         </div>
 
-        <div className="max-h-[55vh] overflow-y-auto p-1.5">
+        <div className="min-h-0 max-h-[55vh] overflow-y-auto p-1.5">
           {filtered.length === 0 ? (
             <div className="px-3 py-10 text-center text-[13px] text-[var(--fg-subtle)]">
               Nothing matches “{query}”.
@@ -272,7 +273,7 @@ function CommandGroups({
                   onMouseEnter={() => setActive(idx)}
                   onClick={() => onPick(it)}
                   className={cn(
-                    "flex w-full items-center gap-2.5 rounded-[var(--radius-sm)] px-3 py-2 text-left",
+                    "flex w-full items-center gap-2.5 rounded-[var(--radius-sm)] px-3 py-2 text-left pointer-coarse:min-h-11",
                     "text-[13.5px] text-[var(--fg)]",
                     "transition-colors duration-100 ease-[var(--ease-product)]",
                     active && "bg-[var(--surface-hover)]",

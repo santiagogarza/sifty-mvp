@@ -22,7 +22,7 @@ import { RepeatGlyph } from "./repeat-glyph";
  *    phones) so scanning a list feels like reading column-aligned text;
  *    the due date and repeat mark sit on the right.
  *  - Labels collapse to a single line and truncate gracefully.
- *  - The complete-button is a real <button> with a 32px hit target.
+ *  - The complete-button is a real <button> with a 32px hit target (44px on touch).
  */
 export const TaskRow = React.forwardRef<
   HTMLDivElement,
@@ -107,7 +107,7 @@ export const TaskRow = React.forwardRef<
       className={cn(
         "group relative grid w-full items-center gap-3 cursor-default",
         "grid-cols-[24px_auto_1fr_auto] sm:grid-cols-[24px_auto_1fr_auto_auto]",
-        "rounded-[var(--radius-md)] px-2.5 py-2.5",
+        "rounded-[var(--radius-md)] px-2.5 py-2.5 pointer-coarse:min-h-11",
         "transition-colors duration-150 ease-[var(--ease-product)]",
         "hover:bg-[var(--surface-muted)]",
         active && "bg-[var(--surface-muted)]",
@@ -120,9 +120,12 @@ export const TaskRow = React.forwardRef<
         aria-label={isDone ? "Mark as not done" : "Mark as done"}
         className={cn(
           // The visible circle is 20px; the ::after pseudo pads the hit
-          // target to ~32px (Fitts) without changing the layout.
+          // target to ~32px (Fitts) without changing the layout. On touch the
+          // circle itself is 24px (it sits inside the row's own target, so
+          // only its box counts for WCAG 2.5.8) and the pseudo pads it to 44px.
           "relative size-5 rounded-full border flex items-center justify-center",
           "after:absolute after:-inset-1.5 after:content-['']",
+          "pointer-coarse:size-6 pointer-coarse:after:-inset-2.5",
           "transition-all duration-150 ease-[var(--ease-product)]",
           !isDone &&
             "bg-[var(--surface-muted)] border-[var(--fg-muted)]/40 hover:bg-[var(--surface-hover)] hover:border-[var(--accent)]",

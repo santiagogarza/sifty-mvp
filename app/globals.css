@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* `dark:` follows the app theme (resolved onto <html data-theme> before
+   paint), not the OS setting, so a chosen theme wins over the system one. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
 /* -----------------------------------------------------------------
  * Sifty Design Tokens
  *
@@ -91,18 +104,23 @@
 
   --fg: var(--color-paper-950);
   --fg-muted: var(--color-paper-600);
-  --fg-subtle: var(--color-paper-500);
+  /* Between paper-500 and -600: the lightest step that keeps small text
+     at WCAG AA (4.5:1) on paper-50/100 and white. */
+  --fg-subtle: oklch(54% 0.012 75);
   --fg-on-accent: var(--color-paper-50);
 
   --border: var(--color-paper-200);
   --border-strong: var(--color-paper-300);
   --border-focus: var(--color-ember-500);
 
-  --accent: var(--color-ember-600);
+  /* ember-600 deepened just enough for AA accent text on paper and on
+     --accent-soft badges; white on it stays well above 4.5:1. */
+  --accent: oklch(52% 0.165 37);
   --accent-fg: white;
   --accent-soft: var(--color-ember-100);
 
-  --ai: var(--color-mist-600);
+  /* mist-600 deepened for AA AI-hue text on --ai-soft. */
+  --ai: oklch(51% 0.085 215);
   --ai-soft: var(--color-mist-100);
 
   --done: var(--color-sage-500);
@@ -125,7 +143,7 @@
 
   --fg: var(--color-paper-100);
   --fg-muted: var(--color-paper-400);
-  --fg-subtle: var(--color-paper-500);
+  --fg-subtle: oklch(61% 0.012 75); /* AA on paper-900/950/1000 */
   --fg-on-accent: var(--color-paper-1000);
 
   --border: oklch(22% 0.01 75);
@@ -134,7 +152,7 @@
 
   --accent: var(--color-ember-500);
   --accent-fg: var(--color-paper-1000);
-  --accent-soft: oklch(28% 0.06 40);
+  --accent-soft: oklch(26% 0.06 40); /* AA for --accent text on it */
 
   --ai: var(--color-mist-400);
   --ai-soft: oklch(22% 0.025 215);
@@ -159,7 +177,7 @@
 
     --fg: var(--color-paper-100);
     --fg-muted: var(--color-paper-400);
-    --fg-subtle: var(--color-paper-500);
+    --fg-subtle: oklch(61% 0.012 75); /* AA on paper-900/950/1000 */
     --fg-on-accent: var(--color-paper-1000);
 
     --border: oklch(22% 0.01 75);
@@ -167,7 +185,7 @@
 
     --accent: var(--color-ember-500);
     --accent-fg: var(--color-paper-1000);
-    --accent-soft: oklch(28% 0.06 40);
+    --accent-soft: oklch(26% 0.06 40); /* AA for --accent text on it */
 
     --ai: var(--color-mist-400);
     --ai-soft: oklch(22% 0.025 215);
@@ -240,6 +258,49 @@ body::before {
   outline: 2px solid var(--border-focus);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+/* Focus and in-page scrolling keep targets clear of the sticky top bar and,
+   on phones, of the fixed bottom nav (hidden while the keyboard is up). */
+html:has([data-fixed-bottom]) {
+  scroll-padding-top: calc(3.5rem + env(safe-area-inset-top));
+}
+
+@media (max-width: 47.99rem) {
+  html:has([data-fixed-bottom]):not([data-keyboard]) {
+    scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Grows a small control's touch target to 44×44 on touch screens with an
+   invisible ::after, without changing how it looks or flows. Only for
+   statically positioned controls (it makes the element relative). */
+@utility touch-hit {
+  @media (pointer: coarse) {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: min(0px, calc((100% - 44px) / 2));
+    }
+  }
+}
+
+/* Dialog placement against the *visible* viewport (--app-vv* come from
+   ViewportSync), so an on-screen keyboard never hides a dialog's footer.
+   In the components layer so a utility on the dialog still wins. */
+@layer components {
+  .dialog-top {
+    --dialog-offset: min(14dvh, calc(var(--app-vvh, 100dvh) * 0.14));
+    top: calc(var(--app-vv-top, 0px) + var(--dialog-offset));
+    max-height: calc(var(--app-vvh, 100dvh) - var(--dialog-offset) - 12px);
+  }
+
+  .dialog-center {
+    top: calc(var(--app-vv-top, 0px) + var(--app-vvh, 100dvh) / 2);
+    max-height: calc(var(--app-vvh, 100dvh) - 24px);
+  }
 }
 
 button,

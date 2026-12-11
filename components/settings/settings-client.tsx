@@ -93,14 +93,14 @@ export function SettingsClient({ account }: { account: SettingsAccount }) {
           <div className="mt-3 flex items-center gap-2 border-t border-[var(--border)] pt-3">
             <Link
               href="/settings/billing"
-              className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2 py-1.5 text-[12.5px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2 py-1.5 text-[12.5px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)] transition-colors pointer-coarse:min-h-11"
             >
               <CreditCard size={13} />
               Billing
             </Link>
             <Link
               href="/settings/notifications"
-              className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2 py-1.5 text-[12.5px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2 py-1.5 text-[12.5px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)] transition-colors pointer-coarse:min-h-11"
             >
               <Bell size={13} />
               Notifications
@@ -108,7 +108,7 @@ export function SettingsClient({ account }: { account: SettingsAccount }) {
             {account.entitlement.tier === "creator" ? (
               <Link
                 href="/admin/costs"
-                className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2 py-1.5 text-[12.5px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2 py-1.5 text-[12.5px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)] transition-colors pointer-coarse:min-h-11"
               >
                 <Activity size={13} />
                 AI costs
@@ -210,7 +210,13 @@ export function SettingsClient({ account }: { account: SettingsAccount }) {
                 <div className="text-[12px] text-[var(--fg-muted)] mt-1.5 leading-[1.5]">
                   {p.description}
                 </div>
-                <div className="text-[11px] text-[var(--fg-subtle)] mt-1">
+                <div
+                  className={cn(
+                    "text-[11px] mt-1",
+                    // fg-subtle drops below AA on the selected card's accent tint.
+                    active ? "text-[var(--fg-muted)]" : "text-[var(--fg-subtle)]",
+                  )}
+                >
                   Sift: {routeLine(p.routes.fast)} · Plan: {routeLine(p.routes.deep)}
                 </div>
               </button>
@@ -239,7 +245,7 @@ export function SettingsClient({ account }: { account: SettingsAccount }) {
           <a
             href="/api/account/export"
             download
-            className="inline-flex h-9 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 text-[14px] font-medium text-[var(--fg)] transition-colors hover:bg-[var(--surface-hover)]"
+            className="inline-flex h-9 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 text-[14px] font-medium text-[var(--fg)] transition-colors hover:bg-[var(--surface-hover)] pointer-coarse:h-11"
           >
             <Download size={14} />
             Export your data

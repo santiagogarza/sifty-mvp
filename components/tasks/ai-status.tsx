@@ -27,14 +27,11 @@ export function AiStatusInline({
   if (status === "pending" || status === "running") {
     return (
       <span
-        className={cn(
-          "inline-flex items-center gap-1.5 text-[11.5px] text-[var(--ai)]",
-          "animate-pulse-soft",
-          className,
-        )}
+        className={cn("inline-flex items-center gap-1.5 text-[11.5px] text-[var(--ai)]", className)}
         data-testid="ai-status"
       >
-        <Sparkles size={11} />
+        {/* Only the icon breathes: faded label text would drop below AA. */}
+        <Sparkles size={11} className="animate-pulse-soft" />
         {status === "running" && stage ? SIFT_STAGE_LABELS[stage] : "Organizing"}
       </span>
     );

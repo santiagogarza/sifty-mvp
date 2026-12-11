@@ -24,16 +24,23 @@ export function ShortcutsSheet({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent placement="top" aria-describedby={undefined}>
-        <div className="px-5 pt-4 pb-3 border-b border-[var(--border)]">
+      <DialogContent placement="top" aria-describedby={undefined} className="overflow-hidden">
+        <div className="shrink-0 px-5 pt-4 pb-3 border-b border-[var(--border)]">
           <DialogTitle>Shortcuts</DialogTitle>
           <DialogDescription className="mt-0.5 text-[12px]">
             Work the list without touching the mouse.
           </DialogDescription>
         </div>
         {/* Short viewports: the groups scroll inside the dialog, since the
-            modal scroll-lock would otherwise strand the lower rows. */}
-        <div className="grid max-h-[70dvh] grid-cols-1 gap-x-8 gap-y-4 overflow-y-auto px-5 py-4 sm:grid-cols-2">
+            modal scroll-lock would otherwise strand the lower rows. Focusable
+            so keyboard users can scroll it too. */}
+        <div
+          role="region"
+          aria-label="Shortcut list"
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: a scroll region must be focusable to scroll by keyboard (WCAG 2.1.1).
+          tabIndex={0}
+          className="grid min-h-0 max-h-[70dvh] grid-cols-1 gap-x-8 gap-y-4 overflow-y-auto px-5 py-4 sm:grid-cols-2"
+        >
           {SHORTCUT_GROUPS.map((group) => (
             <section key={group.title}>
               <h3 className="text-eyebrow mb-1.5">{group.title}</h3>

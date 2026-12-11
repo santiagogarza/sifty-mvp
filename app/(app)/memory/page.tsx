@@ -52,6 +52,7 @@ function MemoryList({ memories }: { memories: Memory[] }) {
     <div className="flex flex-col gap-6">
       <div className="surface-card p-3">
         <Textarea
+          aria-label="New memory"
           value={draft}
           maxLength={MEMORY_LIMITS.text}
           onChange={(e) => setDraft(e.target.value)}
@@ -77,24 +78,21 @@ function MemoryList({ memories }: { memories: Memory[] }) {
             key={m.id}
             className={cn(
               "group rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)]",
-              "px-3.5 py-3 flex items-start gap-3 transition-colors",
+              "px-3.5 py-3 flex flex-wrap items-start gap-x-3 gap-y-1 transition-colors",
               m.pinned && "border-[var(--accent)]/40",
             )}
           >
-            <Brain size={14} className="text-[var(--ai)] mt-0.5" />
-            <textarea
+            <Brain size={14} className="text-[var(--ai)] mt-0.5 pointer-coarse:mt-3.5" />
+            <MemoryText
               value={m.text}
-              maxLength={MEMORY_LIMITS.text}
-              onChange={(e) => update(m.id, { text: e.target.value })}
+              onChange={(text) => update(m.id, { text })}
               onBlur={() => {
                 // An emptied memory is a deleted memory — don't keep a
                 // blank row around (or try to sync one).
                 if (!m.text.trim()) remove(m.id);
               }}
-              className="flex-1 bg-transparent text-[13.5px] leading-[1.5] text-[var(--fg)] focus:outline-none resize-none"
-              rows={Math.min(5, Math.max(1, m.text.split("\n").length))}
             />
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="ml-auto flex items-center gap-1 shrink-0">
               <Badge
                 tone={m.kind === "preference" ? "ember" : m.kind === "fact" ? "mist" : "neutral"}
               >
@@ -104,7 +102,7 @@ function MemoryList({ memories }: { memories: Memory[] }) {
                 type="button"
                 onClick={() => update(m.id, { pinned: !m.pinned })}
                 className={cn(
-                  "size-7 inline-flex items-center justify-center rounded-[var(--radius-sm)]",
+                  "size-7 inline-flex items-center justify-center rounded-[var(--radius-sm)] pointer-coarse:size-11",
                   "text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]",
                   m.pinned && "text-[var(--accent)]",
                 )}
@@ -115,7 +113,7 @@ function MemoryList({ memories }: { memories: Memory[] }) {
               <button
                 type="button"
                 onClick={() => remove(m.id)}
-                className="size-7 inline-flex items-center justify-center rounded-[var(--radius-sm)] text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--warn)]"
+                className="size-7 inline-flex items-center justify-center rounded-[var(--radius-sm)] text-[var(--fg-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--warn)] pointer-coarse:size-11"
                 aria-label="Delete memory"
               >
                 <Trash2 size={12} />
@@ -125,5 +123,57 @@ function MemoryList({ memories }: { memories: Memory[] }) {
         ))}
       </div>
     </div>
+  );
+}
+
+/**
+ * Grows with its text. `rows` can't follow soft-wrapped lines, which left
+ * the second line of a narrow phone row cut through the glyphs.
+ */
+function MemoryText({
+  value,
+  onChange,
+  onBlur,
+}: {
+  value: string;
+  onChange: (text: string) => void;
+  onBlur: () => void;
+}) {
+  const ref = React.useRef<HTMLTextAreaElement>(null);
+
+  const fit = React.useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight}px`;
+  }, []);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: refit whenever the text changes
+  React.useLayoutEffect(fit, [value, fit]);
+
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    let width = el.clientWidth;
+    const observer = new ResizeObserver(() => {
+      if (el.clientWidth === width) return;
+      width = el.clientWidth;
+      fit();
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [fit]);
+
+  return (
+    <textarea
+      ref={ref}
+      aria-label="Memory"
+      value={value}
+      maxLength={MEMORY_LIMITS.text}
+      onChange={(e) => onChange(e.target.value)}
+      onBlur={onBlur}
+      className="min-w-[10rem] flex-1 bg-transparent text-[13.5px] leading-[1.5] text-[var(--fg)] focus:outline-none resize-none overflow-hidden pointer-coarse:min-h-11 pointer-coarse:py-2.5 pointer-coarse:text-[16px]"
+      rows={1}
+    />
   );
 }

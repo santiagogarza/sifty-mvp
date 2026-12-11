@@ -305,7 +305,8 @@ function BulkBar({ ids, onClear }: { ids: string[]; onClear: () => void }) {
       aria-label="Bulk actions"
       data-testid="bulk-bar"
       className={cn(
-        "sticky top-2 z-10 mb-2 flex items-center justify-between gap-3",
+        // Sticks just below the sticky top bar (h-14 plus the notch inset).
+        "sticky top-[calc(4rem+env(safe-area-inset-top))] z-10 mb-2 flex items-center justify-between gap-3",
         "rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)]/95 backdrop-blur",
         "py-1.5 pl-4 pr-1.5 shadow-sm animate-fade-in",
       )}

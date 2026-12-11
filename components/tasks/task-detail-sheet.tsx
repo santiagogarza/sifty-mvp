@@ -243,7 +243,7 @@ function DetailBody({
             aria-label={isDone ? "Mark as not done" : "Mark as done"}
             className={cn(
               "relative mt-1 size-5 rounded-full border flex items-center justify-center shrink-0",
-              "after:absolute after:-inset-1.5 after:content-['']",
+              "after:absolute after:-inset-1.5 after:content-[''] pointer-coarse:after:-inset-3",
               "transition-all duration-150 ease-[var(--ease-product)]",
               !isDone &&
                 "bg-[var(--surface-muted)] border-[var(--fg-muted)]/40 hover:bg-[var(--surface-hover)] hover:border-[var(--accent)]",
@@ -254,13 +254,14 @@ function DetailBody({
           </button>
 
           <input
+            aria-label="Task title"
             value={task.title}
             maxLength={TASK_LIMITS.title}
             onChange={(e) =>
               updateTask(task.id, { title: e.target.value }, { editedFields: ["title"] })
             }
             className={cn(
-              "flex-1 bg-transparent text-[20px] leading-[1.25] font-medium tracking-[-0.015em]",
+              "flex-1 bg-transparent text-[20px] leading-[1.25] font-medium tracking-[-0.015em] pointer-coarse:-my-2 pointer-coarse:min-h-11",
               "border-0 focus:outline-none placeholder:text-[var(--fg-subtle)]",
               isDone && "line-through text-[var(--fg-subtle)]",
             )}
@@ -283,6 +284,7 @@ function DetailBody({
           <div className="text-eyebrow mb-1.5">Next action</div>
           <div className="group relative">
             <Textarea
+              aria-label="Next action"
               value={task.nextAction ?? ""}
               maxLength={TASK_LIMITS.nextAction}
               placeholder={nextActionPending ? "" : "What's the very next concrete step?"}
@@ -386,7 +388,8 @@ function DetailBody({
           <button
             type="button"
             onClick={() => setShowRationale((v) => !v)}
-            className="flex w-full items-center justify-between text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)]"
+            aria-expanded={showRationale}
+            className="flex w-full items-center justify-between text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)] pointer-coarse:min-h-11"
           >
             <span className="flex items-center gap-1.5">
               <Sparkles size={12} className="text-[var(--ai)]" />
@@ -418,7 +421,8 @@ function DetailBody({
           <button
             type="button"
             onClick={() => setShowSource((v) => !v)}
-            className="mt-3 flex w-full items-center justify-between text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)]"
+            aria-expanded={showSource}
+            className="mt-3 flex w-full items-center justify-between text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)] pointer-coarse:mt-0 pointer-coarse:min-h-11"
           >
             <span>Original capture</span>
             <ChevronRight
@@ -513,7 +517,7 @@ function OrganizeFailed({ task }: { task: Task }) {
       {capped && /upgrade/i.test(task.aiError ?? "") ? (
         <Link
           href="/settings/billing"
-          className="shrink-0 inline-flex items-center gap-1 text-[12.5px] text-[var(--accent)] hover:underline"
+          className="shrink-0 inline-flex items-center gap-1 text-[12.5px] text-[var(--accent)] hover:underline pointer-coarse:min-h-11"
         >
           See plans
           <ArrowRight size={12} />
@@ -595,7 +599,7 @@ function FilingStrip({ task }: { task: Task }) {
               onClick={() => file(to)}
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)]",
-                "px-2.5 py-1 text-[12px] text-[var(--fg-muted)]",
+                "px-2.5 py-1 text-[12px] text-[var(--fg-muted)] pointer-coarse:min-h-11",
                 "transition-colors duration-150 ease-[var(--ease-product)]",
                 "hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]",
               )}
@@ -699,7 +703,8 @@ function AgentBriefSection({ task }: { task: Task }) {
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="flex w-full items-center justify-between px-3 py-2 text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)]"
+            aria-expanded={expanded}
+            className="flex w-full items-center justify-between px-3 py-2 text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)] pointer-coarse:min-h-11"
           >
             <span>Handoff brief — ready to copy</span>
             <ChevronRight
@@ -830,7 +835,7 @@ function ClarifyingQuestion({ task }: { task: Task }) {
                   type="button"
                   disabled={busy || !checked}
                   onClick={() => void reply({ option })}
-                  className="inline-flex h-7 items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 text-[12.5px] text-[var(--fg)] hover:bg-[var(--surface-hover)] disabled:opacity-50"
+                  className="inline-flex h-7 items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 text-[12.5px] text-[var(--fg)] hover:bg-[var(--surface-hover)] disabled:opacity-50 pointer-coarse:h-11 pointer-coarse:px-3.5"
                 >
                   {option}
                 </button>
@@ -863,7 +868,7 @@ function ClarifyingQuestion({ task }: { task: Task }) {
             type="button"
             onClick={() => void letSiftyDecide()}
             disabled={busy || !checked}
-            className="mt-2 text-[12px] text-[var(--fg-muted)] hover:text-[var(--fg)] underline-offset-2 hover:underline"
+            className="mt-2 text-[12px] text-[var(--fg-muted)] hover:text-[var(--fg)] underline-offset-2 hover:underline pointer-coarse:mt-1 pointer-coarse:min-h-11"
           >
             Let Sifty decide
           </button>
@@ -886,7 +891,7 @@ function SiftedWithAssumptions({ task }: { task: Task }) {
         <button
           type="button"
           onClick={() => resiftTask(task.id)}
-          className="text-[var(--fg)] underline-offset-2 hover:underline"
+          className="touch-hit text-[var(--fg)] underline-offset-2 hover:underline"
         >
           Re-sift
         </button>{" "}
@@ -981,7 +986,7 @@ function DueEditor({ task }: { task: Task }) {
           key={p.label}
           type="button"
           onClick={() => updateTask(task.id, { due: p.due }, { editedFields: ["due"] })}
-          className="flex items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-1.5 text-[13px] hover:bg-[var(--surface-hover)] text-left"
+          className="flex items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-1.5 text-[13px] hover:bg-[var(--surface-hover)] text-left pointer-coarse:min-h-11"
         >
           <span>{p.label}</span>
           <span className="text-[11.5px] text-[var(--fg-subtle)]">{showDay(p.due)}</span>
@@ -994,13 +999,14 @@ function DueEditor({ task }: { task: Task }) {
         onChange={(e) =>
           updateTask(task.id, { due: e.target.value || null }, { editedFields: ["due"] })
         }
-        className="rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1.5 text-[13px] text-[var(--fg)]"
+        aria-label="Due date"
+        className="rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1.5 text-[13px] text-[var(--fg)] pointer-coarse:min-h-11 pointer-coarse:text-[16px]"
       />
       {task.due ? (
         <button
           type="button"
           onClick={() => updateTask(task.id, { due: null }, { editedFields: ["due"] })}
-          className="rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-[12.5px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]"
+          className="rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-[12.5px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] pointer-coarse:min-h-11"
         >
           Clear date
         </button>
@@ -1020,7 +1026,7 @@ function EffortPicker({ task }: { task: Task }) {
           type="button"
           onClick={() => updateTask(task.id, { effort: opt }, { editedFields: ["effort"] })}
           className={cn(
-            "flex items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-[13px] hover:bg-[var(--surface-hover)]",
+            "flex items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left text-[13px] hover:bg-[var(--surface-hover)] pointer-coarse:min-h-11",
             task.effort === opt && "bg-[var(--surface-hover)]",
           )}
         >
@@ -1071,7 +1077,7 @@ function DelegationPicker({ task }: { task: Task }) {
           type="button"
           onClick={() => selectOption(opt)}
           className={cn(
-            "flex min-h-9 items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-2 text-left text-[13px] hover:bg-[var(--surface-hover)]",
+            "flex min-h-9 items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-2 text-left text-[13px] hover:bg-[var(--surface-hover)] pointer-coarse:min-h-11",
             task.delegationCandidate === opt && "bg-[var(--surface-hover)]",
           )}
         >
@@ -1108,7 +1114,7 @@ function DelegationPicker({ task }: { task: Task }) {
             <button
               type="button"
               onClick={clearName}
-              className="min-h-9 rounded-[var(--radius-sm)] px-2.5 py-2 text-left text-[12.5px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]"
+              className="min-h-9 rounded-[var(--radius-sm)] px-2.5 py-2 text-left text-[12.5px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] pointer-coarse:min-h-11"
             >
               Clear name
             </button>
@@ -1133,7 +1139,7 @@ function StatusPicker({ task }: { task: Task }) {
           type="button"
           onClick={() => updateTask(task.id, { lifecycle: opt })}
           className={cn(
-            "flex items-start gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left hover:bg-[var(--surface-hover)]",
+            "flex items-start gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-left hover:bg-[var(--surface-hover)] pointer-coarse:min-h-11",
             task.lifecycle === opt && "bg-[var(--surface-hover)]",
           )}
         >
@@ -1257,7 +1263,7 @@ function LabelEditor({
               { editedFields: ["labelIds"] },
             )
           }
-          className="group inline-flex items-center"
+          className="group inline-flex items-center pointer-coarse:min-h-11"
           aria-label={`Remove ${l.name}`}
         >
           <Badge tone={l.tone} className={labelChipClass}>
@@ -1295,7 +1301,7 @@ function LabelEditor({
               type="button"
               className={cn(
                 labelChipClass,
-                "gap-1 rounded-full border border-dashed border-[var(--border-strong)] px-2 text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]",
+                "touch-hit gap-1 rounded-full border border-dashed border-[var(--border-strong)] px-2 text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]",
               )}
             >
               <Plus size={10} /> Add label
@@ -1308,7 +1314,7 @@ function LabelEditor({
                   key={l.id}
                   type="button"
                   onClick={() => add(l.name)}
-                  className="flex items-center gap-2 rounded-[var(--radius-sm)] px-2 py-1.5 text-left text-[13px] hover:bg-[var(--surface-hover)]"
+                  className="flex items-center gap-2 rounded-[var(--radius-sm)] px-2 py-1.5 text-left text-[13px] hover:bg-[var(--surface-hover)] pointer-coarse:min-h-11"
                 >
                   <Badge tone={l.tone}>{l.name}</Badge>
                 </button>
@@ -1317,7 +1323,7 @@ function LabelEditor({
               <button
                 type="button"
                 onClick={() => setAdding(true)}
-                className="flex items-center gap-2 rounded-[var(--radius-sm)] px-2 py-1.5 text-left text-[12.5px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]"
+                className="flex items-center gap-2 rounded-[var(--radius-sm)] px-2 py-1.5 text-left text-[12.5px] text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] pointer-coarse:min-h-11"
               >
                 <Plus size={11} /> New label
               </button>
@@ -1360,13 +1366,13 @@ function SubtaskList({
       {subtasks.map((st) => (
         <div
           key={st.id}
-          className="group flex items-center gap-2 rounded-[var(--radius-sm)] px-1.5 py-1 hover:bg-[var(--surface-muted)]"
+          className="group flex items-center gap-2 rounded-[var(--radius-sm)] px-1.5 py-1 hover:bg-[var(--surface-muted)] pointer-coarse:min-h-11"
         >
           <button
             type="button"
             onClick={() => onToggle(st.id)}
             className={cn(
-              "size-[14px] rounded-full border flex items-center justify-center shrink-0",
+              "touch-hit size-[14px] rounded-full border flex items-center justify-center shrink-0",
               st.done ? "bg-[var(--done)] border-[var(--done)]" : "border-[var(--border-strong)]",
             )}
             aria-label={st.done ? "Mark incomplete" : "Mark complete"}
@@ -1384,7 +1390,9 @@ function SubtaskList({
           <button
             type="button"
             onClick={() => onRemove(st.id)}
-            className="opacity-0 group-hover:opacity-100 transition-opacity text-[var(--fg-subtle)] hover:text-[var(--warn)]"
+            // Revealed on hover with a mouse; always shown on touch screens
+            // and when focused, which have no hover to reveal it.
+            className="touch-hit opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition-opacity text-[var(--fg-subtle)] hover:text-[var(--warn)]"
             aria-label="Remove subtask"
           >
             <Trash2 size={12} />
@@ -1406,7 +1414,8 @@ function SubtaskList({
               }
             }}
             placeholder="Add a subtask"
-            className="flex-1 bg-transparent text-[13px] text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:outline-none"
+            aria-label="Add a subtask"
+            className="flex-1 bg-transparent text-[13px] text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:outline-none pointer-coarse:min-h-11 pointer-coarse:text-[16px]"
           />
         </div>
       ) : null}

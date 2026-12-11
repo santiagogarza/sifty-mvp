@@ -35,11 +35,13 @@ export const buttonVariants = cva(
         link: "bg-transparent text-[var(--fg-muted)] hover:text-[var(--fg)] border-0 px-0",
       },
       size: {
-        sm: "h-8 px-3 text-[13px] rounded-[var(--radius-sm)]",
-        md: "h-9 px-3.5 text-[14px] rounded-[var(--radius-md)]",
-        lg: "h-11 px-5 text-[15px] rounded-[var(--radius-md)]",
-        icon: "h-9 w-9 rounded-[var(--radius-md)]",
-        iconSm: "h-7 w-7 rounded-[var(--radius-sm)]",
+        // On touch screens every size grows to the lg height (44px) so it
+        // meets the minimum touch target; pointer devices keep the dense UI.
+        sm: "h-8 px-3 text-[13px] rounded-[var(--radius-sm)] pointer-coarse:h-11 pointer-coarse:min-w-11",
+        md: "h-9 px-3.5 text-[14px] rounded-[var(--radius-md)] pointer-coarse:h-11 pointer-coarse:min-w-11",
+        lg: "h-11 px-5 text-[15px] rounded-[var(--radius-md)] pointer-coarse:min-w-11",
+        icon: "h-9 w-9 rounded-[var(--radius-md)] pointer-coarse:size-11",
+        iconSm: "h-7 w-7 rounded-[var(--radius-sm)] pointer-coarse:size-11",
       },
     },
     defaultVariants: {

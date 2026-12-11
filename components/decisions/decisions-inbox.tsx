@@ -268,7 +268,7 @@ const DecisionCard = React.forwardRef<
           type="button"
           onClick={() => decision.taskId && openDetail(decision.taskId)}
           disabled={!decision.taskId}
-          className="group/title min-w-0 text-left text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)] inline-flex items-center gap-1 disabled:hover:text-[var(--fg-muted)]"
+          className="group/title min-w-0 text-left text-[12.5px] text-[var(--fg-muted)] hover:text-[var(--fg)] inline-flex items-center gap-1 disabled:hover:text-[var(--fg-muted)] pointer-coarse:-my-3 pointer-coarse:min-h-11"
         >
           <span className="truncate">{title}</span>
           <ArrowUpRight
@@ -348,7 +348,7 @@ const DecisionCard = React.forwardRef<
               tabIndex={-1}
               onClick={() => void submit({ option })}
               className={cn(
-                "inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-strong)]",
+                "inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-strong)] pointer-coarse:h-11 pointer-coarse:px-3.5",
                 "bg-[var(--surface)] px-3 text-[13px] text-[var(--fg)]",
                 "hover:bg-[var(--surface-hover)] hover:border-[var(--border-focus)]",
                 "active:translate-y-[0.5px] transition-colors",
@@ -380,7 +380,7 @@ const DecisionCard = React.forwardRef<
             onChange={(e) => setText(e.target.value)}
             placeholder={options.length ? "Or type an answer…" : "Type an answer…"}
             aria-label="Your answer"
-            className="h-9 flex-1 text-[13.5px]"
+            className="h-9 sm:flex-1 text-[13.5px]"
           />
           <div className="flex items-center gap-1.5 justify-end">
             <Button type="submit" size="sm" variant="primary" disabled={!text.trim() || !!busy}>
