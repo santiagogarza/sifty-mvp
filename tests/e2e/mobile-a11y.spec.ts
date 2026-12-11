@@ -182,6 +182,9 @@ async function expectVisibleAndUncovered(page: Page, locator: Locator) {
 
 /** Lets entrance animations finish so axe measures settled colors, not a fade-in. */
 async function settleAnimations(page: Page) {
+  // Rows synced in from parallel tests fade in mid-scan; axe would measure
+  // their contrast at partial opacity.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.evaluate(() =>
     Promise.all(
       document
@@ -218,12 +221,11 @@ test.describe("touch targets and input sizing", () => {
     });
     expect(created.status()).toBe(201);
     await open(page, "/inbox");
-    await page.getByRole("button", { name: "Board view" }).click();
+    await expect(page.getByRole("option", { name: new RegExp(title) })).toBeVisible();
+    const boardToggle = page.getByRole("button", { name: "Board view" });
+    await boardToggle.click();
+    await expect(boardToggle).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByRole("button", { name: new RegExp(title) })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Board view" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
     expect(await smallTargets(page)).toEqual([]);
     await settleAnimations(page);
     const { violations } = await new AxeBuilder({ page })
